@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c24e338a_ec898d13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-05-01T20:44:24Z",
+      "side": 1,
+      "message": "Will address these in a follow-up CL.",
+      "parentUuid": "6ec32eda_d2516600",
+      "revId": "e63613d712df3e392335bcd60b10e0792391a37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55e02299_09eefc62",
@@ -48,6 +66,30 @@
       "writtenOn": "2026-04-30T17:17:17Z",
       "side": 1,
       "message": "I noticed this is missing:\nthird_party/android_build_tools/art\nthird_party/bazel",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 17
+      },
+      "revId": "e63613d712df3e392335bcd60b10e0792391a37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f517ce80_cfc88f86",
+        "filename": "scripts/roll_chromium_deps_v2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-05-01T20:44:24Z",
+      "side": 1,
+      "message": "Neither of those are in [Chromium\u0027s DEPS file](https://source.chromium.org/chromium/chromium/src/+/main:DEPS), so they should be synced via a separate autoroller if they need to be kept up to date.",
+      "parentUuid": "55e02299_09eefc62",
       "range": {
         "startLine": 55,
         "startChar": 0,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a6bb778_ca1adddf",
+        "filename": "scripts/roll_chromium_deps_v2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-05-01T20:44:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e6d150c_3787296b",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 13
+      },
+      "revId": "e63613d712df3e392335bcd60b10e0792391a37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "038f743d_f505d1bf",
@@ -104,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20cfee69_f3b98fae",
+        "filename": "scripts/roll_chromium_deps_v2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-05-01T20:44:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "038f743d_f505d1bf",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 29
+      },
+      "revId": "e63613d712df3e392335bcd60b10e0792391a37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f0bd58f_3c77a2e5",
@@ -117,6 +207,30 @@
       "writtenOn": "2026-04-30T17:17:17Z",
       "side": 1,
       "message": "This is currently synced manually.\nI guess should be OK to auto-sync?",
+      "range": {
+        "startLine": 122,
+        "startChar": 5,
+        "endLine": 122,
+        "endChar": 25
+      },
+      "revId": "e63613d712df3e392335bcd60b10e0792391a37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48389baf_e7c788e5",
+        "filename": "scripts/roll_chromium_deps_v2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-05-01T20:44:24Z",
+      "side": 1,
+      "message": "Ack, leaving as-is for now.",
+      "parentUuid": "2f0bd58f_3c77a2e5",
       "range": {
         "startLine": 122,
         "startChar": 5,
