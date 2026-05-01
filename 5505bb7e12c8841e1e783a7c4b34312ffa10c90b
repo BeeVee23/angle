@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97dc0152_6b315008",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 7006,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-05-01T20:56:19Z",
+      "side": 1,
+      "message": "Since OOM is sticky, I\u0027m not sure we want to lose the context over this case. INVALID_OPERATION should be fine.",
+      "range": {
+        "startLine": 7006,
+        "startChar": 31,
+        "endLine": 7006,
+        "endChar": 47
+      },
+      "revId": "5505bb7e12c8841e1e783a7c4b34312ffa10c90b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
