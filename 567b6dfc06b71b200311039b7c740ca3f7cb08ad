@@ -34,6 +34,24 @@
       "parentUuid": "18979738_95126811",
       "revId": "567b6dfc06b71b200311039b7c740ca3f7cb08ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6841bbaf_76e36618",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002725
+      },
+      "writtenOn": "2026-05-01T17:59:23Z",
+      "side": 1,
+      "message": "ok with lots of help from AI, managed to write one test..\n\nI think it\u0027s contrived, but does exercise the fixed path. I specifically checked that VertexArrayVk::updateStreamedAttribs is called and that divisor is larger than getMaxVertexAttribDivisor (which apparently is just 1 for vulkan swiftshader).\n\nBut nothing goes wrong without the fix either. So not sure if I missed something. Or maybe it\u0027s just benign and asan would have caught it?\n\nDo you think it\u0027s useful? I could add the other instanced calls too if you think it\u0027s useful",
+      "parentUuid": "a9542abf_48a81b5d",
+      "revId": "567b6dfc06b71b200311039b7c740ca3f7cb08ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

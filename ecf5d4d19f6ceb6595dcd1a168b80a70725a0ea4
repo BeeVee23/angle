@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92f243f6_b921cea0",
+        "filename": "src/tests/gl_tests/LineLoopTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1002725
+      },
+      "writtenOn": "2026-05-01T17:59:23Z",
+      "side": 1,
+      "message": "oops that\u0027s out of date..",
+      "range": {
+        "startLine": 518,
+        "startChar": 22,
+        "endLine": 518,
+        "endChar": 65
+      },
+      "revId": "ecf5d4d19f6ceb6595dcd1a168b80a70725a0ea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
