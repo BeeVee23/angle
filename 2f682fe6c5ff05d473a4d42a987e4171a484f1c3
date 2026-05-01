@@ -33,6 +33,24 @@
       "message": "Could you comment on why these components are set in this way?",
       "revId": "2f682fe6c5ff05d473a4d42a987e4171a484f1c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "166ffcad_bbf4cce1",
+        "filename": "src/compiler/translator/tree_ops/glsl/ExpandFragmentOutputsToVec4.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-01T14:43:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4103d2c_2fc1019b",
+      "revId": "2f682fe6c5ff05d473a4d42a987e4171a484f1c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
