@@ -16,6 +16,23 @@
       "message": "ping",
       "revId": "6909870c0394b4ebbb03dec74f18366ec01b9c89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c8acd29_31fa7052",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-05-01T21:13:34Z",
+      "side": 1,
+      "message": "The block in [HashName](https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/compiler/translator/HashNames.cpp;l\u003d64-71;drc\u003db7582680a2347ddef123b94551a4f6547061d91d) should no longer to reachable with this validation. Can you remove it and turn it into an assert?",
+      "revId": "6909870c0394b4ebbb03dec74f18366ec01b9c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
