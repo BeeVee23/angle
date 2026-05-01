@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2556579d_0863eaa7",
+        "filename": "src/libANGLE/renderer/gl/TextureGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-05-01T21:31:04Z",
+      "side": 1,
+      "message": "nit: I\u0027d call this `clipedAreaValid`",
+      "range": {
+        "startLine": 717,
+        "startChar": 15,
+        "endLine": 717,
+        "endChar": 22
+      },
+      "revId": "a97c126af9df197d3e861bf0beaf9a76d56eaf04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7801f1ac_424ddf8a",
         "filename": "src/libANGLE/renderer/gl/TextureGL.cpp",
         "patchSetId": 2
@@ -19,6 +42,144 @@
         "startChar": 8,
         "endLine": 728,
         "endChar": 42
+      },
+      "revId": "a97c126af9df197d3e861bf0beaf9a76d56eaf04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb2f1cf2_50385ac9",
+        "filename": "src/libANGLE/renderer/gl/TextureGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-05-01T21:31:04Z",
+      "side": 1,
+      "message": "These should not be needed since we are not sampling from this texture.",
+      "range": {
+        "startLine": 743,
+        "startChar": 0,
+        "endLine": 748,
+        "endChar": 93
+      },
+      "revId": "a97c126af9df197d3e861bf0beaf9a76d56eaf04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "774060e5_25d7e1f8",
+        "filename": "src/libANGLE/renderer/gl/TextureGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-05-01T21:31:04Z",
+      "side": 1,
+      "message": "You can skip the texImage2D call and use copyTexImage2D (no sub) instead. That will do the allocation.",
+      "range": {
+        "startLine": 749,
+        "startChar": 0,
+        "endLine": 754,
+        "endChar": 86
+      },
+      "revId": "a97c126af9df197d3e861bf0beaf9a76d56eaf04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "977ca569_3cdaa036",
+        "filename": "src/libANGLE/renderer/gl/TextureGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-05-01T21:31:04Z",
+      "side": 1,
+      "message": "Just use GL_FRAMEBUFFER always.",
+      "range": {
+        "startLine": 758,
+        "startChar": 0,
+        "endLine": 759,
+        "endChar": 97
+      },
+      "revId": "a97c126af9df197d3e861bf0beaf9a76d56eaf04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cb3e4d0_0ca953e5",
+        "filename": "src/libANGLE/renderer/gl/TextureGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-05-01T21:31:04Z",
+      "side": 1,
+      "message": "No need to restore this. It will leave a dirty bit in the state manager since it changed.",
+      "range": {
+        "startLine": 779,
+        "startChar": 0,
+        "endLine": 780,
+        "endChar": 98
+      },
+      "revId": "a97c126af9df197d3e861bf0beaf9a76d56eaf04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccac56eb_23d37af0",
+        "filename": "src/libANGLE/renderer/gl/TextureGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-05-01T21:31:04Z",
+      "side": 1,
+      "message": "This condition and the one below (ref) are the same. Can you merge them?",
+      "range": {
+        "startLine": 826,
+        "startChar": 4,
+        "endLine": 826,
+        "endChar": 55
+      },
+      "revId": "a97c126af9df197d3e861bf0beaf9a76d56eaf04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75878822_6d1387b5",
+        "filename": "src/libANGLE/renderer/gl/TextureGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 842,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-05-01T21:31:04Z",
+      "side": 1,
+      "message": "ref",
+      "range": {
+        "startLine": 842,
+        "startChar": 4,
+        "endLine": 842,
+        "endChar": 55
       },
       "revId": "a97c126af9df197d3e861bf0beaf9a76d56eaf04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
