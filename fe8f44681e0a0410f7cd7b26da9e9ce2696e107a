@@ -209,6 +209,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "940133e0_8927d444",
+        "filename": "infra/config/angle_v2_ci.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-05-01T21:18:57Z",
+      "side": 1,
+      "message": "It looks like this is handled by a Gerrit plugin https://chromium.googlesource.com/infra/gerrit-plugins/git-numberer/+/HEAD/README.md\n\nI don\u0027t see why ANGLE wouldn\u0027t be able to use it as well, although it seems like it might be a somewhat involved process to get it working. My proposal would be to:\n\n1. Continue with the modified ANGLE perf result processing script to unblock the builder migration\n2. File a bug to enable the plugin for ANGLE and follow up on that sometime in the future\n3. Once commit positions are included in landed CL descriptions, update the script to rely on those instead",
+      "parentUuid": "b82a89a1_ac802aa6",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 24
+      },
+      "revId": "fe8f44681e0a0410f7cd7b26da9e9ce2696e107a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b44e808_bb1b3703",

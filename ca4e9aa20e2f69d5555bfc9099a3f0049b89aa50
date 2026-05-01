@@ -22,6 +22,30 @@
       },
       "revId": "ca4e9aa20e2f69d5555bfc9099a3f0049b89aa50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cb3a2af_8c88585c",
+        "filename": "infra/config/angle_v2_ci.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-05-01T21:18:57Z",
+      "side": 1,
+      "message": "Handling in a follow-up.",
+      "parentUuid": "cf9cdabb_5c3d55b4",
+      "range": {
+        "startLine": 340,
+        "startChar": 20,
+        "endLine": 340,
+        "endChar": 27
+      },
+      "revId": "ca4e9aa20e2f69d5555bfc9099a3f0049b89aa50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
