@@ -990,17 +990,6 @@ deps = {
     'condition': 'not build_with_chromium and checkout_angle_partition_alloc',
   },
 
-  'third_party/proguard': {
-      'packages': [
-          {
-              'package': 'chromium/third_party/proguard',
-              'version': 'Fd91BJFVlmiO6c46YMTsdy7n2f5Sk2hVVGlzPLvqZPsC',
-          },
-      ],
-      'condition': 'checkout_android and not build_with_chromium',
-      'dep_type': 'cipd',
-  },
-
   'third_party/protobuf': {
     'url': Var('chromium_git') + '/chromium/src/third_party/protobuf@c083700813518f2513f47c59f8f97ea98bf9768c',
     'condition': 'not build_with_chromium',
