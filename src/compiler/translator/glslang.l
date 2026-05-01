@@ -171,7 +171,13 @@ O           [0-7]
 "in"           { return IN_QUAL; }
 "out"          { return OUT_QUAL; }
 "inout"        { return INOUT_QUAL; }
-"shared"       { return ES3_1_keyword(context, SHARED); }
+"shared"       {
+    if (IsWebGLBasedSpec(context->getShaderSpec()))
+    {
+        return reserved_word(yyscanner);
+    }
+    return ES3_1_keyword(context, SHARED);
+}
 
 "float"        { return FLOAT_TYPE; }
 "int"          { return INT_TYPE; }
@@ -320,6 +326,10 @@ O           [0-7]
 "packed"  {
     if (context->getShaderVersion() >= 300)
     {
+        if (IsWebGLBasedSpec(context->getShaderSpec()))
+        {
+            return reserved_word(yyscanner);
+        }
         yylval->lex.string = AllocatePoolCharArray(yytext, yyleng);
         return check_type(yyscanner);
     }

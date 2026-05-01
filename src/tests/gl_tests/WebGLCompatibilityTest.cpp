@@ -6007,6 +6007,62 @@ void main() { out_FragColor = val; })";
     glDeleteProgram(program);
 }
 
+// Shaders with uniform blocks named "shared" or "packed" should fail to compile in WebGL mode.
+TEST_P(WebGL2CompatibilityTest, RejectSharedAndPackedUniformBlockNames)
+{
+    // Test "shared" in vertex shader
+    {
+        constexpr char kVS[] =
+            R"(#version 300 es
+            uniform shared { // Invalid name
+                vec4 val;
+            };
+            void main() { gl_Position = val; })";
+        GLuint vs = CompileShader(GL_VERTEX_SHADER, kVS);
+        EXPECT_EQ(0u, vs);
+    }
+
+    // Test "shared" in fragment shader
+    {
+        constexpr char kFS[] =
+            R"(#version 300 es
+            precision mediump float;
+            uniform shared { // Invalid name
+                vec4 val;
+            };
+            out vec4 out_FragColor;
+            void main() { out_FragColor = val; })";
+        GLuint fs = CompileShader(GL_FRAGMENT_SHADER, kFS);
+        EXPECT_EQ(0u, fs);
+    }
+
+    // Test "packed" in vertex shader
+    {
+        constexpr char kVS[] =
+            R"(#version 300 es
+            uniform packed { // Invalid name
+                vec4 val;
+            };
+            void main() { gl_Position = val; })";
+        GLuint vs = CompileShader(GL_VERTEX_SHADER, kVS);
+        EXPECT_EQ(0u, vs);
+    }
+
+    // Test "packed" in fragment shader
+    {
+        constexpr char kFS[] =
+            R"(#version 300 es
+            precision mediump float;
+            uniform packed { // Invalid name
+                vec4 val;
+            };
+            out vec4 out_FragColor;
+            void main() { out_FragColor = val; })";
+        GLuint fs = CompileShader(GL_FRAGMENT_SHADER, kFS);
+        EXPECT_EQ(0u, fs);
+    }
+}
+
 // Test no attribute vertex shaders
 TEST_P(WebGL2CompatibilityTest, NoAttributeVertexShader)
 {
