@@ -16,6 +16,24 @@
       "message": "ptal\n\ncaveat that I don\u0027t have a background in GL here so don\u0027t really know what I\u0027m doing, but what the bot says seems legit to me",
       "revId": "567b6dfc06b71b200311039b7c740ca3f7cb08ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9542abf_48a81b5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-01T14:29:13Z",
+      "side": 1,
+      "message": "Thanks Bo, could you please add some tests in LineLoopTest.cpp? There\u0027s nothing stopping a regression in the future.",
+      "parentUuid": "18979738_95126811",
+      "revId": "567b6dfc06b71b200311039b7c740ca3f7cb08ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
