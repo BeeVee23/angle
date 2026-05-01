@@ -185,6 +185,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b82a89a1_ac802aa6",
+        "filename": "infra/config/angle_v2_ci.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-05-01T21:03:09Z",
+      "side": 1,
+      "message": "I don\u0027t think there\u0027s anything that V8 is doing that ANGLE wouldn\u0027t be able to do - V8 is hosted on chromium.googlesource.com as well and uses chromium-review.googlesource.com for reviews.\n\nI suspect there\u0027s some repo setting somewhere that causes commit positions to be automatically appended to CLs when they land. Will try to track that down.",
+      "parentUuid": "1c14283f_d9ab0ab7",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 24
+      },
+      "revId": "fe8f44681e0a0410f7cd7b26da9e9ce2696e107a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b44e808_bb1b3703",
