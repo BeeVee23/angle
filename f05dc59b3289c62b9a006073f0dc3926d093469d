@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27a7a7b8_636c318a",
+        "filename": "src/tests/gl_tests/ShaderStorageBufferTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3505,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-05-01T18:56:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e043d6c_2a1d802c",
+      "range": {
+        "startLine": 3504,
+        "startChar": 0,
+        "endLine": 3505,
+        "endChar": 79
+      },
+      "revId": "f05dc59b3289c62b9a006073f0dc3926d093469d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f82ccc3_43beea46",
@@ -37,6 +61,24 @@
       "writtenOn": "2026-05-01T18:33:30Z",
       "side": 1,
       "message": "```suggestion\n    glBindBufferBase(GL_SHADER_STORAGE_BUFFER, 0, unusedBuffer);\n```",
+      "revId": "f05dc59b3289c62b9a006073f0dc3926d093469d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd968fe6_41e8b44a",
+        "filename": "src/tests/gl_tests/ShaderStorageBufferTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3506,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-05-01T18:56:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f82ccc3_43beea46",
       "revId": "f05dc59b3289c62b9a006073f0dc3926d093469d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
