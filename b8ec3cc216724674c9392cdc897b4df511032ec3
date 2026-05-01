@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6b09dc4_45274ace",
+        "filename": "src/tests/gl_tests/RobustClientMemoryTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-01T22:32:09Z",
+      "side": 1,
+      "message": "nit: Maybe try something other than 0 too as bufSize",
+      "revId": "b8ec3cc216724674c9392cdc897b4df511032ec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
