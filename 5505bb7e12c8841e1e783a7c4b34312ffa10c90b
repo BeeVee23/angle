@@ -22,6 +22,30 @@
       },
       "revId": "5505bb7e12c8841e1e783a7c4b34312ffa10c90b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f765a41_530c68a6",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 7006,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-05-01T21:09:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97dc0152_6b315008",
+      "range": {
+        "startLine": 7006,
+        "startChar": 31,
+        "endLine": 7006,
+        "endChar": 47
+      },
+      "revId": "5505bb7e12c8841e1e783a7c4b34312ffa10c90b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
