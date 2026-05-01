@@ -295,6 +295,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0bb0920_e187ea3a",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 3619,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-01T14:26:46Z",
+      "side": 1,
+      "message": "Ack, thanks for checking!",
+      "parentUuid": "d1f0ac90_79684898",
+      "revId": "a5f3f24f626e89de1a0fc62c7bb67b21dc42cd2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11dc8dad_4557957d",
