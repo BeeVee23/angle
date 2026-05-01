@@ -659,8 +659,14 @@ egl::ConfigSet DisplayEGL::generateConfigs()
         getConfigAttribIfExtension(configs[i], EGL_COLOR_COMPONENT_TYPE_EXT,
                                    &config.colorComponentType, "EGL_EXT_pixel_format_float",
                                    EGL_COLOR_COMPONENT_TYPE_FIXED_EXT);
+
+        // Default EGL_RECORDABLE_ANDROID to EGL_TRUE when the extension is not present. It is
+        // supposed to be available on all Android devices but is sometimes missing on the emulator.
+        // Since EGL_RECORDABLE_ANDROID is a hint about surface recordability and not a behavior
+        // change, mark surfaces as recordable. Testing has shown that surfaces are recordable on
+        // the emulator.
         getConfigAttribIfExtension(configs[i], EGL_RECORDABLE_ANDROID, &config.recordable,
-                                   "EGL_ANDROID_recordable", EGL_FALSE);
+                                   "EGL_ANDROID_recordable", EGL_TRUE);
 
         config.surfaceType = fixSurfaceType(config.surfaceType);
 
