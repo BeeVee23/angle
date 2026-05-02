@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32e6024e_bdfefec2",
+        "filename": "src/compiler/translator/glslang.l",
+        "patchSetId": 2
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-05-02T05:00:46Z",
+      "side": 1,
+      "message": "Thanks, done.",
+      "parentUuid": "2945dc76_6bf7263c",
+      "range": {
+        "startLine": 327,
+        "startChar": 0,
+        "endLine": 332,
+        "endChar": 9
+      },
+      "revId": "159a835244abeeed13dbb71d77adb5208dfca899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34ca3263_43c885a6",
@@ -54,6 +78,24 @@
       "writtenOn": "2026-05-02T00:43:43Z",
       "side": 1,
       "message": "Please move this to GLSLValidationTest.cpp. Then the compile failure can easily be verified to be what you intended and not e.g. an unrelated typo.",
+      "revId": "159a835244abeeed13dbb71d77adb5208dfca899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10cc4835_fdd8dadc",
+        "filename": "src/tests/gl_tests/WebGLCompatibilityTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6011,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-05-02T05:00:46Z",
+      "side": 1,
+      "message": "Thanks for the suggestion; done.",
+      "parentUuid": "34ca3263_43c885a6",
       "revId": "159a835244abeeed13dbb71d77adb5208dfca899",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
