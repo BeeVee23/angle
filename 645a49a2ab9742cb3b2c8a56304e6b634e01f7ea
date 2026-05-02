@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f426067_c0929043",
+        "filename": "src/compiler/translator/tree_ops/InitializeVariables.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1359667
+      },
+      "writtenOn": "2026-05-02T04:53:18Z",
+      "side": 1,
+      "message": "Qualifiers work here. Done.",
+      "parentUuid": "409a1520_0d857154",
+      "revId": "645a49a2ab9742cb3b2c8a56304e6b634e01f7ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d87c855_fdddef02",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-04-22T21:53:29Z",
       "side": 1,
       "message": "Since there are three shaders here, the program may fail for various reasons.\n\nCould you please make these conditions more precise, e.g., by asserting that the compile/link logs contain specific error messages?",
+      "revId": "645a49a2ab9742cb3b2c8a56304e6b634e01f7ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2af67d16_839e0cdb",
+        "filename": "src/tests/gl_tests/ClipDistanceTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1012,
+      "author": {
+        "id": 1359667
+      },
+      "writtenOn": "2026-05-02T04:53:18Z",
+      "side": 1,
+      "message": "Added some log matching asserts, let me know what you think.",
+      "parentUuid": "2d87c855_fdddef02",
       "revId": "645a49a2ab9742cb3b2c8a56304e6b634e01f7ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

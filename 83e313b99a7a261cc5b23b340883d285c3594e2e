@@ -125,6 +125,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ea80321_3bf86208",
+        "filename": "src/compiler/translator/ParseContext.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6613,
+      "author": {
+        "id": 1359667
+      },
+      "writtenOn": "2026-05-02T04:53:18Z",
+      "side": 1,
+      "message": "Thanks for the info an clarification. I\u0027ve remove this check.",
+      "parentUuid": "36db1481_33aac1f2",
+      "revId": "83e313b99a7a261cc5b23b340883d285c3594e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f46fb0f_183b496c",
@@ -156,6 +174,24 @@
       "side": 1,
       "message": "I see, I think maybe we can remove the `NOT COMPUTE` and just do the appropriate definitions in the TCS and TES sections",
       "parentUuid": "1f46fb0f_183b496c",
+      "revId": "83e313b99a7a261cc5b23b340883d285c3594e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5250b6e_75d5c93b",
+        "filename": "src/compiler/translator/builtin_variables.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 1241,
+      "author": {
+        "id": 1359667
+      },
+      "writtenOn": "2026-05-02T04:53:18Z",
+      "side": 1,
+      "message": "Decided to just remove this and keep the `NOT COMPUTE` below. Done.",
+      "parentUuid": "f02e4fd2_f7cc4bf0",
       "revId": "83e313b99a7a261cc5b23b340883d285c3594e2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -197,6 +233,30 @@
       "side": 1,
       "message": "Yes the wording in the spec has it so that if the user does use the `GL_EXT_geometry_point_size` : enabled in the shader, Angle needs to have it like this correct? But yes, I think your suggestion on stripping at the end of parse makes sense.",
       "parentUuid": "425016b5_8f70de3f",
+      "range": {
+        "startLine": 1309,
+        "startChar": 0,
+        "endLine": 1313,
+        "endChar": 22
+      },
+      "revId": "83e313b99a7a261cc5b23b340883d285c3594e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1432f91b_45d8fcf4",
+        "filename": "src/compiler/translator/builtin_variables.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1359667
+      },
+      "writtenOn": "2026-05-02T04:53:18Z",
+      "side": 1,
+      "message": "Added the checks in `ParseContext.cpp`",
+      "parentUuid": "8a616948_4cb13353",
       "range": {
         "startLine": 1309,
         "startChar": 0,
@@ -280,6 +340,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1747397b_b1cc00e5",
+        "filename": "src/compiler/translator/builtin_variables.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 1325,
+      "author": {
+        "id": 1359667
+      },
+      "writtenOn": "2026-05-02T04:53:18Z",
+      "side": 1,
+      "message": "These will be stripped in `CollectVariables.cpp` if not used. And if the user adds them, they will be checked/validated beforehand if extension is supported.",
+      "parentUuid": "d2fb3bf3_909ff728",
+      "range": {
+        "startLine": 1314,
+        "startChar": 0,
+        "endLine": 1325,
+        "endChar": 21
+      },
+      "revId": "83e313b99a7a261cc5b23b340883d285c3594e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af622fd3_3fc9f34e",
         "filename": "src/compiler/translator/tree_ops/DeclarePerVertexBlocks.cpp",
         "patchSetId": 2
@@ -327,6 +411,24 @@
       "side": 1,
       "message": "It isn\u0027t. You can write a test for it! Have a vertex shader that never writes to `gl_Position`, and a geometry shader that declares its input `gl_PerVertex` without it, and hallucinates positions of a triangle (to verify the draw with) in its output `gl_PerVertex` (which does have `gl_Position`).\n\nAnother test could be VS without `gl_Position`, GS also without `gl_Position` in either input or output. The GS would write to a storage buffer as output and there is no FS. People used to this very thing actually before compute shaders existed.",
       "parentUuid": "2be1a349_8f534c72",
+      "revId": "83e313b99a7a261cc5b23b340883d285c3594e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "893c1ec6_c4dd0e36",
+        "filename": "src/compiler/translator/tree_ops/DeclarePerVertexBlocks.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1359667
+      },
+      "writtenOn": "2026-05-02T04:53:18Z",
+      "side": 1,
+      "message": "Added some tests in `ClipDistanceTest.cpp`.",
+      "parentUuid": "f7236026_2b8a30be",
       "revId": "83e313b99a7a261cc5b23b340883d285c3594e2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -380,6 +482,24 @@
       "side": 1,
       "message": "As you wish. FWIW, I feel like if you do all the work for either of them in the translator, it\u0027s pretty much done for the other as well.",
       "parentUuid": "d8974ab7_bd70fb4e",
+      "revId": "83e313b99a7a261cc5b23b340883d285c3594e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b5422d0_07d44bc6",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6722,
+      "author": {
+        "id": 1359667
+      },
+      "writtenOn": "2026-05-02T04:53:18Z",
+      "side": 1,
+      "message": "Forgot to remove this feature since both GS and TS is added in this latest patchset.",
+      "parentUuid": "d48e573d_52f58ae9",
       "revId": "83e313b99a7a261cc5b23b340883d285c3594e2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
