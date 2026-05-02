@@ -1639,6 +1639,7 @@ angle::Result Buffer11::PackStorage::packPixels(const gl::Context *context,
         mStagingTexture.getExtents() != srcTextureSize ||
         mStagingTexture.getTextureType() != srcTexture->getTextureType())
     {
+        mStagingTexture.reset();
         ANGLE_TRY(mRenderer->createStagingTexture(context, srcTexture->getTextureType(),
                                                   srcTexture->getFormatSet(), srcTextureSize,
                                                   StagingAccess::READ, &mStagingTexture));

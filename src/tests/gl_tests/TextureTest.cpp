@@ -18028,8 +18028,8 @@ TEST_P(Texture2DTestES3, TexImageFormatMismatch)
     glDrawElementsInstanced(GL_TRIANGLES, 4, GL_UNSIGNED_SHORT, 0, 1);
 }
 
-// Tests that packing pixels into the same PBO from a 3D texture and then a 2D array texture
-// doesn't cause a type confusion in the D3D11 backend's staging texture cache.
+// Tests that packing pixels into the same PBO from a 3D texture and then a 2D
+// array texture doesn't cause a type confusion.
 TEST_P(Texture2DTestES3, PackPixels3DAnd2DArrayTypeConfusion)
 {
     // PIXEL_PACK_BUFFER
@@ -18070,7 +18070,6 @@ TEST_P(Texture2DTestES3, PackPixels3DAnd2DArrayTypeConfusion)
     glFramebufferTextureLayer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, tex2a, 0, 2);
     EXPECT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
 
-    // Trigger the stale staging texture. D3D11 backend previously hit UB here.
     glReadPixels(0, 0, 64, 64, GL_RGBA, GL_UNSIGNED_BYTE, 0);
     EXPECT_GL_NO_ERROR();
 
