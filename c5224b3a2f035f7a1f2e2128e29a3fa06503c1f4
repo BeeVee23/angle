@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b481ff4a_2475bcb5",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 18032,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2026-05-03T15:01:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "600282c6_d7d96d15",
+      "range": {
+        "startLine": 18032,
+        "startChar": 0,
+        "endLine": 18032,
+        "endChar": 79
+      },
+      "revId": "c5224b3a2f035f7a1f2e2128e29a3fa06503c1f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3642259_1a72ba0b",
@@ -37,6 +61,24 @@
       "writtenOn": "2026-05-01T18:23:44Z",
       "side": 1,
       "message": "nit: This comment is instantly deprecated in the same CL that fixes the bug.\n\n```suggestion\n    // Read back the same area into the same PBO again. D3D11 backend previously hit UB here.\n```",
+      "revId": "c5224b3a2f035f7a1f2e2128e29a3fa06503c1f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "371c35fe_e3c83bf7",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 18073,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2026-05-03T15:01:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3642259_1a72ba0b",
       "revId": "c5224b3a2f035f7a1f2e2128e29a3fa06503c1f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
