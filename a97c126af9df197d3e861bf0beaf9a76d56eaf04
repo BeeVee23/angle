@@ -468,6 +468,30 @@
       },
       "revId": "a97c126af9df197d3e861bf0beaf9a76d56eaf04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35518ceb_25f492f8",
+        "filename": "src/libANGLE/renderer/gl/TextureGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-05-04T15:36:00Z",
+      "side": 1,
+      "message": "I do think we want the `setNeedsFlushBeforeDeleteTextures` logic, it\u0027s specifically about making sure we flush before deleting textures that are the destination of a CopyTexImage operation which is what `handleCopyImageSelfCopyRedefine` does.\n\nHow about putting the block\n```\n    if (features.flushBeforeDeleteTextureIfCopiedTo.enabled)\n    {\n        contextGL-\u003esetNeedsFlushBeforeDeleteTextures();\n    }\n\n    contextGL-\u003emarkWorkSubmitted();\n```\nin `handleCopyImageSelfCopyRedefine`?",
+      "parentUuid": "9cdcccb4_93db9e6f",
+      "range": {
+        "startLine": 858,
+        "startChar": 8,
+        "endLine": 858,
+        "endChar": 39
+      },
+      "revId": "a97c126af9df197d3e861bf0beaf9a76d56eaf04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
