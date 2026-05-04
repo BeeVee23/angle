@@ -16,6 +16,40 @@
       "message": "Kimmo do you think this is safe to remove? Looks like the only possible way it\u0027s reachable is with OS_SIMULATOR but that\u0027s not even clear.\n\nEither way, the code is buggy for most compressed formats and reads out of bounds on the source buffer.",
       "revId": "3f862d4e50417464a067494c86d9d3a89af1e8bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6238a145_2693a264",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-05-04T06:20:11Z",
+      "side": 1,
+      "message": "Looks good to me. Some suggestions to consider either with this patch or future patches.",
+      "revId": "3f862d4e50417464a067494c86d9d3a89af1e8bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f0427df_6333d0b0",
+        "filename": "src/libANGLE/renderer/metal/TextureMtl.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-05-04T06:20:11Z",
+      "side": 1,
+      "message": "It\u0027s a bit of confusing combination after the change:\n- using term \"prefer\" when compressed textures can never be uploaded with staging\n- upload part assumes the texture is CPU accessible when the initialise path still has staging buffer code\n- PreferStagedTextureUploads would indicate the staged upload is expected for compressed textures on simulator.\n\nConsider if these make sense with this commit:\n- reorder the ifs in PreferStagedTextureUploads to first return false for compressed textures and then return true for simulator\n- remove the staged upload path from InitializeCompressedTextureContents",
+      "revId": "3f862d4e50417464a067494c86d9d3a89af1e8bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
