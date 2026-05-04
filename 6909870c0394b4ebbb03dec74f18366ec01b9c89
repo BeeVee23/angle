@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "35c6155a_1d5c83e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-05-04T21:19:56Z",
+      "side": 1,
+      "message": "I think [GetGlobalMaxTokenSize](https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/compiler/translator/Compiler.cpp;l\u003d325;drc\u003dc1db297b2554ec7939f0234a3d53446f6a3c2ba7) limits it.",
+      "parentUuid": "77161474_7d032553",
+      "revId": "6909870c0394b4ebbb03dec74f18366ec01b9c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3058669d_7fdc75d0",
         "filename": "src/compiler/translator/ParseContext.cpp",
         "patchSetId": 3
