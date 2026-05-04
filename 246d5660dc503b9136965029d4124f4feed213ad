@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51aaec25_8bfa7dad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-05-04T23:46:48Z",
+      "side": 1,
+      "message": "Change will be submitted at https://chromium-review.git.corp.google.com/c/angle/angle/+/7814286 instead.",
+      "revId": "246d5660dc503b9136965029d4124f4feed213ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60a90379_462481ef",
