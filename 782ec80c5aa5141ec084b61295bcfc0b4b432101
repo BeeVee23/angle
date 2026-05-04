@@ -16,6 +16,63 @@
       "message": "PTAL",
       "revId": "782ec80c5aa5141ec084b61295bcfc0b4b432101",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef10d201_bea3859e",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 8039,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-04T18:39:12Z",
+      "side": 1,
+      "message": "nit: Past tense, since the bug is fixed in the very same CL.\n\n```suggestion\n    // Regression test for a bug, where the Vulkan backend incorrectly judged this redefinition as compatible, but layer count on VkImage stayed 16.\n```",
+      "revId": "782ec80c5aa5141ec084b61295bcfc0b4b432101",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86aa0788_aa5580f7",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 8047,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-04T18:39:12Z",
+      "side": 1,
+      "message": "```suggestion\n    // Trigger flush/draw. With the aforementioned bug, 16 layers were copied from old image into new\n    // 1-layer image.\n```",
+      "range": {
+        "startLine": 8046,
+        "startChar": 0,
+        "endLine": 8047,
+        "endChar": 21
+      },
+      "revId": "782ec80c5aa5141ec084b61295bcfc0b4b432101",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "467403eb_e525bc16",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 8052,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-04T18:39:12Z",
+      "side": 1,
+      "message": "Would you please set the clear color to something non-black, then make sure the draw reads from the cleared slice and verify results? That makes sure that not only this doesn\u0027t crash, but also the copy is correct.",
+      "revId": "782ec80c5aa5141ec084b61295bcfc0b4b432101",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
