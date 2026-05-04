@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67f8af74_8ad55dd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-05-04T17:10:36Z",
+      "side": 1,
+      "message": "lgtm+2; great work.",
+      "revId": "636adf53f08f9841cb77b895531f87b8b38bf8c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35b8741b_d4badd1d",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 19290,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-05-04T17:10:36Z",
+      "side": 1,
+      "message": "Did this test previously fail?",
+      "revId": "636adf53f08f9841cb77b895531f87b8b38bf8c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
