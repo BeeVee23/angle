@@ -5110,4 +5110,171 @@ void main() {
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(SimpleUniformBufferTest);
 ANGLE_INSTANTIATE_TEST_ES3(SimpleUniformBufferTest);
 
+// -----------------------------------------------------------------------------
+// Security regression test: stale UBO descriptor range on offset-only
+// glBindBufferRange in the Vulkan backend.
+//
+// When glBindBufferRange is called for the same buffer with the same `size` but
+// a different `offset`, ContextVk takes the dynamic-offset fast path
+// (updateUniformBufferBlocksOffset -> updateOneUniformBufferOffset) which only
+// rewrites mDynamicOffsets and leaves the cached VkDescriptorBufferInfo::range
+// (infoDesc.imageLayoutOrRange) unchanged. The correct range is
+// min(size, bufferSize - offset), so the cached value is too large whenever
+// newOffset + size > bufferSize. The shader can then address bytes
+// [bufferSize, newOffset + cachedRange) of the BufferPool VkBuffer, i.e. the
+// next suballocation, and robustBufferAccess does not clamp because the access
+// is within the (stale) descriptor window and within the pool VkBuffer.
+//
+// This test mirrors Chrome's non-WebGL GLES3 attribs (robust_buffer_access=true,
+// webgl_compatibility=false), so the draw-time UBO size check at
+// validationES.cpp:692 is intentionally skipped on Vulkan.
+class StaleUBORangeRobustnessTest : public ANGLETest<>
+{
+  protected:
+    StaleUBORangeRobustnessTest()
+    {
+        setWindowWidth(64);
+        setWindowHeight(64);
+        setConfigRedBits(8);
+        setConfigGreenBits(8);
+        setConfigBlueBits(8);
+        setConfigAlphaBits(8);
+        setRobustAccess(true);  // EGL_CONTEXT_OPENGL_ROBUST_ACCESS
+    }
+};
+
+// This test verifies that an offset-only change to a UBO binding correctly updates
+// the descriptor range, preventing out-of-bounds access. It allocates a buffer, binds
+// a subset as a UBO, then performs an offset-only rebind. Previously, the Vulkan backend
+// would take a fast path that failed to update the stale descriptor range, allowing
+// the shader to read past the buffer's bounds. With the fix, the invalid bind is
+// rejected on hardened contexts.
+TEST_P(StaleUBORangeRobustnessTest, OffsetOnlyRebindLeaksAdjacentSuballocation)
+{
+
+    // Bug is in the Vulkan dynamic-descriptor fast path.
+    ANGLE_SKIP_TEST_IF(!IsVulkan());
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_KHR_robust_buffer_access_behavior"));
+
+    GLint maxBlock = 0, align = 0;
+    glGetIntegerv(GL_MAX_UNIFORM_BLOCK_SIZE, &maxBlock);
+    glGetIntegerv(GL_UNIFORM_BUFFER_OFFSET_ALIGNMENT, &align);
+    // Need at least 4 KiB block and offset alignment <= 2 KiB.
+    ANGLE_SKIP_TEST_IF(maxBlock < 4096 || align > 2048);
+
+    // Pick a block size that fits in MAX_UNIFORM_BLOCK_SIZE and is a multiple of
+    // 2*align so SECOND_OFF = bufSize/2 is aligned.
+    const GLsizeiptr bufSize = std::min<GLint>(maxBlock & ~(2 * align - 1), 32768);
+    const GLintptr secondOff = bufSize / 2;                     // multiple of align
+    const int N              = static_cast<int>(bufSize / 16);  // uvec4 count
+    const uint32_t kSentinel = 0xDEADBEEFu;
+
+    // RGBA32UI render target so we can readPixels raw uints.
+    constexpr int kW = 64, kH = 64;
+    GLTexture tex;
+    glBindTexture(GL_TEXTURE_2D, tex);
+    glTexStorage2D(GL_TEXTURE_2D, 1, GL_RGBA32UI, kW, kH);
+    GLFramebuffer fbo;
+    glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, tex, 0);
+    ASSERT_EQ(GLenum{GL_FRAMEBUFFER_COMPLETE}, glCheckFramebufferStatus(GL_FRAMEBUFFER));
+    glViewport(0, 0, kW, kH);
+
+    std::stringstream fs;
+    fs << "#version 300 es\n"
+          "precision highp float; precision highp int;\n"
+          "layout(std140) uniform Block { uvec4 data["
+       << N
+       << "]; };\n"
+          "uniform int u_base;\n"
+          "layout(location=0) out uvec4 o;\n"
+          "void main(){\n"
+          "  int idx = u_base + int(gl_FragCoord.y)*"
+       << kW
+       << " + int(gl_FragCoord.x);\n"
+          "  idx = clamp(idx, 0, "
+       << (N - 1)
+       << ");\n"
+          "  o = data[idx];\n"
+          "}\n";
+    ANGLE_GL_PROGRAM(program, essl3_shaders::vs::Simple(), fs.str().c_str());
+    glUseProgram(program);
+    GLuint blockIndex = glGetUniformBlockIndex(program, "Block");
+    glUniformBlockBinding(program, blockIndex, 0);
+    GLint uBase = glGetUniformLocation(program, "u_base");
+
+    // Buffer A: zeros.
+    GLBuffer bufA;
+    glBindBuffer(GL_UNIFORM_BUFFER, bufA);
+    {
+        std::vector<uint32_t> zeros(bufSize / 4, 0u);
+        glBufferData(GL_UNIFORM_BUFFER, bufSize, zeros.data(), GL_STATIC_DRAW);
+    }
+
+    // Victim buffers: sentinel pattern. Same target/usage so they share the
+    // BufferPool memory type, and one of them ends up adjacent to A.
+    std::vector<GLBuffer> victims(16);
+    {
+        std::vector<uint32_t> sentinel(bufSize / 4, kSentinel);
+        for (GLBuffer &v : victims)
+        {
+            glBindBuffer(GL_UNIFORM_BUFFER, v);
+            glBufferData(GL_UNIFORM_BUFFER, bufSize, sentinel.data(), GL_STATIC_DRAW);
+        }
+    }
+    ASSERT_GL_NO_ERROR();
+
+    // Draw #1: caches descriptor range = bufSize.
+    glBindBufferRange(GL_UNIFORM_BUFFER, 0, bufA, 0, bufSize);
+    glUniform1i(uBase, 0);
+    drawQuad(program, essl3_shaders::PositionAttrib(), 0.5f);
+    ASSERT_GL_NO_ERROR();
+
+    // Draw #2: same buffer, same size, new offset -> offset-only fast path.
+    // dynOffset becomes poolOffs(A)+secondOff; range stays bufSize (stale).
+    // Shader reads data[N/2 .. N-1] => bytes [bufSize, bufSize+secondOff) of
+    // A's pool slot, i.e. the adjacent suballocation.
+    glBindBufferRange(GL_UNIFORM_BUFFER, 0, bufA, secondOff, bufSize);
+
+    // With the validation fix, this invalid bind is rejected on hardened contexts.
+    EXPECT_GL_ERROR(GL_INVALID_VALUE);
+
+    glUniform1i(uBase, N / 2);
+    drawQuad(program, essl3_shaders::PositionAttrib(), 0.5f);
+    ASSERT_GL_NO_ERROR();
+
+    std::vector<uint32_t> px(kW * kH * 4);
+    glReadPixels(0, 0, kW, kH, GL_RGBA_INTEGER, GL_UNSIGNED_INT, px.data());
+    ASSERT_GL_NO_ERROR();
+
+    int leaked = 0, nonzero = 0;
+    for (uint32_t v : px)
+    {
+        if (v == kSentinel)
+        {
+            ++leaked;
+        }
+        if (v != 0)
+        {
+            ++nonzero;
+        }
+    }
+
+    printf(
+        "[StaleUBORange] bufSize=%lld secondOff=%lld N=%d  words==0xDEADBEEF: %d  "
+        "words!=0: %d / %zu\n",
+        (long long)bufSize, (long long)secondOff, N, leaked, nonzero, px.size());
+
+    // KHR_robust_buffer_access_behavior guarantees out-of-range UBO reads return
+    // either zero or a value from within the buffer (which is all-zero here). Any
+    // 0xDEADBEEF came from a *different* GL buffer => the descriptor window
+    // extended past A's suballocation.
+    EXPECT_EQ(leaked, 0)
+        << "Leaked " << leaked << " words of 0xDEADBEEF from an adjacent BufferPool "
+        << "suballocation: stale VkDescriptorBufferInfo::range bypassed robust access.";
+}
+
+GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(StaleUBORangeRobustnessTest);
+ANGLE_INSTANTIATE_TEST_ES3(StaleUBORangeRobustnessTest);
+
 }  // namespace
