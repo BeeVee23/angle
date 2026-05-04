@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8be2b871_73daa721",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 19297,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-04T15:07:45Z",
+      "side": 1,
+      "message": "Any reason not to use this?\n\n```suggestion\n    EXPECT_PIXEL_RECT_EQ(0, 0, w, h, GLColor::red);\n    ASSERT_GL_NO_ERROR();\n```",
+      "range": {
+        "startLine": 19290,
+        "startChar": 0,
+        "endLine": 19297,
+        "endChar": 5
+      },
+      "revId": "b02c421f8a5643eec6620d0ceff72c0bfc4391c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
