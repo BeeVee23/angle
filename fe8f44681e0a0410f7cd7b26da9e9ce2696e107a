@@ -257,6 +257,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "490e37c6_038b1fc8",
+        "filename": "infra/config/angle_v2_ci.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-05-04T17:48:17Z",
+      "side": 1,
+      "message": "\u003e I think git-numberer can\u0027t give numbers for both Chromium and ANGLE CLs on the same host. Would simplify things if it worked. V8 and other projects have their own hosts, this is why it\u0027s working for them.\n\nV8 appears to be hosted in chromium.googlesource.com and reviewed on chromium-review.googlesource.com. See https://crrev.com/c/7811382 as an example.",
+      "parentUuid": "146e7d85_eed6849a",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 24
+      },
+      "revId": "fe8f44681e0a0410f7cd7b26da9e9ce2696e107a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b44e808_bb1b3703",
