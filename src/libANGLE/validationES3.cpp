@@ -2033,6 +2033,18 @@ static bool ValidateBindBufferCommon(const Context *context,
         return false;
     }
 
+    Buffer *bufferObject = context->getBuffer(buffer);
+    if (bufferObject && size > 0 && (context->isWebGL() || context->getState().hasRobustAccess()))
+    {
+        angle::CheckedNumeric<GLintptr> checkedSize(size);
+        checkedSize += offset;
+        if (!checkedSize.IsValid() || checkedSize.ValueOrDie() > bufferObject->getSize())
+        {
+            ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, kInvalidBindBufferSize);
+            return false;
+        }
+    }
+
     const Caps &caps = context->getCaps();
     switch (target)
     {
