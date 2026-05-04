@@ -3281,6 +3281,21 @@ angle::Result State::setIndexedBufferBinding(const Context *context,
                                   buffer && mUniformBuffers[index].getOffset() != offset);
                 dirtyTypeMask.set(BufferDirtyType::Size,
                                   buffer && mUniformBuffers[index].getSize() != size);
+
+                // The Vulkan dynamic-offset fast path leaves the cached descriptor
+                // range untouched. That range is min(size, bufferSize - offset), so
+                // it depends on offset whenever offset + size > bufferSize. Mark
+                // Size dirty in that case (for either old or new offset) to force
+                // the full descriptor update path and keep robustBufferAccess sound.
+                if (buffer)
+                {
+                    GLint64 bufSize = buffer->getSize();
+                    GLint64 limit   = std::max(offset, mUniformBuffers[index].getOffset());
+                    if (size == 0 || limit + size > bufSize)
+                    {
+                        dirtyTypeMask.set(BufferDirtyType::Size);
+                    }
+                }
             }
             mUniformBufferBlocksDirtyTypeMask |= dirtyTypeMask;
             if (UpdateIndexedBufferBinding(context, &mUniformBuffers[index], buffer, target, offset,
