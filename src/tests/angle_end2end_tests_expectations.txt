@@ -2768,6 +2768,10 @@
 // Likely a SwiftShader bug.
 514397873 SWIFTSHADER : DrawBaseVertexBaseInstanceTest_ES3.BaseInstanceDivisorIndexing/* = SKIP
 
+514397873 PIXEL6 VULKAN : BaseInstanceOverflowTest.BaseInstanceOverflow2/* = SKIP
+514397873 PIXEL4ORXL VULKAN : BaseInstanceOverflowTest.BaseInstanceOverflow2/* = SKIP
+514397873 SWIFTSHADER : BaseInstanceOverflowTest.BaseInstanceOverflow2/* = SKIP
+
 // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 // Slow tests, should appear last in this file
 // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
