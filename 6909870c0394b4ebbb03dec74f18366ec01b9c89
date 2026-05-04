@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "77161474_7d032553",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002142
+      },
+      "writtenOn": "2026-05-04T18:13:03Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s unreachable? This just values that if we\u0027re already at the limit we don\u0027t start with `_u`. We don\u0027t reject based on the limit itself here, outside of what it previously rejected?",
+      "parentUuid": "0c8acd29_31fa7052",
+      "revId": "6909870c0394b4ebbb03dec74f18366ec01b9c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3058669d_7fdc75d0",
         "filename": "src/compiler/translator/ParseContext.cpp",
         "patchSetId": 3
@@ -48,6 +66,30 @@
       "writtenOn": "2026-05-01T21:17:25Z",
       "side": 1,
       "message": "The prefix is based on `mResources.UserVariableNamePrefix`. Can you check it with\n\n```\nmResources.UserVariableNamePrefix !\u003d \u0027\\0\u0027 \u0026\u0026\nidentifier[0] \u003d\u003d \u0027_\u0027 \u0026\u0026\nidentifier[1] \u003d\u003d mResources.UserVariableNamePrefix\n```\n\nThe test is fine with the hard coded `u` prefix.",
+      "range": {
+        "startLine": 1233,
+        "startChar": 66,
+        "endLine": 1233,
+        "endChar": 93
+      },
+      "revId": "6909870c0394b4ebbb03dec74f18366ec01b9c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b5a8a1f_77b7c514",
+        "filename": "src/compiler/translator/ParseContext.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1233,
+      "author": {
+        "id": 1002142
+      },
+      "writtenOn": "2026-05-04T18:13:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3058669d_7fdc75d0",
       "range": {
         "startLine": 1233,
         "startChar": 66,
