@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bc4b654_591e7f8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-05-04T22:18:17Z",
+      "side": 1,
+      "message": "brandon is on PTO and gerrit wouldn\u0027t let me upload a new patchset, created a new change here -\u003e https://chromium-review.googlesource.com/c/angle/angle/+/7814286",
+      "revId": "246d5660dc503b9136965029d4124f4feed213ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60a90379_462481ef",
