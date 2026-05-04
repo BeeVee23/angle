@@ -233,6 +233,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "146e7d85_eed6849a",
+        "filename": "infra/config/angle_v2_ci.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-05-04T16:45:15Z",
+      "side": 1,
+      "message": "What\u0027s different about ANGLE is that it reuses http://chromium-review.googlesource.com/, and I think git-numberer can\u0027t give numbers for both Chromium and ANGLE CLs on the same host. Would simplify things if it worked. V8 and other projects have their own hosts, this is why it\u0027s working for them.\nThis is why ANGLE goes into the hurdle of having src/commit_id.py script instead.\nI was hoping we could plug it into bot_update.py instead of Cr-Commit-Position.",
+      "parentUuid": "940133e0_8927d444",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 24
+      },
+      "revId": "fe8f44681e0a0410f7cd7b26da9e9ce2696e107a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b44e808_bb1b3703",
