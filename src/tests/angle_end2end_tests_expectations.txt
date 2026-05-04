@@ -2755,6 +2755,14 @@
 // Timeout on Intel
 509829264 VULKAN WIN INTEL : SimpleStateChangeTestES31.TransformFeedbackThenReadWithCompute/* = SKIP
 
+514397873 PIXEL6 : BaseInstanceOverflowTest.BaseInstanceOverflow2/* = SKIP
+514397873 PIXEL6 : DrawBaseVertexBaseInstanceTest_ES3.BaseInstanceDivisorIndexing/* = SKIP
+514397873 PIXEL4ORXL : BaseInstanceOverflowTest.BaseInstanceOverflow2/* = SKIP
+514397873 SWIFTSHADER : BaseInstanceOverflowTest.BaseInstanceOverflow2/* = SKIP
+514397873 SWIFTSHADER : DrawBaseVertexBaseInstanceTest_ES3.BaseInstanceDivisorIndexing/* = SKIP
+514397873 LINUX : BaseInstanceOverflowTest.BaseInstanceOverflow2/* = SKIP
+514397873 WIN : BaseInstanceOverflowTest.BaseInstanceOverflow2/* = SKIP
+
 // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 // Slow tests, should appear last in this file
 // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!

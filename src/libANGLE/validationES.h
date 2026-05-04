@@ -961,6 +961,35 @@ ANGLE_INLINE bool ValidateDrawInstancedAttribs(const Context *context,
     return true;
 }
 
+ANGLE_INLINE bool ValidateDrawInstancedCounts(const Context *context,
+                                              angle::EntryPoint entryPoint,
+                                              GLsizei primcount,
+                                              GLuint baseinstance)
+{
+
+#if defined(ANGLE_ENABLE_METAL)
+#    define ANGLE_BRANCH_MAYBE ANGLE_UNLIKELY
+#else
+#    define ANGLE_BRANCH_MAYBE ANGLE_LIKELY
+#endif
+    if (ANGLE_BRANCH_MAYBE(!context->getLimitations().instanceIdMayOverflow))
+    {
+        return true;
+    }
+#undef ANGLE_BRANCH_MAYBE
+
+    angle::CheckedNumeric<GLuint> checkedSum = baseinstance;
+    checkedSum += primcount - 1;
+
+    if (ANGLE_UNLIKELY(!checkedSum.IsValid()))
+    {
+        ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, err::kInstanceIdOverflow);
+        return false;
+    }
+
+    return true;
+}
+
 ANGLE_INLINE bool ValidateDrawArraysCommon(const Context *context,
                                            angle::EntryPoint entryPoint,
                                            PrimitiveMode mode,
