@@ -102,6 +102,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a6bd705a_69020cd3",
+        "filename": "scripts/roll_chromium_deps_v2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-05-04T16:59:05Z",
+      "side": 1,
+      "message": "Ah, sorry, it appears I\u0027ve looked into ANGLE\u0027s DEPS when I thought I\u0027m looking into Chromium\u0027s DEPS.\nIt looks like these were in Chromium DEPS at some point and were removed.\nCould you please remove them from ANGLE DEPS and the old roller?",
+      "parentUuid": "f517ce80_cfc88f86",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 17
+      },
+      "revId": "e63613d712df3e392335bcd60b10e0792391a37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7e6d150c_3787296b",
         "filename": "scripts/roll_chromium_deps_v2.py",
         "patchSetId": 1
