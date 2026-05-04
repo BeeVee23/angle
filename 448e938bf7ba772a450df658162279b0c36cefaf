@@ -16,6 +16,24 @@
       "message": "One last comment, please remove this and add the suppression in `angle_end2end_tests_expectations.txt`. Please open an issue at anglebug.com/new that explains the failure (as little as this comment is sufficient) which you can use to tag the suppression with.",
       "revId": "448e938bf7ba772a450df658162279b0c36cefaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c580840_699d04c3",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 18037,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2026-05-04T14:21:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee779cd1_6c28ef32",
+      "revId": "448e938bf7ba772a450df658162279b0c36cefaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
