@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "72accbcaa03123f57d0a355acbf8144a1d662a83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "daa28c47_a50aa577",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-05-04T16:50:41Z",
+      "side": 1,
+      "message": "Thank you!\nCould you also remove `third_party/proguard/` and references to proguard and qemu from:\n.gitignore\nscripts/roll_aosp.sh",
+      "revId": "72accbcaa03123f57d0a355acbf8144a1d662a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
