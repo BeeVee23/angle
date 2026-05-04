@@ -51,6 +51,24 @@
       "parentUuid": "e80341aa_e6dc7930",
       "revId": "39de5cff1235b314bf726672be89653b6b8553ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c95de5d_b0081b45",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 8861,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-04T14:21:06Z",
+      "side": 1,
+      "message": "Thanks. I scanned the test, some of it seems redundant, but does\u0027t hurt. Didn\u0027t notice anything wrong with the last bit.",
+      "parentUuid": "b93ea741_510b9600",
+      "revId": "39de5cff1235b314bf726672be89653b6b8553ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
