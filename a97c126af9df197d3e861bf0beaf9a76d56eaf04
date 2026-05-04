@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea2a6f95_62d9af5c",
+        "filename": "src/libANGLE/renderer/gl/TextureGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1369468
+      },
+      "writtenOn": "2026-05-04T13:46:40Z",
+      "side": 1,
+      "message": "Removed the bool to match the D3D code.",
+      "parentUuid": "2556579d_0863eaa7",
+      "range": {
+        "startLine": 717,
+        "startChar": 15,
+        "endLine": 717,
+        "endChar": 22
+      },
+      "revId": "a97c126af9df197d3e861bf0beaf9a76d56eaf04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7801f1ac_424ddf8a",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-05-01T21:18:42Z",
       "side": 1,
       "message": "Delete",
+      "range": {
+        "startLine": 728,
+        "startChar": 8,
+        "endLine": 728,
+        "endChar": 42
+      },
+      "revId": "a97c126af9df197d3e861bf0beaf9a76d56eaf04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a2a2968_fcfa8981",
+        "filename": "src/libANGLE/renderer/gl/TextureGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1369468
+      },
+      "writtenOn": "2026-05-04T13:46:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7801f1ac_424ddf8a",
       "range": {
         "startLine": 728,
         "startChar": 8,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6387f43_842d55c9",
+        "filename": "src/libANGLE/renderer/gl/TextureGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1369468
+      },
+      "writtenOn": "2026-05-04T13:46:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb2f1cf2_50385ac9",
+      "range": {
+        "startLine": 743,
+        "startChar": 0,
+        "endLine": 748,
+        "endChar": 93
+      },
+      "revId": "a97c126af9df197d3e861bf0beaf9a76d56eaf04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "774060e5_25d7e1f8",
@@ -83,6 +155,30 @@
       "writtenOn": "2026-05-01T21:31:04Z",
       "side": 1,
       "message": "You can skip the texImage2D call and use copyTexImage2D (no sub) instead. That will do the allocation.",
+      "range": {
+        "startLine": 749,
+        "startChar": 0,
+        "endLine": 754,
+        "endChar": 86
+      },
+      "revId": "a97c126af9df197d3e861bf0beaf9a76d56eaf04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "517efd9b_cbdede38",
+        "filename": "src/libANGLE/renderer/gl/TextureGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1369468
+      },
+      "writtenOn": "2026-05-04T13:46:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "774060e5_25d7e1f8",
       "range": {
         "startLine": 749,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "979bdc1c_654621cf",
+        "filename": "src/libANGLE/renderer/gl/TextureGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1369468
+      },
+      "writtenOn": "2026-05-04T13:46:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "977ca569_3cdaa036",
+      "range": {
+        "startLine": 758,
+        "startChar": 0,
+        "endLine": 759,
+        "endChar": 97
+      },
+      "revId": "a97c126af9df197d3e861bf0beaf9a76d56eaf04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cb3e4d0_0ca953e5",
@@ -139,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b55590fe_632d156c",
+        "filename": "src/libANGLE/renderer/gl/TextureGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1369468
+      },
+      "writtenOn": "2026-05-04T13:46:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cb3e4d0_0ca953e5",
+      "range": {
+        "startLine": 779,
+        "startChar": 0,
+        "endLine": 780,
+        "endChar": 98
+      },
+      "revId": "a97c126af9df197d3e861bf0beaf9a76d56eaf04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccac56eb_23d37af0",
@@ -152,6 +296,30 @@
       "writtenOn": "2026-05-01T21:31:04Z",
       "side": 1,
       "message": "This condition and the one below (ref) are the same. Can you merge them?",
+      "range": {
+        "startLine": 826,
+        "startChar": 4,
+        "endLine": 826,
+        "endChar": 55
+      },
+      "revId": "a97c126af9df197d3e861bf0beaf9a76d56eaf04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "852fd0b6_97f09f8c",
+        "filename": "src/libANGLE/renderer/gl/TextureGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 1369468
+      },
+      "writtenOn": "2026-05-04T13:46:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccac56eb_23d37af0",
       "range": {
         "startLine": 826,
         "startChar": 4,
@@ -208,6 +376,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76965873_8dd8a982",
+        "filename": "src/libANGLE/renderer/gl/TextureGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1369468
+      },
+      "writtenOn": "2026-05-04T13:46:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1475e1b2_ecd9bda2",
+      "range": {
+        "startLine": 819,
+        "startChar": 0,
+        "endLine": 850,
+        "endChar": 5
+      },
+      "revId": "a97c126af9df197d3e861bf0beaf9a76d56eaf04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c2cca60_28ddf2b3",
@@ -221,6 +413,30 @@
       "writtenOn": "2026-05-01T21:18:42Z",
       "side": 1,
       "message": "This is the code of the change here. Rather check if we\u0027re self-copying within the `if (ClipRectangle(...))` code below, we need to check it earlier to make sure we handle resizing the target buffer to `sourceArea` regardless. This is moved to a function to match the D3D11 implementation.",
+      "range": {
+        "startLine": 852,
+        "startChar": 4,
+        "endLine": 856,
+        "endChar": 74
+      },
+      "revId": "a97c126af9df197d3e861bf0beaf9a76d56eaf04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d5a9797_e0fa9505",
+        "filename": "src/libANGLE/renderer/gl/TextureGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1369468
+      },
+      "writtenOn": "2026-05-04T13:46:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c2cca60_28ddf2b3",
       "range": {
         "startLine": 852,
         "startChar": 4,
