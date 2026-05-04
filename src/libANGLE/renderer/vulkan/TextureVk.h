@@ -274,7 +274,7 @@ class TextureVk : public TextureImpl, public angle::ObserverInterface
 
     vk::ImageOrBufferViewSubresourceSerial getImageViewSubresourceSerial(
         const gl::SamplerState &samplerState,
-        bool staticTexelFetchAccess) const
+        bool staticTexelFetchAccess)
     {
         ASSERT(mImage != nullptr);
         gl::SrgbDecode srgbDecode = (samplerState.getSRGBDecode() == GL_SKIP_DECODE_EXT)
@@ -285,21 +285,28 @@ class TextureVk : public TextureImpl, public angle::ObserverInterface
 
         if (mImageView.getColorspaceForRead() == vk::ImageViewColorspace::SRGB)
         {
-            ASSERT(getImageViewSubresourceSerialImpl(vk::ImageViewColorspace::SRGB) ==
-                   mCachedImageViewSubresourceSerialSRGBDecode);
+            // Assert that the cached serial is consistent with the current serial.  Because no new
+            // serial may be allocated, passing nullptr as context is ok.
+            vk::ImageOrBufferViewSubresourceSerial serialForAssert;
+            ASSERT(getImageViewSubresourceSerialImpl(nullptr, vk::ImageViewColorspace::SRGB,
+                                                     &serialForAssert) == angle::Result::Continue &&
+                   serialForAssert == mCachedImageViewSubresourceSerialSRGBDecode);
             return mCachedImageViewSubresourceSerialSRGBDecode;
         }
         else
         {
-            ASSERT(getImageViewSubresourceSerialImpl(vk::ImageViewColorspace::Linear) ==
-                   mCachedImageViewSubresourceSerialSkipDecode);
+            vk::ImageOrBufferViewSubresourceSerial serialForAssert;
+            ASSERT(getImageViewSubresourceSerialImpl(nullptr, vk::ImageViewColorspace::Linear,
+                                                     &serialForAssert) == angle::Result::Continue &&
+                   serialForAssert == mCachedImageViewSubresourceSerialSkipDecode);
             return mCachedImageViewSubresourceSerialSkipDecode;
         }
     }
 
     vk::ImageOrBufferViewSubresourceSerial getBufferViewSerial() const;
-    vk::ImageOrBufferViewSubresourceSerial getStorageImageViewSerial(
-        const gl::ImageUnit &binding) const;
+    angle::Result getStorageImageViewSerial(vk::ErrorContext *context,
+                                            const gl::ImageUnit &binding,
+                                            vk::ImageOrBufferViewSubresourceSerial *serialOut);
 
     GLenum getColorReadFormat(const gl::Context *context) override;
     GLenum getColorReadType(const gl::Context *context) override;
@@ -386,15 +393,11 @@ class TextureVk : public TextureImpl, public angle::ObserverInterface
 
     void releaseAndDeleteImageAndViews(ContextVk *contextVk);
     angle::Result ensureImageAllocated(ContextVk *contextVk, const vk::Format &format);
-    void setImageHelper(ContextVk *contextVk,
-                        vk::ImageHelper *imageHelper,
+    void setImageHelper(vk::ImageHelper *imageHelper,
                         gl::TextureType imageType,
                         uint32_t imageLevelOffset,
                         uint32_t imageLayerOffset,
                         bool selfOwned);
-
-    vk::ImageViewHelper &getImageViews() { return mImageView; }
-    const vk::ImageViewHelper &getImageViews() const { return mImageView; }
 
     angle::Result ensureRenderableWithFormat(ContextVk *contextVk,
                                              const vk::Format &format,
@@ -628,10 +631,12 @@ class TextureVk : public TextureImpl, public angle::ObserverInterface
 
     void stageSelfAsSubresourceUpdates(ContextVk *contextVk);
 
-    vk::ImageOrBufferViewSubresourceSerial getImageViewSubresourceSerialImpl(
-        vk::ImageViewColorspace colorspace) const;
+    angle::Result getImageViewSubresourceSerialImpl(
+        vk::ErrorContext *context,
+        vk::ImageViewColorspace colorspace,
+        vk::ImageOrBufferViewSubresourceSerial *serialOut);
 
-    void updateCachedImageViewSerials();
+    angle::Result updateCachedImageViewSerials(vk::ErrorContext *context);
 
     angle::Result updateTextureLabel(ContextVk *contextVk);
 

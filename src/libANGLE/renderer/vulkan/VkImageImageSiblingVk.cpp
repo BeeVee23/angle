@@ -75,11 +75,9 @@ angle::Result VkImageImageSiblingVk::initImpl(DisplayVk *displayVk)
     vk::ImageHelper::ImageFormats imageFormats = {
         vk::GetVkFormatFromFormatID(renderer, actualImageFormatID)};
     mImage                              = new vk::ImageHelper();
-    mImage->init2DWeakReference(displayVk, mVkImage.release(), getSize(), false, intendedFormatID,
-                                actualImageFormatID, mVkImageInfo.flags, mVkImageInfo.usage, 1,
-                                kIsRobustInitEnabled, imageFormats);
-
-    return angle::Result::Continue;
+    return mImage->init2DWeakReference(displayVk, mVkImage.release(), getSize(), false,
+                                       intendedFormatID, actualImageFormatID, mVkImageInfo.flags,
+                                       mVkImageInfo.usage, 1, kIsRobustInitEnabled, imageFormats);
 }
 
 void VkImageImageSiblingVk::onDestroy(const egl::Display *display)

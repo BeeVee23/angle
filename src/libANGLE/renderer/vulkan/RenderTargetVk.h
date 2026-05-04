@@ -64,8 +64,11 @@ class RenderTargetVk final : public FramebufferAttachmentRenderTarget
               uint32_t layerCount,
               RenderTargetTransience transience);
 
-    vk::ImageOrBufferViewSubresourceSerial getDrawSubresourceSerial() const;
-    vk::ImageOrBufferViewSubresourceSerial getResolveSubresourceSerial() const;
+    angle::Result getDrawSubresourceSerial(vk::ErrorContext *context,
+                                           vk::ImageOrBufferViewSubresourceSerial *serialOut) const;
+    angle::Result getResolveSubresourceSerial(
+        vk::ErrorContext *context,
+        vk::ImageOrBufferViewSubresourceSerial *serialOut) const;
 
     // Note: RenderTargets should be called in order, with the depth/stencil onRender last.
     void onColorDraw(ContextVk *contextVk,
@@ -223,8 +226,9 @@ class RenderTargetVk final : public FramebufferAttachmentRenderTarget
                                                  VkImageAspectFlagBits aspect,
                                                  const vk::ImageView **imageViewOut) const;
 
-    vk::ImageOrBufferViewSubresourceSerial getSubresourceSerialImpl(
-        vk::ImageViewHelper *imageViews) const;
+    angle::Result getSubresourceSerialImpl(vk::ErrorContext *context,
+                                           vk::ImageViewHelper *imageViews,
+                                           vk::ImageOrBufferViewSubresourceSerial *serialOut) const;
 
     bool isResolveImageOwnerOfData() const;
     vk::ImageHelper *getOwnerOfData() const;

@@ -282,7 +282,7 @@ class FramebufferVk : public FramebufferImpl
     angle::Result updateColorAttachment(const gl::Context *context, uint32_t colorIndex);
     void updateColorAttachmentColorspace(gl::SrgbWriteControlMode srgbWriteControlMode);
     angle::Result updateDepthStencilAttachment(const gl::Context *context);
-    void updateDepthStencilAttachmentSerial(ContextVk *contextVk);
+    angle::Result updateDepthStencilAttachmentSerial(ContextVk *contextVk);
     angle::Result flushColorAttachmentUpdates(const gl::Context *context,
                                               bool deferClears,
                                               uint32_t colorIndex);

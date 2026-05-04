@@ -5898,13 +5898,16 @@ SamplerHelper &SamplerHelper::operator=(SamplerHelper &&rhs)
 
 angle::Result SamplerHelper::init(ErrorContext *context, const VkSamplerCreateInfo &createInfo)
 {
-    mSamplerSerial = context->getRenderer()->getResourceSerialFactory().generateSamplerSerial();
+    ANGLE_VK_TRY(context, context->getRenderer()->getResourceSerialFactory().generateSamplerSerial(
+                              &mSamplerSerial));
     ANGLE_VK_TRY(context, mSampler.init(context->getDevice(), createInfo));
     return angle::Result::Continue;
 }
 angle::Result SamplerHelper::init(ContextVk *contextVk, const SamplerDesc &desc)
 {
-    mSamplerSerial = contextVk->getRenderer()->getResourceSerialFactory().generateSamplerSerial();
+    ANGLE_VK_TRY(contextVk,
+                 contextVk->getRenderer()->getResourceSerialFactory().generateSamplerSerial(
+                     &mSamplerSerial));
     return desc.init(contextVk, &mSampler);
 }
 
@@ -6787,8 +6790,8 @@ angle::Result DescriptorSetDescBuilder::updateImages(
                 vk::ImageHelper *image         = &textureVk->getImage();
                 const vk::ImageView *imageView = nullptr;
 
-                vk::ImageOrBufferViewSubresourceSerial serial =
-                    textureVk->getStorageImageViewSerial(binding);
+                vk::ImageOrBufferViewSubresourceSerial serial;
+                ANGLE_TRY(textureVk->getStorageImageViewSerial(contextVk, binding, &serial));
 
                 ANGLE_TRY(textureVk->getStorageImageView(contextVk, binding, &imageView));
 
@@ -6843,7 +6846,7 @@ angle::Result DescriptorSetDescBuilder::updateInputAttachments(
         const RenderTargetVk *renderTargetVk = framebufferVk->getDepthStencilRenderTarget();
         if (renderTargetVk != nullptr)
         {
-            serial       = renderTargetVk->getDrawSubresourceSerial();
+            ANGLE_TRY(renderTargetVk->getDrawSubresourceSerial(contextVk, &serial));
             imageAspects = renderTargetVk->getImageForRenderPass().getAspectFlags();
             inputAttachmentLayout =
                 renderer->getVkImageLayout(ImageAccess::DepthStencilWriteAndInput);
@@ -6899,8 +6902,8 @@ angle::Result DescriptorSetDescBuilder::updateInputAttachments(
             writeDescriptorDescs[binding].descriptorCount = 1;
 
             RenderTargetVk *renderTargetVk = framebufferVk->getColorDrawRenderTarget(colorIndex);
-            const ImageOrBufferViewSubresourceSerial serial =
-                renderTargetVk->getDrawSubresourceSerial();
+            ImageOrBufferViewSubresourceSerial serial;
+            ANGLE_TRY(renderTargetVk->getDrawSubresourceSerial(contextVk, &serial));
             const VkImageLayout inputAttachmentLayout =
                 renderer->getVkImageLayout(ImageAccess::ColorWriteAndInput);
             const vk::ImageView *imageView = nullptr;

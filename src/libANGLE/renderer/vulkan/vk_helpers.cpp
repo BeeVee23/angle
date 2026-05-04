@@ -3319,9 +3319,9 @@ VkResult BufferPool::allocateBuffer(ErrorContext *context,
                                            &deviceMemory.get(), &sizeOut));
         ASSERT(sizeOut >= alignedSize);
 
-        suballocation->initWithEntireBuffer(context, buffer.get(), MemoryAllocationType::Buffer,
-                                            memoryTypeIndex, deviceMemory.get(),
-                                            memoryPropertyFlagsOut, alignedSize, sizeOut);
+        VK_RESULT_TRY(suballocation->initWithEntireBuffer(
+            context, buffer.get(), MemoryAllocationType::Buffer, memoryTypeIndex,
+            deviceMemory.get(), memoryPropertyFlagsOut, alignedSize, sizeOut));
         if (mHostVisible)
         {
             VK_RESULT_TRY(suballocation->map(context));
@@ -4652,7 +4652,7 @@ angle::Result BufferHelper::init(ErrorContext *context,
     Renderer *renderer         = context->getRenderer();
     const Allocator &allocator = renderer->getAllocator();
 
-    initializeBarrierTracker(context);
+    ANGLE_VK_TRY(context, initializeBarrierTracker(context));
 
     VkBufferCreateInfo modifiedCreateInfo;
     const VkBufferCreateInfo *createInfo = &requestedCreateInfo;
@@ -4700,9 +4700,10 @@ angle::Result BufferHelper::init(ErrorContext *context,
 
     ASSERT(sizeOut >= createInfo->size);
 
-    mSuballocation.initWithEntireBuffer(context, buffer.get(), MemoryAllocationType::Buffer,
-                                        bufferMemoryTypeIndex, deviceMemory.get(),
-                                        memoryPropertyFlagsOut, requestedCreateInfo.size, sizeOut);
+    ANGLE_VK_TRY(context, mSuballocation.initWithEntireBuffer(
+                              context, buffer.get(), MemoryAllocationType::Buffer,
+                              bufferMemoryTypeIndex, deviceMemory.get(), memoryPropertyFlagsOut,
+                              requestedCreateInfo.size, sizeOut));
     if (isHostVisible())
     {
         uint8_t *ptrOut;
@@ -4726,7 +4727,7 @@ angle::Result BufferHelper::initExternal(ErrorContext *context,
 
     Renderer *renderer = context->getRenderer();
 
-    initializeBarrierTracker(context);
+    ANGLE_VK_TRY(context, initializeBarrierTracker(context));
 
     VkBufferCreateInfo modifiedCreateInfo             = requestedCreateInfo;
     VkExternalMemoryBufferCreateInfo externCreateInfo = {};
@@ -4748,9 +4749,10 @@ angle::Result BufferHelper::initExternal(ErrorContext *context,
                                         &deviceMemory.get(), &allocatedSize));
     mClientBuffer = clientBuffer;
 
-    mSuballocation.initWithEntireBuffer(context, buffer.get(), MemoryAllocationType::BufferExternal,
-                                        memoryTypeIndex, deviceMemory.get(), memoryPropertyFlagsOut,
-                                        requestedCreateInfo.size, allocatedSize);
+    ANGLE_VK_TRY(context, mSuballocation.initWithEntireBuffer(
+                              context, buffer.get(), MemoryAllocationType::BufferExternal,
+                              memoryTypeIndex, deviceMemory.get(), memoryPropertyFlagsOut,
+                              requestedCreateInfo.size, allocatedSize));
     if (isHostVisible())
     {
         uint8_t *ptrOut;
@@ -4769,7 +4771,7 @@ angle::Result BufferHelper::initAndAcquireFromExternalMemory(
     Renderer *renderer = context->getRenderer();
     ASSERT(renderer);
 
-    initializeBarrierTracker(context);
+    ANGLE_VK_TRY(context, initializeBarrierTracker(context));
 
     VkBufferCreateInfo modifiedCreateInfo             = requestedCreateInfo;
     VkExternalMemoryBufferCreateInfo externCreateInfo = {};
@@ -4789,9 +4791,10 @@ angle::Result BufferHelper::initAndAcquireFromExternalMemory(
                                          memoryProperties, &buffer.get(), &memoryPropertyFlagsOut,
                                          &memoryTypeIndex, &deviceMemory.get(), &allocatedSize));
 
-    mSuballocation.initWithEntireBuffer(context, buffer.get(), MemoryAllocationType::BufferExternal,
-                                        memoryTypeIndex, deviceMemory.get(), memoryPropertyFlagsOut,
-                                        requestedCreateInfo.size, allocatedSize);
+    ANGLE_VK_TRY(context, mSuballocation.initWithEntireBuffer(
+                              context, buffer.get(), MemoryAllocationType::BufferExternal,
+                              memoryTypeIndex, deviceMemory.get(), memoryPropertyFlagsOut,
+                              requestedCreateInfo.size, allocatedSize));
     if (isHostVisible())
     {
         uint8_t *ptrOut;
@@ -4807,7 +4810,7 @@ angle::Result BufferHelper::initHostExternal(ErrorContext *context,
 {
     Renderer *renderer = context->getRenderer();
 
-    initializeBarrierTracker(context);
+    ANGLE_VK_TRY(context, initializeBarrierTracker(context));
 
     VkBufferCreateInfo modifiedCreateInfo             = requestedCreateInfo;
     VkExternalMemoryBufferCreateInfo externCreateInfo = {};
@@ -4828,10 +4831,10 @@ angle::Result BufferHelper::initHostExternal(ErrorContext *context,
                                      &memoryPropertyFlagsOut, &memoryTypeIndex, &deviceMemory.get(),
                                      &allocatedSize));
 
-    mSuballocation.initWithEntireBuffer(context, buffer.get(), MemoryAllocationType::BufferExternal,
-                                        memoryTypeIndex, deviceMemory.get(), memoryPropertyFlagsOut,
-                                        requestedCreateInfo.size, allocatedSize);
-
+    ANGLE_VK_TRY(context, mSuballocation.initWithEntireBuffer(
+                              context, buffer.get(), MemoryAllocationType::BufferExternal,
+                              memoryTypeIndex, deviceMemory.get(), memoryPropertyFlagsOut,
+                              requestedCreateInfo.size, allocatedSize));
     return angle::Result::Continue;
 }
 
@@ -4848,7 +4851,7 @@ VkResult BufferHelper::initSuballocation(Context *context,
 
     // We should reset these in case the BufferHelper object has been released and called
     // initSuballocation again.
-    initializeBarrierTracker(context);
+    VK_RESULT_TRY(initializeBarrierTracker(context));
 
     size = static_cast<size_t>(renderer->padVertexAttribBufferSizeIfNeeded(size));
     VK_RESULT_TRY(pool->allocateBuffer(context, size, alignment, &mSuballocation));
@@ -4858,18 +4861,18 @@ VkResult BufferHelper::initSuballocation(Context *context,
     return VK_SUCCESS;
 }
 
-void BufferHelper::initializeBarrierTracker(ErrorContext *context)
+VkResult BufferHelper::initializeBarrierTracker(ErrorContext *context)
 {
     Renderer *renderer       = context->getRenderer();
     mCurrentDeviceQueueIndex = context->getDeviceQueueIndex();
     mIsReleasedToExternal    = false;
     mCurrentWriteEvent.release(renderer);
     mCurrentReadEvents.release(renderer);
-    mSerial                  = renderer->getResourceSerialFactory().generateBufferSerial();
     mCurrentWriteAccess      = 0;
     mCurrentReadAccess       = 0;
     mCurrentWriteStages      = 0;
     mCurrentReadStages       = 0;
+    return renderer->getResourceSerialFactory().generateBufferSerial(&mSerial);
 }
 
 angle::Result BufferHelper::initializeNonZeroMemory(ErrorContext *context,
@@ -4990,21 +4993,23 @@ const Buffer &BufferHelper::getBufferForVertexArrayImpl(ContextVk *contextVk,
     return mBufferWithUserSize;
 }
 
-bool BufferHelper::onBufferUserSizeChange(Renderer *renderer)
+angle::Result BufferHelper::onBufferUserSizeChange(ErrorContext *context, bool *recreatedOut)
 {
     // Buffer's user size and allocation size may be different due to alignment requirement. In
     // normal usage we just use the actual allocation size and it is good enough. But when
     // robustResourceInit is enabled, mBufferWithUserSize is created to mjatch the exact user
     // size. Thus when user size changes, we must clear and recreate this mBufferWithUserSize.
+    *recreatedOut = false;
     if (mBufferWithUserSize.valid())
     {
+        Renderer *renderer = context->getRenderer();
         BufferSuballocation unusedSuballocation;
         renderer->collectSuballocationGarbage(mUse, std::move(unusedSuballocation),
                                               std::move(mBufferWithUserSize));
-        mSerial = renderer->getResourceSerialFactory().generateBufferSerial();
-        return true;
+        ANGLE_VK_TRY(context, renderer->getResourceSerialFactory().generateBufferSerial(&mSerial));
+        *recreatedOut = true;
     }
-    return false;
+    return angle::Result::Continue;
 }
 
 void BufferHelper::destroy(Renderer *renderer)
@@ -5804,13 +5809,13 @@ angle::Result ImageHelper::initExternal(ErrorContext *context,
     mIntendedFormatID    = intendedFormatID;
     mActualFormatID      = actualFormatID;
     mSamples             = std::max(samples, 1);
-    mImageSerial         = renderer->getResourceSerialFactory().generateImageSerial();
     mFirstAllocatedLevel = firstLevel;
     mLevelCount          = mipLevels;
     mLayerCount          = layerCount;
     mCreateFlags =
         vk::GetMinimalImageCreateFlags(renderer, textureType, usage) | additionalCreateFlags;
     mRequestedUsage = usage;
+    ANGLE_VK_TRY(context, renderer->getResourceSerialFactory().generateImageSerial(&mImageSerial));
 
     // Validate that mLayerCount is compatible with the texture type
     ASSERT(textureType != gl::TextureType::_3D || mLayerCount == 1);
@@ -6467,7 +6472,8 @@ angle::Result ImageHelper::fallbackFromTileMemory(ContextVk *contextVk)
     prevImage->copyStateAndMoveStorageFrom(this);
 
     // Recreate VkImage with original usage bits
-    mImageSerial             = renderer->getResourceSerialFactory().generateImageSerial();
+    ANGLE_VK_TRY(contextVk,
+                 renderer->getResourceSerialFactory().generateImageSerial(&mImageSerial));
     mVkImageCreateInfo.usage = mRequestedUsage;
     ANGLE_VK_TRY(contextVk, mImage.init(contextVk->getDevice(), mVkImageCreateInfo));
     contextVk->getPerfCounters().tileMemoryImages--;
@@ -6722,17 +6728,17 @@ void ImageHelper::destroy(Renderer *renderer)
     setEntireContentUndefined();
 }
 
-void ImageHelper::init2DWeakReference(ErrorContext *context,
-                                      VkImage handle,
-                                      const gl::Extents &glExtents,
-                                      bool rotatedAspectRatio,
-                                      angle::FormatID intendedFormatID,
-                                      angle::FormatID actualFormatID,
-                                      VkImageCreateFlags createFlags,
-                                      VkImageUsageFlags usage,
-                                      GLint samples,
-                                      bool isRobustResourceInitEnabled,
-                                      const ImageFormats &imageFormats)
+angle::Result ImageHelper::init2DWeakReference(ErrorContext *context,
+                                               VkImage handle,
+                                               const gl::Extents &glExtents,
+                                               bool rotatedAspectRatio,
+                                               angle::FormatID intendedFormatID,
+                                               angle::FormatID actualFormatID,
+                                               VkImageCreateFlags createFlags,
+                                               VkImageUsageFlags usage,
+                                               GLint samples,
+                                               bool isRobustResourceInitEnabled,
+                                               const ImageFormats &imageFormats)
 {
     ASSERT(!valid());
     ASSERT(!IsAnySubresourceContentDefined(mVkImageContentDefined));
@@ -6746,13 +6752,13 @@ void ImageHelper::init2DWeakReference(ErrorContext *context,
     mCreateFlags             = createFlags;
     mRequestedUsage          = usage;
     mSamples                 = std::max(samples, 1);
-    mImageSerial             = renderer->getResourceSerialFactory().generateImageSerial();
     mCurrentDeviceQueueIndex = context->getDeviceQueueIndex();
     mIsReleasedToExternal    = false;
     mIsForeignImage          = false;
     mCurrentAccess           = ImageAccess::Undefined;
     mLayerCount              = 1;
     mLevelCount              = 1;
+    ANGLE_VK_TRY(context, renderer->getResourceSerialFactory().generateImageSerial(&mImageSerial));
 
     // The view formats and usage flags are used for imageless framebuffers.
     mViewFormats = imageFormats;
@@ -6763,6 +6769,7 @@ void ImageHelper::init2DWeakReference(ErrorContext *context,
     mVkImageCreateInfo.usage = mRequestedUsage;
 
     stageClearIfEmulatedFormat(isRobustResourceInitEnabled, false);
+    return angle::Result::Continue;
 }
 
 angle::Result ImageHelper::init2DStaging(ErrorContext *context,
@@ -6801,10 +6808,10 @@ angle::Result ImageHelper::initStaging(ErrorContext *context,
     mIntendedFormatID   = intendedFormatID;
     mActualFormatID     = actualFormatID;
     mSamples            = std::max(samples, 1);
-    mImageSerial        = renderer->getResourceSerialFactory().generateImageSerial();
     mLayerCount         = layerCount;
     mLevelCount         = mipLevels;
     mRequestedUsage     = usage;
+    ANGLE_VK_TRY(context, renderer->getResourceSerialFactory().generateImageSerial(&mImageSerial));
 
     // Validate that mLayerCount is compatible with the image type
     ASSERT(imageType != VK_IMAGE_TYPE_3D || mLayerCount == 1);
@@ -12089,12 +12096,16 @@ ImageViewHelper::ImageViewHelper(ImageViewHelper &&other)
 
 ImageViewHelper::~ImageViewHelper() {}
 
-void ImageViewHelper::init(Renderer *renderer)
+angle::Result ImageViewHelper::init(ErrorContext *context)
 {
     if (!mImageViewSerial.valid())
     {
-        mImageViewSerial = renderer->getResourceSerialFactory().generateImageOrBufferViewSerial();
+        ANGLE_VK_TRY(
+            context,
+            context->getRenderer()->getResourceSerialFactory().generateImageOrBufferViewSerial(
+                &mImageViewSerial));
     }
+    return angle::Result::Continue;
 }
 
 void ImageViewHelper::release(Renderer *renderer, const ResourceUse &use)
@@ -12163,8 +12174,7 @@ void ImageViewHelper::release(Renderer *renderer, const ResourceUse &use)
         renderer->collectGarbage(use, std::move(garbage));
     }
 
-    // Update image view serial.
-    mImageViewSerial = renderer->getResourceSerialFactory().generateImageOrBufferViewSerial();
+    mImageViewSerial = kInvalidImageOrBufferViewSerial;
 }
 
 bool ImageViewHelper::isImageViewGarbageEmpty() const
@@ -12800,29 +12810,37 @@ void ImageViewHelper::updateColorspace(const ImageHelper &image) const
     ASSERT(mWriteColorspace != ImageViewColorspace::Invalid);
 }
 
-ImageOrBufferViewSubresourceSerial ImageViewHelper::getSubresourceSerial(gl::LevelIndex levelGL,
-                                                                         uint32_t levelCount,
-                                                                         uint32_t layer,
-                                                                         LayerMode layerMode) const
+angle::Result ImageViewHelper::getSubresourceSerial(ErrorContext *context,
+                                                    gl::LevelIndex levelGL,
+                                                    uint32_t levelCount,
+                                                    uint32_t layer,
+                                                    LayerMode layerMode,
+                                                    ImageOrBufferViewSubresourceSerial *serialOut)
 {
-    return getSubresourceSerialForColorspace(levelGL, levelCount, layer, layerMode,
-                                             mReadColorspace);
+    return getSubresourceSerialForColorspace(context, levelGL, levelCount, layer, layerMode,
+                                             mReadColorspace, serialOut);
 }
 
-ImageOrBufferViewSubresourceSerial ImageViewHelper::getSubresourceSerialForColorspace(
+angle::Result ImageViewHelper::getSubresourceSerialForColorspace(
+    ErrorContext *context,
     gl::LevelIndex levelGL,
     uint32_t levelCount,
     uint32_t layer,
     LayerMode layerMode,
-    ImageViewColorspace readColorspace) const
+    ImageViewColorspace readColorspace,
+    ImageOrBufferViewSubresourceSerial *serialOut)
 {
-    ASSERT(mImageViewSerial.valid());
+    // The serial may not be initialized, because the views may have been released in an observer
+    // callback (as is the case in RenderbufferVk in reponse to VkImageChanged), and there is no
+    // error context to do error handling.  Automatically allocate a new serial here if needed.
+    ANGLE_TRY(init(context));
 
     ImageOrBufferViewSubresourceSerial serial;
     serial.viewSerial  = mImageViewSerial;
     serial.subresource = MakeImageSubresourceReadRange(levelGL, levelCount, layer, layerMode,
                                                        readColorspace, mWriteColorspace);
-    return serial;
+    *serialOut         = serial;
+    return angle::Result::Continue;
 }
 
 ImageSubresourceRange ImageViewHelper::getSubresourceDrawRange(gl::LevelIndex level,
@@ -12847,7 +12865,7 @@ BufferViewHelper::BufferViewHelper(BufferViewHelper &&other) : Resource(std::mov
 
 BufferViewHelper::~BufferViewHelper() {}
 
-void BufferViewHelper::init(Renderer *renderer, VkDeviceSize offset, VkDeviceSize size)
+angle::Result BufferViewHelper::init(ErrorContext *context, VkDeviceSize offset, VkDeviceSize size)
 {
     ASSERT(mViews.empty());
 
@@ -12856,10 +12874,14 @@ void BufferViewHelper::init(Renderer *renderer, VkDeviceSize offset, VkDeviceSiz
 
     if (!mViewSerial.valid())
     {
-        mViewSerial = renderer->getResourceSerialFactory().generateImageOrBufferViewSerial();
+        ANGLE_VK_TRY(
+            context,
+            context->getRenderer()->getResourceSerialFactory().generateImageOrBufferViewSerial(
+                &mViewSerial));
     }
 
     mInitialized = true;
+    return angle::Result::Continue;
 }
 
 void BufferViewHelper::release(Renderer *renderer)
@@ -12882,8 +12904,7 @@ void BufferViewHelper::release(Renderer *renderer)
     if (!garbage.empty())
     {
         renderer->collectGarbage(mUse, std::move(garbage));
-        // Update image view serial.
-        mViewSerial = renderer->getResourceSerialFactory().generateImageOrBufferViewSerial();
+        mViewSerial = kInvalidImageOrBufferViewSerial;
     }
 
     mUse.reset();

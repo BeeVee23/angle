@@ -105,19 +105,17 @@ VkResult BufferBlock::init(ErrorContext *context,
     mMemoryAllocationType = MemoryAllocationType::Buffer;
     mMemoryTypeIndex      = memoryTypeIndex;
     mMappedMemory         = nullptr;
-    mSerial               = renderer->getResourceSerialFactory().generateBufferSerial();
-
-    return VK_SUCCESS;
+    return renderer->getResourceSerialFactory().generateBufferSerial(&mSerial);
 }
 
-void BufferBlock::initWithoutVirtualBlock(ErrorContext *context,
-                                          Buffer &buffer,
-                                          MemoryAllocationType memoryAllocationType,
-                                          uint32_t memoryTypeIndex,
-                                          DeviceMemory &deviceMemory,
-                                          VkMemoryPropertyFlags memoryPropertyFlags,
-                                          VkDeviceSize size,
-                                          VkDeviceSize allocatedBufferSize)
+VkResult BufferBlock::initWithoutVirtualBlock(ErrorContext *context,
+                                              Buffer &buffer,
+                                              MemoryAllocationType memoryAllocationType,
+                                              uint32_t memoryTypeIndex,
+                                              DeviceMemory &deviceMemory,
+                                              VkMemoryPropertyFlags memoryPropertyFlags,
+                                              VkDeviceSize size,
+                                              VkDeviceSize allocatedBufferSize)
 {
     Renderer *renderer = context->getRenderer();
     ASSERT(!mVirtualBlock.valid());
@@ -132,7 +130,7 @@ void BufferBlock::initWithoutVirtualBlock(ErrorContext *context,
     mMemoryAllocationType = memoryAllocationType;
     mMemoryTypeIndex      = memoryTypeIndex;
     mMappedMemory         = nullptr;
-    mSerial               = renderer->getResourceSerialFactory().generateBufferSerial();
+    return renderer->getResourceSerialFactory().generateBufferSerial(&mSerial);
 }
 
 VkResult BufferBlock::map(const VkDevice device)

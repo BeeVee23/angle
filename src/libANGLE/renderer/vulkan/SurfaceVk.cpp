@@ -662,7 +662,6 @@ angle::Result OffscreenSurfaceVk::AttachmentImage::initialize(DisplayVk *display
     ANGLE_TRY(InitImageHelper(displayVk, width, height, vkFormat, samples,
                               isRobustResourceInitEnabled, hasProtectedContent, &image));
 
-    vk::Renderer *renderer      = displayVk->getRenderer();
     VkMemoryPropertyFlags flags = VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT;
     if (hasProtectedContent)
     {
@@ -672,9 +671,7 @@ angle::Result OffscreenSurfaceVk::AttachmentImage::initialize(DisplayVk *display
         displayVk, hasProtectedContent, flags,
         vk::MemoryAllocationType::OffscreenSurfaceAttachmentImage));
 
-    imageViews.init(renderer);
-
-    return angle::Result::Continue;
+    return imageViews.init(displayVk);
 }
 
 void OffscreenSurfaceVk::AttachmentImage::destroy(const egl::Display *display)
@@ -1272,8 +1269,8 @@ angle::Result WindowSurfaceVk::initializeImpl(DisplayVk *displayVk, bool *anyMat
 {
     mRenderer = displayVk->getRenderer();
 
-    mAncillaryColorImageViews.init(mRenderer);
-    mDepthStencilImageViews.init(mRenderer);
+    ANGLE_TRY(mAncillaryColorImageViews.init(displayVk));
+    ANGLE_TRY(mDepthStencilImageViews.init(displayVk));
 
     mRenderer->reloadVolkIfNeeded();
 
@@ -1869,11 +1866,11 @@ angle::Result WindowSurfaceVk::createSwapchain(vk::ErrorContext *context)
                            : 0;
 
         ASSERT(member.image);
-        member.image->init2DWeakReference(
+        ANGLE_TRY(member.image->init2DWeakReference(
             context, swapchainImages[imageIndex], nonZeroSurfaceExtents,
             Is90DegreeRotation(getPreTransform()), intendedFormatID, actualFormatID, createFlags,
-            imageUsageFlags, 1, robustInit, imageFormats);
-        member.imageViews.init(renderer);
+            imageUsageFlags, 1, robustInit, imageFormats));
+        ANGLE_TRY(member.imageViews.init(context));
         member.frameNumber = 0;
     }
 

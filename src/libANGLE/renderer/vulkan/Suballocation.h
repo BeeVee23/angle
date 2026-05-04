@@ -47,14 +47,14 @@ class BufferBlock final : angle::NonCopyable
                   DeviceMemory &deviceMemory,
                   VkMemoryPropertyFlags memoryPropertyFlags,
                   VkDeviceSize size);
-    void initWithoutVirtualBlock(ErrorContext *context,
-                                 Buffer &buffer,
-                                 MemoryAllocationType memoryAllocationType,
-                                 uint32_t memoryTypeIndex,
-                                 DeviceMemory &deviceMemory,
-                                 VkMemoryPropertyFlags memoryPropertyFlags,
-                                 VkDeviceSize size,
-                                 VkDeviceSize allocatedBufferSize);
+    VkResult initWithoutVirtualBlock(ErrorContext *context,
+                                     Buffer &buffer,
+                                     MemoryAllocationType memoryAllocationType,
+                                     uint32_t memoryTypeIndex,
+                                     DeviceMemory &deviceMemory,
+                                     VkMemoryPropertyFlags memoryPropertyFlags,
+                                     VkDeviceSize size,
+                                     VkDeviceSize allocatedBufferSize);
 
     BufferBlock &operator=(BufferBlock &&other);
 
@@ -181,14 +181,14 @@ class BufferSuballocation final : angle::NonCopyable
               VmaVirtualAllocation allocation,
               VkDeviceSize offset,
               VkDeviceSize size);
-    void initWithEntireBuffer(ErrorContext *context,
-                              Buffer &buffer,
-                              MemoryAllocationType memoryAllocationType,
-                              uint32_t memoryTypeIndex,
-                              DeviceMemory &deviceMemory,
-                              VkMemoryPropertyFlags memoryPropertyFlags,
-                              VkDeviceSize size,
-                              VkDeviceSize allocatedBufferSize);
+    VkResult initWithEntireBuffer(ErrorContext *context,
+                                  Buffer &buffer,
+                                  MemoryAllocationType memoryAllocationType,
+                                  uint32_t memoryTypeIndex,
+                                  DeviceMemory &deviceMemory,
+                                  VkMemoryPropertyFlags memoryPropertyFlags,
+                                  VkDeviceSize size,
+                                  VkDeviceSize allocatedBufferSize);
 
     const Buffer &getBuffer() const;
     VkDeviceSize getSize() const;
@@ -370,26 +370,28 @@ ANGLE_INLINE void BufferSuballocation::init(BufferBlock *block,
     mSize        = size;
 }
 
-ANGLE_INLINE void BufferSuballocation::initWithEntireBuffer(
-    ErrorContext *context,
-    Buffer &buffer,
-    MemoryAllocationType memoryAllocationType,
-    uint32_t memoryTypeIndex,
-    DeviceMemory &deviceMemory,
-    VkMemoryPropertyFlags memoryPropertyFlags,
-    VkDeviceSize size,
-    VkDeviceSize allocatedBufferSize)
+ANGLE_INLINE VkResult
+BufferSuballocation::initWithEntireBuffer(ErrorContext *context,
+                                          Buffer &buffer,
+                                          MemoryAllocationType memoryAllocationType,
+                                          uint32_t memoryTypeIndex,
+                                          DeviceMemory &deviceMemory,
+                                          VkMemoryPropertyFlags memoryPropertyFlags,
+                                          VkDeviceSize size,
+                                          VkDeviceSize allocatedBufferSize)
 {
     ASSERT(!valid());
 
     std::unique_ptr<BufferBlock> block = std::make_unique<BufferBlock>();
-    block->initWithoutVirtualBlock(context, buffer, memoryAllocationType, memoryTypeIndex,
-                                   deviceMemory, memoryPropertyFlags, size, allocatedBufferSize);
+    const VkResult result              = block->initWithoutVirtualBlock(
+        context, buffer, memoryAllocationType, memoryTypeIndex, deviceMemory, memoryPropertyFlags,
+        size, allocatedBufferSize);
 
     mBufferBlock = block.release();
     mAllocation  = VK_NULL_HANDLE;
     mOffset      = 0;
     mSize        = mBufferBlock->getMemorySize();
+    return result;
 }
 
 ANGLE_INLINE const Buffer &BufferSuballocation::getBuffer() const

@@ -79,27 +79,32 @@ void RenderTargetVk::reset()
     mLayerCount         = 0;
 }
 
-vk::ImageOrBufferViewSubresourceSerial RenderTargetVk::getSubresourceSerialImpl(
-    vk::ImageViewHelper *imageViews) const
+angle::Result RenderTargetVk::getSubresourceSerialImpl(
+    vk::ErrorContext *context,
+    vk::ImageViewHelper *imageViews,
+    vk::ImageOrBufferViewSubresourceSerial *serialOut) const
 {
     ASSERT(imageViews);
     ASSERT(mLayerIndex < std::numeric_limits<uint16_t>::max());
     ASSERT(mLevelIndexGL.get() < std::numeric_limits<uint16_t>::max());
 
     vk::LayerMode layerMode = vk::GetLayerMode(*mImage, mLayerCount);
-    vk::ImageOrBufferViewSubresourceSerial imageViewSerial =
-        imageViews->getSubresourceSerial(mLevelIndexGL, 1, mLayerIndex, layerMode);
-    return imageViewSerial;
+    return imageViews->getSubresourceSerial(context, mLevelIndexGL, 1, mLayerIndex, layerMode,
+                                            serialOut);
 }
 
-vk::ImageOrBufferViewSubresourceSerial RenderTargetVk::getDrawSubresourceSerial() const
+angle::Result RenderTargetVk::getDrawSubresourceSerial(
+    vk::ErrorContext *context,
+    vk::ImageOrBufferViewSubresourceSerial *serialOut) const
 {
-    return getSubresourceSerialImpl(mImageViews);
+    return getSubresourceSerialImpl(context, mImageViews, serialOut);
 }
 
-vk::ImageOrBufferViewSubresourceSerial RenderTargetVk::getResolveSubresourceSerial() const
+angle::Result RenderTargetVk::getResolveSubresourceSerial(
+    vk::ErrorContext *context,
+    vk::ImageOrBufferViewSubresourceSerial *serialOut) const
 {
-    return getSubresourceSerialImpl(mResolveImageViews);
+    return getSubresourceSerialImpl(context, mResolveImageViews, serialOut);
 }
 
 void RenderTargetVk::onColorDraw(ContextVk *contextVk,

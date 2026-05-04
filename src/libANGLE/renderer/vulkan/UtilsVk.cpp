@@ -4345,7 +4345,7 @@ angle::Result UtilsVk::transCodeEtcToBc(ContextVk *contextVk,
         texBufferSize <
         static_cast<GLuint>(renderer->getPhysicalDeviceProperties().limits.maxTexelBufferElements));
     const vk::BufferView *srcBufferView = nullptr;
-    bufferViewHelper.get().init(renderer, 0, texBufferSize);
+    ANGLE_TRY(bufferViewHelper.get().init(contextVk, 0, texBufferSize));
     ANGLE_TRY(bufferViewHelper.get().getView(
         contextVk, *srcBuffer, copyRegion->bufferOffset,
         renderer->getFormat(GetCompactibleUINTFormat(intendedFormat)), &srcBufferView, nullptr));

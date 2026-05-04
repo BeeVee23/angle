@@ -1882,7 +1882,7 @@ angle::Result FramebufferVk::ensureFragmentShadingRateImageAndViewInitialized(
                                                  VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT,
                                                  vk::MemoryAllocationType::TextureImage));
 
-        mFragmentShadingRateImageView.init(renderer);
+        ANGLE_TRY(mFragmentShadingRateImageView.init(contextVk));
         ANGLE_TRY(mFragmentShadingRateImageView.initFragmentShadingRateView(
             contextVk, &mFragmentShadingRateImage));
     }
@@ -2105,8 +2105,8 @@ angle::Result FramebufferVk::updateFoveationState(ContextVk *contextVk,
                                                       foveatedAttachmentSize));
         ASSERT(mFragmentShadingRateImage.valid());
 
-        serial = mFragmentShadingRateImageView.getSubresourceSerial(gl::LevelIndex(0), 1, 0,
-                                                                    vk::LayerMode::All);
+        ANGLE_TRY(mFragmentShadingRateImageView.getSubresourceSerial(
+            contextVk, gl::LevelIndex(0), 1, 0, vk::LayerMode::All, &serial));
     }
 
     // Update state after the possible failure point.
@@ -2460,6 +2460,7 @@ angle::Result FramebufferVk::invalidateImpl(ContextVk *contextVk,
 angle::Result FramebufferVk::updateColorAttachment(const gl::Context *context,
                                                    uint32_t colorIndexGL)
 {
+    ContextVk *contextVk = vk::GetImpl(context);
     ANGLE_TRY(mRenderTargetCache.updateColorRenderTarget(context, mState, colorIndexGL));
 
     // Update cached masks for masked clears.
@@ -2485,7 +2486,9 @@ angle::Result FramebufferVk::updateColorAttachment(const gl::Context *context,
 
     if (enabledColor)
     {
-        mCurrentFramebufferDesc.updateColor(colorIndexGL, renderTarget->getDrawSubresourceSerial());
+        vk::ImageOrBufferViewSubresourceSerial serial;
+        ANGLE_TRY(renderTarget->getDrawSubresourceSerial(contextVk, &serial));
+        mCurrentFramebufferDesc.updateColor(colorIndexGL, serial);
         const bool isExternalImage =
             mState.getColorAttachments()[colorIndexGL].isExternalImageWithoutIndividualSync();
         mIsExternalColorAttachments.set(colorIndexGL, isExternalImage);
@@ -2500,8 +2503,9 @@ angle::Result FramebufferVk::updateColorAttachment(const gl::Context *context,
 
     if (enabledResolve)
     {
-        mCurrentFramebufferDesc.updateColorResolve(colorIndexGL,
-                                                   renderTarget->getResolveSubresourceSerial());
+        vk::ImageOrBufferViewSubresourceSerial serial;
+        ANGLE_TRY(renderTarget->getResolveSubresourceSerial(contextVk, &serial));
+        mCurrentFramebufferDesc.updateColorResolve(colorIndexGL, serial);
     }
     else
     {
@@ -2532,18 +2536,18 @@ angle::Result FramebufferVk::updateDepthStencilAttachment(const gl::Context *con
     ANGLE_TRY(mRenderTargetCache.updateDepthStencilRenderTarget(context, mState));
 
     ContextVk *contextVk = vk::GetImpl(context);
-    updateDepthStencilAttachmentSerial(contextVk);
-
-    return angle::Result::Continue;
+    return updateDepthStencilAttachmentSerial(contextVk);
 }
 
-void FramebufferVk::updateDepthStencilAttachmentSerial(ContextVk *contextVk)
+angle::Result FramebufferVk::updateDepthStencilAttachmentSerial(ContextVk *contextVk)
 {
     RenderTargetVk *depthStencilRT = getDepthStencilRenderTarget();
 
     if (depthStencilRT != nullptr)
     {
-        mCurrentFramebufferDesc.updateDepthStencil(depthStencilRT->getDrawSubresourceSerial());
+        vk::ImageOrBufferViewSubresourceSerial serial;
+        ANGLE_TRY(depthStencilRT->getDrawSubresourceSerial(contextVk, &serial));
+        mCurrentFramebufferDesc.updateDepthStencil(serial);
     }
     else
     {
@@ -2552,14 +2556,16 @@ void FramebufferVk::updateDepthStencilAttachmentSerial(ContextVk *contextVk)
 
     if (depthStencilRT != nullptr && depthStencilRT->hasResolveAttachment())
     {
-        mCurrentFramebufferDesc.updateDepthStencilResolve(
-            depthStencilRT->getResolveSubresourceSerial());
+        vk::ImageOrBufferViewSubresourceSerial serial;
+        ANGLE_TRY(depthStencilRT->getResolveSubresourceSerial(contextVk, &serial));
+        mCurrentFramebufferDesc.updateDepthStencilResolve(serial);
     }
     else
     {
         mCurrentFramebufferDesc.updateDepthStencilResolve(
             vk::kInvalidImageOrBufferViewSubresourceSerial);
     }
+    return angle::Result::Continue;
 }
 
 angle::Result FramebufferVk::flushColorAttachmentUpdates(const gl::Context *context,

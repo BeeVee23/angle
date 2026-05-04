@@ -77,7 +77,7 @@ angle::Result RenderbufferVk::setStorageImpl(const gl::Context *context,
         mImage              = new vk::ImageHelper();
         mOwnsImage          = true;
         mImageObserverBinding.bind(mImage);
-        mImageViews.init(mRenderer);
+        ANGLE_TRY(mImageViews.init(contextVk));
     }
 
     const angle::Format &textureFormat = format.getActualRenderableImageFormat();
@@ -144,7 +144,7 @@ angle::Result RenderbufferVk::setStorageImpl(const gl::Context *context,
     // automatically resolved into |mImage| and its contents are discarded.
     if (isRenderToTexture && !hasRenderToTextureEXT)
     {
-        mMultisampledImageViews.init(mRenderer);
+        ANGLE_TRY(mMultisampledImageViews.init(contextVk));
 
         ANGLE_TRY(mMultisampledImage.initImplicitMultisampledRenderToTexture(
             contextVk, false, gl::TextureType::_2D, samples, *mImage, mImage->getExtents(),
@@ -197,7 +197,7 @@ angle::Result RenderbufferVk::setStorageEGLImageTarget(const gl::Context *contex
     mImage              = imageVk->getImage();
     mOwnsImage          = false;
     mImageObserverBinding.bind(mImage);
-    mImageViews.init(mRenderer);
+    ANGLE_TRY(mImageViews.init(contextVk));
 
     // Update ImageViewHelper's colorspace related state
     EGLenum imageColorspaceAttribute = image->getColorspaceAttribute();
