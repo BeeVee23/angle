@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44889b38_aa6bdf21",
+        "filename": "include/platform/vk_features.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 1196,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-05-04T23:53:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d618505_2dad2c9c",
+      "revId": "254dc5263d6a3b74a27a69439bccee24043c0b20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "199e5f1a_9bdbccd7",
@@ -48,6 +66,30 @@
       "writtenOn": "2026-05-04T14:21:06Z",
       "side": 1,
       "message": "```suggestion\n        // If the render pass was already started without framebuffer fetch, prior draws would have\n        // written to the color attachments without rasterization order access enabled on the pipeline.\n        // Some drivers require a manual barrier between these draw calls and do not synchronize automatically.\n        // This is likely a driver bug.\n```",
+      "range": {
+        "startLine": 8950,
+        "startChar": 0,
+        "endLine": 8954,
+        "endChar": 30
+      },
+      "revId": "254dc5263d6a3b74a27a69439bccee24043c0b20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99ce3d2b_2e3a9ed4",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 8954,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-05-04T23:53:46Z",
+      "side": 1,
+      "message": "Thanks. Done.",
+      "parentUuid": "199e5f1a_9bdbccd7",
       "range": {
         "startLine": 8950,
         "startChar": 0,
