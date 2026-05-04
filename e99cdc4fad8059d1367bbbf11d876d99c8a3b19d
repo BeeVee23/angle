@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6804d6b0_51d3db47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-05-04T22:19:42Z",
+      "side": 1,
+      "message": "dont have permissions to abandon or -1 this change either, so it doesnt get accidentally merged. i\u0027d appreciate it if one of you could do that",
+      "revId": "e99cdc4fad8059d1367bbbf11d876d99c8a3b19d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa8704b1_2d150767",
