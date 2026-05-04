@@ -70,6 +70,24 @@
       "parentUuid": "6841bbaf_76e36618",
       "revId": "567b6dfc06b71b200311039b7c740ca3f7cb08ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "accb616d_1f4d4ead",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002725
+      },
+      "writtenOn": "2026-05-04T18:58:26Z",
+      "side": 1,
+      "message": "\u003e Would you mind if I take over the bug?\n\nThe bot did report 2 separate issues using the same bug. This is the fix for the first one, and I did poking at the second one today.\n\nSo you can take over this fix for the first one, and uhh, do whatever you want with the actual bug assignment I guess.",
+      "parentUuid": "c5142f06_9bf81b7c",
+      "revId": "567b6dfc06b71b200311039b7c740ca3f7cb08ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
