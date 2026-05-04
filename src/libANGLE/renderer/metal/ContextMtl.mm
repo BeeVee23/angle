@@ -784,8 +784,11 @@ angle::Result ContextMtl::drawElementsImpl(const gl::Context *context,
 
     size_t provokingVertexAdditionalOffset = 0;
 
+    gl::PrimitiveMode originalMode = mode;
+    bool indicesRewritten          = false;
     if (requiresIndexRewrite(context->getState(), mode))
     {
+        indicesRewritten = true;
         // Line strips and triangle strips are rewritten to flat line arrays and tri arrays.
         ANGLE_TRY(mProvokingVertexHelper.preconditionIndexBuffer(
             mtl::GetImpl(context), idxBuffer, count, convertedOffset,
@@ -801,8 +804,57 @@ angle::Result ContextMtl::drawElementsImpl(const gl::Context *context,
     // indices.
     // It's safe to use idxBuffer in this case, as it will contain the same count and restart ranges
     // as drawIdxBuffer.
-    const std::vector<DrawCommandRange> drawCommands = mVertexArray->getDrawIndices(
-        context, type, convertedType, mode, idxBuffer, convertedCounti32, convertedOffset);
+    std::vector<DrawCommandRange> drawCommands = mVertexArray->getDrawIndices(
+        context, type, convertedType, originalMode, idxBuffer, (uint32_t)count, convertedOffset);
+
+    if (indicesRewritten)
+    {
+        // If the indices were rewritten to fix the provoking vertex convention, the index buffer
+        // might have been expanded (e.g. from TriangleStrip to Triangles). The draw commands
+        // obtained from getDrawIndices above are based on the original unexpanded buffer.
+        // We must transform these commands to match the layout of the expanded rewritten buffer
+        // to avoid reading out-of-bounds or stale data from the recycled buffer.
+        size_t indexSize      = gl::GetDrawElementsTypeSize(convertedType);
+        uint32_t factor       = 1;
+        uint32_t stripExclude = 0;
+        if (originalMode == gl::PrimitiveMode::TriangleStrip &&
+            mode == gl::PrimitiveMode::Triangles)
+        {
+            // TriangleStrip to Triangles expansion:
+            // N indices in TriangleStrip produce max(N-2, 0) triangles.
+            // Rewritten buffer contains max(N-2, 0) * 3 indices.
+            factor       = 3;
+            stripExclude = 2;
+        }
+        else if (originalMode == gl::PrimitiveMode::LineStrip && mode == gl::PrimitiveMode::Lines)
+        {
+            // LineStrip to Lines expansion:
+            // N indices in LineStrip produce max(N-1, 0) lines.
+            // Rewritten buffer contains max(N-1, 0) * 2 indices.
+            factor       = 2;
+            stripExclude = 1;
+        }
+
+        std::vector<DrawCommandRange> rewrittenCommands;
+        for (const auto &command : drawCommands)
+        {
+            // Skip slices that don't contain enough indices to form a single primitive.
+            if (command.count > stripExclude)
+            {
+                size_t originalRelativeOffset = command.offset - convertedOffset;
+
+                // Scale the offset to account for the expansion factor.
+                size_t newRelativeOffset =
+                    (originalRelativeOffset / indexSize) * factor * indexSize;
+
+                // Scale the count to account for the expansion factor and stripped indices.
+                uint32_t newCount = (command.count - stripExclude) * factor;
+                size_t newOffset  = convertedOffset + newRelativeOffset;
+                rewrittenCommands.push_back({newCount, newOffset});
+            }
+        }
+        drawCommands = std::move(rewrittenCommands);
+    }
     bool isNoOp = false;
     ANGLE_TRY(setupDraw(context, 0, count, instances, type, indices, false, &isNoOp));
     if (!isNoOp)
