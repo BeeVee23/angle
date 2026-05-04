@@ -22,6 +22,30 @@
       },
       "revId": "246d5660dc503b9136965029d4124f4feed213ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c13cce2b_4f53936a",
+        "filename": "include/GLSLANG/ShaderLang.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-05-04T22:16:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60a90379_462481ef",
+      "range": {
+        "startLine": 29,
+        "startChar": 25,
+        "endLine": 29,
+        "endChar": 28
+      },
+      "revId": "246d5660dc503b9136965029d4124f4feed213ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
