@@ -16,6 +16,91 @@
       "message": "PTAL. Added support for tessellation side of things as well.",
       "revId": "5c4b6f40d1af27fe03edcd6847c42eb4e6adf78d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c71cf12f_28103252",
+        "filename": "src/compiler/translator/CollectVariables.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1410,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-04T15:00:47Z",
+      "side": 1,
+      "message": "The SPIR-V transformer has some assumptions about the order and existence of these fields. I\u0027d love to get rid of that one day, but right now I\u0027m not sure it works if `gl_Position` is missing for example. Could you please test this? The test could have a GS write to clipdistance for example but not gl_Position. Then gl_PerVertex would have only one field, and it\u0027s gl_ClipDistance according to this. Need to find a way to draw with that program and verify it works (so SPIR-V transformer runs).",
+      "revId": "5c4b6f40d1af27fe03edcd6847c42eb4e6adf78d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43de7526_70df8f63",
+        "filename": "src/compiler/translator/ExtensionBehavior.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-04T15:00:47Z",
+      "side": 1,
+      "message": "How about splitting the point_size extension support in its own CL so the changes are easier to review?",
+      "revId": "5c4b6f40d1af27fe03edcd6847c42eb4e6adf78d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8268544_c9d820d9",
+        "filename": "src/compiler/translator/ParseContext.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 6329,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-04T15:00:47Z",
+      "side": 1,
+      "message": "I think you can split some stuff from this change, like fixes and validation. E.g. you can land validation first, where even though clip/cull doesn\u0027t work with GS/TS, we can still test that it fails validation when it should.",
+      "revId": "5c4b6f40d1af27fe03edcd6847c42eb4e6adf78d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a6fa1e6_accfad68",
+        "filename": "src/compiler/translator/tree_ops/InitializeVariables.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-04T15:00:47Z",
+      "side": 1,
+      "message": "I\u0027m not sure this is right, this code is used for robustness, such that uninitialized memory content is not leaked to shader. Maybe point size should init to 1 instead, but I think they should all initialize anyway",
+      "revId": "5c4b6f40d1af27fe03edcd6847c42eb4e6adf78d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "346b7957_3f0a9be6",
+        "filename": "src/libANGLE/ProgramLinkedResources.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 2287,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-04T15:00:47Z",
+      "side": 1,
+      "message": "The refactors about clip/cull distance size checks during program link can also be a split change?\n\nI do wonder why you need these though (in CompiledShaderState etc), doesn\u0027t CollectVariables pick these sizes up and so this function can figure it out?",
+      "revId": "5c4b6f40d1af27fe03edcd6847c42eb4e6adf78d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
