@@ -784,8 +784,11 @@ angle::Result ContextMtl::drawElementsImpl(const gl::Context *context,
 
     size_t provokingVertexAdditionalOffset = 0;
 
+    gl::PrimitiveMode originalMode = mode;
+    bool indicesRewritten          = false;
     if (requiresIndexRewrite(context->getState(), mode))
     {
+        indicesRewritten = true;
         // Line strips and triangle strips are rewritten to flat line arrays and tri arrays.
         ANGLE_TRY(mProvokingVertexHelper.preconditionIndexBuffer(
             mtl::GetImpl(context), idxBuffer, count, convertedOffset,
@@ -801,8 +804,42 @@ angle::Result ContextMtl::drawElementsImpl(const gl::Context *context,
     // indices.
     // It's safe to use idxBuffer in this case, as it will contain the same count and restart ranges
     // as drawIdxBuffer.
-    const std::vector<DrawCommandRange> drawCommands = mVertexArray->getDrawIndices(
-        context, type, convertedType, mode, idxBuffer, convertedCounti32, convertedOffset);
+    std::vector<DrawCommandRange> drawCommands = mVertexArray->getDrawIndices(
+        context, type, convertedType, originalMode, idxBuffer, (uint32_t)count, convertedOffset);
+
+    if (indicesRewritten)
+    {
+        size_t indexSize      = gl::GetDrawElementsTypeSize(convertedType);
+        uint32_t factor       = 1;
+        uint32_t stripExclude = 0;
+        if (originalMode == gl::PrimitiveMode::TriangleStrip &&
+            mode == gl::PrimitiveMode::Triangles)
+        {
+            factor       = 3;
+            stripExclude = 2;
+        }
+        else if (originalMode == gl::PrimitiveMode::LineStrip && mode == gl::PrimitiveMode::Lines)
+        {
+            factor       = 2;
+            stripExclude = 1;
+        }
+
+        std::vector<DrawCommandRange> rewrittenCommands;
+        for (const auto &command : drawCommands)
+        {
+            if (command.count > stripExclude)
+            {
+                size_t originalRelativeOffset = command.offset - convertedOffset;
+                size_t newRelativeOffset =
+                    (originalRelativeOffset / indexSize) * factor * indexSize;
+
+                uint32_t newCount = (command.count - stripExclude) * factor;
+                size_t newOffset  = convertedOffset + newRelativeOffset;
+                rewrittenCommands.push_back({newCount, newOffset});
+            }
+        }
+        drawCommands = std::move(rewrittenCommands);
+    }
     bool isNoOp = false;
     ANGLE_TRY(setupDraw(context, 0, count, instances, type, indices, false, &isNoOp));
     if (!isNoOp)
