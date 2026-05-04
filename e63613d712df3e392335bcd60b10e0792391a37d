@@ -124,6 +124,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3ca9291_2f63c4bd",
+        "filename": "scripts/roll_chromium_deps_v2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-05-04T18:14:59Z",
+      "side": 1,
+      "message": "Will handle as part of the follow-up cleanup.",
+      "parentUuid": "a6bd705a_69020cd3",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 17
+      },
+      "revId": "e63613d712df3e392335bcd60b10e0792391a37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e6d150c_3787296b",
