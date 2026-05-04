@@ -1882,7 +1882,7 @@ angle::Result FramebufferVk::ensureFragmentShadingRateImageAndViewInitialized(
                                                  VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT,
                                                  vk::MemoryAllocationType::TextureImage));
 
-        mFragmentShadingRateImageView.init(renderer);
+        ANGLE_TRY(mFragmentShadingRateImageView.init(contextVk));
         ANGLE_TRY(mFragmentShadingRateImageView.initFragmentShadingRateView(
             contextVk, &mFragmentShadingRateImage));
     }

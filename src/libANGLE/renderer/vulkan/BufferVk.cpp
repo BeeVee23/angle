@@ -544,7 +544,9 @@ angle::Result BufferVk::setDataWithMemoryType(const gl::Context *context,
     }
     else if (size != static_cast<size_t>(mState.getSize()))
     {
-        if (mBuffer.onBufferUserSizeChange(renderer))
+        bool recreated = false;
+        ANGLE_TRY(mBuffer.onBufferUserSizeChange(contextVk, &recreated));
+        if (recreated)
         {
             // If we have a dedicated VkBuffer created with user size, even if the storage is
             // reused, we have to recreate that VkBuffer with user size when user size changes.

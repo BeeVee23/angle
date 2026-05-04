@@ -1051,18 +1051,20 @@ ResourceSerialFactory::ResourceSerialFactory() : mCurrentUniqueSerial(1) {}
 
 ResourceSerialFactory::~ResourceSerialFactory() {}
 
-uint32_t ResourceSerialFactory::issueSerial()
+VkResult ResourceSerialFactory::issueSerial(uint32_t *newSerialOut)
 {
-    uint32_t newSerial = ++mCurrentUniqueSerial;
-    // make sure serial does not wrap
-    ASSERT(newSerial > 0);
-    return newSerial;
+    *newSerialOut = ++mCurrentUniqueSerial;
+    // If serials ever run out, treat it as an OOM.
+    return *newSerialOut > 0 ? VK_SUCCESS : VK_ERROR_OUT_OF_DEVICE_MEMORY;
 }
 
-#define ANGLE_DEFINE_GEN_VK_SERIAL(Type)                         \
-    Type##Serial ResourceSerialFactory::generate##Type##Serial() \
-    {                                                            \
-        return Type##Serial(issueSerial());                      \
+#define ANGLE_DEFINE_GEN_VK_SERIAL(Type)                                            \
+    VkResult ResourceSerialFactory::generate##Type##Serial(Type##Serial *serialOut) \
+    {                                                                               \
+        uint32_t newSerial;                                                         \
+        VkResult result = issueSerial(&newSerial);                                  \
+        *serialOut      = Type##Serial(newSerial);                                  \
+        return result;                                                              \
     }
 
 ANGLE_VK_SERIAL_OP(ANGLE_DEFINE_GEN_VK_SERIAL)

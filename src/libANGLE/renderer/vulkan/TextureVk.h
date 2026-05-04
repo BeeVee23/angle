@@ -386,15 +386,11 @@ class TextureVk : public TextureImpl, public angle::ObserverInterface
 
     void releaseAndDeleteImageAndViews(ContextVk *contextVk);
     angle::Result ensureImageAllocated(ContextVk *contextVk, const vk::Format &format);
-    void setImageHelper(ContextVk *contextVk,
-                        vk::ImageHelper *imageHelper,
+    void setImageHelper(vk::ImageHelper *imageHelper,
                         gl::TextureType imageType,
                         uint32_t imageLevelOffset,
                         uint32_t imageLayerOffset,
                         bool selfOwned);
-
-    vk::ImageViewHelper &getImageViews() { return mImageView; }
-    const vk::ImageViewHelper &getImageViews() const { return mImageView; }
 
     angle::Result ensureRenderableWithFormat(ContextVk *contextVk,
                                              const vk::Format &format,

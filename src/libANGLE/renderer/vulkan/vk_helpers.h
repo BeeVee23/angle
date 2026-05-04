@@ -1020,9 +1020,9 @@ class BufferHelper : public ReadWriteResource
     // robustResourceInit is enabled, mBufferWithUserSize is created to match the exact user
     // size. Thus when user size changes, we must clear and recreate this mBufferWithUserSize.
     // Returns true if mBufferWithUserSize is released.
-    bool onBufferUserSizeChange(Renderer *renderer);
+    angle::Result onBufferUserSizeChange(ErrorContext *context, bool *recreatedOut);
 
-    void initializeBarrierTracker(ErrorContext *context);
+    VkResult initializeBarrierTracker(ErrorContext *context);
 
     bool isLastAccessShaderWriteOnly() const
     {
@@ -2414,17 +2414,17 @@ class ImageHelper final : public Resource, public angle::Subject
     void destroy(Renderer *renderer);
     void release(Renderer *renderer) { releaseImage(renderer); }
 
-    void init2DWeakReference(ErrorContext *context,
-                             VkImage handle,
-                             const gl::Extents &glExtents,
-                             bool rotatedAspectRatio,
-                             angle::FormatID intendedFormatID,
-                             angle::FormatID actualFormatID,
-                             VkImageCreateFlags createFlags,
-                             VkImageUsageFlags usage,
-                             GLint samples,
-                             bool isRobustResourceInitEnabled,
-                             const ImageFormats &imageFormats);
+    angle::Result init2DWeakReference(ErrorContext *context,
+                                      VkImage handle,
+                                      const gl::Extents &glExtents,
+                                      bool rotatedAspectRatio,
+                                      angle::FormatID intendedFormatID,
+                                      angle::FormatID actualFormatID,
+                                      VkImageCreateFlags createFlags,
+                                      VkImageUsageFlags usage,
+                                      GLint samples,
+                                      bool isRobustResourceInitEnabled,
+                                      const ImageFormats &imageFormats);
     void resetImageWeakReference();
 
     const Image &getImage() const { return mImage; }
@@ -3534,7 +3534,7 @@ class ImageViewHelper final : angle::NonCopyable
     ImageViewHelper(ImageViewHelper &&other);
     ~ImageViewHelper();
 
-    void init(Renderer *renderer);
+    angle::Result init(ErrorContext *context);
     void destroy(VkDevice device);
 
     const ImageView &getLinearReadImageView() const
@@ -3901,7 +3901,7 @@ class BufferViewHelper final : public Resource
     BufferViewHelper(BufferViewHelper &&other);
     ~BufferViewHelper() override;
 
-    void init(Renderer *renderer, VkDeviceSize offset, VkDeviceSize size);
+    angle::Result init(ErrorContext *context, VkDeviceSize offset, VkDeviceSize size);
     bool isInitialized() const { return mInitialized; }
     void release(ContextVk *contextVk);
     void release(Renderer *renderer);

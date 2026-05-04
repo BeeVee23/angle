@@ -2239,7 +2239,7 @@ angle::Result TextureVk::setStorageExternalMemory(const gl::Context *context,
 
     releaseAndDeleteImageAndViews(contextVk);
 
-    setImageHelper(contextVk, new vk::ImageHelper(), gl::TextureType::InvalidEnum, 0, 0, true);
+    setImageHelper(new vk::ImageHelper(), gl::TextureType::InvalidEnum, 0, 0, true);
 
     mImage->setTilingMode(gl_vk::GetTilingMode(mState.getTilingMode()));
 
@@ -2390,7 +2390,7 @@ angle::Result TextureVk::setEGLImageTarget(const gl::Context *context,
 
     releaseAndDeleteImageAndViews(contextVk);
 
-    setImageHelper(contextVk, imageVk->getImage(), imageVk->getImageTextureType(),
+    setImageHelper(imageVk->getImage(), imageVk->getImageTextureType(),
                    imageVk->getImageLevel().get(), imageVk->getImageLayer(), false);
 
     // Update ImageViewHelper's colorspace related state
@@ -2536,17 +2536,15 @@ angle::Result TextureVk::ensureImageAllocated(ContextVk *contextVk, const vk::Fo
 {
     if (mImage == nullptr)
     {
-        setImageHelper(contextVk, new vk::ImageHelper(), gl::TextureType::InvalidEnum, 0, 0, true);
+        setImageHelper(new vk::ImageHelper(), gl::TextureType::InvalidEnum, 0, 0, true);
     }
 
     initImageUsageFlags(contextVk, format.getIntendedFormat(),
                         format.getActualImageFormatID(getRequiredFormatSupport()));
-
-    return angle::Result::Continue;
+    return mImageView.init(contextVk);
 }
 
-void TextureVk::setImageHelper(ContextVk *contextVk,
-                               vk::ImageHelper *imageHelper,
+void TextureVk::setImageHelper(vk::ImageHelper *imageHelper,
                                gl::TextureType eglImageNativeType,
                                uint32_t imageLevelOffset,
                                uint32_t imageLayerOffset,
@@ -2582,10 +2580,6 @@ void TextureVk::setImageHelper(ContextVk *contextVk,
         mImageCreateFlags       = mImage->getCreateFlags();
         mImageUsageFlags        = mImage->getUsage();
     }
-
-    vk::Renderer *renderer = contextVk->getRenderer();
-
-    getImageViews().init(renderer);
 }
 
 angle::Result TextureVk::redefineLevel(const gl::Context *context,
@@ -2820,8 +2814,8 @@ angle::Result TextureVk::generateMipmapsWithCompute(ContextVk *contextVk)
             const vk::ImageView *srcView                         = nullptr;
             UtilsVk::GenerateMipmapDestLevelViews destLevelViews = {};
 
-            ANGLE_TRY(getImageViews().getLevelLayerDrawImageView(contextVk, *mImage, srcLevelVk,
-                                                                 layer, &srcView));
+            ANGLE_TRY(mImageView.getLevelLayerDrawImageView(contextVk, *mImage, srcLevelVk, layer,
+                                                            &srcView));
 
             vk::LevelIndex dstLevelCount = maxGenerateLevels;
             for (vk::LevelIndex levelVk(0); levelVk < maxGenerateLevels; ++levelVk)
@@ -2835,7 +2829,7 @@ angle::Result TextureVk::generateMipmapsWithCompute(ContextVk *contextVk)
                     break;
                 }
 
-                ANGLE_TRY(getImageViews().getLevelLayerDrawImageView(
+                ANGLE_TRY(mImageView.getLevelLayerDrawImageView(
                     contextVk, *mImage, dstLevelVk, layer, &destLevelViews[levelVk.get()]));
             }
 
@@ -2922,15 +2916,15 @@ angle::Result TextureVk::generateMipmap(const gl::Context *context)
     vk::LevelIndex maxLevel  = mImage->toVkLevel(gl::LevelIndex(mState.getMipmapMaxLevel()));
     ASSERT(maxLevel != vk::LevelIndex(0));
 
-    const bool colorspaceOverrideForRead  = getImageViews().hasColorspaceOverrideForRead(*mImage);
-    const bool colorspaceOverrideForWrite = getImageViews().hasColorspaceOverrideForWrite(*mImage);
+    const bool colorspaceOverrideForRead  = mImageView.hasColorspaceOverrideForRead(*mImage);
+    const bool colorspaceOverrideForWrite = mImageView.hasColorspaceOverrideForWrite(*mImage);
 
     if (colorspaceOverrideForRead || colorspaceOverrideForWrite)
     {
         angle::FormatID actualFormatID =
             colorspaceOverrideForRead
-                ? getImageViews().getColorspaceOverrideFormatForRead(mImage->getActualFormatID())
-                : getImageViews().getColorspaceOverrideFormatForWrite(mImage->getActualFormatID());
+                ? mImageView.getColorspaceOverrideFormatForRead(mImage->getActualFormatID())
+                : mImageView.getColorspaceOverrideFormatForWrite(mImage->getActualFormatID());
 
         return contextVk->getUtils().generateMipmapWithDraw(
             contextVk, mImage, actualFormatID,
@@ -3273,8 +3267,8 @@ angle::Result TextureVk::bindTexImage(const gl::Context *context, egl::Surface *
 
     // eglBindTexImage can only be called with pbuffer (offscreen) surfaces
     OffscreenSurfaceVk *offscreenSurface = GetImplAs<OffscreenSurfaceVk>(surface);
-    setImageHelper(contextVk, offscreenSurface->getColorAttachmentImage(),
-                   gl::TextureType::InvalidEnum, 0, 0, false);
+    setImageHelper(offscreenSurface->getColorAttachmentImage(), gl::TextureType::InvalidEnum, 0, 0,
+                   false);
 
     ASSERT(mImage->getLayerCount() == 1);
     return initImageViews(contextVk, getImageViewLevelCount());
@@ -3341,8 +3335,8 @@ angle::Result TextureVk::getAttachmentRenderTarget(const gl::Context *context,
         if (!multisampledImage.valid())
         {
             // Ensure the view serial is valid.
-            vk::Renderer *renderer = contextVk->getRenderer();
-            mMultisampledImageViews->at(renderToTextureIndex)[requestedLevel].init(renderer);
+            ANGLE_TRY(
+                mMultisampledImageViews->at(renderToTextureIndex)[requestedLevel].init(contextVk));
 
             // The MSAA image always comes from the single sampled one, so disable robust init.
             bool useRobustInit = false;
@@ -3367,8 +3361,6 @@ angle::Result TextureVk::getAttachmentRenderTarget(const gl::Context *context,
     if (mImage->isYuvExternalFormat() && mRgbDrawImageForYuvResolve == nullptr &&
         !contextVk->getRenderer()->nullColorAttachmentWithExternalFormatResolve())
     {
-        vk::Renderer *renderer = contextVk->getRenderer();
-
         // Allocate implicit RGB image and image view
         mRgbDrawImageForYuvResolve      = std::make_unique<vk::ImageHelper>();
         mRgbDrawImageViewsForYuvResolve = std::make_unique<vk::ImageViewHelper>();
@@ -3376,7 +3368,7 @@ angle::Result TextureVk::getAttachmentRenderTarget(const gl::Context *context,
         // Initialize implicit RGB image and image view
         ANGLE_TRY(mRgbDrawImageForYuvResolve->initRgbDrawImageForYuvResolve(
             contextVk, *mImage, contextVk->isRobustResourceInitEnabled()));
-        mRgbDrawImageViewsForYuvResolve->init(renderer);
+        ANGLE_TRY(mRgbDrawImageViewsForYuvResolve->init(contextVk));
     }
 
     GLuint layerIndex = 0, layerCount = 0, imageLayerCount = 0;
@@ -3475,7 +3467,7 @@ void TextureVk::initSingleLayerRenderTargets(ContextVk *contextVk,
         renderToTextureIndex != gl::RenderToTextureImageIndex::Default;
 
     vk::ImageHelper *drawImage             = mImage;
-    vk::ImageViewHelper *drawImageViews    = &getImageViews();
+    vk::ImageViewHelper *drawImageViews    = &mImageView;
     vk::ImageHelper *resolveImage          = nullptr;
     vk::ImageViewHelper *resolveImageViews = nullptr;
 
@@ -3539,8 +3531,7 @@ RenderTargetVk *TextureVk::getMultiLayerRenderTarget(ContextVk *contextVk,
                                                      GLuint layerIndex,
                                                      GLuint layerCount)
 {
-    vk::ImageViewHelper *imageViews = &getImageViews();
-    vk::ImageSubresourceRange range = imageViews->getSubresourceDrawRange(
+    vk::ImageSubresourceRange range = mImageView.getSubresourceDrawRange(
         level, layerIndex, vk::GetLayerMode(*mImage, layerCount));
 
     auto iter = mMultiLayerRenderTargets.find(range);
@@ -3557,7 +3548,7 @@ RenderTargetVk *TextureVk::getMultiLayerRenderTarget(ContextVk *contextVk,
         rt = std::make_unique<RenderTargetVk>();
     }
 
-    rt->init(mImage, imageViews, nullptr, nullptr, getNativeImageLevel(level),
+    rt->init(mImage, &mImageView, nullptr, nullptr, getNativeImageLevel(level),
              getNativeImageLayer(layerIndex), layerCount, RenderTargetTransience::Default);
 
     return rt.get();
@@ -3819,9 +3810,8 @@ angle::Result TextureVk::syncState(const gl::Context *context,
         }
 
         mBufferViews.release(contextVk);
-        mBufferViews.init(renderer, offset, size);
         mDescriptorSetCacheManager.releaseKeys(renderer);
-        return angle::Result::Continue;
+        return mBufferViews.init(contextVk, offset, size);
     }
 
     ANGLE_TRY(respecifyImageStorageIfNecessary(contextVk, source));
@@ -3962,43 +3952,39 @@ const vk::ImageView &TextureVk::getReadImageView(GLenum srgbDecode,
 {
     ASSERT(mImage->valid());
 
-    const vk::ImageViewHelper &imageViews = getImageViews();
-
-    if (mState.isStencilMode() && imageViews.hasStencilReadImageView())
+    if (mState.isStencilMode() && mImageView.hasStencilReadImageView())
     {
-        return imageViews.getStencilReadImageView();
+        return mImageView.getStencilReadImageView();
     }
 
     if (samplerExternal2DY2YEXT)
     {
-        ASSERT(imageViews.getSamplerExternal2DY2YEXTImageView().valid());
-        return imageViews.getSamplerExternal2DY2YEXTImageView();
+        ASSERT(mImageView.getSamplerExternal2DY2YEXTImageView().valid());
+        return mImageView.getSamplerExternal2DY2YEXTImageView();
     }
 
     ASSERT(mImage != nullptr && mImage->valid());
     gl::SrgbDecode decode =
         (srgbDecode == GL_DECODE_EXT) ? gl::SrgbDecode::Default : gl::SrgbDecode::Skip;
-    imageViews.updateSrgbDecode(*mImage, decode);
-    imageViews.updateStaticTexelFetch(*mImage, texelFetchStaticUse);
+    mImageView.updateSrgbDecode(*mImage, decode);
+    mImageView.updateStaticTexelFetch(*mImage, texelFetchStaticUse);
 
-    ASSERT(imageViews.getReadImageView().valid());
-    return imageViews.getReadImageView();
+    ASSERT(mImageView.getReadImageView().valid());
+    return mImageView.getReadImageView();
 }
 
 const vk::ImageView &TextureVk::getCopyImageView() const
 {
     ASSERT(mImage->valid());
 
-    const vk::ImageViewHelper &imageViews = getImageViews();
-
     const angle::Format &angleFormat = mImage->getActualFormat();
     ASSERT(angleFormat.isSRGB ==
            (ConvertToLinear(mImage->getActualFormatID()) != angle::FormatID::NONE));
     if (angleFormat.isSRGB)
     {
-        return imageViews.getSRGBCopyImageView();
+        return mImageView.getSRGBCopyImageView();
     }
-    return imageViews.getLinearCopyImageView();
+    return mImageView.getLinearCopyImageView();
 }
 
 angle::Result TextureVk::getLevelLayerImageView(ContextVk *contextVk,
@@ -4012,8 +3998,8 @@ angle::Result TextureVk::getLevelLayerImageView(ContextVk *contextVk,
     vk::LevelIndex levelVk = mImage->toVkLevel(levelGL);
     uint32_t nativeLayer   = getNativeImageLayer(static_cast<uint32_t>(layer));
 
-    return getImageViews().getLevelLayerDrawImageView(contextVk, *mImage, levelVk, nativeLayer,
-                                                      imageViewOut);
+    return mImageView.getLevelLayerDrawImageView(contextVk, *mImage, levelVk, nativeLayer,
+                                                 imageViewOut);
 }
 
 angle::Result TextureVk::getStorageImageView(ContextVk *contextVk,
@@ -4037,7 +4023,7 @@ angle::Result TextureVk::getStorageImageView(ContextVk *contextVk,
     {
         uint32_t nativeLayer = getNativeImageLayer(static_cast<uint32_t>(binding.layer));
 
-        return getImageViews().getLevelLayerStorageImageView(
+        return mImageView.getLevelLayerStorageImageView(
             contextVk, *mImage, nativeLevelVk, nativeLayer,
             VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_STORAGE_BIT,
             format->getActualImageFormatID(getRequiredFormatSupport()), imageViewOut);
@@ -4045,7 +4031,7 @@ angle::Result TextureVk::getStorageImageView(ContextVk *contextVk,
 
     uint32_t nativeLayer = getNativeImageLayer(0);
 
-    return getImageViews().getLevelStorageImageView(
+    return mImageView.getLevelStorageImageView(
         contextVk, mState.getType(), *mImage, nativeLevelVk, nativeLayer,
         VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_STORAGE_BIT,
         format->getActualImageFormatID(getRequiredFormatSupport()), imageViewOut);
@@ -4320,6 +4306,8 @@ angle::Result TextureVk::initImageViews(ContextVk *contextVk, uint32_t levelCoun
 {
     ASSERT(mImage != nullptr && mImage->valid());
 
+    ANGLE_TRY(mImageView.init(contextVk));
+
     gl::LevelIndex baseLevelGL =
         getNativeImageLevel(gl::LevelIndex(mState.getEffectiveBaseLevel()));
     vk::LevelIndex baseLevelVk = mImage->toVkLevel(baseLevelGL);
@@ -4347,7 +4335,7 @@ angle::Result TextureVk::initImageViews(ContextVk *contextVk, uint32_t levelCoun
     const VkImageUsageFlags kDisallowedSwizzledUsage =
         VK_IMAGE_USAGE_STORAGE_BIT | VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT |
         VK_IMAGE_USAGE_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR;
-    ANGLE_TRY(getImageViews().initReadViews(
+    ANGLE_TRY(mImageView.initReadViews(
         contextVk, mState.getType(), *mImage, formatSwizzle, readSwizzle, baseLevelVk, levelCount,
         baseLayer, getImageViewLayerCount(), createExtraSRGBViews,
         getImage().getUsage() & ~kDisallowedSwizzledUsage, astcDecodePrecision));
@@ -4707,8 +4695,8 @@ vk::ImageOrBufferViewSubresourceSerial TextureVk::getImageViewSubresourceSerialI
     // getMipmapMaxLevel will clamp to the max level if it is smaller than the number of mips.
     uint32_t levelCount = gl::LevelIndex(mState.getMipmapMaxLevel()) - baseLevel + 1;
 
-    return getImageViews().getSubresourceSerialForColorspace(baseLevel, levelCount, 0,
-                                                             vk::LayerMode::All, colorspace);
+    return mImageView.getSubresourceSerialForColorspace(baseLevel, levelCount, 0,
+                                                        vk::LayerMode::All, colorspace);
 }
 
 vk::ImageOrBufferViewSubresourceSerial TextureVk::getBufferViewSerial() const
@@ -4726,7 +4714,7 @@ vk::ImageOrBufferViewSubresourceSerial TextureVk::getStorageImageViewSerial(
     gl::LevelIndex baseLevel(
         getNativeImageLevel(gl::LevelIndex(static_cast<uint32_t>(binding.level))));
 
-    return getImageViews().getSubresourceSerial(baseLevel, 1, nativeLayer, layerMode);
+    return mImageView.getSubresourceSerial(baseLevel, 1, nativeLayer, layerMode);
 }
 
 uint32_t TextureVk::getImageViewLayerCount() const
@@ -4745,15 +4733,14 @@ uint32_t TextureVk::getImageViewLevelCount() const
 
 angle::Result TextureVk::refreshImageViews(ContextVk *contextVk)
 {
-    vk::ImageViewHelper &imageView = getImageViews();
     if (mImage == nullptr)
     {
-        ASSERT(imageView.isImageViewGarbageEmpty());
+        ASSERT(mImageView.isImageViewGarbageEmpty());
     }
     else
     {
         vk::Renderer *renderer = contextVk->getRenderer();
-        imageView.release(renderer, mImage->getResourceUse());
+        mImageView.release(renderer, mImage->getResourceUse());
 
         // Since view has changed, some descriptorSet cache maybe obsolete. SO proactively release
         // cache.

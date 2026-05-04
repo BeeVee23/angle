@@ -1313,7 +1313,7 @@ class ClearValuesArray final
 
 ANGLE_VK_SERIAL_OP(ANGLE_DEFINE_VK_SERIAL_TYPE)
 
-#define ANGLE_DECLARE_GEN_VK_SERIAL(Type) Type##Serial generate##Type##Serial();
+#define ANGLE_DECLARE_GEN_VK_SERIAL(Type) VkResult generate##Type##Serial(Type##Serial *);
 
 class ResourceSerialFactory final : angle::NonCopyable
 {
@@ -1324,7 +1324,7 @@ class ResourceSerialFactory final : angle::NonCopyable
     ANGLE_VK_SERIAL_OP(ANGLE_DECLARE_GEN_VK_SERIAL)
 
   private:
-    uint32_t issueSerial();
+    VkResult issueSerial(uint32_t *newSerialOut);
 
     // Kept atomic so it can be accessed from multiple Context threads at once.
     std::atomic<uint32_t> mCurrentUniqueSerial;

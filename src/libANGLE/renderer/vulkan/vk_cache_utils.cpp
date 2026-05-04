@@ -5898,13 +5898,16 @@ SamplerHelper &SamplerHelper::operator=(SamplerHelper &&rhs)
 
 angle::Result SamplerHelper::init(ErrorContext *context, const VkSamplerCreateInfo &createInfo)
 {
-    mSamplerSerial = context->getRenderer()->getResourceSerialFactory().generateSamplerSerial();
+    ANGLE_VK_TRY(context, context->getRenderer()->getResourceSerialFactory().generateSamplerSerial(
+                              &mSamplerSerial));
     ANGLE_VK_TRY(context, mSampler.init(context->getDevice(), createInfo));
     return angle::Result::Continue;
 }
 angle::Result SamplerHelper::init(ContextVk *contextVk, const SamplerDesc &desc)
 {
-    mSamplerSerial = contextVk->getRenderer()->getResourceSerialFactory().generateSamplerSerial();
+    ANGLE_VK_TRY(contextVk,
+                 contextVk->getRenderer()->getResourceSerialFactory().generateSamplerSerial(
+                     &mSamplerSerial));
     return desc.init(contextVk, &mSampler);
 }
 
