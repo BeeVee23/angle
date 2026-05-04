@@ -270,5 +270,8 @@
 454830637 : WebGL2GLSLValidation*Test* = SKIP_FOR_CAPTURE
 454830637 : GLSLOutput*Test* = SKIP_FOR_CAPTURE
 
+# Fails context comparison on replay due to different shader binary hash
+500063887 : StaleUBORangeRobustnessTest* = SKIP_FOR_CAPTURE
+
 # Crashes on win and linux trace bots
 372059358 : MultisampleTestES3.CopyTexImage2DFromMsaaDefaultFbo/* = SKIP_FOR_CAPTURE
