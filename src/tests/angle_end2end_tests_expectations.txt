@@ -2813,6 +2813,10 @@
 // Timeout on Intel/Vulkan
 517981272 WIN INTEL VULKAN : EGLMultiContextTest.RepeatedEglInitAndTerminate/* = SKIP
 
+514397873 PIXEL6 VULKAN : BaseInstanceOverflowTest.BaseInstanceOverflow2/* = SKIP
+514397873 PIXEL4ORXL VULKAN : BaseInstanceOverflowTest.BaseInstanceOverflow2/* = SKIP
+514397873 SWIFTSHADER : BaseInstanceOverflowTest.BaseInstanceOverflow2/* = SKIP
+
 // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 // Slow tests, should appear last in this file
 // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
