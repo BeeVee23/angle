@@ -12,6 +12,7 @@
 
 #include "libANGLE/renderer/d3d/d3d11/VertexBuffer11.h"
 
+#include "common/mathutil.h"
 #include "libANGLE/Buffer.h"
 #include "libANGLE/Context.h"
 #include "libANGLE/VertexAttribute.h"
@@ -111,18 +112,30 @@ angle::Result VertexBuffer11::storeVertexAttributes(const gl::Context *context,
 {
     ASSERT(mBuffer.valid());
 
-    int inputStride = static_cast<int>(ComputeVertexAttributeStride(attrib, binding));
+    size_t inputStride = ComputeVertexAttributeStride(attrib, binding);
 
     // This will map the resource if it isn't already mapped.
     ANGLE_TRY(mapResource(context));
 
-    uint8_t *output = mMappedResourceData + offset;
+    angle::CheckedNumeric<size_t> checkedOffset(offset);
+    if (!checkedOffset.IsValid())
+    {
+        return angle::Result::Stop;
+    }
+
+    uint8_t *output = mMappedResourceData + checkedOffset.ValueOrDie();
 
     const uint8_t *input = sourceData;
 
     if (instances == 0 || binding.getDivisor() == 0)
     {
-        input += inputStride * start;
+        angle::CheckedNumeric<size_t> checkedInputOffset(start);
+        checkedInputOffset *= inputStride;
+        if (!checkedInputOffset.IsValid())
+        {
+            return angle::Result::Stop;
+        }
+        input += checkedInputOffset.ValueOrDie();
     }
 
     angle::FormatID vertexFormatID       = gl::GetVertexFormatID(attrib, currentValueType);
