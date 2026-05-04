@@ -33,6 +33,24 @@
       "message": "Did this test previously fail?",
       "revId": "636adf53f08f9841cb77b895531f87b8b38bf8c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a274c9bb_6782a7cf",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 19290,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-05-04T21:25:38Z",
+      "side": 1,
+      "message": "Yep, the mip 1+ metal images had the wrong format and would load the data incorrectly for the TexSubImage call.",
+      "parentUuid": "35b8741b_d4badd1d",
+      "revId": "636adf53f08f9841cb77b895531f87b8b38bf8c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
