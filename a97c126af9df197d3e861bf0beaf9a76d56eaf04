@@ -492,6 +492,30 @@
       },
       "revId": "a97c126af9df197d3e861bf0beaf9a76d56eaf04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bea3fca_b69c7d47",
+        "filename": "src/libANGLE/renderer/gl/TextureGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1369468
+      },
+      "writtenOn": "2026-05-04T15:52:48Z",
+      "side": 1,
+      "message": "Moved `setNeedsFlushBeforeDeleteTextures` at the top of `copyImage` as per your offline recommendation.",
+      "parentUuid": "35518ceb_25f492f8",
+      "range": {
+        "startLine": 858,
+        "startChar": 8,
+        "endLine": 858,
+        "endChar": 39
+      },
+      "revId": "a97c126af9df197d3e861bf0beaf9a76d56eaf04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
