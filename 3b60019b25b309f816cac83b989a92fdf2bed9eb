@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1ccd2a1_401538a5",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2458,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-05T20:40:40Z",
+      "side": 1,
+      "message": "This is kind of unrelated to the bug, I noticed it in passing. We release images early when redefined, we weren\u0027t doing that for cube maps.",
+      "revId": "3b60019b25b309f816cac83b989a92fdf2bed9eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8de6535_722e4377",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 9853,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-05T20:40:40Z",
+      "side": 1,
+      "message": "The main fix is this reordering. It also exposed a bug where the `stageSubresourceUpdateFromImage` call above was staging everything from src layer 0, which I had to fix here.",
+      "revId": "3b60019b25b309f816cac83b989a92fdf2bed9eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
