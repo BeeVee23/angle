@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6366231d_0628cfbd",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1288,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-05T21:05:56Z",
+      "side": 1,
+      "message": "Is `this` safe? The vertex array may be destroyed and recreated with the same address, potentially in a whole different context. Maybe we need a vertex-array serial?",
+      "revId": "78924e0e03a31aa701f62b31325936226f19a2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
