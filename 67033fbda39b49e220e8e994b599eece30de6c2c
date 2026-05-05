@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3775adc5_0f775a01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-05T15:43:06Z",
+      "side": 1,
+      "message": "Not sure how this is possible, I feel like those are the same images I approved. Could be GOLD is confused, let\u0027s wait for the earlier CL to land, see if it accepts those images for the new CL after it lands.",
+      "parentUuid": "3a005c1e_5a4a255a",
+      "revId": "67033fbda39b49e220e8e994b599eece30de6c2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d70a63f4_b6c984d5",
         "filename": "include/GLSLANG/ShaderLang.h",
         "patchSetId": 2
