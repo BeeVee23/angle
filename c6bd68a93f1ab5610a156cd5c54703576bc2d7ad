@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "742fba45_f95292b9",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 8826,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-05T20:54:39Z",
+      "side": 1,
+      "message": "I\u0027m having a hard time understanding what the OOB is about; with the new change, we\u0027re either touching the same amount of memory, or something bigger. But if the bug was OOB, I\u0027d have expected to see something in the opposite way, like we were using a big depth/layer but should have used something smaller.\n\nTo be fair, I do agree this looks like a bug and the solution makes sense, but it doesn\u0027t look like OOB, more like we converted too little data so there\u0027s garbage memory in the reformatted update.",
+      "revId": "c6bd68a93f1ab5610a156cd5c54703576bc2d7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "892c94ac_8ac735e2",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 8940,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-05T20:54:39Z",
+      "side": 1,
+      "message": "Could you make the test fail due to this being a functional bug? That avoids relying on internal details such as our suballocation size, which is fragile as it can change over time. Also, some of our downstream testers use very limiting devices, so we tend to avoid multi-MB textures as they lead to OOM.",
+      "range": {
+        "startLine": 8937,
+        "startChar": 0,
+        "endLine": 8940,
+        "endChar": 89
+      },
+      "revId": "c6bd68a93f1ab5610a156cd5c54703576bc2d7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
