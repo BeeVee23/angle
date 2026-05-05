@@ -34,6 +34,24 @@
       "parentUuid": "69731dcf_1f1a84cc",
       "revId": "4675fd6e80f91cd144d42869258f3af430ff21a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac9dfb1d_e55de17c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-05-05T01:11:56Z",
+      "side": 1,
+      "message": "Yes, we just need to manually check \"Positive\" for each untriaged image. Do you have access to the triage link: https://angle-gold.skia.org/search?issue\u003d7814285\u0026crs\u003dgerrit\u0026patchsets\u003d2\u0026corpus\u003dangle",
+      "parentUuid": "2faa6ee1_fe814b96",
+      "revId": "4675fd6e80f91cd144d42869258f3af430ff21a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
