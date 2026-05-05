@@ -316,6 +316,8 @@ class ContextGL : public ContextImpl
     gl::AttributesMask updateAttributesForBaseInstance(GLuint baseInstance);
     void resetUpdatedAttributes(gl::AttributesMask attribMask);
 
+    angle::Result applyRecreateFboWorkaroundIfNeeded(const gl::Context *context);
+
   protected:
     std::shared_ptr<RendererGL> mRenderer;
 
