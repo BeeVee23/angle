@@ -88,6 +88,23 @@
       "parentUuid": "8c3b7e25_f10f4438",
       "revId": "4675fd6e80f91cd144d42869258f3af430ff21a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7afa9cdd_489798f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-05-05T13:07:11Z",
+      "side": 1,
+      "message": "looks like there is a persistent failure in `SimpleStateChangeTestES31.TransformFeedbackThenReadWithCompute`, need to take a look",
+      "revId": "4675fd6e80f91cd144d42869258f3af430ff21a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
