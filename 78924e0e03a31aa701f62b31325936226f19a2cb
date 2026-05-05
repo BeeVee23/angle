@@ -16,6 +16,24 @@
       "message": "Is `this` safe? The vertex array may be destroyed and recreated with the same address, potentially in a whole different context. Maybe we need a vertex-array serial?",
       "revId": "78924e0e03a31aa701f62b31325936226f19a2cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "257a54d7_6dbe33c2",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1288,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-05-05T21:22:11Z",
+      "side": 1,
+      "message": "This really is to prevent one VertexConversionBuffer being used in two vertexArray\u0027s attribute at the same time. So this is perfectly safe. Even when you destroy and create and get the same address, you still wont have two VA has same address, and VertexConversionBuffer does not have any data or anything depend on VertexArray.",
+      "parentUuid": "6366231d_0628cfbd",
+      "revId": "78924e0e03a31aa701f62b31325936226f19a2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
