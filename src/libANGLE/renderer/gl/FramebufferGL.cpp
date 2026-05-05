@@ -1339,6 +1339,47 @@ angle::Result FramebufferGL::ensureAttachmentsInitialized(
     return blitter->clearFramebuffer(context, colorAttachments, depth, stencil, this);
 }
 
+angle::Result FramebufferGL::recreateFbo(const gl::Context *context)
+{
+    const FunctionsGL *functions = GetFunctionsGL(context);
+    StateManagerGL *stateManager = GetStateManagerGL(context);
+
+    GLuint old_id = mFramebufferID;
+    functions->genFramebuffers(1, &mFramebufferID);
+    if (old_id != 0)
+    {
+        functions->deleteFramebuffers(1, &old_id);
+    }
+
+    stateManager->bindFramebuffer(GL_FRAMEBUFFER, mFramebufferID);
+
+    const gl::FramebufferState &state = getState();
+    size_t numColorAttachments        = state.getColorAttachments().size();
+    gl::Framebuffer::DirtyBits dirtyBits;
+
+    // Setting dirty bits that require entry points from later context
+    // versions will crash as syncState dereferences null function
+    // pointers.
+    for (size_t i = 0; i < numColorAttachments; ++i)
+    {
+        dirtyBits.set(Framebuffer::DIRTY_BIT_COLOR_ATTACHMENT_0 + i);
+    }
+    if (state.getDepthAttachment())
+    {
+        dirtyBits.set(Framebuffer::DIRTY_BIT_DEPTH_ATTACHMENT);
+    }
+    if (state.getStencilAttachment())
+    {
+        dirtyBits.set(Framebuffer::DIRTY_BIT_STENCIL_ATTACHMENT);
+    }
+    dirtyBits.set(Framebuffer::DIRTY_BIT_DRAW_BUFFERS);
+    dirtyBits.set(Framebuffer::DIRTY_BIT_READ_BUFFER);
+
+    // Leave other bits alone - this workaround has limited scope and
+    // it's not worth trying to sync all the state.
+    return syncState(context, GL_FRAMEBUFFER, dirtyBits, gl::Command::Other);
+}
+
 angle::Result FramebufferGL::syncState(const gl::Context *context,
                                        GLenum binding,
                                        const gl::Framebuffer::DirtyBits &dirtyBits,
