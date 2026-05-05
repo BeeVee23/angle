@@ -281,6 +281,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06e1550c_d31c4d85",
+        "filename": "infra/config/angle_v2_ci.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-05-05T15:40:14Z",
+      "side": 1,
+      "message": "Oh, that\u0027s nice.\nI guess we can use git-numberer for ANGLE in this case as well.\nWould be nice if it returns the same number as crsrc.org/c/third_party/angle/src/commit_id.py;l\u003d32;drc\u003d1239266b5d61332c7c93a4e9acc0287b53bb314d, but probably not critical.",
+      "parentUuid": "490e37c6_038b1fc8",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 24
+      },
+      "revId": "fe8f44681e0a0410f7cd7b26da9e9ce2696e107a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b44e808_bb1b3703",
