@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a696d8c_32019af0",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2290,
+      "author": {
+        "id": 1424894
+      },
+      "writtenOn": "2026-05-05T22:06:33Z",
+      "side": 1,
+      "message": "FYI the reverted CL was failing when building in Android because we build 32-bit targets. I imagine the alignment/padding is different between the architectures leading to the \u0027236 \u003d\u003d 312\u0027 failure.\n\n```\nexternal/angle/src/libANGLE/renderer/vulkan/vk_cache_utils.h:2285:15: error: static assertion failed due to requirement \u0027sizeof(rx::vk::FramebufferDesc) \u003d\u003d 312\u0027: Size c\nheck failed                               \n 2285 | static_assert(sizeof(FramebufferDesc) \u003d\u003d 312, \"Size check failed\");         \n      |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~                                \nexternal/angle/src/libANGLE/renderer/vulkan/vk_cache_utils.h:2285:39: note: expression evaluates to \u0027236 \u003d\u003d 312\u0027\n 2285 | static_assert(sizeof(FramebufferDesc) \u003d\u003d 312, \"Size check failed\");\n ```",
+      "range": {
+        "startLine": 2290,
+        "startChar": 0,
+        "endLine": 2290,
+        "endChar": 67
+      },
+      "revId": "dc354a070f73e7ab0582466b80f6bd2b0482b81c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
