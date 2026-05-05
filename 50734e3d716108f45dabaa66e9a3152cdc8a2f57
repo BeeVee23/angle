@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a4792f2_64b72189",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5931,
+      "author": {
+        "id": 1328182
+      },
+      "writtenOn": "2026-05-05T20:53:13Z",
+      "side": 1,
+      "message": "Please fix this ERROR reported by Conflict Markers: Complete set of diff3 style conflict markers found. If this is a false alarm, ad...\n\nComplete set of diff3 style conflict markers found. If this is a false alarm, add IGNORE_MERGE_CONFLICT_CHECK\u003d\u003d\u003creason\u003e to your commit message.",
+      "range": {
+        "startLine": 5763,
+        "startChar": 0,
+        "endLine": 5931,
+        "endChar": 0
+      },
+      "revId": "50734e3d716108f45dabaa66e9a3152cdc8a2f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

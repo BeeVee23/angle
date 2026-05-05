@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74aa9b94_a1a6be02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1328182
+      },
+      "writtenOn": "2026-05-05T20:53:13Z",
+      "side": 1,
+      "message": "- This is a cherrypick to M148 (with fixing trivial conflict)\n- Local build passed, new test run passed.",
+      "revId": "3df3907e7844c13375d1713c32f359c261ec41a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
