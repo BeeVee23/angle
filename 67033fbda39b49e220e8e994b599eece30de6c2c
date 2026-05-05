@@ -68,6 +68,24 @@
       "parentUuid": "d70a63f4_b6c984d5",
       "revId": "67033fbda39b49e220e8e994b599eece30de6c2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d12dad8c_2f025179",
+        "filename": "include/GLSLANG/ShaderLang.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-05T15:38:23Z",
+      "side": 1,
+      "message": "We do, every time the API changes. Downstream users (Chromium, Firefox etc) can `#if` on the version to use or not these fields. It sometimes gets us out of trouble when we have a circular dependency (like when we try to remove a field used by Chrome, but we can\u0027t commit it in ANGLE because Chrome build fails, and we can\u0027t remove it from Chrome because ANGLE change that replaces it hasn\u0027t landed).",
+      "parentUuid": "66a1ad60_87442bce",
+      "revId": "67033fbda39b49e220e8e994b599eece30de6c2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
