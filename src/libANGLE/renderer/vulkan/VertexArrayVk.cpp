@@ -1273,8 +1273,8 @@ angle::Result VertexArrayVk::syncNeedsConversionAttrib(ContextVk *contextVk,
     const angle::Format &srcFormat = vertexFormat.getIntendedFormat();
     unsigned srcFormatSize         = srcFormat.pixelBytes;
     uint32_t srcStride             = binding.getStride() == 0 ? srcFormatSize : binding.getStride();
-    bool bindingIsAligned =
-        BindingIsAligned(srcFormat, binding.getOffset() + attrib.relativeOffset, srcStride);
+    bool bindingIsAligned          = false;
+    // BindingIsAligned(srcFormat, binding.getOffset() + attrib.relativeOffset, srcStride);
 
     const angle::Format &dstFormat = vertexFormat.getActualBufferFormat();
     // Converted buffer is tightly packed

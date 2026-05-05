@@ -6113,12 +6113,14 @@ void main() {
     glEnableVertexAttribArray(posLoc);
     glVertexAttribPointer(posLoc, 2, GL_FLOAT, GL_FALSE, 0, nullptr);
 
+    std::vector<uint32_t> attribs(200, 0);
     // Set up the other two attribs.  They use the same format and are on the same buffer.  The
     // format used is RGB10_A2_SNORM which might get emulated in some backends.  The first attribute
     // is placed at a later offset.
     std::vector<uint8_t> attribs(800, 0);
     constexpr uint32_t kAttrib1Offset = 110;
     constexpr uint32_t kAttrib2Offset = 10;
+
     // Blue:
     std::array<uint32_t, 3> kAttrib1Data({0x000007FD, 0x000007FD, 0x000007FD});
     memcpy(attribs.data() + kAttrib1Offset, kAttrib1Data.data(),
