@@ -50,6 +50,24 @@
       "message": "Need to increment the version at the top in this CL too. Somehow presubmit didn\u0027t catch that",
       "revId": "67033fbda39b49e220e8e994b599eece30de6c2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66a1ad60_87442bce",
+        "filename": "include/GLSLANG/ShaderLang.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-05-05T15:22:25Z",
+      "side": 1,
+      "message": "i believe because it was just a rename that we dont need to increment?",
+      "parentUuid": "d70a63f4_b6c984d5",
+      "revId": "67033fbda39b49e220e8e994b599eece30de6c2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
