@@ -105,6 +105,24 @@
       "message": "looks like there is a persistent failure in `SimpleStateChangeTestES31.TransformFeedbackThenReadWithCompute`, need to take a look",
       "revId": "4675fd6e80f91cd144d42869258f3af430ff21a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cb91d84_09bffce6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-05T13:33:36Z",
+      "side": 1,
+      "message": "Thanks. That is odd indeed, especially timing out only on windows intel; driver stuck in a loop compiling the shader?!",
+      "parentUuid": "7afa9cdd_489798f9",
+      "revId": "4675fd6e80f91cd144d42869258f3af430ff21a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
