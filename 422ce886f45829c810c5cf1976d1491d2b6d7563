@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d83a2c4_5eda6709",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 10351,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-05T04:14:08Z",
+      "side": 1,
+      "message": "I think you don\u0027t even need this, the `flushStagedClearEmulatedChannelsUpdates` call below does the same check, and then `otherUpdatesToFlushOut` will be false.",
+      "revId": "422ce886f45829c810c5cf1976d1491d2b6d7563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
