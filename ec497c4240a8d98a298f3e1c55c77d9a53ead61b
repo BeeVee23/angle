@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaf88dd8_63e05dbe",
+        "filename": "src/libANGLE/renderer/d3d/d3d11/VertexBuffer11.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1003154
+      },
+      "writtenOn": "2026-05-05T06:33:08Z",
+      "side": 1,
+      "message": "Could be. But regardless, it\u0027s good to tighten up validation here.",
+      "parentUuid": "a1b8d8ac_c6a64ac9",
+      "revId": "ec497c4240a8d98a298f3e1c55c77d9a53ead61b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2aae4434_34b3f9a0",
@@ -48,6 +66,30 @@
       "writtenOn": "2026-05-05T04:09:28Z",
       "side": 1,
       "message": "The test can still run on the other backends, doesn\u0027t? If you remove this, we can be sure the other backends don\u0027t have the same bug.",
+      "range": {
+        "startLine": 5868,
+        "startChar": 0,
+        "endLine": 5871,
+        "endChar": 35
+      },
+      "revId": "ec497c4240a8d98a298f3e1c55c77d9a53ead61b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b12ff5d_2f7ea669",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 5871,
+      "author": {
+        "id": 1003154
+      },
+      "writtenOn": "2026-05-05T06:33:08Z",
+      "side": 1,
+      "message": "It can, but it\u0027s not spec behavior, so i am not sure this runs and passes everywhere. It\u0027s outside the scope of this bug and this CL. I added a TODO here to followup.",
+      "parentUuid": "2aae4434_34b3f9a0",
       "range": {
         "startLine": 5868,
         "startChar": 0,
