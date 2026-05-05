@@ -16,6 +16,24 @@
       "message": "Is that failing Vulkan validation, as in VVL? It\u0027s a bit odd that the struct is initialized to nothing and that makes a difference. If it\u0027s intentional that the attachment format is `VK_FORMAT_UNDEFINED`, then I\u0027d set that explicitly even if its value is 0.",
       "revId": "0aaa89411ecaa44d1461c8e39abd2b24e267a669",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38b46c6f_4f105977",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1560837
+      },
+      "writtenOn": "2026-05-05T22:35:10Z",
+      "side": 1,
+      "message": "It\u0027s failing https://source.corp.google.com/h/arsp/platform/superproject/+/main:external/angle/src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp;l\u003d169 here on Intel devices. With the VkAndroidHardwareBufferFormatResolvePropertiesANDROID vulkan will now add the COLOR_ATTACHMENT_BIT when VK_ANDROID_external_format_resolve is enabled",
+      "parentUuid": "bdfcf952_96d8b739",
+      "revId": "0aaa89411ecaa44d1461c8e39abd2b24e267a669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
