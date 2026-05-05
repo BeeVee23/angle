@@ -123,6 +123,24 @@
       "parentUuid": "7afa9cdd_489798f9",
       "revId": "4675fd6e80f91cd144d42869258f3af430ff21a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f415a316_7e05839b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4745960
+      },
+      "writtenOn": "2026-05-05T16:34:22Z",
+      "side": 1,
+      "message": "I tested this locally and it is passing on both AMD and swiftshader. Could this be an intel driver issue?",
+      "parentUuid": "9cb91d84_09bffce6",
+      "revId": "4675fd6e80f91cd144d42869258f3af430ff21a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
