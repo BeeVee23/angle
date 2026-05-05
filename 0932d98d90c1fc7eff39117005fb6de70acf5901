@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "531e0386_49a59957",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1003154
+      },
+      "writtenOn": "2026-05-05T21:13:56Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"Interm\" is a possible misspelling of \"Interim\" or \"Intern\".\n\nTo bypass Spellche...\n\n\"Interm\" is a possible misspelling of \"Interim\" or \"Intern\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 10,
+        "startChar": 1,
+        "endLine": 10,
+        "endChar": 7
+      },
+      "revId": "0932d98d90c1fc7eff39117005fb6de70acf5901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
