@@ -56,6 +56,30 @@
       },
       "revId": "575e467b490b7f4988f05ed767ba1b97d05602a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef31a71c_d6249fef",
+        "filename": "src/commit_id.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-05-05T23:14:54Z",
+      "side": 1,
+      "message": "https://ci.chromium.org/ui/p/angle/builders/ci.shadow/angle-win-x64-nvidia-gtx1660-perf/2/infra is a child build of an led job I triggered. The merge script log for `angle_perftests` doesn\u0027t contain anything that would indicate that this causes issues. I don\u0027t have access to the `angle-perf-skia` bucket to confirm that the uploaded JSON looks good and contains the commit position, though.\n\nI\u0027m not seeing an indication that the dashboard ingested the data, but that could just be due to some issue with using led and it not actually uploading correctly as a result.\n\nI\u0027ll update this CL temporarily to print the commit position that\u0027s extracted to ensure that we aren\u0027t just getting an empty string or something.",
+      "parentUuid": "f75fbbc0_16a10b71",
+      "range": {
+        "startLine": 33,
+        "startChar": 24,
+        "endLine": 33,
+        "endChar": 49
+      },
+      "revId": "575e467b490b7f4988f05ed767ba1b97d05602a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
