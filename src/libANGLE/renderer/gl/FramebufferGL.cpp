@@ -1339,6 +1339,26 @@ angle::Result FramebufferGL::ensureAttachmentsInitialized(
     return blitter->clearFramebuffer(context, colorAttachments, depth, stencil, this);
 }
 
+angle::Result FramebufferGL::recreateFbo(const gl::Context *context)
+{
+    const FunctionsGL *functions = GetFunctionsGL(context);
+    StateManagerGL *stateManager = GetStateManagerGL(context);
+
+    GLuint old_id = mFramebufferID;
+    functions->genFramebuffers(1, &mFramebufferID);
+    if (old_id != 0)
+    {
+        functions->deleteFramebuffers(1, &old_id);
+    }
+
+    stateManager->bindFramebuffer(GL_FRAMEBUFFER, mFramebufferID);
+
+    gl::Framebuffer::DirtyBits allBits;
+    allBits.set();
+
+    return syncState(context, GL_FRAMEBUFFER, allBits, gl::Command::Other);
+}
+
 angle::Result FramebufferGL::syncState(const gl::Context *context,
                                        GLenum binding,
                                        const gl::Framebuffer::DirtyBits &dirtyBits,
