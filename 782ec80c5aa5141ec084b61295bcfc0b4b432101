@@ -35,6 +35,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24096512_b64d10e1",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 8039,
+      "author": {
+        "id": 1003154
+      },
+      "writtenOn": "2026-05-05T04:11:51Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "ef10d201_bea3859e",
+      "revId": "782ec80c5aa5141ec084b61295bcfc0b4b432101",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b43fadcf_cb52e656",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 8039,
+      "author": {
+        "id": 1003154
+      },
+      "writtenOn": "2026-05-05T04:11:51Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "ef10d201_bea3859e",
+      "revId": "782ec80c5aa5141ec084b61295bcfc0b4b432101",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86aa0788_aa5580f7",
@@ -58,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "083463a4_3218b5ca",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 8047,
+      "author": {
+        "id": 1003154
+      },
+      "writtenOn": "2026-05-05T04:11:51Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "86aa0788_aa5580f7",
+      "range": {
+        "startLine": 8046,
+        "startChar": 0,
+        "endLine": 8047,
+        "endChar": 21
+      },
+      "revId": "782ec80c5aa5141ec084b61295bcfc0b4b432101",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "467403eb_e525bc16",
@@ -71,6 +131,24 @@
       "writtenOn": "2026-05-04T18:39:12Z",
       "side": 1,
       "message": "Would you please set the clear color to something non-black, then make sure the draw reads from the cleared slice and verify results? That makes sure that not only this doesn\u0027t crash, but also the copy is correct.",
+      "revId": "782ec80c5aa5141ec084b61295bcfc0b4b432101",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6470bfcc_d2b4d6c6",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 8052,
+      "author": {
+        "id": 1003154
+      },
+      "writtenOn": "2026-05-05T04:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "467403eb_e525bc16",
       "revId": "782ec80c5aa5141ec084b61295bcfc0b4b432101",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
