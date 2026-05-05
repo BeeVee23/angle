@@ -70,6 +70,24 @@
       "parentUuid": "ac9dfb1d_e55de17c",
       "revId": "4675fd6e80f91cd144d42869258f3af430ff21a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "508c0b7d_97be6d4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-05-05T02:08:04Z",
+      "side": 1,
+      "message": "\u003e Mohan probably doesn\u0027t permission to accept images\n\ncorrect, i do not\n\n\u003e I went ahead and accepted them\n\nthanks",
+      "parentUuid": "8c3b7e25_f10f4438",
+      "revId": "4675fd6e80f91cd144d42869258f3af430ff21a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
