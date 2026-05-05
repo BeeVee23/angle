@@ -6113,12 +6113,14 @@ void main() {
     glEnableVertexAttribArray(posLoc);
     glVertexAttribPointer(posLoc, 2, GL_FLOAT, GL_FALSE, 0, nullptr);
 
+#if 0
+    std::vector<uint32_t> attribs(200, 0);
     // Set up the other two attribs.  They use the same format and are on the same buffer.  The
     // format used is RGB10_A2_SNORM which might get emulated in some backends.  The first attribute
     // is placed at a later offset.
-    std::vector<uint32_t> attribs(200, 0);
     constexpr uint32_t kAttrib1Offset = 100;
     constexpr uint32_t kAttrib2Offset = 10;
+
     // Blue:
     attribs[kAttrib1Offset + 0] = 0x000007FD;
     attribs[kAttrib1Offset + 1] = 0x000007FD;
@@ -6138,6 +6140,34 @@ void main() {
     glEnableVertexAttribArray(attrib2Loc);
     glVertexAttribPointer(attrib2Loc, 4, GL_INT_10_10_10_2_OES, GL_TRUE, 0,
                           reinterpret_cast<const void *>(kAttrib2Offset * sizeof(uint32_t)));
+#else
+    std::vector<uint8_t> attribs(200, 0);
+    // Set up the other two attribs.  They use the same format and are on the same buffer.  The
+    // format used is RGB10_A2_SNORM which might get emulated in some backends.  The first attribute
+    // is placed at a later offset.
+    constexpr uint32_t kAttrib1Offset = 110;
+    constexpr uint32_t kAttrib2Offset = 10;
+
+    std::array<uint32_t, 3> kAttrib1Data({0x000007FD, 0x000007FD, 0x000007FD});
+    memcpy(attribs.data() + kAttrib1Offset, kAttrib1Data.data(),
+           kAttrib1Data.size() * sizeof(uint32_t));
+    std::array<uint32_t, 3> kAttrib2Data({0x001FF000, 0x001FF000, 0x001FF000});
+    memcpy(attribs.data() + kAttrib2Offset, kAttrib2Data.data(),
+           kAttrib2Data.size() * sizeof(uint32_t));
+
+    GLBuffer attribBuf;
+    glBindBuffer(GL_ARRAY_BUFFER, attribBuf);
+    glBufferData(GL_ARRAY_BUFFER, attribs.size(), attribs.data(), GL_STATIC_DRAW);
+    glEnableVertexAttribArray(attrib1Loc);
+    glVertexAttribPointer(attrib1Loc, 4, GL_INT_10_10_10_2_OES, GL_TRUE, 0,
+                          reinterpret_cast<const void *>(kAttrib1Offset));
+
+    glDrawArrays(GL_TRIANGLES, 0, 3);
+
+    glEnableVertexAttribArray(attrib2Loc);
+    glVertexAttribPointer(attrib2Loc, 4, GL_INT_10_10_10_2_OES, GL_TRUE, 0,
+                          reinterpret_cast<const void *>(kAttrib2Offset));
+#endif
 
     // Draw once, let everything sync
     glDrawArrays(GL_TRIANGLES, 0, 3);

@@ -88,8 +88,8 @@ class VertexConversionBuffer : public ConversionBuffer
     bool match(const CacheKey &cacheKey)
     {
         // If anything other than offset mismatch, it can't reuse.
-        if (mCacheKey.vertexArrayVk != cacheKey.vertexArrayVk ||
-            mCacheKey.attribIndex != cacheKey.attribIndex ||
+        if (/*mCacheKey.vertexArrayVk != cacheKey.vertexArrayVk ||
+            mCacheKey.attribIndex != cacheKey.attribIndex ||*/
             mCacheKey.formatID != cacheKey.formatID || mCacheKey.stride != cacheKey.stride ||
             mCacheKey.offsetMustMatchExactly != cacheKey.offsetMustMatchExactly ||
             mCacheKey.hostVisible != cacheKey.hostVisible)
