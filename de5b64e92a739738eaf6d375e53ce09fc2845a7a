@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaeea739_363b6fc8",
+        "filename": "src/libANGLE/renderer/gl/ContextGL.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-05-06T20:14:06Z",
+      "side": 1,
+      "message": "Huh, a little surprising, it should just require the overload for IsError(angle::Result) which exists. Either way, not a big deal.",
+      "parentUuid": "cb3a0cda_e904ce5d",
+      "range": {
+        "startLine": 201,
+        "startChar": 8,
+        "endLine": 201,
+        "endChar": 25
+      },
+      "revId": "de5b64e92a739738eaf6d375e53ce09fc2845a7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b63bdedd_5f73ad86",
@@ -194,6 +218,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af290e2b_5960d027",
+        "filename": "src/libANGLE/renderer/gl/FramebufferGL.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1352,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-05-06T20:14:06Z",
+      "side": 1,
+      "message": "Yup, looks right.",
+      "parentUuid": "3716e451_498cd5e2",
+      "range": {
+        "startLine": 1347,
+        "startChar": 0,
+        "endLine": 1352,
+        "endChar": 5
+      },
+      "revId": "de5b64e92a739738eaf6d375e53ce09fc2845a7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c657d01a_a34740bb",
@@ -231,6 +279,30 @@
       "side": 1,
       "message": "Thanks - I went through and attempted to mark all of the needed dirty bits. Please re-review carefully for any mistakes. Also FramebufferGL isn\u0027t a friend of FramebufferState, so I used the getters instead.",
       "parentUuid": "c657d01a_a34740bb",
+      "range": {
+        "startLine": 1360,
+        "startChar": 0,
+        "endLine": 1362,
+        "endChar": 16
+      },
+      "revId": "de5b64e92a739738eaf6d375e53ce09fc2845a7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39417065_ddc16a2b",
+        "filename": "src/libANGLE/renderer/gl/FramebufferGL.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1362,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-05-06T20:14:06Z",
+      "side": 1,
+      "message": "Thanks! I couldn\u0027t spot any mistakes",
+      "parentUuid": "fc5fb73f_a9b1b1f3",
       "range": {
         "startLine": 1360,
         "startChar": 0,
@@ -288,6 +360,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b4aa65a_114e5a3d",
+        "filename": "src/libANGLE/renderer/gl/FramebufferGL.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1375,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-05-06T20:14:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e7f0155_5648d8b9",
+      "range": {
+        "startLine": 1375,
+        "startChar": 4,
+        "endLine": 1375,
+        "endChar": 55
+      },
+      "revId": "de5b64e92a739738eaf6d375e53ce09fc2845a7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03cb9eaa_0568263f",
@@ -325,6 +421,30 @@
       "side": 1,
       "message": "Thanks, done.",
       "parentUuid": "03cb9eaa_0568263f",
+      "range": {
+        "startLine": 1376,
+        "startChar": 4,
+        "endLine": 1376,
+        "endChar": 54
+      },
+      "revId": "de5b64e92a739738eaf6d375e53ce09fc2845a7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea947c01_cecbdd6e",
+        "filename": "src/libANGLE/renderer/gl/FramebufferGL.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1376,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-05-06T20:14:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07216c0f_08c5147e",
       "range": {
         "startLine": 1376,
         "startChar": 4,
