@@ -70,6 +70,24 @@
       "parentUuid": "b8ed46e4_53ec7a4d",
       "revId": "c2089533470c8458e57b0792044579e240772d77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55d254b0_4dcdaf29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-06T01:26:14Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure in testing I noticed the CPU path is used because it says unaligned. I think the alignment wasn\u0027t to the 4 byte type itself, but some other alignment requirement I don\u0027t remember what",
+      "parentUuid": "5a1eb7de_513aeac6",
+      "revId": "c2089533470c8458e57b0792044579e240772d77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
