@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d3d11f6_a61c21c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-05-06T16:51:26Z",
+      "side": 1,
+      "message": "FYI Tests added in this change fail on Pixel 10:\n\nhttps://ci.chromium.org/ui/p/angle/builders/ci/angle-android-arm64-google-pixel10-rel.\n\nI can help update the expectation files to get the bot green.",
+      "revId": "ca3d0ccbebb58f04ca7a04315f0f2137c1b92bd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
