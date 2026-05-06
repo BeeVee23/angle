@@ -34,6 +34,24 @@
       "parentUuid": "6366231d_0628cfbd",
       "revId": "78924e0e03a31aa701f62b31325936226f19a2cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caeb187f_28ad1c98",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1288,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-06T19:08:48Z",
+      "side": 1,
+      "message": "Ack, as long as hitting a conversion buffer from an old/deleted VA is fine, then ok.",
+      "parentUuid": "257a54d7_6dbe33c2",
+      "revId": "78924e0e03a31aa701f62b31325936226f19a2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
