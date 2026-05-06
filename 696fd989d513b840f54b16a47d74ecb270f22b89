@@ -16,6 +16,29 @@
       "message": "PTAL, thanks!",
       "revId": "696fd989d513b840f54b16a47d74ecb270f22b89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7607706e_31ed4d10",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 3298,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-06T21:17:34Z",
+      "side": 1,
+      "message": "Per crbug.com/500063887#comment9, we have validation for the bad call being made (out of range of buffer) but it\u0027s only for webgl. That\u0027s done here https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/validationES.cpp;l\u003d692;drc\u003dbf691f16fe8bb9ec7973d44972d5e6457abeac49\n\nFor the sake of the security bug, instead of this change, please add an `|| context-\u003eisHardened()` check there, and add a test in `WebGLCompatibilityTest.cpp` under `HardenedContextTest` that verifies the draw call generates an error due to the binding being out of bounds.\n\nThe bug with Vulkan and robustness, we can think about that separately. I\u0027m not convinced we don\u0027t have a bigger problem with buffer sub-allocation vs robustness. That is, the fix for Vulkan may be more architectural rather than one-off like this.",
+      "range": {
+        "startLine": 3284,
+        "startChar": 0,
+        "endLine": 3298,
+        "endChar": 17
+      },
+      "revId": "696fd989d513b840f54b16a47d74ecb270f22b89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
