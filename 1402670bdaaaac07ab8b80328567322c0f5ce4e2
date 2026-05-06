@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9327a623_d251e4b1",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1618,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-06T18:26:29Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be necessary, you can turn it into an ASSERT (either gen is the same or dirty bit is set).\n\nIf it\u0027s not tested, please do:\n\n* Draw with a VA that has default attribs, buffer handle gets cached\n* Bind another VA (no default attribs), draw\n* Bind the original VA and draw again\n\nWhere `gl::state::DIRTY_BIT_VERTEX_ARRAY_BINDING` is handled, the last draw should set `DIRTY_BIT_DEFAULT_ATTRIBS`. IIUC, reusing an old VA is the only way generation may be increased without the VA updating its own generation.\n\nAnyway, if this dirty bit has to be set (maybe because of the _disabled_ attribs?), then it should be set in the handler of `gl::state::DIRTY_BIT_VERTEX_ARRAY_BINDING`, because `setupDraw` is the hottest function.",
+      "range": {
+        "startLine": 1615,
+        "startChar": 0,
+        "endLine": 1618,
+        "endChar": 5
+      },
+      "revId": "1402670bdaaaac07ab8b80328567322c0f5ce4e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "210b9d03_b8c86bcd",
+        "filename": "src/tests/gl_tests/VertexArrayVkUAFTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-06T18:26:29Z",
+      "side": 1,
+      "message": "nit: Please move these tests to VertexAttributeTest.cpp. The UAF makes sense in _this_ CL, but looking at this a year from now there\u0027s no reason why it should be called UAF if everything just works ok!",
+      "revId": "1402670bdaaaac07ab8b80328567322c0f5ce4e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
