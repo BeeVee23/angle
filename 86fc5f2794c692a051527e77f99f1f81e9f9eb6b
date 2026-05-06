@@ -70,6 +70,30 @@
       },
       "revId": "86fc5f2794c692a051527e77f99f1f81e9f9eb6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b754e1a_0ab20e01",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 5787,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-05-06T16:56:17Z",
+      "side": 1,
+      "message": "looking at test source code and the new validation added isnt this the most likely candidate? -\u003e https://chromium-review.googlesource.com/c/angle/angle/+/7792965/3/src/libANGLE/validationES3.cpp#577",
+      "parentUuid": "aa1bea16_1d9e7ca1",
+      "range": {
+        "startLine": 5787,
+        "startChar": 21,
+        "endLine": 5787,
+        "endChar": 69
+      },
+      "revId": "86fc5f2794c692a051527e77f99f1f81e9f9eb6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
