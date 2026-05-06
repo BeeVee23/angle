@@ -888,6 +888,62 @@ void main()
     }
 }
 
+// b/500476886: Test for out-of-bounds read during divisor emulation
+TEST_P(InstancingTestES3, DivisorEmulationOOB)
+{
+    constexpr char kVS[] = R"(#version 300 es
+layout(location=0) in vec4 a_inst;
+layout(location=1) in float a_dummy;
+out vec4 v;
+void main() {
+  v = a_inst + vec4(a_dummy);
+  gl_Position = vec4(0,0,0,1);
+  gl_PointSize = 1.0;
+})";
+
+    constexpr char kFS[] = R"(#version 300 es
+precision highp float;
+in vec4 v;
+out vec4 o;
+void main() { o = v; })";
+
+    ANGLE_GL_PROGRAM(program, kVS, kFS);
+    glUseProgram(program);
+
+    // Dummy attrib 1
+    GLBuffer dummyBuf;
+    glBindBuffer(GL_ARRAY_BUFFER, dummyBuf);
+    std::vector<GLfloat> dummyData(1, 0.0f);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(GLfloat) * dummyData.size(), dummyData.data(),
+                 GL_STATIC_DRAW);
+    glEnableVertexAttribArray(1);
+    glVertexAttribPointer(1, 1, GL_FLOAT, GL_FALSE, 0, nullptr);
+
+    // Instanced attrib 0
+    GLBuffer instBuf;
+    glBindBuffer(GL_ARRAY_BUFFER, instBuf);
+    std::vector<GLfloat> instData(64, 1.0f);  // 256 bytes
+    glBufferData(GL_ARRAY_BUFFER, sizeof(GLfloat) * instData.size(), instData.data(),
+                 GL_STATIC_DRAW);
+    glEnableVertexAttribArray(0);
+    // Buffer size = 256, offset = 236.
+    // bytes = 256 - 236 = 20. stride = 16, formatSize = 16.
+    glVertexAttribPointer(0, 4, GL_FLOAT, GL_FALSE, 16, reinterpret_cast<const void *>(236));
+
+    // Divisor > MaxVertexAttribDivisor will trigger emulation path.
+    // The previous bug resulted in GetVertexCountForRange returning an over-counted
+    // number of vertices, leading to an OOB read in StreamVertexDataWithDivisor.
+    GLuint divisor = 256;
+    glVertexAttribDivisor(0, divisor);
+
+    EXPECT_GL_NO_ERROR();
+
+    // The draw call should not crash.
+    glDrawArraysInstanced(GL_POINTS, 0, 1, divisor * 2);
+
+    EXPECT_GL_NO_ERROR();
+}
+
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(InstancingTestES3);
 ANGLE_INSTANTIATE_TEST_ES3(InstancingTestES3);
 
