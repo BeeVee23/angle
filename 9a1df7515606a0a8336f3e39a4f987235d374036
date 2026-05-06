@@ -52,6 +52,24 @@
       "parentUuid": "fd1620c0_5f0b619b",
       "revId": "9a1df7515606a0a8336f3e39a4f987235d374036",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77bde601_c34035fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551137
+      },
+      "writtenOn": "2026-05-06T19:19:01Z",
+      "side": 1,
+      "message": "Thanks for the details.  I saw the chat thread now and I\u0027m working on this bug.  I\u0027d like to fix it forward.",
+      "parentUuid": "1e2b2028_c4e6e512",
+      "revId": "9a1df7515606a0a8336f3e39a4f987235d374036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
