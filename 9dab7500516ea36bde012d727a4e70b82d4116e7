@@ -16,6 +16,29 @@
       "message": "PTAL, thanks!",
       "revId": "9dab7500516ea36bde012d727a4e70b82d4116e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52735bb1_c78fc5a9",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-05-06T21:42:34Z",
+      "side": 1,
+      "message": "If srcBufferBytes\u003d\u003dsrcFormatSize-1, i.e, buffer does not have enough room for one vertex, this will still return 1 instead of 0. Shouldn\u0027t we return 0 in this case?",
+      "range": {
+        "startLine": 310,
+        "startChar": 30,
+        "endLine": 310,
+        "endChar": 86
+      },
+      "revId": "9dab7500516ea36bde012d727a4e70b82d4116e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
