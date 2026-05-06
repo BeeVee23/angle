@@ -8,44 +8,59 @@ declare_args() {
 }
 
 template("angle_trace") {
-  angle_shared_library(target_name) {
-    testonly = true
+  _trace_data = read_file(invoker.json_file_name, "json")
+  parsed_json = _trace_data.TraceMetadata
 
-    data = invoker.data
+  not_needed(invoker, [ "trace_configs" ])
+
+  if (defined(invoker.rebased_path)) {
+    _all_sources =
+        rebase_path(_trace_data.TraceFiles, ".", invoker.rebased_path)
+  } else {
+    _all_sources = _trace_data.TraceFiles
+  }
+
+  _shared_sources = filter_include(_all_sources,
+                                   [
+                                     "*_shared.cpp",
+                                     "*.h",
+                                     "*.json",
+                                     "*.gz",
+                                   ])
+  _context_sources = filter_exclude(_all_sources,
+                                    [
+                                      "*_shared.cpp",
+                                      "*.h",
+                                      "*.json",
+                                      "*.gz",
+                                    ])
+
+  _shared_target_name = "${target_name}_shared"
+  _context_target_name = "${target_name}_context"
+
+  # Dummy statement to enable the use of defined(parsed_json.IsOpenCL)
+  if (parsed_json.IsBinaryDataCompressed) {
+  }
+
+  angle_source_set(_shared_target_name) {
+    testonly = true
     defines = [ "ANGLE_REPLAY_IMPLEMENTATION" ]
     suppressed_configs += [ "$angle_root:constructor_and_destructor_warnings" ]
+    sources = _shared_sources
 
-    _trace_data = read_file(invoker.json_file_name, "json")
-    parsed_json = _trace_data.TraceMetadata
-
-    if (defined(invoker.rebased_path)) {
-      sources = rebase_path(_trace_data.TraceFiles, ".", invoker.rebased_path)
-    } else {
-      sources = _trace_data.TraceFiles
-    }
-
-    # Dummy statement to enable the use of defined(parsed_json.IsOpenCL)
-    if (parsed_json.IsBinaryDataCompressed) {
-    }
-
+    deps = [ "$angle_root/util:angle_trace_loader" ]
     if (defined(parsed_json.IsOpenCL) && parsed_json.IsOpenCL &&
         angle_enable_cl) {
-      deps = [ "$angle_root/util:angle_trace_fixture_cl" ]
+      deps += [ "$angle_root/util:angle_trace_fixture_cl" ]
     } else {
-      deps = [ "$angle_root/util:angle_trace_fixture" ]
-    }
-
-    deps += [ "$angle_root/util:angle_trace_loader" ]
-
-    if (defined(invoker.deps)) {
-      deps += invoker.deps
+      deps += [ "$angle_root/util:angle_trace_fixture" ]
     }
 
     if (is_android) {
-      libs = [ "log" ]
+      suppressed_configs += [ "//build/config/compiler:default_symbols" ]
+      configs += [ "$angle_root:angle_trace_symbols_none" ]
     }
 
-    # Disable optimization in the trace perf tests to avoid optimizing huge files.
     if (!is_debug && !is_ubsan) {
       suppressed_configs += [
         "//build/config/compiler:afdo",
@@ -53,11 +68,87 @@ template("angle_trace") {
         "//build/config/compiler:optimize_max",
         "//build/config/compiler/pgo:default_pgo_flags",
       ]
-      configs += [ "//build/config/compiler:no_optimize" ]
+
+      _has_optimize_override = false
+      if (defined(invoker.trace_configs)) {
+        configs += invoker.trace_configs
+        foreach(_cfg, invoker.trace_configs) {
+          if (_cfg == "$angle_root:angle_trace_optimize_none" ||
+              _cfg == "$angle_root:angle_trace_optimize_O1") {
+            _has_optimize_override = true
+          }
+        }
+      }
+
+      if (!_has_optimize_override) {
+        configs += [ "//build/config/compiler:no_optimize" ]
+      }
+    }
+    include_dirs = [ "." ]
+  }
+
+  angle_source_set(_context_target_name) {
+    testonly = true
+    defines = [ "ANGLE_REPLAY_IMPLEMENTATION" ]
+    suppressed_configs += [ "$angle_root:constructor_and_destructor_warnings" ]
+    sources = _context_sources
+
+    deps = [ "$angle_root/util:angle_trace_loader" ]
+    if (defined(parsed_json.IsOpenCL) && parsed_json.IsOpenCL &&
+        angle_enable_cl) {
+      deps += [ "$angle_root/util:angle_trace_fixture_cl" ]
+    } else {
+      deps += [ "$angle_root/util:angle_trace_fixture" ]
     }
 
-    include_dirs = [ "." ]
+    if (is_android) {
+      suppressed_configs += [ "//build/config/compiler:default_symbols" ]
+      configs += [ "$angle_root:angle_trace_symbols_none" ]
+    }
 
+    if (!is_debug && !is_ubsan) {
+      suppressed_configs += [
+        "//build/config/compiler:afdo",
+        "//build/config/compiler:afdo_optimize_size",
+        "//build/config/compiler:optimize_max",
+        "//build/config/compiler/pgo:default_pgo_flags",
+      ]
+
+      _has_optimize_override = false
+      if (defined(invoker.trace_configs)) {
+        configs += invoker.trace_configs
+        foreach(_cfg, invoker.trace_configs) {
+          if (_cfg == "$angle_root:angle_trace_optimize_none" ||
+              _cfg == "$angle_root:angle_trace_optimize_O1") {
+            _has_optimize_override = true
+          }
+        }
+      }
+
+      if (!_has_optimize_override) {
+        if (is_android) {
+          configs += [ "$angle_root:angle_trace_optimize_none" ]
+        } else {
+          configs += [ "//build/config/compiler:no_optimize" ]
+        }
+      }
+    }
+    include_dirs = [ "." ]
+  }
+
+  angle_shared_library(target_name) {
+    testonly = true
+    data = invoker.data
+    deps = [
+      ":$_context_target_name",
+      ":$_shared_target_name",
+    ]
+    if (defined(invoker.deps)) {
+      deps += invoker.deps
+    }
+    if (is_android) {
+      libs = [ "log" ]
+    }
     if (defined(invoker.output_name)) {
       output_name = invoker.output_name
     }
@@ -83,6 +174,22 @@ template("angle_trace_libs") {
     _trace_and_version_arr = string_split(_trace_and_version)
     _trace = _trace_and_version_arr[0]
     _trace_list += [ _trace ]
+
+    _trace_configs = []
+    _part_idx = 0
+    foreach(_part, _trace_and_version_arr) {
+      if (_part_idx >= 2) {
+        if (_part == "O0") {
+          _trace_configs += [ "$angle_root:angle_trace_optimize_none" ]
+        } else if (_part == "O1") {
+          _trace_configs += [ "$angle_root:angle_trace_optimize_O1" ]
+        } else if (_part == "g0") {
+          _trace_configs += [ "$angle_root:angle_trace_symbols_none" ]
+        }
+      }
+      _part_idx += 1
+    }
+
     if (defined(invoker.trace_dir)) {
       _trace_dir = invoker.trace_dir
     } else {
@@ -112,6 +219,7 @@ template("angle_trace_libs") {
     }
 
     angle_trace(_target) {
+      trace_configs = _trace_configs
       data = [
         "$_trace_dir/$_trace.json",
         "$_trace_dir/$_trace.angledata.gz",

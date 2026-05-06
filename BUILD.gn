@@ -141,6 +141,24 @@ import("src/libGLESv2.gni")
 
 # This config is exported to dependent targets (and also applied to internal
 # ones).
+config("angle_trace_optimize_none") {
+  if (is_clang && is_android) {
+    cflags = [ "-O0" ]
+  }
+}
+
+config("angle_trace_optimize_O1") {
+  if (is_clang && is_android) {
+    cflags = [ "-O1" ]
+  }
+}
+
+config("angle_trace_symbols_none") {
+  if (is_clang && is_android) {
+    cflags = [ "-g0" ]
+  }
+}
+
 config("external_config") {
   include_dirs = [ "include" ]
 }
