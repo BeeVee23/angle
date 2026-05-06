@@ -88,6 +88,24 @@
       "parentUuid": "77bde601_c34035fa",
       "revId": "9a1df7515606a0a8336f3e39a4f987235d374036",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea00c9ee_8296b78f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-05-06T22:09:56Z",
+      "side": 1,
+      "message": "cherry-pick\u0027d -\u003e https://chromium-review.googlesource.com/c/angle/angle/+/7824282/2\nand tested locally, it fixes the issue 👍",
+      "parentUuid": "dce821b0_312d99ea",
+      "revId": "9a1df7515606a0a8336f3e39a4f987235d374036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
