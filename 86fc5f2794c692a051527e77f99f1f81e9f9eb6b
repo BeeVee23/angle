@@ -190,6 +190,30 @@
       },
       "revId": "86fc5f2794c692a051527e77f99f1f81e9f9eb6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b7ad168_d3b0e90c",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 5787,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-05-06T22:09:11Z",
+      "side": 1,
+      "message": "the test is new so not quite regression just a failure. This is the first test that is trying to create an RGBX texture from an RGBX AHB\n\nsamsung doesnt support RGBX formats -\n```\nANGLE_FEATURE_CONDITION(\u0026mFeatures, supportsAngleRgbxInternalFormat, !isSamsung);\n```\n\ntrying a local fix where i add a skip condition like so -\n```\nANGLE_SKIP_TEST_IF(!(GL_ANGLE_rgbx_internal_format));\n```\nwill upload patch if that works",
+      "parentUuid": "1c85f000_a240f39b",
+      "range": {
+        "startLine": 5787,
+        "startChar": 21,
+        "endLine": 5787,
+        "endChar": 69
+      },
+      "revId": "86fc5f2794c692a051527e77f99f1f81e9f9eb6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
