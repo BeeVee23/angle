@@ -142,6 +142,30 @@
       },
       "revId": "86fc5f2794c692a051527e77f99f1f81e9f9eb6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a1d632a_7dacac6e",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 5787,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-05-06T21:04:47Z",
+      "side": 1,
+      "message": "ok, found the validation that is failing - `ValidateES3TexStorageParametersFormat` in this function, this check fails -\u003e `if (!formatInfo.textureSupport(...))`",
+      "parentUuid": "6288af20_05dae5ba",
+      "range": {
+        "startLine": 5787,
+        "startChar": 21,
+        "endLine": 5787,
+        "endChar": 69
+      },
+      "revId": "86fc5f2794c692a051527e77f99f1f81e9f9eb6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
