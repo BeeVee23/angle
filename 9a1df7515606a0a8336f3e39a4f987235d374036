@@ -16,6 +16,24 @@
       "message": "fyi - this change breaks our internal CI flow when with command flag -\n```\n--gtest_output\u003djson:/data/dropbox/test/result.json\n```\nthe `result.json` file is not written out. this applies to angle unit test, whitebox test and end2end test suite",
       "revId": "9a1df7515606a0a8336f3e39a4f987235d374036",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd1620c0_5f0b619b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551137
+      },
+      "writtenOn": "2026-05-06T17:53:47Z",
+      "side": 1,
+      "message": "Hi @m.maiya@samsung.com, sorry for breaking the CI.   Do you have more details to share?  Is it a permission issue? any error log?    Were the internal CI already using `--gtest_output` flag before this CL?",
+      "parentUuid": "23b0bbd2_dc7fe9a1",
+      "revId": "9a1df7515606a0a8336f3e39a4f987235d374036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
