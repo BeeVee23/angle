@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcee6d2a_04df4a06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-05-06T00:09:21Z",
+      "side": 1,
+      "message": "Geoff, Shabi: could you please take a look and advise? Perhaps before anything, Geoff, could you test this on your S23 and see whether it works around the crashes in the test case that you previously saw? Thank you.",
+      "revId": "de5b64e92a739738eaf6d375e53ce09fc2845a7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
