@@ -16,6 +16,24 @@
       "message": "Please add a `Bug: b/\u003cbuganizer_ticket\u003e` or `Bug: angleproject:\u003cbuganizer_ticket\u003e`. See the following examples:\n\nFor internal bugs: b/\u003cbuganizer_ticket\u003e: [example](https://chromium-review.git.corp.google.com/c/angle/angle/+/7818636)\n\nFor public bugs: angleproject:\u003cbuganizer_ticket\u003e: [example](https://chromium-review.git.corp.google.com/c/angle/angle/+/7814286)",
       "revId": "423f7e3c0ffbcb9e1e03217907dd1db873e3f2c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "feb177c5_de277789",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1339017
+      },
+      "writtenOn": "2026-05-06T04:19:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b9f98d1_247f91ba",
+      "revId": "423f7e3c0ffbcb9e1e03217907dd1db873e3f2c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
