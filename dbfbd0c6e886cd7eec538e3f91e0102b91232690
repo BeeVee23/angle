@@ -34,6 +34,24 @@
       "parentUuid": "a21640f8_6346c4be",
       "revId": "dbfbd0c6e886cd7eec538e3f91e0102b91232690",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6acaee3_46e6158e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-06T16:28:15Z",
+      "side": 1,
+      "message": "That\u0027s fine, but I\u0027d add a little test in GLSLTest.cpp anyway, much easier to debug in the future.",
+      "parentUuid": "942fd7f9_13b4f380",
+      "revId": "dbfbd0c6e886cd7eec538e3f91e0102b91232690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
