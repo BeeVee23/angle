@@ -166,6 +166,30 @@
       },
       "revId": "86fc5f2794c692a051527e77f99f1f81e9f9eb6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c85f000_a240f39b",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 5787,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-06T21:31:11Z",
+      "side": 1,
+      "message": "So, same test without any of the changes in this CL, still fails? That is, not a regression?",
+      "parentUuid": "6a1d632a_7dacac6e",
+      "range": {
+        "startLine": 5787,
+        "startChar": 21,
+        "endLine": 5787,
+        "endChar": 69
+      },
+      "revId": "86fc5f2794c692a051527e77f99f1f81e9f9eb6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
