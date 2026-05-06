@@ -70,6 +70,24 @@
       "parentUuid": "1e2b2028_c4e6e512",
       "revId": "9a1df7515606a0a8336f3e39a4f987235d374036",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dce821b0_312d99ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551137
+      },
+      "writtenOn": "2026-05-06T21:16:19Z",
+      "side": 1,
+      "message": "Here is a proposed fix: https://crrev.com/c/7824282.  It\u0027s still being tested and reviewed.  Is it possible for your team to try this change and see if it can fixes the issue?",
+      "parentUuid": "77bde601_c34035fa",
+      "revId": "9a1df7515606a0a8336f3e39a4f987235d374036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
