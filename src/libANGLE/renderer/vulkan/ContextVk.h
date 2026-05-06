@@ -800,6 +800,8 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
         if (newBufferOut)
         {
             mHasInFlightStreamedVertexBuffers.set(attribIndex);
+            mDefaultAttribsGeneration++;
+            mGraphicsDirtyBits.set(DIRTY_BIT_DEFAULT_ATTRIBS);
         }
         return angle::Result::Continue;
     }
@@ -1568,6 +1570,7 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
 
     // "Current Value" aka default vertex attribute state.
     gl::AttributesMask mDirtyDefaultAttribsMask;
+    uint64_t mDefaultAttribsGeneration;
 
     // DynamicBuffers for streaming vertex data from client memory pointer as well as for default
     // attributes. mHasInFlightStreamedVertexBuffers indicates if the dynamic buffer has any

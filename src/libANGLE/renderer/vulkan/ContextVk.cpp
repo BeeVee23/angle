@@ -828,6 +828,8 @@ ContextVk::ContextVk(const gl::State &state, gl::ErrorSet *errorSet, vk::Rendere
       mFlipViewportForDrawFramebuffer(false),
       mFlipViewportForReadFramebuffer(false),
       mIsAnyHostVisibleBufferWritten(false),
+      mDirtyDefaultAttribsMask{},
+      mDefaultAttribsGeneration(0),
       mImageWithTileMemory(nullptr),
       mCurrentQueueSerialIndex(kInvalidQueueSerialIndex),
       mInitialContextPriority(renderer->getDriverPriority(GetContextPriority(state))),
@@ -1610,6 +1612,11 @@ angle::Result ContextVk::setupDraw(const gl::Context *context,
         mGraphicsDirtyBits.set(DIRTY_BIT_UNIFORMS);
     }
 
+    if (vertexArrayVk->getDefaultAttribsGeneration() != mDefaultAttribsGeneration)
+    {
+        mGraphicsDirtyBits.set(DIRTY_BIT_DEFAULT_ATTRIBS);
+    }
+
     // Update transform feedback offsets on every draw call when emulating transform feedback.  This
     // relies on the fact that no geometry/tessellation, indirect or indexed calls are supported in
     // ES3.1 (and emulation is not done for ES3.2).
@@ -2129,21 +2136,35 @@ angle::Result ContextVk::handleDirtyEventLogImpl(CommandBufferT *commandBuffer)
 angle::Result ContextVk::handleDirtyGraphicsDefaultAttribs(DirtyBits::Iterator *dirtyBitsIterator,
                                                            DirtyBits dirtyBitMask)
 {
-    ASSERT(mDirtyDefaultAttribsMask.any());
     VertexArrayVk *vertexArrayVk = getVertexArray();
 
-    gl::AttributesMask attribsMask = mDirtyDefaultAttribsMask;
-    attribsMask &= ~vertexArrayVk->getCurrentEnabledAttribsMask();
-    attribsMask &= mState.getProgramExecutable()->getAttributesMask();
+    gl::AttributesMask disabledAttribs = ~vertexArrayVk->getCurrentEnabledAttribsMask();
 
-    for (size_t attribIndex : attribsMask)
+    if (vertexArrayVk->getDefaultAttribsGeneration() != mDefaultAttribsGeneration)
     {
-        ANGLE_TRY(vertexArrayVk->updateDefaultAttrib(this, attribIndex));
+        for (size_t attribIndex : disabledAttribs)
+        {
+            ANGLE_TRY(vertexArrayVk->updateDefaultAttrib(this, attribIndex));
+        }
+        vertexArrayVk->setDefaultAttribsGeneration(mDefaultAttribsGeneration);
     }
 
-    ANGLE_TRY(onVertexArrayChange(attribsMask));
+    if (mDirtyDefaultAttribsMask.any())
+    {
+        gl::AttributesMask attribsMask = mDirtyDefaultAttribsMask;
+        attribsMask &= disabledAttribs;
+        attribsMask &= mState.getProgramExecutable()->getAttributesMask();
 
-    mDirtyDefaultAttribsMask.reset();
+        for (size_t attribIndex : attribsMask)
+        {
+            ANGLE_TRY(vertexArrayVk->updateDefaultAttrib(this, attribIndex));
+        }
+
+        ANGLE_TRY(onVertexArrayChange(attribsMask));
+
+        mDirtyDefaultAttribsMask.reset();
+    }
+
     return angle::Result::Continue;
 }
 

@@ -184,6 +184,7 @@ angle_end2end_tests_sources = [
   "gl_tests/UniformTest.cpp",
   "gl_tests/UnpackAlignmentTest.cpp",
   "gl_tests/UnpackRowLength.cpp",
+  "gl_tests/VertexArrayVkUAFTest.cpp",
   "gl_tests/VertexAttributeTest.cpp",
   "gl_tests/ViewportTest.cpp",
   "gl_tests/VulkanPerformanceCounterTest.cpp",
