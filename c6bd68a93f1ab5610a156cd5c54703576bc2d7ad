@@ -158,6 +158,30 @@
       },
       "revId": "c6bd68a93f1ab5610a156cd5c54703576bc2d7ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "150fe551_2ba30753",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 8940,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-06T14:56:14Z",
+      "side": 1,
+      "message": "Talked offline, `ForceFallbackFormat` would stop the reformat path from being hit, so no need for it. The test is fine, it probably fails somewhere already without the fix.",
+      "parentUuid": "792a2f16_9c950259",
+      "range": {
+        "startLine": 8937,
+        "startChar": 0,
+        "endLine": 8940,
+        "endChar": 89
+      },
+      "revId": "c6bd68a93f1ab5610a156cd5c54703576bc2d7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
