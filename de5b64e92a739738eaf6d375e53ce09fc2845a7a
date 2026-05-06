@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb3a0cda_e904ce5d",
+        "filename": "src/libANGLE/renderer/gl/ContextGL.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-05-06T20:08:21Z",
+      "side": 1,
+      "message": "This didn\u0027t work because ANGLE_SWALLOW_ERR requires Error but applyRecreateFboWorkaroundIfNeeded necessarily returns angle::Result.",
+      "parentUuid": "286dea2a_00037e5a",
+      "range": {
+        "startLine": 201,
+        "startChar": 8,
+        "endLine": 201,
+        "endChar": 25
+      },
+      "revId": "de5b64e92a739738eaf6d375e53ce09fc2845a7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b63bdedd_5f73ad86",
         "filename": "src/libANGLE/renderer/gl/ContextGL.cpp",
         "patchSetId": 8
@@ -54,6 +78,24 @@
       "writtenOn": "2026-05-06T15:01:21Z",
       "side": 1,
       "message": "A comment on what conditions need to be met for the workaround would be good.",
+      "revId": "de5b64e92a739738eaf6d375e53ce09fc2845a7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54b5dcf2_704e596e",
+        "filename": "src/libANGLE/renderer/gl/ContextGL.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-05-06T20:08:21Z",
+      "side": 1,
+      "message": "Sounds good, added.",
+      "parentUuid": "b63bdedd_5f73ad86",
       "revId": "de5b64e92a739738eaf6d375e53ce09fc2845a7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +113,30 @@
       "writtenOn": "2026-05-06T15:01:21Z",
       "side": 1,
       "message": "This shouldn\u0027t be necessary. recreateFbo binds the new framebuffer, if that\u0027s not the right binding for read/draw then it will be fixed up on the next operation when StateManagerGL syncs.",
+      "range": {
+        "startLine": 300,
+        "startChar": 0,
+        "endLine": 308,
+        "endChar": 9
+      },
+      "revId": "de5b64e92a739738eaf6d375e53ce09fc2845a7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d10853e4_a822f5c7",
+        "filename": "src/libANGLE/renderer/gl/ContextGL.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-05-06T20:08:21Z",
+      "side": 1,
+      "message": "Thanks; removed this code.",
+      "parentUuid": "649f8f56_8b219db3",
       "range": {
         "startLine": 300,
         "startChar": 0,
@@ -106,6 +172,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3716e451_498cd5e2",
+        "filename": "src/libANGLE/renderer/gl/FramebufferGL.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1352,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-05-06T20:08:21Z",
+      "side": 1,
+      "message": "Thanks, I tried to address this - please re-review.",
+      "parentUuid": "0853cd9b_c9ff9e5f",
+      "range": {
+        "startLine": 1347,
+        "startChar": 0,
+        "endLine": 1352,
+        "endChar": 5
+      },
+      "revId": "de5b64e92a739738eaf6d375e53ce09fc2845a7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c657d01a_a34740bb",
         "filename": "src/libANGLE/renderer/gl/FramebufferGL.cpp",
         "patchSetId": 8
@@ -117,6 +207,30 @@
       "writtenOn": "2026-05-06T15:01:21Z",
       "side": 1,
       "message": "We can\u0027t skip these dirty bits, it would cause the new framebuffer to be different than the previous one.\n\nWe need to check if the state is non-default and then set the dirty bit. eg:\n```\nif (state.mDefaultWidth !\u003d 0)\n{\n    dirtyBits.set(Framebuffer::DIRTY_BIT_DEFAULT_WIDTH);\n}\n```",
+      "range": {
+        "startLine": 1360,
+        "startChar": 0,
+        "endLine": 1362,
+        "endChar": 16
+      },
+      "revId": "de5b64e92a739738eaf6d375e53ce09fc2845a7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc5fb73f_a9b1b1f3",
+        "filename": "src/libANGLE/renderer/gl/FramebufferGL.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1362,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-05-06T20:08:21Z",
+      "side": 1,
+      "message": "Thanks - I went through and attempted to mark all of the needed dirty bits. Please re-review carefully for any mistakes. Also FramebufferGL isn\u0027t a friend of FramebufferState, so I used the getters instead.",
+      "parentUuid": "c657d01a_a34740bb",
       "range": {
         "startLine": 1360,
         "startChar": 0,
@@ -152,6 +266,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5e7f0155_5648d8b9",
+        "filename": "src/libANGLE/renderer/gl/FramebufferGL.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1375,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-05-06T20:08:21Z",
+      "side": 1,
+      "message": "Thanks, applied this suggestion, but please re-review my change carefully.",
+      "parentUuid": "898969ab_ef9132f8",
+      "range": {
+        "startLine": 1375,
+        "startChar": 4,
+        "endLine": 1375,
+        "endChar": 55
+      },
+      "revId": "de5b64e92a739738eaf6d375e53ce09fc2845a7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "03cb9eaa_0568263f",
         "filename": "src/libANGLE/renderer/gl/FramebufferGL.cpp",
         "patchSetId": 8
@@ -163,6 +301,30 @@
       "writtenOn": "2026-05-06T15:01:21Z",
       "side": 1,
       "message": "Only set this if `state.mReadBufferState !\u003d GL_COLOR_ATTACHMENT0_EXT`",
+      "range": {
+        "startLine": 1376,
+        "startChar": 4,
+        "endLine": 1376,
+        "endChar": 54
+      },
+      "revId": "de5b64e92a739738eaf6d375e53ce09fc2845a7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07216c0f_08c5147e",
+        "filename": "src/libANGLE/renderer/gl/FramebufferGL.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1376,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-05-06T20:08:21Z",
+      "side": 1,
+      "message": "Thanks, done.",
+      "parentUuid": "03cb9eaa_0568263f",
       "range": {
         "startLine": 1376,
         "startChar": 4,
