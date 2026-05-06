@@ -104,6 +104,30 @@
       },
       "revId": "575e467b490b7f4988f05ed767ba1b97d05602a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8d957d9_b756972d",
+        "filename": "src/commit_id.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-05-06T17:27:30Z",
+      "side": 1,
+      "message": "The commit position does seem to be calculated correctly. From another led run with the extra logging in place, I see the following in the merge script logs:\n\n```\n(ERROR) 2026-05-05 16:51:39,706 pid\u003d11959  process_angle_perf_results._add_build_info:414  ASDF got commit position 27725\n```\n\n\u003e I think the long term solution is to remove the non-Skia path\n\nFiled anglebug.com/510186418 to track that.",
+      "parentUuid": "ff05f4d7_bd0d9df1",
+      "range": {
+        "startLine": 33,
+        "startChar": 24,
+        "endLine": 33,
+        "endChar": 49
+      },
+      "revId": "575e467b490b7f4988f05ed767ba1b97d05602a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
