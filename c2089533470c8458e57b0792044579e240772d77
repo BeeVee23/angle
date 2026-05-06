@@ -88,6 +88,24 @@
       "parentUuid": "5a1eb7de_513aeac6",
       "revId": "c2089533470c8458e57b0792044579e240772d77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17ad4042_eb83d4d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-05-06T17:17:24Z",
+      "side": 1,
+      "message": "Just doublec ehcked agin on my glinux, both AMD and swiftshader, it is going down aligned code path (GPU conversion). The check is     \n```\nbool bindingIsAligned \u003d\n        BindingIsAligned(srcFormat, binding.getOffset() + attrib.relativeOffset, srcStride);\n```\nAnd srcFormat is angle::FormatID::A2R10G10B10_SNORM_VERTEX, which has pixelBytes\u003d\u003d4",
+      "parentUuid": "55d254b0_4dcdaf29",
+      "revId": "c2089533470c8458e57b0792044579e240772d77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
