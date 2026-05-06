@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c28ae95d_2ea4611c",
+        "filename": "src/libANGLE/renderer/metal/ContextMtl.mm",
+        "patchSetId": 2
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2026-05-06T17:19:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b953e237_90e494dc",
+      "range": {
+        "startLine": 807,
+        "startChar": 63,
+        "endLine": 807,
+        "endChar": 77
+      },
+      "revId": "3d2235af407f47d05c9a292201ccaba3337bc9e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "359b7321_14e1c331",
@@ -71,6 +95,30 @@
       "writtenOn": "2026-05-06T14:18:17Z",
       "side": 1,
       "message": "Adding an else with an assertion would be great to make sure we don\u0027t miss cases. Maybe `ASSERT(originalMode \u003d\u003d mode)`?",
+      "range": {
+        "startLine": 836,
+        "startChar": 8,
+        "endLine": 836,
+        "endChar": 9
+      },
+      "revId": "3d2235af407f47d05c9a292201ccaba3337bc9e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "600e1976_a76f555e",
+        "filename": "src/libANGLE/renderer/metal/ContextMtl.mm",
+        "patchSetId": 2
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2026-05-06T17:19:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "359b7321_14e1c331",
       "range": {
         "startLine": 836,
         "startChar": 8,
