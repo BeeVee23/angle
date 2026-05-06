@@ -828,6 +828,8 @@ ContextVk::ContextVk(const gl::State &state, gl::ErrorSet *errorSet, vk::Rendere
       mFlipViewportForDrawFramebuffer(false),
       mFlipViewportForReadFramebuffer(false),
       mIsAnyHostVisibleBufferWritten(false),
+      mDirtyDefaultAttribsMask{},
+      mDefaultAttribsGeneration(0),
       mImageWithTileMemory(nullptr),
       mCurrentQueueSerialIndex(kInvalidQueueSerialIndex),
       mInitialContextPriority(renderer->getDriverPriority(GetContextPriority(state))),
@@ -2129,21 +2131,34 @@ angle::Result ContextVk::handleDirtyEventLogImpl(CommandBufferT *commandBuffer)
 angle::Result ContextVk::handleDirtyGraphicsDefaultAttribs(DirtyBits::Iterator *dirtyBitsIterator,
                                                            DirtyBits dirtyBitMask)
 {
-    ASSERT(mDirtyDefaultAttribsMask.any());
     VertexArrayVk *vertexArrayVk = getVertexArray();
 
-    gl::AttributesMask attribsMask = mDirtyDefaultAttribsMask;
-    attribsMask &= ~vertexArrayVk->getCurrentEnabledAttribsMask();
-    attribsMask &= mState.getProgramExecutable()->getAttributesMask();
-
-    for (size_t attribIndex : attribsMask)
+    if (vertexArrayVk->getDefaultAttribsGeneration() != mDefaultAttribsGeneration)
     {
-        ANGLE_TRY(vertexArrayVk->updateDefaultAttrib(this, attribIndex));
+        gl::AttributesMask disabledAttribs = ~vertexArrayVk->getCurrentEnabledAttribsMask();
+        for (size_t attribIndex : disabledAttribs)
+        {
+            ANGLE_TRY(vertexArrayVk->updateDefaultAttrib(this, attribIndex));
+        }
+        vertexArrayVk->setDefaultAttribsGeneration(mDefaultAttribsGeneration);
     }
 
-    ANGLE_TRY(onVertexArrayChange(attribsMask));
+    if (mDirtyDefaultAttribsMask.any())
+    {
+        gl::AttributesMask attribsMask = mDirtyDefaultAttribsMask;
+        attribsMask &= ~vertexArrayVk->getCurrentEnabledAttribsMask();
+        attribsMask &= mState.getProgramExecutable()->getAttributesMask();
 
-    mDirtyDefaultAttribsMask.reset();
+        for (size_t attribIndex : attribsMask)
+        {
+            ANGLE_TRY(vertexArrayVk->updateDefaultAttrib(this, attribIndex));
+        }
+
+        ANGLE_TRY(onVertexArrayChange(attribsMask));
+
+        mDirtyDefaultAttribsMask.reset();
+    }
+
     return angle::Result::Continue;
 }
 

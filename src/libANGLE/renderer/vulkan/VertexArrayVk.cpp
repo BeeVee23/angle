@@ -451,7 +451,8 @@ VertexArrayVk::VertexArrayVk(ContextVk *contextVk,
       mVertexInputAttribDescs{},
       mCurrentElementArrayBuffer(nullptr),
       mLineLoopHelper(contextVk->getRenderer()),
-      mDirtyLineLoopTranslation(true)
+      mDirtyLineLoopTranslation(true),
+      mDefaultAttribsGeneration(0)
 {
     vk::BufferHelper &emptyBuffer = contextVk->getEmptyBuffer();
 

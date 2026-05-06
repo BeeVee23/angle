@@ -155,6 +155,12 @@ class VertexArrayVk : public VertexArrayImpl
 
     gl::AttributesMask getCurrentEnabledAttribsMask() const { return mCurrentEnabledAttribsMask; }
 
+    uint64_t getDefaultAttribsGeneration() const { return mDefaultAttribsGeneration; }
+    void setDefaultAttribsGeneration(uint64_t generation)
+    {
+        mDefaultAttribsGeneration = generation;
+    }
+
   private:
 
     void setDefaultPackedInput(ContextVk *contextVk,
@@ -238,6 +244,8 @@ class VertexArrayVk : public VertexArrayImpl
     // Track client and/or emulated attribs that we have to stream their buffer contents
     gl::AttributesMask mStreamingVertexAttribsMask;
     gl::AttributesMask mNeedsConversionAttribsMask;
+
+    uint64_t mDefaultAttribsGeneration;
 
     // Divisor value if vertex inputRate is VK_VERTEX_INPUT_RATE_VERTEX. This maybe 0 or 1 depends
     // on feature bit.
