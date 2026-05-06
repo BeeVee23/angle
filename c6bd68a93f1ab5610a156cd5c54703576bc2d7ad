@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5bf729a9_cdc72931",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 8826,
+      "author": {
+        "id": 1369468
+      },
+      "writtenOn": "2026-05-06T02:57:57Z",
+      "side": 1,
+      "message": "The bug has this patch that you can apply to simulate the behaviour that would occur on some GPUs: http://b/499091328#attachment75201830 (it\u0027s called chromium-changes.patch in case that link doesn\u0027t work). If you apply it, and undo the fix I made here, then run the test with asan enabled, it will result in an asan heap buffer overflow, as reported in the bug. I should have mentioned this here as a comment.\n\n\u003e with the new change, we\u0027re either touching the same amount of memory, or something bigger.\n\nWithout my patch, `reformatStagedBufferUpdates` would allocate a smaller buffer than required using depth\u003d1, ignoring the larger layer values. Later, during the read pixels call, `vkCmdCopyBufferToImage` gets called with the full size, including the layers, resulting in an OOB.",
+      "parentUuid": "742fba45_f95292b9",
+      "revId": "c6bd68a93f1ab5610a156cd5c54703576bc2d7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "892c94ac_8ac735e2",
         "filename": "src/tests/gl_tests/TextureTest.cpp",
         "patchSetId": 5
@@ -31,6 +49,30 @@
       "writtenOn": "2026-05-05T20:54:39Z",
       "side": 1,
       "message": "Could you make the test fail due to this being a functional bug? That avoids relying on internal details such as our suballocation size, which is fragile as it can change over time. Also, some of our downstream testers use very limiting devices, so we tend to avoid multi-MB textures as they lead to OOM.",
+      "range": {
+        "startLine": 8937,
+        "startChar": 0,
+        "endLine": 8940,
+        "endChar": 89
+      },
+      "revId": "c6bd68a93f1ab5610a156cd5c54703576bc2d7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37fd53a8_a062b7f5",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 8940,
+      "author": {
+        "id": 1369468
+      },
+      "writtenOn": "2026-05-06T02:57:57Z",
+      "side": 1,
+      "message": "I\u0027m not sure I can reproduce the asan failure without doing it this way. I can try to tweak the values to make them smaller while seeing if the asan failure triggers if you want.",
+      "parentUuid": "892c94ac_8ac735e2",
       "range": {
         "startLine": 8937,
         "startChar": 0,
