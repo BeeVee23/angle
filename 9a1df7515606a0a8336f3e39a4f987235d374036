@@ -34,6 +34,24 @@
       "parentUuid": "23b0bbd2_dc7fe9a1",
       "revId": "9a1df7515606a0a8336f3e39a4f987235d374036",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e2b2028_c4e6e512",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-05-06T18:34:00Z",
+      "side": 1,
+      "message": "\u003e Do you have more details to share? Is it a permission issue?\n\nit isnt a permission issue, this is what @ynovikov@chromium.org mentioned in the chat and i think is the most likely root-cause -\n```\nI think crrev.com/c/7769353 eats up the arg and doesn\u0027t pass it down to GTest.\n```\n\u003e any error log?\n\nthese test suites stopped writing out the `result.json` file\n\n\u003e Were the internal CI already using --gtest_output flag before this CL?\n\nyes and there were no issues\n\ni have confirmed with internal testing that reverting this change fixes the issue and the `result.json` file gets written out as expected",
+      "parentUuid": "fd1620c0_5f0b619b",
+      "revId": "9a1df7515606a0a8336f3e39a4f987235d374036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
