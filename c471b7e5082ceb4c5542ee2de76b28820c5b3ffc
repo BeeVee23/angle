@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0252b32b_4519e69b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157604
+      },
+      "writtenOn": "2026-05-06T18:06:46Z",
+      "side": 1,
+      "message": "Updated new patchset taking care of bot error using \"git cl format\". Please help with CR and CQ approval again. Thanks!",
+      "revId": "c471b7e5082ceb4c5542ee2de76b28820c5b3ffc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
