@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe4c7dd8_e5f3a6c7",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 5787,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-05-06T12:57:38Z",
+      "side": 1,
+      "message": "this test is failing on samsung platforms with the following error -\n```\n[ RUN      ] ImageTestES3.RGBXAHBImportPreservesData_Colorspace_TexStorage/ES3_Vulkan\n../../src/tests/gl_tests/ImageTest.cpp:852: Failure\nExpected equality of these values:\n  static_cast\u003cGLenum\u003e(0)\n    Which is: 0\n  l_glGetError()\n    Which is: 1280\n\n../../src/tests/gl_tests/ImageTest.cpp:1262: Failure\nThe difference between (referenceColor[0]) and pixel[0] is 128, which exceeds 2, where\n(referenceColor[0]) evaluates to 128,\npixel[0] evaluates to 0, and\n2 evaluates to 2.\n\n[  FAILED  ] ImageTestES3.RGBXAHBImportPreservesData_Colorspace_TexStorage/ES3_Vulkan, where GetParam() \u003d ES3_Vulkan (27 ms)\n```\nis this `createEGLImageTargetTextureStorage` call expected to succeed on all platforms?",
+      "range": {
+        "startLine": 5787,
+        "startChar": 21,
+        "endLine": 5787,
+        "endChar": 69
+      },
+      "revId": "86fc5f2794c692a051527e77f99f1f81e9f9eb6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
