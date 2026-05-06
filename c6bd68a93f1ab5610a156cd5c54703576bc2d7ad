@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "26496be1_471a980a",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 8826,
+      "author": {
+        "id": 1369468
+      },
+      "writtenOn": "2026-05-06T03:02:06Z",
+      "side": 1,
+      "message": "Just to clarify, the ASAN failure happens with SwiftShader, which we can consider a GPU OOB. With my Windows Vulkan driver, we would get a functional test failure:     `EXPECT_PIXEL_RECT_EQ(0, 0, W, H, GLColor::magenta);` would fail.",
+      "parentUuid": "5bf729a9_cdc72931",
+      "revId": "c6bd68a93f1ab5610a156cd5c54703576bc2d7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "892c94ac_8ac735e2",
         "filename": "src/tests/gl_tests/TextureTest.cpp",
         "patchSetId": 5
