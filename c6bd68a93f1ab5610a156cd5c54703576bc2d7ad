@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5cd1f936_8a24648e",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 8826,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-06T14:15:32Z",
+      "side": 1,
+      "message": "Ah got it, I thought the OOB was right here (in `CopyImageCHROMIUM`) which didn\u0027t make sense. My only suggestion is to be explicit about when depth is used and when layer count is. We can assert that it amounts to the same thing:\n\n```suggestion\n                    mImageType \u003d\u003d VK_IMAGE_TYPE_3D ? copy.imageExtent.depth : copy.imageSubresource.layerCount;\n                ASSERT(depthOrLayerCount \u003d\u003d std::max(copy.imageExtent.depth, copy.imageSubresource.layerCount));\n```",
+      "parentUuid": "26496be1_471a980a",
+      "revId": "c6bd68a93f1ab5610a156cd5c54703576bc2d7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "892c94ac_8ac735e2",
         "filename": "src/tests/gl_tests/TextureTest.cpp",
         "patchSetId": 5
@@ -108,6 +126,30 @@
       "side": 1,
       "message": "I\u0027m not sure I can reproduce the asan failure without doing it this way. I can try to tweak the values to make them smaller while seeing if the asan failure triggers if you want.",
       "parentUuid": "892c94ac_8ac735e2",
+      "range": {
+        "startLine": 8937,
+        "startChar": 0,
+        "endLine": 8940,
+        "endChar": 89
+      },
+      "revId": "c6bd68a93f1ab5610a156cd5c54703576bc2d7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "792a2f16_9c950259",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 8940,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-06T14:15:32Z",
+      "side": 1,
+      "message": "So two things, one is that you can force the fallback with an ANGLE feature so you don\u0027t need the hack patch from the bug. At the bottom of this file, apply this diff, after which the ForceFallbackFormat variant should fail in ASAN without the fix:\n\n```\n GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(TexturreformatStagedBufferUpdatese2DArrayTestES3);\n-ANGLE_INSTANTIATE_TEST_ES3(Texture2DArrayTestES3);\n+ANGLE_INSTANTIATE_TEST_ES3_AND(Texture2DArrayTestES3,\n+                               ES3_VULKAN().enable(Feature::ForceFallbackFormat));\n```\n\nThe second, I read the test more carefully now, and I think this is already good in terms of functional testing. Without your fix, even for smaller `W` and `H`, the test fails right? (because layer D-1 is not converted)",
+      "parentUuid": "37fd53a8_a062b7f5",
       "range": {
         "startLine": 8937,
         "startChar": 0,
