@@ -22,6 +22,30 @@
       },
       "revId": "0932d98d90c1fc7eff39117005fb6de70acf5901",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fb197ed_ab3ea7da",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-06T13:48:48Z",
+      "side": 1,
+      "message": "I get this a lot, you can ignore it. Maybe there\u0027s a path-specific dictionary spellchecker supports for us to add our jargon in?",
+      "parentUuid": "531e0386_49a59957",
+      "range": {
+        "startLine": 10,
+        "startChar": 1,
+        "endLine": 10,
+        "endChar": 7
+      },
+      "revId": "0932d98d90c1fc7eff39117005fb6de70acf5901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

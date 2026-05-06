@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a21640f8_6346c4be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-06T13:48:48Z",
+      "side": 1,
+      "message": "For the Vulkan fix, I had added this test: https://chromium-review.git.corp.google.com/c/angle/angle/+/7228207/5/src/tests/gl_tests/GLSLTest.cpp\n\nThat doesn\u0027t run on d3d because it doesn\u0027t support those features. Could you please add a test like the poc in the bug that runs everywhere?",
+      "revId": "dbfbd0c6e886cd7eec538e3f91e0102b91232690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
