@@ -46,6 +46,30 @@
       },
       "revId": "86fc5f2794c692a051527e77f99f1f81e9f9eb6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa1bea16_1d9e7ca1",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 5787,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-05-06T16:53:51Z",
+      "side": 1,
+      "message": "\u003e I\u0027m not sure I have a Samsung device\n\nim surprised the S24 bot dint catch this 😮\n\n\u003e do you think you\u0027d be able to find which of the new validations added in this CL is responsible?\n\nwill take some time but yes",
+      "parentUuid": "758f963f_3983a098",
+      "range": {
+        "startLine": 5787,
+        "startChar": 21,
+        "endLine": 5787,
+        "endChar": 69
+      },
+      "revId": "86fc5f2794c692a051527e77f99f1f81e9f9eb6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
