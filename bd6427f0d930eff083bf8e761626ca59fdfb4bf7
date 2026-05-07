@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88a9e00d_4d715042",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2821,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-07T04:39:05Z",
+      "side": 1,
+      "message": "This dirty bit setting was definitely missing here, but unfortunately adding it has no effect currently due to anglebug.com/510393721\n\nI decided to leave it here since it\u0027s correct even if it\u0027s untestable.",
+      "revId": "bd6427f0d930eff083bf8e761626ca59fdfb4bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
