@@ -2215,6 +2215,7 @@ angle::Result RenderPassCommandBufferHelper::beginRenderPass(
     RenderPassCommandBuffer **commandBufferOut)
 {
     ASSERT(!mRenderPassStarted);
+    WARN() << "";
 
     mRenderPassDesc              = renderPassDesc;
     mAttachmentOps               = renderPassAttachmentOps;
@@ -2248,6 +2249,7 @@ angle::Result RenderPassCommandBufferHelper::beginRenderPassCommandBuffer(Contex
 
 angle::Result RenderPassCommandBufferHelper::endRenderPass(ContextVk *contextVk)
 {
+    WARN() << "";
     ANGLE_TRY(endRenderPassCommandBuffer(contextVk));
 
     for (PackedAttachmentIndex index = kAttachmentIndexZero; index < mColorAttachmentsCount;

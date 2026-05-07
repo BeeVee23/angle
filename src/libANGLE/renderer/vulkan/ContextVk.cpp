@@ -3779,6 +3779,7 @@ angle::Result ContextVk::submitCommands(const vk::Semaphore *signalSemaphore,
                                         const vk::SharedExternalFence *externalFence,
                                         QueueSubmitReason reason)
 {
+    WARN() << "";
     if (kEnableCommandStreamDiagnostics)
     {
         dumpCommandStreamDiagnostics();
@@ -5637,6 +5638,8 @@ angle::Result ContextVk::syncState(const gl::Context *context,
                 break;
             case gl::state::DIRTY_BIT_DRAW_FRAMEBUFFER_BINDING:
             {
+                WARN() << "DIRTY_BIT_DRAW_FRAMEBUFFER_BINDING: layerCount="
+                       << drawFramebufferVk->getLayerCount();
                 // FramebufferVk::syncState signals that we should start a new command buffer.
                 // But changing the binding can skip FramebufferVk::syncState if the Framebuffer
                 // has no dirty bits. Thus we need to explicitly clear the current command
@@ -5650,6 +5653,7 @@ angle::Result ContextVk::syncState(const gl::Context *context,
                 if (hasActiveRenderPass() && hasStartedRenderPassWithQueueSerial(
                                                  drawFramebufferVk->getLastRenderPassQueueSerial()))
                 {
+                    WARN() << "early out";
                     break;
                 }
 
@@ -5741,6 +5745,10 @@ angle::Result ContextVk::syncState(const gl::Context *context,
                         drawFramebufferVk->getSamples(), drawFramebufferVk->getLayerCount() > 1))
                 {
                     mGraphicsDirtyBits.set(DIRTY_BIT_DRIVER_UNIFORMS);
+                }
+                else
+                {
+                    WARN() << "skipping DIRTY_BIT_DRIVER_UNIFORMS @line:" << __LINE__;
                 }
                 break;
             }

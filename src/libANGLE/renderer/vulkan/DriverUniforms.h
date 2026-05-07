@@ -244,6 +244,8 @@ class GraphicsDriverUniforms
                        const vk::PipelineLayout &pipelineLayout,
                        CommandBufferT *commandBuffer)
     {
+        WARN() << " mDirtyBits:0x" << std::hex << mDirtyBits.bits() << " uint32Misc:0x"
+               << mUniformData.uint32Misc;
         if (mDirtyBits.none())
         {
             return;
