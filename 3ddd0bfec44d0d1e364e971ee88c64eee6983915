@@ -33,6 +33,24 @@
       "message": "Interesting point about `ANGLE_FEATURE_CONDITION(\u0026mFeatures, supportsAngleRgbxInternalFormat, !isSamsung);`. Can I ask why that\u0027s disabled? The thing, this test doesn\u0027t use the RGBX8_ANGLE format; it\u0027s just creating an RGBX8 AHB, which doesn\u0027t fail so that\u0027s supported, and importing it in ANGLE. Is that not supposed to work? The RGBX8_ANGLE format is really just our internal representation of this AHB, and it\u0027s only exposed as an extension so we can get it more easily tested. Otherwise the fact that this AHB is _internally_ RGBX8 should still be made to work, no?\n\nWhat I\u0027m trying to say is, maybe it\u0027s better to set `supportsAngleRgbxInternalFormat` to true everywhere",
       "revId": "3ddd0bfec44d0d1e364e971ee88c64eee6983915",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ea11afb_e0b89377",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5794,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-05-07T12:55:52Z",
+      "side": 1,
+      "message": "\u003e Can I ask why that\u0027s disabled?\n\nhad to dig up from history since it had been a few years since we disabled it but it looks like due to skia deqp failures. internal bug pointed to this bug saying the extension was added for easier data access -\u003e https://issues.angleproject.org/issues/40096799 and this was one of the test that failed - `org.skia.skqp.SkQPRunner#UnitTest_GLBackendAllocationTest`\n\n\u003e the fact that this AHB is internally RGBX8 should still be made to work, no?\n\ni dont know enough about our gralloc implementation to know the details of allocation / memory layout of an RGBX AHB\n\n\u003e this test doesn\u0027t use the RGBX8_ANGLE format\n\u003e and importing it in ANGLE. Is that not supposed to work?\n\nif AHB is RGBX but internally angle doesn\u0027t support RGBX format how can we define tex storage in such a case?",
+      "parentUuid": "4c5dc32c_9f39049a",
+      "revId": "3ddd0bfec44d0d1e364e971ee88c64eee6983915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
