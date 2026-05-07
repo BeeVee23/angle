@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caf528c3_0f52e531",
+        "filename": "src/libANGLE/renderer/gl/renderergl_utils.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 2688,
+      "author": {
+        "id": 4515319
+      },
+      "writtenOn": "2026-05-07T01:23:33Z",
+      "side": 1,
+      "message": "Can you make it conditional? The WA is only needed on QCOM devices having driver version \u003c 878",
+      "range": {
+        "startLine": 2688,
+        "startChar": 60,
+        "endLine": 2688,
+        "endChar": 70
+      },
+      "revId": "7193b3e1cdcd67d5ec22274856160f5b363db5fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
