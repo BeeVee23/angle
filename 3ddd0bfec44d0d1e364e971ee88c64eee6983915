@@ -195,6 +195,24 @@
       "parentUuid": "0c5aafe9_d7b1ef5b",
       "revId": "3ddd0bfec44d0d1e364e971ee88c64eee6983915",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dc8cad7_f8072951",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5794,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-05-07T22:29:00Z",
+      "side": 1,
+      "message": "i had typed up a full reply but something caught my attention\n\n\u003e No, if the ext didn\u0027t exist, we\u0027d have done the exact same thing, just called the format ANGLEX\n\ncant we just change this to just be RGB8? -\u003e https://chromium-review.googlesource.com/c/angle/angle/+/3864024/5/src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp#271",
+      "parentUuid": "a06a7380_d8efe8e9",
+      "revId": "3ddd0bfec44d0d1e364e971ee88c64eee6983915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
