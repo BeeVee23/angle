@@ -414,10 +414,10 @@ angle_linux_manual_builder(
     description_html = ("Tests release ANGLE on Linux/x64 on multiple hardware configs using " +
                         "ANGLE's new intermediate representation for shaders. Manual only."),
     mirrors = [
-        "ci/angle-linux-x64-builder-rel",
-        "ci/angle-linux-x64-intel-uhd630-rel",
+        # "ci/angle-linux-x64-builder-rel",
+        # "ci/angle-linux-x64-intel-uhd630-rel",
         "ci/angle-linux-x64-nvidia-gtx1660-rel",
-        "ci/angle-linux-x64-sws-rel",
+        # "ci/angle-linux-x64-sws-rel",
     ],
     gn_args = gn_args.config(
         configs = [

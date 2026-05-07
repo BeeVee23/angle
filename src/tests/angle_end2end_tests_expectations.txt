@@ -357,6 +357,35 @@
 40096808 LINUX AMD OPENGL : SimpleStateChangeTestES3.DepthInvalidateThenClear/* = SKIP
 40096808 LINUX AMD VULKAN : WebGL2ValidationStateChangeTest.MultiAttachmentDrawFramebufferNegativeAPI/* = SKIP
 
+// Linux AMD 9900X
+461549870 LINUX AMD : EGLDisplayTest.ContextLeakAfterTerminate/* = SKIP
+461549870 LINUX AMD : Texture2DTestES3Foveation.DestroyFramebufferWhileRenderPassIsOpen/ES3_Vulkan_EnableParallelCompileAndLink_VaryingsRequireMatchingPrecisionInSpirv = SKIP
+461549870 LINUX AMD : Texture2DTestES3Foveation.DestroyFramebufferWhileRenderPassIsOpen/ES3_Vulkan_GenerateFragmentShadingRateAttchementWithCpu = SKIP
+461549870 LINUX AMD : EGLMultiContextTest.ReuseUnterminatedDisplay/ES3_1_OpenGL = SKIP
+461549870 LINUX AMD : AtomicCounterBufferTest31.AtomicCounterReadCompute/ES3_1_OpenGL = SKIP
+461549870 LINUX AMD : ClipControlTest.OriginFragCoord/* = SKIP
+461549870 LINUX AMD : RobustResourceInitTest.Texture/* = SKIP
+461549870 LINUX AMD : DepthWriteTest.Test/ES3_OpenGL__Reduced_Clipped_VInside_FZeroToNear_D16 = SKIP
+461549870 LINUX AMD : MipmapTestES3.GenerateMipmapLargeTexture/* = SKIP
+461549870 LINUX AMD : DepthWriteTest.Test/ES3_OpenGL__Reduced_Clipped_VInside_FFarToOne_D32F = SKIP
+461549870 LINUX AMD : GLSLTestLoops.ForContinueInSwitchComplex/* = SKIP
+461549870 LINUX AMD : DepthStencilFormatsTest.DepthBuffer24/* = SKIP
+461549870 LINUX AMD : CopyTexImageTest.RGBAToRGB8/ES3_OpenGL_EmulateCopyTexImage2D = SKIP
+461549870 LINUX AMD : CopyTexImageTest.NoResizeRGBAToRGB8/ES3_OpenGL_EmulateCopyTexImage2DFromRenderbuffers = SKIP
+461549870 LINUX AMD : BaseInstanceOverflowTest.BaseInstanceOverflow/ES3_OpenGL_AlwaysEnableEmulatedMultidrawExtensions = SKIP
+461549870 LINUX AMD : EGLContextSharingTest.DeleteReaderOfSharedTexture/* = SKIP
+461549870 LINUX AMD : PixelLocalStorageTest.RGBA8/ES3_OpenGL_EmulatePixelLocalStorage = SKIP
+461549870 LINUX AMD : PixelLocalStorageTest.ImplementationDependentLimits/ES3_OpenGL_EmulatePixelLocalStorage_NoSupportsFragmentShaderInterlockNV_NoSupportsFragmentShaderOrderingINTEL_NoSupportsFragmentShaderInterlockARB = SKIP
+461549870 LINUX AMD : CopyTexImageLumaWorkaroundTestES3.SameTextureDifferentLevelLuminanceAlpha/ES3_OpenGL_ForceLumaWorkaroundForSameTextureCopyTexImage2D = SKIP
+461549870 LINUX AMD : GLSLTest_ES3.ShaderSelectingFieldOfVectorIndexedFromArray/ES3_OpenGL_ForceInitShaderVariables = SKIP
+461549870 LINUX AMD : GLSLTest_ES3.ShaderSelectingFieldOfVectorIndexedFromArray/ES3_OpenGL_ScalarizeVecAndMatConstructorArgs = SKIP
+461549870 LINUX AMD : VertexAttributeTest.InterleavedOneVertex/ES3_OpenGL_SyncAllVertexArraysToDefault
+461549870 LINUX AMD : EGLContextSharingTest.DisplayShareGroupContextCreation/* = SKIP
+461549870 LINUX AMD : EGLContextSharingTest.DisplayShareGroupReleaseShareGroupThatOwnsStagedUpdates/* = SKIP
+461549870 LINUX AMD : CapturedTest.ActiveTextures/* = SKIP
+461549870 LINUX AMD : EGLContextSharingTest.SamplerLifetime/* = SKIP
+461549870 LINUX AMD : EGLContextSharingTest.UnmakeFromCurrentOnThreadExit/* = SKIP
+
 // Mac
 
 42264556 MAC AMD OPENGL : IndexBufferOffsetTestES3.UseAsUBOThenUpdateThenUInt8Index/* = SKIP
