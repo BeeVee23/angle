@@ -51,6 +51,24 @@
       "parentUuid": "4c5dc32c_9f39049a",
       "revId": "3ddd0bfec44d0d1e364e971ee88c64eee6983915",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28b74b26_2f96e7d7",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5794,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-05-07T13:01:38Z",
+      "side": 1,
+      "message": "i just looked up android documentation and i believe there is a bug in angle -\u003e https://developer.android.com/ndk/reference/group/a-hardware-buffer#group___a_hardware_buffer_1gga94397844440c1c27b5b454d56ba5ff38af4f001b0b3e8aea568b533f682418e7f\n```\nCorresponding formats: Vulkan: VK_FORMAT_R8G8B8A8_UNORM OpenGL ES: GL_RGB8\n```\n\nso current angle logic is incorrect since we are trying to import RGBX AHB using RGBX internal format instead of RGB8",
+      "parentUuid": "1ea11afb_e0b89377",
+      "revId": "3ddd0bfec44d0d1e364e971ee88c64eee6983915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
