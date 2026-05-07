@@ -141,6 +141,24 @@
       "parentUuid": "a7e7c40e_4b5a4520",
       "revId": "3ddd0bfec44d0d1e364e971ee88c64eee6983915",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb318999_4b191cee",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5794,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-05-07T20:39:38Z",
+      "side": 1,
+      "message": "\u003e However, to ease testing, someone decided to expose the format, again purely for tests\n\nwouldn\u0027t this mean that for vendors using angle that choose to not expose this extension (say, due to some other legit reason) are unable to perform this AHB import test? if this extension hadn\u0027t existed in the first place then angle would have chosen RGB888 in the first place thus not failing the test, is that the case?\n\n\u003e I suggest re-enabling the feature and see if it still fails?\n\ngoing through this process now, i\u0027ll either end up re-enabling the extension or skipping the test for samsung",
+      "parentUuid": "4b0d9b9c_664d52d0",
+      "revId": "3ddd0bfec44d0d1e364e971ee88c64eee6983915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
