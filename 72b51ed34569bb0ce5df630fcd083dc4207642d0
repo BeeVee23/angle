@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7094778_fb189313",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-05-07T20:43:52Z",
+      "side": 1,
+      "message": "original change where this was disabled for samsung -\u003e https://chromium-review.googlesource.com/c/angle/angle/+/6133540",
+      "revId": "72b51ed34569bb0ce5df630fcd083dc4207642d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
