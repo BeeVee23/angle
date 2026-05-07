@@ -208,7 +208,8 @@
       'angle-linux-x64-nvidia-gtx1660-rel': {
         'os_type': 'linux',
         'mixins': [
-          'linux_nvidia_gtx_1660_stable',
+          'gpu_amd_9900x_linux_experimental',
+          'very_limited_capacity_bot',
         ],
         'test_suites': {
           'gtest_tests': 'linux_nvidia_gtests',
