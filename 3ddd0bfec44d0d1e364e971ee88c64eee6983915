@@ -69,6 +69,24 @@
       "parentUuid": "1ea11afb_e0b89377",
       "revId": "3ddd0bfec44d0d1e364e971ee88c64eee6983915",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b7689dc_714b3e58",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5794,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-07T14:11:36Z",
+      "side": 1,
+      "message": "RGBX is not a real format. It\u0027s as you found just RGBA. The only reason we call it RGBX internally is so that we know alpha is not really there, and for example texture sampling should map alpha to 1.\n\n\u003e but internally angle doesn\u0027t support RGBX format\n\nIt\u0027s always supported (because RGBA is always supported).\n\n\u003e so current angle logic is incorrect since we are trying to import RGBX AHB using RGBX internal format instead of RGB8\n\nThat\u0027s the thing, the test is not doing _anything_ with GL formats. It makes an AHB and passes it to ANGLE. How ANGLE internally deals with the format is not the test\u0027s business. That\u0027s why this change is strange, because now the test says if this made-up ANGLE extension isn\u0027t supported, the test cannot run, but why would any app care about this ANGLE extension when it\u0027s not using it?\n\n---\n\n\u003e this was one of the test that failed - org.skia.skqp.SkQPRunner#UnitTest_GLBackendAllocationTest\n\nThanks for checking! I\u0027m not sure what the deal with that test was, but may I suggest re-enabling the feature and see if it still fails? If it doesn\u0027t, the best solution here is to make RGBX support unconditional.",
+      "parentUuid": "28b74b26_2f96e7d7",
+      "revId": "3ddd0bfec44d0d1e364e971ee88c64eee6983915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
