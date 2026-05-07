@@ -78,6 +78,11 @@
 // Emulated advanced blend equations (only Nvidia and SwiftShader support the Vulkan extension):
 42262249 INTEL VULKAN : dEQP-GLES31.functional.blend_equation_advanced.msaa.* = FAIL
 
+461549870 LINUX AMD VULKAN : dEQP-GLES31.functional.copy_image.mixed.viewclass_128_bits_mixed.* = FAIL
+461549870 LINUX AMD VULKAN : dEQP-GLES31.functional.copy_image.mixed.viewclass_64_bits_mixed.* = FAIL
+461549870 LINUX AMD VULKAN : dEQP-GLES31.functional.copy_image.compressed.viewclass_etc* = FAIL
+461549870 LINUX AMD VULKAN : dEQP-GLES31.functional.copy_image.compressed.viewclass_astc* = FAIL
+
 ////
 //// Android (i.e. Pixel*) Vulkan expectations
 ////

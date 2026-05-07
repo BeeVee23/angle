@@ -16,6 +16,8 @@
 #include "common/PackedEnums.h"
 #include "common/string_utils.h"
 #include "common/system_utils.h"
+#include "gpu_info_util/SystemInfo.h"
+#include "test_utils/angle_test_instantiate.h"
 #include "tests/perf_tests/ANGLEPerfTest.h"
 #include "tests/perf_tests/ANGLEPerfTestArgs.h"
 #include "tests/perf_tests/DrawCallPerfParams.h"
@@ -973,6 +975,33 @@ TracePerfTest::TracePerfTest(std::unique_ptr<const TracePerfParams> params)
     // Configuration-specific test exceptions. Only include exceptions that are outside the scope
     // of the trace tests expectations file, "angle_trace_tests_expectations.txt".
 
+    const SystemInfo *sysInfo = GetTestSystemInfo();
+    bool isAMD13c0            = false;
+    if (sysInfo)
+    {
+        for (const auto &gpu : sysInfo->gpus)
+        {
+            if (gpu.vendorId == 0x1002 && gpu.deviceId == 0x13c0)
+            {
+                isAMD13c0 = true;
+                break;
+            }
+        }
+    }
+
+    if (IsLinux() && isAMD13c0)
+    {
+        if (traceNameIs("passmark_simple_multiview") || traceNameIs("passmark_complex") ||
+            traceNameIs("dr_driving") || traceNameIs("dr_parking_4") ||
+            traceNameIs("summoners_war") || traceNameIs("zillow") ||
+            traceNameIs("street_fighter_iv_ce") || traceNameIs("plague_inc") ||
+            traceNameIs("sonic_the_hedgehog") || traceNameIs("wayward_souls") ||
+            traceNameIs("wordscapes") || traceNameIs("zenonia_4") || traceNameIs("zombie_smasher"))
+        {
+            skipTest("Suppressed on AMD 0x13c0 on Linux");
+        }
+    }
+
     if (traceNameIs("modern_combat_5"))
     {
         if (IsPixel6() && !IsAndroid14OrNewer())
@@ -1265,6 +1294,10 @@ TracePerfTest::TracePerfTest(std::unique_ptr<const TracePerfParams> params)
 
     if (traceNameIs("minetest"))
     {
+        if (IsLinux() && isAMD13c0)
+        {
+            skipTest("Suppressed on AMD 0x13c0 on Linux");
+        }
         addExtensionPrerequisite("GL_EXT_texture_format_BGRA8888");
         addIntegerPrerequisite(GL_MAX_TEXTURE_UNITS, 4);
     }
@@ -1323,6 +1356,10 @@ TracePerfTest::TracePerfTest(std::unique_ptr<const TracePerfParams> params)
 
     if (traceNameIs("passmark_simple"))
     {
+        if (IsLinux() && isAMD13c0)
+        {
+            skipTest("Suppressed on AMD 0x13c0 on Linux");
+        }
         addExtensionPrerequisite("GL_OES_framebuffer_object");
     }
 
