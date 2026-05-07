@@ -2986,274 +2986,7 @@
     ]
   },
   "angle-linux-x64-intel-uhd630-exp-rel": {},
-  "angle-linux-x64-intel-uhd630-rel": {
-    "gtest_tests": [
-      {
-        "args": [
-          "--use-angle=gl",
-          "--no-xvfb"
-        ],
-        "merge": {
-          "script": "//scripts/angle_deqp_test_merge.py"
-        },
-        "module_name": "//src/tests:angle_deqp_gles2_tests",
-        "name": "angle_deqp_gles2_gl_tests",
-        "swarming": {
-          "containment_type": "AUTO",
-          "dimensions": {
-            "display_server": "x11",
-            "gpu": "8086:9bc5-23.2.1",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
-          },
-          "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
-        },
-        "test": "angle_deqp_gles2_tests",
-        "test_id_prefix": "ninja://src/tests:angle_deqp_gles2_tests/",
-        "use_isolated_scripts_api": true
-      },
-      {
-        "args": [
-          "--gtest_filter=-*Vulkan_SwiftShader*",
-          "--max-processes=1",
-          "--no-xvfb"
-        ],
-        "merge": {
-          "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
-        },
-        "module_name": "//src/tests:angle_end2end_tests",
-        "name": "angle_end2end_tests",
-        "swarming": {
-          "containment_type": "AUTO",
-          "dimensions": {
-            "display_server": "x11",
-            "gpu": "8086:9bc5-23.2.1",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
-          },
-          "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com",
-          "shards": 3
-        },
-        "test": "angle_end2end_tests",
-        "test_id_prefix": "ninja://src/tests:angle_end2end_tests/",
-        "use_isolated_scripts_api": true
-      },
-      {
-        "args": [
-          "--test-timeout=300",
-          "--batch-size=10",
-          "--no-xvfb"
-        ],
-        "merge": {
-          "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
-        },
-        "module_name": "//src/tests:angle_gles1_conformance_tests",
-        "name": "angle_gles1_conformance_tests",
-        "swarming": {
-          "containment_type": "AUTO",
-          "dimensions": {
-            "display_server": "x11",
-            "gpu": "8086:9bc5-23.2.1",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
-          },
-          "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
-        },
-        "test": "angle_gles1_conformance_tests",
-        "test_id_prefix": "ninja://src/tests:angle_gles1_conformance_tests/",
-        "use_isolated_scripts_api": true
-      },
-      {
-        "args": [
-          "--no-xvfb"
-        ],
-        "merge": {
-          "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
-        },
-        "module_name": "//src/tests:angle_unittests",
-        "name": "angle_unittests",
-        "swarming": {
-          "containment_type": "AUTO",
-          "dimensions": {
-            "display_server": "x11",
-            "gpu": "8086:9bc5-23.2.1",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
-          },
-          "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
-        },
-        "test": "angle_unittests",
-        "test_id_prefix": "ninja://src/tests:angle_unittests/",
-        "use_isolated_scripts_api": true
-      },
-      {
-        "args": [
-          "--no-xvfb"
-        ],
-        "merge": {
-          "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
-        },
-        "module_name": "//src/tests:angle_white_box_tests",
-        "name": "angle_white_box_tests",
-        "swarming": {
-          "containment_type": "AUTO",
-          "dimensions": {
-            "display_server": "x11",
-            "gpu": "8086:9bc5-23.2.1",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
-          },
-          "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
-        },
-        "test": "angle_white_box_tests",
-        "test_id_prefix": "ninja://src/tests:angle_white_box_tests/",
-        "use_isolated_scripts_api": true
-      }
-    ],
-    "isolated_scripts": [
-      {
-        "args": [
-          "--log=debug"
-        ],
-        "merge": {
-          "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
-        },
-        "module_name": "//src/tests:angle_capture_tests",
-        "name": "angle_capture_tests",
-        "swarming": {
-          "containment_type": "AUTO",
-          "dimensions": {
-            "display_server": "x11",
-            "gpu": "8086:9bc5-23.2.1",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
-          },
-          "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
-        },
-        "test": "angle_capture_tests",
-        "test_id_prefix": "ninja://src/tests:angle_capture_tests/"
-      },
-      {
-        "args": [
-          "--log=debug",
-          "--smoke-test-mode",
-          "--show-test-stdout"
-        ],
-        "merge": {
-          "args": [
-            "--smoke-test-mode"
-          ],
-          "script": "//scripts/process_angle_perf_results.py"
-        },
-        "module_name": "//src/tests:angle_perftests",
-        "name": "angle_perftests",
-        "swarming": {
-          "containment_type": "AUTO",
-          "dimensions": {
-            "display_server": "x11",
-            "gpu": "8086:9bc5-23.2.1",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
-          },
-          "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com",
-          "shards": 2
-        },
-        "test": "angle_perftests",
-        "test_id_prefix": "ninja://src/tests:angle_perftests/"
-      },
-      {
-        "args": [
-          "--test-machine-name",
-          "${buildername}",
-          "--git-revision=${got_angle_revision}"
-        ],
-        "merge": {
-          "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
-        },
-        "module_name": "//src/tests/restricted_traces:angle_restricted_trace_gold_tests",
-        "name": "angle_restricted_trace_gold_tests",
-        "precommit_args": [
-          "--gerrit-issue=${patch_issue}",
-          "--gerrit-patchset=${patch_set}",
-          "--buildbucket-id=${buildbucket_build_id}",
-          "--use-permissive-pixel-comparison=${use_permissive_angle_pixel_comparison}"
-        ],
-        "swarming": {
-          "containment_type": "AUTO",
-          "dimensions": {
-            "display_server": "x11",
-            "gpu": "8086:9bc5-23.2.1",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
-          },
-          "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com",
-          "shards": 3
-        },
-        "test": "angle_restricted_trace_gold_tests",
-        "test_id_prefix": "ninja://src/tests/restricted_traces:angle_restricted_trace_gold_tests/"
-      },
-      {
-        "args": [
-          "--log=debug",
-          "--smoke-test-mode",
-          "--show-test-stdout",
-          "--use-gl=native",
-          "--trace-tests"
-        ],
-        "merge": {
-          "args": [
-            "--smoke-test-mode"
-          ],
-          "script": "//scripts/process_angle_perf_results.py"
-        },
-        "module_name": "//src/tests:angle_trace_perf_tests",
-        "name": "angle_trace_perf_native_tests",
-        "swarming": {
-          "containment_type": "AUTO",
-          "dimensions": {
-            "display_server": "x11",
-            "gpu": "8086:9bc5-23.2.1",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
-          },
-          "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com",
-          "shards": 2
-        },
-        "test": "angle_trace_perf_tests",
-        "test_id_prefix": "ninja://src/tests:angle_trace_perf_tests/"
-      },
-      {
-        "args": [
-          "--log=debug",
-          "--smoke-test-mode",
-          "--show-test-stdout",
-          "--use-angle=vulkan",
-          "--trace-tests"
-        ],
-        "merge": {
-          "args": [
-            "--smoke-test-mode"
-          ],
-          "script": "//scripts/process_angle_perf_results.py"
-        },
-        "module_name": "//src/tests:angle_trace_perf_tests",
-        "name": "angle_trace_perf_vulkan_tests",
-        "swarming": {
-          "containment_type": "AUTO",
-          "dimensions": {
-            "display_server": "x11",
-            "gpu": "8086:9bc5-23.2.1",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
-          },
-          "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com",
-          "shards": 2
-        },
-        "test": "angle_trace_perf_tests",
-        "test_id_prefix": "ninja://src/tests:angle_trace_perf_tests/"
-      }
-    ]
-  },
+  "angle-linux-x64-intel-uhd630-rel": {},
   "angle-linux-x64-nvidia-gtx1660-exp-rel": {},
   "angle-linux-x64-nvidia-gtx1660-rel": {
     "gtest_tests": [
@@ -3271,11 +3004,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_deqp_egl_tests",
@@ -3295,11 +3030,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_deqp_gles2_tests",
@@ -3319,11 +3056,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_deqp_gles2_tests",
@@ -3343,11 +3082,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_deqp_gles2_tests",
@@ -3367,11 +3108,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com",
           "shards": 2
         },
@@ -3392,11 +3135,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_deqp_gles31_multisample_tests",
@@ -3416,11 +3161,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_deqp_gles31_rotate180_tests",
@@ -3440,11 +3187,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_deqp_gles31_rotate270_tests",
@@ -3464,11 +3213,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_deqp_gles31_rotate90_tests",
@@ -3488,11 +3239,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com",
           "shards": 2
         },
@@ -3513,11 +3266,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com",
           "shards": 2
         },
@@ -3538,11 +3293,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_deqp_gles3_multisample_tests",
@@ -3562,11 +3319,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com",
           "shards": 2
         },
@@ -3587,11 +3346,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com",
           "shards": 2
         },
@@ -3612,11 +3373,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com",
           "shards": 2
         },
@@ -3637,11 +3400,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com",
           "shards": 4
         },
@@ -3665,11 +3430,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_deqp_khr_gles2_tests",
@@ -3692,11 +3459,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_deqp_khr_gles31_tests",
@@ -3719,11 +3488,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_deqp_khr_gles32_tests",
@@ -3746,11 +3517,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_deqp_khr_gles32_tests",
@@ -3774,11 +3547,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_deqp_khr_gles32_tests",
@@ -3802,11 +3577,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_deqp_khr_gles32_tests",
@@ -3829,11 +3606,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_deqp_khr_gles3_tests",
@@ -3856,11 +3635,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_deqp_khr_glesext_tests",
@@ -3880,11 +3661,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_deqp_khr_noctx_gles2_tests",
@@ -3904,11 +3687,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_deqp_khr_noctx_gles32_tests",
@@ -3928,11 +3713,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_deqp_khr_single_gles32_tests",
@@ -3953,11 +3740,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com",
           "shards": 3
         },
@@ -3979,11 +3768,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_gles1_conformance_tests",
@@ -4002,11 +3793,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_oclcts_api",
@@ -4025,11 +3818,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_oclcts_basic",
@@ -4048,11 +3843,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_oclcts_bruteforce",
@@ -4071,11 +3868,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_oclcts_buffers",
@@ -4094,11 +3893,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_oclcts_cl_copy_images",
@@ -4117,11 +3918,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_oclcts_cl_fill_images",
@@ -4140,11 +3943,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_oclcts_cl_get_info",
@@ -4163,11 +3968,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_oclcts_compiler",
@@ -4186,11 +3993,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_oclcts_events",
@@ -4209,11 +4018,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_oclcts_multiples",
@@ -4232,11 +4043,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_oclcts_non_uniform_work_group",
@@ -4255,11 +4068,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_oclcts_profiling",
@@ -4278,11 +4093,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_unittests",
@@ -4301,11 +4118,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_white_box_tests",
@@ -4326,11 +4145,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_capture_tests",
@@ -4353,11 +4174,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com",
           "shards": 2
         },
@@ -4384,11 +4207,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com",
           "shards": 3
         },
@@ -4414,11 +4239,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com",
           "shards": 2
         },
@@ -4444,11 +4271,13 @@
         "swarming": {
           "containment_type": "AUTO",
           "dimensions": {
+            "display_attached": "1",
             "display_server": "x11",
-            "gpu": "10de:2184-535.183.01",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:13c0",
+            "os": "Ubuntu",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com",
           "shards": 2
         },
@@ -4874,510 +4703,7 @@
       }
     ]
   },
-  "angle-linux-x64-sws-rel": {
-    "gtest_tests": [
-      {
-        "args": [
-          "--use-angle=swiftshader"
-        ],
-        "merge": {
-          "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
-        },
-        "module_name": "//src/tests:angle_deqp_egl_tests",
-        "name": "angle_deqp_egl_tests",
-        "swarming": {
-          "containment_type": "AUTO",
-          "dimensions": {
-            "cpu": "x86-64",
-            "gpu": "none",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
-          },
-          "hard_timeout": 900,
-          "io_timeout": 900,
-          "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
-        },
-        "test": "angle_deqp_egl_tests",
-        "test_id_prefix": "ninja://src/tests:angle_deqp_egl_tests/",
-        "use_isolated_scripts_api": true
-      },
-      {
-        "args": [
-          "--use-angle=swiftshader"
-        ],
-        "merge": {
-          "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
-        },
-        "module_name": "//src/tests:angle_deqp_gles2_tests",
-        "name": "angle_deqp_gles2_tests",
-        "swarming": {
-          "containment_type": "AUTO",
-          "dimensions": {
-            "cpu": "x86-64",
-            "gpu": "none",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
-          },
-          "hard_timeout": 900,
-          "io_timeout": 900,
-          "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
-        },
-        "test": "angle_deqp_gles2_tests",
-        "test_id_prefix": "ninja://src/tests:angle_deqp_gles2_tests/",
-        "use_isolated_scripts_api": true
-      },
-      {
-        "args": [
-          "--use-angle=swiftshader"
-        ],
-        "merge": {
-          "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
-        },
-        "module_name": "//src/tests:angle_deqp_gles31_multisample_tests",
-        "name": "angle_deqp_gles31_multisample_tests",
-        "swarming": {
-          "containment_type": "AUTO",
-          "dimensions": {
-            "cpu": "x86-64",
-            "gpu": "none",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
-          },
-          "hard_timeout": 900,
-          "io_timeout": 900,
-          "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
-        },
-        "test": "angle_deqp_gles31_multisample_tests",
-        "test_id_prefix": "ninja://src/tests:angle_deqp_gles31_multisample_tests/",
-        "use_isolated_scripts_api": true
-      },
-      {
-        "args": [
-          "--use-angle=swiftshader"
-        ],
-        "merge": {
-          "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
-        },
-        "module_name": "//src/tests:angle_deqp_gles31_rotate180_tests",
-        "name": "angle_deqp_gles31_rotate180_tests",
-        "swarming": {
-          "containment_type": "AUTO",
-          "dimensions": {
-            "cpu": "x86-64",
-            "gpu": "none",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
-          },
-          "hard_timeout": 900,
-          "io_timeout": 900,
-          "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
-        },
-        "test": "angle_deqp_gles31_rotate180_tests",
-        "test_id_prefix": "ninja://src/tests:angle_deqp_gles31_rotate180_tests/",
-        "use_isolated_scripts_api": true
-      },
-      {
-        "args": [
-          "--use-angle=swiftshader"
-        ],
-        "merge": {
-          "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
-        },
-        "module_name": "//src/tests:angle_deqp_gles31_rotate270_tests",
-        "name": "angle_deqp_gles31_rotate270_tests",
-        "swarming": {
-          "containment_type": "AUTO",
-          "dimensions": {
-            "cpu": "x86-64",
-            "gpu": "none",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
-          },
-          "hard_timeout": 900,
-          "io_timeout": 900,
-          "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
-        },
-        "test": "angle_deqp_gles31_rotate270_tests",
-        "test_id_prefix": "ninja://src/tests:angle_deqp_gles31_rotate270_tests/",
-        "use_isolated_scripts_api": true
-      },
-      {
-        "args": [
-          "--use-angle=swiftshader"
-        ],
-        "merge": {
-          "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
-        },
-        "module_name": "//src/tests:angle_deqp_gles31_rotate90_tests",
-        "name": "angle_deqp_gles31_rotate90_tests",
-        "swarming": {
-          "containment_type": "AUTO",
-          "dimensions": {
-            "cpu": "x86-64",
-            "gpu": "none",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
-          },
-          "hard_timeout": 900,
-          "io_timeout": 900,
-          "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
-        },
-        "test": "angle_deqp_gles31_rotate90_tests",
-        "test_id_prefix": "ninja://src/tests:angle_deqp_gles31_rotate90_tests/",
-        "use_isolated_scripts_api": true
-      },
-      {
-        "args": [
-          "--use-angle=swiftshader"
-        ],
-        "merge": {
-          "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
-        },
-        "module_name": "//src/tests:angle_deqp_gles31_tests",
-        "name": "angle_deqp_gles31_tests",
-        "swarming": {
-          "containment_type": "AUTO",
-          "dimensions": {
-            "cpu": "x86-64",
-            "gpu": "none",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
-          },
-          "hard_timeout": 900,
-          "io_timeout": 900,
-          "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com",
-          "shards": 10
-        },
-        "test": "angle_deqp_gles31_tests",
-        "test_id_prefix": "ninja://src/tests:angle_deqp_gles31_tests/",
-        "use_isolated_scripts_api": true
-      },
-      {
-        "args": [
-          "--use-angle=swiftshader"
-        ],
-        "merge": {
-          "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
-        },
-        "module_name": "//src/tests:angle_deqp_gles3_multisample_tests",
-        "name": "angle_deqp_gles3_multisample_tests",
-        "swarming": {
-          "containment_type": "AUTO",
-          "dimensions": {
-            "cpu": "x86-64",
-            "gpu": "none",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
-          },
-          "hard_timeout": 900,
-          "io_timeout": 900,
-          "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
-        },
-        "test": "angle_deqp_gles3_multisample_tests",
-        "test_id_prefix": "ninja://src/tests:angle_deqp_gles3_multisample_tests/",
-        "use_isolated_scripts_api": true
-      },
-      {
-        "args": [
-          "--use-angle=swiftshader"
-        ],
-        "merge": {
-          "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
-        },
-        "module_name": "//src/tests:angle_deqp_gles3_rotate180_tests",
-        "name": "angle_deqp_gles3_rotate180_tests",
-        "swarming": {
-          "containment_type": "AUTO",
-          "dimensions": {
-            "cpu": "x86-64",
-            "gpu": "none",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
-          },
-          "hard_timeout": 900,
-          "io_timeout": 900,
-          "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
-        },
-        "test": "angle_deqp_gles3_rotate180_tests",
-        "test_id_prefix": "ninja://src/tests:angle_deqp_gles3_rotate180_tests/",
-        "use_isolated_scripts_api": true
-      },
-      {
-        "args": [
-          "--use-angle=swiftshader"
-        ],
-        "merge": {
-          "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
-        },
-        "module_name": "//src/tests:angle_deqp_gles3_rotate270_tests",
-        "name": "angle_deqp_gles3_rotate270_tests",
-        "swarming": {
-          "containment_type": "AUTO",
-          "dimensions": {
-            "cpu": "x86-64",
-            "gpu": "none",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
-          },
-          "hard_timeout": 900,
-          "io_timeout": 900,
-          "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
-        },
-        "test": "angle_deqp_gles3_rotate270_tests",
-        "test_id_prefix": "ninja://src/tests:angle_deqp_gles3_rotate270_tests/",
-        "use_isolated_scripts_api": true
-      },
-      {
-        "args": [
-          "--use-angle=swiftshader"
-        ],
-        "merge": {
-          "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
-        },
-        "module_name": "//src/tests:angle_deqp_gles3_rotate90_tests",
-        "name": "angle_deqp_gles3_rotate90_tests",
-        "swarming": {
-          "containment_type": "AUTO",
-          "dimensions": {
-            "cpu": "x86-64",
-            "gpu": "none",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
-          },
-          "hard_timeout": 900,
-          "io_timeout": 900,
-          "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
-        },
-        "test": "angle_deqp_gles3_rotate90_tests",
-        "test_id_prefix": "ninja://src/tests:angle_deqp_gles3_rotate90_tests/",
-        "use_isolated_scripts_api": true
-      },
-      {
-        "args": [
-          "--use-angle=swiftshader"
-        ],
-        "merge": {
-          "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
-        },
-        "module_name": "//src/tests:angle_deqp_gles3_tests",
-        "name": "angle_deqp_gles3_tests",
-        "swarming": {
-          "containment_type": "AUTO",
-          "dimensions": {
-            "cpu": "x86-64",
-            "gpu": "none",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
-          },
-          "hard_timeout": 900,
-          "io_timeout": 900,
-          "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com",
-          "shards": 4
-        },
-        "test": "angle_deqp_gles3_tests",
-        "test_id_prefix": "ninja://src/tests:angle_deqp_gles3_tests/",
-        "use_isolated_scripts_api": true
-      },
-      {
-        "args": [
-          "--use-angle=swiftshader",
-          "--surface-height=64",
-          "--surface-width=64",
-          "--deqp-base-seed=1"
-        ],
-        "merge": {
-          "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
-        },
-        "module_name": "//src/tests:angle_deqp_khr_gles2_tests",
-        "name": "angle_deqp_khr_gles2_tests",
-        "swarming": {
-          "containment_type": "AUTO",
-          "dimensions": {
-            "cpu": "x86-64",
-            "gpu": "none",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
-          },
-          "hard_timeout": 900,
-          "io_timeout": 900,
-          "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
-        },
-        "test": "angle_deqp_khr_gles2_tests",
-        "test_id_prefix": "ninja://src/tests:angle_deqp_khr_gles2_tests/",
-        "use_isolated_scripts_api": true
-      },
-      {
-        "args": [
-          "--use-angle=swiftshader",
-          "--surface-height=64",
-          "--surface-width=64",
-          "--deqp-base-seed=1"
-        ],
-        "merge": {
-          "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
-        },
-        "module_name": "//src/tests:angle_deqp_khr_gles31_tests",
-        "name": "angle_deqp_khr_gles31_tests",
-        "swarming": {
-          "containment_type": "AUTO",
-          "dimensions": {
-            "cpu": "x86-64",
-            "gpu": "none",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
-          },
-          "hard_timeout": 900,
-          "io_timeout": 900,
-          "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
-        },
-        "test": "angle_deqp_khr_gles31_tests",
-        "test_id_prefix": "ninja://src/tests:angle_deqp_khr_gles31_tests/",
-        "use_isolated_scripts_api": true
-      },
-      {
-        "args": [
-          "--use-angle=swiftshader",
-          "--surface-height=64",
-          "--surface-width=64",
-          "--deqp-base-seed=1"
-        ],
-        "merge": {
-          "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
-        },
-        "module_name": "//src/tests:angle_deqp_khr_gles3_tests",
-        "name": "angle_deqp_khr_gles3_tests",
-        "swarming": {
-          "containment_type": "AUTO",
-          "dimensions": {
-            "cpu": "x86-64",
-            "gpu": "none",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
-          },
-          "hard_timeout": 900,
-          "io_timeout": 900,
-          "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
-        },
-        "test": "angle_deqp_khr_gles3_tests",
-        "test_id_prefix": "ninja://src/tests:angle_deqp_khr_gles3_tests/",
-        "use_isolated_scripts_api": true
-      },
-      {
-        "args": [
-          "--use-angle=swiftshader"
-        ],
-        "merge": {
-          "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
-        },
-        "module_name": "//src/tests:angle_deqp_khr_noctx_gles2_tests",
-        "name": "angle_deqp_khr_noctx_gles2_tests",
-        "swarming": {
-          "containment_type": "AUTO",
-          "dimensions": {
-            "cpu": "x86-64",
-            "gpu": "none",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
-          },
-          "hard_timeout": 900,
-          "io_timeout": 900,
-          "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
-        },
-        "test": "angle_deqp_khr_noctx_gles2_tests",
-        "test_id_prefix": "ninja://src/tests:angle_deqp_khr_noctx_gles2_tests/",
-        "use_isolated_scripts_api": true
-      },
-      {
-        "args": [
-          "--gtest_filter=*Vulkan_SwiftShader*"
-        ],
-        "merge": {
-          "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
-        },
-        "module_name": "//src/tests:angle_end2end_tests",
-        "name": "angle_end2end_tests",
-        "swarming": {
-          "containment_type": "AUTO",
-          "dimensions": {
-            "cpu": "x86-64",
-            "gpu": "none",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
-          },
-          "hard_timeout": 900,
-          "io_timeout": 900,
-          "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
-        },
-        "test": "angle_end2end_tests",
-        "test_id_prefix": "ninja://src/tests:angle_end2end_tests/",
-        "use_isolated_scripts_api": true
-      },
-      {
-        "args": [
-          "--gtest_filter=*Vulkan_SwiftShader*"
-        ],
-        "merge": {
-          "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
-        },
-        "module_name": "//src/tests:angle_white_box_tests",
-        "name": "angle_white_box_tests",
-        "swarming": {
-          "containment_type": "AUTO",
-          "dimensions": {
-            "cpu": "x86-64",
-            "gpu": "none",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
-          },
-          "hard_timeout": 900,
-          "io_timeout": 900,
-          "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
-        },
-        "test": "angle_white_box_tests",
-        "test_id_prefix": "ninja://src/tests:angle_white_box_tests/",
-        "use_isolated_scripts_api": true
-      }
-    ],
-    "isolated_scripts": [
-      {
-        "args": [
-          "--test-machine-name",
-          "${buildername}",
-          "--swiftshader",
-          "--key-frame-limit=10",
-          "--xvfb",
-          "--flaky-retries=2",
-          "--git-revision=${got_angle_revision}"
-        ],
-        "merge": {
-          "script": "//testing/merge_scripts/standard_isolated_script_merge.py"
-        },
-        "module_name": "//src/tests/restricted_traces:angle_restricted_trace_gold_tests",
-        "name": "angle_restricted_trace_gold_tests",
-        "precommit_args": [
-          "--gerrit-issue=${patch_issue}",
-          "--gerrit-patchset=${patch_set}",
-          "--buildbucket-id=${buildbucket_build_id}",
-          "--use-permissive-pixel-comparison=${use_permissive_angle_pixel_comparison}"
-        ],
-        "swarming": {
-          "containment_type": "AUTO",
-          "dimensions": {
-            "cpu": "x86-64",
-            "gpu": "none",
-            "os": "Ubuntu-22.04",
-            "pool": "chromium.tests.gpu"
-          },
-          "hard_timeout": 1800,
-          "io_timeout": 1800,
-          "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com",
-          "shards": 8
-        },
-        "test": "angle_restricted_trace_gold_tests",
-        "test_id_prefix": "ninja://src/tests/restricted_traces:angle_restricted_trace_gold_tests/"
-      }
-    ]
-  },
+  "angle-linux-x64-sws-rel": {},
   "angle-linux-x64-sws-tsan": {
     "gtest_tests": [
       {
