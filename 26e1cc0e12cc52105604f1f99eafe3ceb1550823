@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2a37db0_c1df5853",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-07T18:04:42Z",
+      "side": 1,
+      "message": "This reverting https://chromium-review.git.corp.google.com/c/angle/angle/+/7684711 at the same time due to merge conflict",
+      "revId": "26e1cc0e12cc52105604f1f99eafe3ceb1550823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
