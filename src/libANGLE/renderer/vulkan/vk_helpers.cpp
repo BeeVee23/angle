@@ -2215,6 +2215,7 @@ angle::Result RenderPassCommandBufferHelper::beginRenderPass(
     RenderPassCommandBuffer **commandBufferOut)
 {
     ASSERT(!mRenderPassStarted);
+    WARN() << "";
 
     mRenderPassDesc              = renderPassDesc;
     mAttachmentOps               = renderPassAttachmentOps;
@@ -2248,6 +2249,7 @@ angle::Result RenderPassCommandBufferHelper::beginRenderPassCommandBuffer(Contex
 
 angle::Result RenderPassCommandBufferHelper::endRenderPass(ContextVk *contextVk)
 {
+    WARN() << "";
     ANGLE_TRY(endRenderPassCommandBuffer(contextVk));
 
     for (PackedAttachmentIndex index = kAttachmentIndexZero; index < mColorAttachmentsCount;
@@ -11212,6 +11214,7 @@ angle::Result ImageHelper::readPixels(ContextVk *contextVk,
                                       void *pixels)
 {
     ANGLE_TRACE_EVENT0("gpu.angle", "ImageHelper::readPixels");
+    WARN() << " enter: ImageHelper=" << this;
 
     const angle::Format &readFormat = getActualFormat();
 
@@ -11384,6 +11387,7 @@ angle::Result ImageHelper::readPixelsImpl(ContextVk *contextVk,
 
     if (isExternalFormat)
     {
+        WARN() << " isExternalFormat==true @line " << __LINE__;
         // Make sure the render pass is closed, per UtilsVk::copyImage's requirements.
         ANGLE_TRY(
             contextVk->flushCommandsAndEndRenderPass(RenderPassClosureReason::PrepareForImageCopy));
@@ -11434,6 +11438,7 @@ angle::Result ImageHelper::readPixelsImpl(ContextVk *contextVk,
 
     if (isMultisampled)
     {
+        WARN() << " isMultisampled==true @line " << __LINE__;
         CommandResources resources;
         resources.onImageTransferRead(layoutChangeAspectFlags, this);
         resources.onImageTransferWrite(gl::LevelIndex(0), 1, 0, 1, layoutChangeAspectFlags,
@@ -11504,12 +11509,14 @@ angle::Result ImageHelper::readPixelsImpl(ContextVk *contextVk,
             region.imageOffset       = srcOffset;
             region.imageSubresource  = srcSubresource;
 
+            WARN() << " calling copyImageToBuffer @line " << __LINE__;
             copyCommandBuffer->copyImageToBuffer(src->getImage(), src->getCurrentLayout(renderer),
                                                  packBuffer.getBuffer().getHandle(), 1, &region);
             return angle::Result::Continue;
         }
         if (canCopyWithComputeForReadPixels(packPixelsParams, srcExtent, readFormat, pixelsOffset))
         {
+            WARN() << " calling readPixelsWithCompute @line " << __LINE__;
             ANGLE_TRY(readPixelsWithCompute(contextVk, src, packPixelsParams, srcOffset, srcExtent,
                                             pixelsOffset, srcSubresource));
             return angle::Result::Continue;
@@ -11557,6 +11564,7 @@ angle::Result ImageHelper::readPixelsImpl(ContextVk *contextVk,
     OutsideRenderPassCommandBuffer *readbackCommandBuffer;
     ANGLE_TRY(contextVk->getOutsideRenderPassCommandBuffer(readbackAccess, &readbackCommandBuffer));
 
+    WARN() << " calling copyImageToBuffer @line " << __LINE__;
     readbackCommandBuffer->copyImageToBuffer(src->getImage(), src->getCurrentLayout(renderer),
                                              bufferHandle, 1, &region);
 
@@ -11583,6 +11591,7 @@ angle::Result ImageHelper::packReadPixelBuffer(ContextVk *contextVk,
     const vk::Format &vkFormat = contextVk->getRenderer()->getFormat(readFormat.id);
     const gl::InternalFormat &storageFormatInfo =
         vkFormat.getInternalFormatInfo(readFormat.componentType);
+    WARN() << " enter";
 
     if (readFormat.isBlock)
     {

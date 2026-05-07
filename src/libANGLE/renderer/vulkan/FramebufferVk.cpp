@@ -2650,6 +2650,7 @@ angle::Result FramebufferVk::syncState(const gl::Context *context,
     // Cache new foveation state, if any
     const gl::FoveationState *newFoveationState = nullptr;
     gl::Extents foveatedAttachmentSize;
+    WARN() << " enter. dirtyBits=0x" << std::hex << dirtyBits.bits();
 
     // For any updated attachments we'll update their Serials below
     ASSERT(dirtyBits.any());

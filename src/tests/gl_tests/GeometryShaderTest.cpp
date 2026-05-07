@@ -2502,6 +2502,235 @@ void main()
     EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::green);
 }
 
+TEST_P(GeometryShaderTest, LayeredRenderingFBONoAttachment)
+{
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_EXT_geometry_shader"));
+
+    /* Generate and bind a framebuffer object */
+    GLFramebuffer m_fbo_id;
+    glBindFramebuffer(GL_DRAW_FRAMEBUFFER, m_fbo_id);
+
+    /* Get the default number of layers of a newly created framebuffer object */
+    GLint nLayers = -1;
+    glGetFramebufferParameteriv(GL_DRAW_FRAMEBUFFER, GL_FRAMEBUFFER_DEFAULT_LAYERS, &nLayers);
+    EXPECT_EQ(0, nLayers);
+
+    /* check 14.2 test condition - if default number of layer equals 0 */
+    if (nLayers != 0)
+    {
+        WARN() << "Number of default layers should be equal to 0 but is " << nLayers;
+    }
+
+    GLint m_width                = 128;
+    GLint m_height               = 128;
+    GLint m_n_layers             = 4;
+    GLint m_n_texture_components = 4;
+
+    /* Set the default resolution to 128x128 */
+    GLint width  = 0;
+    GLint height = 0;
+
+    glFramebufferParameteri(GL_DRAW_FRAMEBUFFER, GL_FRAMEBUFFER_DEFAULT_WIDTH, m_width);
+    ASSERT_GL_NO_ERROR();
+    glGetFramebufferParameteriv(GL_DRAW_FRAMEBUFFER, GL_FRAMEBUFFER_DEFAULT_WIDTH, &width);
+    ASSERT_GL_NO_ERROR();
+    glFramebufferParameteri(GL_DRAW_FRAMEBUFFER, GL_FRAMEBUFFER_DEFAULT_HEIGHT, m_height);
+    ASSERT_GL_NO_ERROR();
+    glGetFramebufferParameteriv(GL_DRAW_FRAMEBUFFER, GL_FRAMEBUFFER_DEFAULT_HEIGHT, &height);
+    ASSERT_GL_NO_ERROR();
+
+    if (m_width != width || m_height != height)
+    {
+        WARN() << "Framebuffer's default width/height is not equal to" << m_width << "\\"
+               << m_height << " but is " << width << "\\" << height;
+    }
+
+    /* Configure program object to be used for functional part of the test */
+    constexpr char kVS[] = R"(#version 310 es
+#extension GL_EXT_geometry_shader : require
+precision highp float;
+void main()
+{
+})";
+
+    constexpr char kGS[] = R"(#version 310 es
+#extension GL_EXT_geometry_shader : require
+precision highp float;
+layout(points)                          in;
+layout(triangle_strip, max_vertices=16) out;
+out vec2 uv;
+flat out int  layer_id;
+void main()
+{
+     for (int n = 0; n < 4; ++n)
+     {
+         gl_Position = vec4(1, -1, 0, 1);
+         gl_Layer    = n;
+         layer_id    = n;
+         uv          = vec2(1, 0);
+         EmitVertex();
+
+         gl_Position = vec4(1,  1, 0, 1);
+         gl_Layer    = n;
+         layer_id    = n;
+         uv          = vec2(1, 1);
+         EmitVertex();
+
+         gl_Position = vec4(-1, -1, 0, 1);
+         gl_Layer    = n;
+         layer_id    = n;
+         uv          = vec2(0, 0);
+         EmitVertex();
+
+         gl_Position = vec4(-1,  1, 0, 1);
+         gl_Layer    = n;
+         layer_id    = n;
+         uv          = vec2(0, 1);
+         EmitVertex();
+
+         EndPrimitive();
+     }
+})";
+
+    constexpr char kFS[] = R"(#version 310 es
+#extension GL_EXT_geometry_shader : require
+precision highp float;
+layout(rgba32i, binding = 0) writeonly uniform highp iimage2DArray array_image;
+in  vec2 uv;
+flat in  int  layer_id;
+out vec4 color;
+void main()
+{
+ imageStore(array_image, ivec3( int(128.0 * uv.x), int(128.0 * uv.y), layer_id ), ivec4(0, 255, 0, 0) );
+})";
+
+    ANGLE_GL_PROGRAM_WITH_GS(program, kVS, kGS, kFS);
+    EXPECT_GL_NO_ERROR();
+
+    /* Configure texture objects and fill them with initial data */
+    std::vector<GLint> m_all_layers_data(m_n_layers * m_width * m_height * m_n_texture_components);
+
+    for (int n = 0; n < m_n_layers * m_width * m_height; ++n)
+    {
+        m_all_layers_data[n * m_n_texture_components + 0] = 255;
+        m_all_layers_data[n * m_n_texture_components + 1] = 0;
+        m_all_layers_data[n * m_n_texture_components + 2] = 0;
+        m_all_layers_data[n * m_n_texture_components + 3] = 0;
+    }
+
+    GLTexture m_to_id;
+    glBindTexture(GL_TEXTURE_2D_ARRAY, m_to_id);
+    glTexStorage3D(GL_TEXTURE_2D_ARRAY, 1 /* levels */, GL_RGBA32I, m_width, m_height, m_n_layers);
+    glTexParameterf(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+    glTexParameterf(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+    EXPECT_GL_NO_ERROR();
+
+    /* Activate the test program object */
+    glUseProgram(program);
+    EXPECT_GL_NO_ERROR();
+
+    /* Bind texture to image unit */
+    glBindImageTexture(0, m_to_id, 0 /* level */, GL_TRUE, 0 /* layer */, GL_WRITE_ONLY,
+                       GL_RGBA32I);
+    EXPECT_GL_NO_ERROR();
+
+    /* Generate & bind a VAO */
+    GLVertexArray m_vao_id;
+    glBindVertexArray(m_vao_id);
+    EXPECT_GL_NO_ERROR();
+
+    /* Set up the viewport */
+    glViewport(0 /* x */, 0 /* y */, m_width /* width */, m_height /* height */);
+    EXPECT_GL_NO_ERROR();
+
+    /* Test 21.4 adjusts the behavior of the original tests. The test now needs to run
+     * in two iterations:
+     *
+     * a) Original behavior is left intact
+     * b) GL_FRAMEBUFFER_DEFAULT_LAYERS_EXT should be set to 0.
+     */
+    GLboolean test_failed = false;
+    std::vector<GLint> m_layer_data(m_width * m_height * m_n_texture_components);
+
+    for (unsigned int n_test_iteration = 0; n_test_iteration < 2 && !test_failed;
+         ++n_test_iteration)
+    {
+        const GLint current_n_layers = (n_test_iteration == 1) ? 0 : m_n_layers;
+
+        /* Reset render-target contents */
+        glTexSubImage3D(GL_TEXTURE_2D_ARRAY, 0, /* level   */
+                        0,                      /* xoffset */
+                        0,                      /* yoffset */
+                        0,                      /* zoffset */
+                        m_width, m_height, m_n_layers, GL_RGBA_INTEGER, GL_INT,
+                        m_all_layers_data.data());
+        WARN() << "current_n_layers = " << current_n_layers;
+
+        /* Set the default number of layers to m_n_layers */
+        glFramebufferParameteri(GL_DRAW_FRAMEBUFFER, GL_FRAMEBUFFER_DEFAULT_LAYERS,
+                                current_n_layers);
+        EXPECT_GL_NO_ERROR();
+
+        glGetFramebufferParameteriv(GL_DRAW_FRAMEBUFFER, GL_FRAMEBUFFER_DEFAULT_LAYERS, &nLayers);
+        /* check if the reported value equals m_n_layers */
+        ASSERT(current_n_layers == nLayers);
+
+        /* Render! */
+        glDrawArrays(GL_POINTS, 0 /* first */, 1 /* count */);
+        EXPECT_GL_NO_ERROR();
+
+        /* Verify result texture data */
+        glBindFramebuffer(GL_READ_FRAMEBUFFER, m_fbo_id);
+        for (int n_layer = 0; n_layer < m_n_layers && !test_failed; ++n_layer)
+        {
+            glFramebufferTextureLayer(GL_READ_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, m_to_id,
+                                      0 /* level */, n_layer);
+            EXPECT_GL_NO_ERROR();
+
+            if (glCheckFramebufferStatus(GL_READ_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE)
+            {
+                WARN() << "Read framebuffer is not complete!";
+            }
+
+            glMemoryBarrier(GL_FRAMEBUFFER_BARRIER_BIT);
+            WARN() << " n_layer = " << n_layer;
+
+            glReadPixels(0 /* x */, 0 /* y */, m_width, m_height, GL_RGBA_INTEGER, GL_INT,
+                         m_layer_data.data());
+
+            const int referenceColor[4] = {0, 255, 0, 0};
+
+            for (int nPx = 0; nPx < m_width * m_height; ++nPx)
+            {
+                if (m_layer_data[nPx * m_n_texture_components + 0] != referenceColor[0] ||
+                    m_layer_data[nPx * m_n_texture_components + 1] != referenceColor[1] ||
+                    m_layer_data[nPx * m_n_texture_components + 2] != referenceColor[2] ||
+                    m_layer_data[nPx * m_n_texture_components + 3] != referenceColor[3])
+                {
+                    WARN() << "The test failed: Pixel " << nPx << " from layer " << n_layer
+                           << " is set to [" << m_layer_data[nPx * m_n_texture_components + 0]
+                           << "," << m_layer_data[nPx * m_n_texture_components + 1] << ","
+                           << m_layer_data[nPx * m_n_texture_components + 2] << ","
+                           << m_layer_data[nPx * m_n_texture_components + 3]
+                           << "] but should be equal to [" << referenceColor[0] << ","
+                           << referenceColor[1] << "," << referenceColor[2] << ","
+                           << referenceColor[3] << ","
+                           << "]";
+
+                    test_failed = true;
+                    break;
+                } /* if (result pixel is invalid) */
+            } /* for (all pixels) */
+        } /* for (all layers) */
+
+        /* Restore the FBO to no-attachment state for the next iteration */
+        glFramebufferTextureLayer(GL_READ_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, 0, 0, 0);
+
+    } /* for (both iterations) */
+
+    EXPECT_EQ(test_failed, false);
+}
+
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(GeometryShaderTestES3);
 ANGLE_INSTANTIATE_TEST_ES3_AND_ES31_AND_ES32(GeometryShaderTestES3);
 

@@ -3779,6 +3779,7 @@ angle::Result ContextVk::submitCommands(const vk::Semaphore *signalSemaphore,
                                         const vk::SharedExternalFence *externalFence,
                                         QueueSubmitReason reason)
 {
+    WARN() << "";
     if (kEnableCommandStreamDiagnostics)
     {
         dumpCommandStreamDiagnostics();
@@ -5632,11 +5633,14 @@ angle::Result ContextVk::syncState(const gl::Context *context,
                 updateDither();
                 break;
             case gl::state::DIRTY_BIT_READ_FRAMEBUFFER_BINDING:
+                WARN() << "DIRTY_BIT_READ_FRAMEBUFFER_BINDING";
                 updateFlipViewportReadFramebuffer(context->getState());
                 updateSurfaceRotationReadFramebuffer(glState, context->getCurrentReadSurface());
                 break;
             case gl::state::DIRTY_BIT_DRAW_FRAMEBUFFER_BINDING:
             {
+                WARN() << "DIRTY_BIT_DRAW_FRAMEBUFFER_BINDING: layerCount="
+                       << drawFramebufferVk->getLayerCount();
                 // FramebufferVk::syncState signals that we should start a new command buffer.
                 // But changing the binding can skip FramebufferVk::syncState if the Framebuffer
                 // has no dirty bits. Thus we need to explicitly clear the current command
@@ -5650,6 +5654,7 @@ angle::Result ContextVk::syncState(const gl::Context *context,
                 if (hasActiveRenderPass() && hasStartedRenderPassWithQueueSerial(
                                                  drawFramebufferVk->getLastRenderPassQueueSerial()))
                 {
+                    WARN() << "early out";
                     break;
                 }
 
@@ -5735,12 +5740,6 @@ angle::Result ContextVk::syncState(const gl::Context *context,
                     {
                         mGraphicsDirtyBits.set(DIRTY_BIT_DRIVER_UNIFORMS);
                     }
-                }
-                if (mGraphicsDriverUniforms.updateflipXY(
-                        mCurrentRotationDrawFramebuffer, isViewportFlipEnabledForDrawFBO(),
-                        drawFramebufferVk->getSamples(), drawFramebufferVk->getLayerCount() > 1))
-                {
-                    mGraphicsDirtyBits.set(DIRTY_BIT_DRIVER_UNIFORMS);
                 }
                 break;
             }
@@ -6436,10 +6435,12 @@ void ContextVk::invalidateDriverUniforms()
 
 angle::Result ContextVk::onFramebufferChange(FramebufferVk *framebufferVk, gl::Command command)
 {
+    WARN() << " enter";
     // This is called from FramebufferVk::syncState.  Skip these updates if the framebuffer being
     // synced is the read framebuffer (which is not equal the draw framebuffer).
     if (framebufferVk != vk::GetImpl(mState.getDrawFramebuffer()))
     {
+        WARN() << " early out @line " << __LINE__;
         return angle::Result::Continue;
     }
 
@@ -6481,6 +6482,7 @@ void ContextVk::onDrawFramebufferRenderPassDescChange(FramebufferVk *framebuffer
 {
     ASSERT(getFeatures().supportsFragmentShadingRate.enabled ||
            !framebufferVk->isFoveationEnabled());
+    WARN() << " enter @line " << __LINE__;
 
     const vk::FramebufferFetchMode framebufferFetchMode =
         vk::GetProgramFramebufferFetchMode(mState.getProgramExecutable());
@@ -6504,6 +6506,18 @@ void ContextVk::onDrawFramebufferRenderPassDescChange(FramebufferVk *framebuffer
     {
         // Otherwise mark the pipeline as dirty.
         invalidateCurrentGraphicsPipeline();
+    }
+
+    FramebufferVk *drawFramebufferVk = getDrawFramebuffer();
+    if (mGraphicsDriverUniforms.updateflipXY(
+            mCurrentRotationDrawFramebuffer, isViewportFlipEnabledForDrawFBO(),
+            drawFramebufferVk->getSamples(), drawFramebufferVk->getLayerCount() > 1))
+    {
+        mGraphicsDirtyBits.set(DIRTY_BIT_DRIVER_UNIFORMS);
+    }
+    else
+    {
+        WARN() << "skipping DIRTY_BIT_DRIVER_UNIFORMS @line:" << __LINE__;
     }
 }
 
