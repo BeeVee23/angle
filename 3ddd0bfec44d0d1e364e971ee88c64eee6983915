@@ -177,6 +177,24 @@
       "parentUuid": "fb318999_4b191cee",
       "revId": "3ddd0bfec44d0d1e364e971ee88c64eee6983915",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a06a7380_d8efe8e9",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5794,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-07T22:04:31Z",
+      "side": 1,
+      "message": "\u003e if this extension hadn\u0027t existed in the first place then angle would have chosen RGB888 in the first place thus not failing the test, is that the case?\n\nNo, if the ext didn\u0027t exist, we\u0027d have done the exact same thing, just called the format ANGLEX. Like `GL_RGBX8_SRGB_ANGLEX`, which is literally the same thing, but a variant where the AHB has sRGB enabled.\n\n\u003e failing skia test passes now, so can reenable extension unconditionally\n\nHurray! As far as I\u0027m concerned, we can remove the ANGLE feature too. There\u0027s little reason to disable it.\n\n\u003e wouldn\u0027t this mean that for vendors using angle that choose to not expose this extension\n\nOn that note, Android already filters this extension out (it has an allowlist). The difference is that in that case ANGLE still thinks it supports the extension.\n\nNow that it\u0027s all done, especially with the sRGB variant being ANGLEX and it\u0027s been fine, maybe it\u0027s time to just delete the ext and make the format be ANGLEX again :shrug:",
+      "parentUuid": "0c5aafe9_d7b1ef5b",
+      "revId": "3ddd0bfec44d0d1e364e971ee88c64eee6983915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
