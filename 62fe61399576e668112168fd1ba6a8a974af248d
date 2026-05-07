@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "525f3897_441088e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-05-07T00:34:30Z",
+      "side": 1,
+      "message": "Yuxin helped me confirm that the workaround is working on a Pixel 5. Thank you Yuxin and Cody for your help! CQ\u0027ing.",
+      "revId": "62fe61399576e668112168fd1ba6a8a974af248d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
