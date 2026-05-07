@@ -105,6 +105,24 @@
       "parentUuid": "6b7689dc_714b3e58",
       "revId": "3ddd0bfec44d0d1e364e971ee88c64eee6983915",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7e7c40e_4b5a4520",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5794,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-05-07T15:42:12Z",
+      "side": 1,
+      "message": "\u003e why is it that the AHB import operation is choosing to use an angle private format\n\nfollow up on this - this is where validation function gets the internal format in `ValidateEGLImageTargetTexStorageEXT` -\n`GLenum internalformat \u003d imageObject-\u003egetFormat().info-\u003esizedInternalFormat;`\n\nthis should return RGB888 per android document",
+      "parentUuid": "7eb90fdb_ab2ace2e",
+      "revId": "3ddd0bfec44d0d1e364e971ee88c64eee6983915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
