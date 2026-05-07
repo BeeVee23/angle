@@ -571,8 +571,8 @@ angle_win_manual_builder(
     description_html = ("Tests release ANGLE on Win/x64 on multiple hardware configs using " +
                         "ANGLE's new intermediate representation for shaders. Manual only."),
     mirrors = [
-        "ci/angle-win-x64-builder-rel",
-        "ci/angle-win-x64-intel-uhd630-rel",
+        # "ci/angle-win-x64-builder-rel",
+        # "ci/angle-win-x64-intel-uhd630-rel",
         "ci/angle-win-x64-nvidia-gtx1660-rel",
     ],
     gn_args = gn_args.config(
