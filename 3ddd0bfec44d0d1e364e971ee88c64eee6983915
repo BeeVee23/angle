@@ -123,6 +123,24 @@
       "parentUuid": "7eb90fdb_ab2ace2e",
       "revId": "3ddd0bfec44d0d1e364e971ee88c64eee6983915",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b0d9b9c_664d52d0",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5794,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-07T17:33:21Z",
+      "side": 1,
+      "message": "Android\u0027s documentation is about how the OpenGL _application_ sees this format. If the app needs to do something, like I don\u0027t know, upload data to this AHB, then it should think of it as RGB8.\n\nInternally to ANGLE, we can do whatever is easiest. For example, we don\u0027t have to use the GLenum format _at all_, and instead use a pointer to some struct that describes the format, right? So RGBX AHB could internally use this as format:\n\n```\nFormat\n{\n    .redBits \u003d 8,\n    .greenBits \u003d 8,\n    .blueBits \u003d 8,\n    .alphaBits \u003d 0,\n    .alphaButNotReallyBits \u003d 8, \n}\n```\n\nRight? Or I could use 😎 to represent RGBA8 and 😐 to represent RGBX, as long as it works it doesn\u0027t matter, right?\n\nSo ANGLE for good or for bad uses GLenum to represent the format. But some things just don\u0027t have a standard GL format, like RGB10_A2_SINT, yet that format can be made in GL via combination of SINT and RGB10_A2 formats (like in vertex attributes). So our solution is to make up GL_RGB10_A2_SINT_ANGLEX to internally represent this format with a single GLenum.\n\nThat\u0027s what\u0027s happening with RGBX8_ANGLE. It\u0027s our internal shorthand for \"this is RGBA8, but the A is special\". It has nothing to do with the GL standard. Normally, we suffix these as ANGLEX, and it\u0027s purely internal to ANGLE. However, to ease testing, someone decided to expose the format, again purely for tests. So now you could also create a texture directly with RGBX8_ANGLE format, but that\u0027s not at all interesting to apps. The real interesting use case for this format is when it internally comes up, like in this case when importing the AHB.\n\nSo by setting `supportsAngleRgbxInternalFormat` to false, you have not only stopped ANGLE from exposing the format to the application (which is fine), but also inadvertently stopped ANGLE from _internally_ being able to use it (which is not fine).",
+      "parentUuid": "a7e7c40e_4b5a4520",
+      "revId": "3ddd0bfec44d0d1e364e971ee88c64eee6983915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
