@@ -16,6 +16,23 @@
       "message": "Geoff or Shabi: could you please review?\n\nAs requested by Mukesh on https://crrev.com/c/7815775 .",
       "revId": "59db94a530d3279ac4d7998890f7905f0c14450f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89727418_2a1434f9",
+        "filename": "src/libANGLE/renderer/gl/renderergl_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2730,
+      "author": {
+        "id": 4515319
+      },
+      "writtenOn": "2026-05-08T00:22:45Z",
+      "side": 1,
+      "message": "I’m not sure this is still the correct method for checking the driver version.\nHere’s how the ANGLE team is currently doing it for us: https://chromium.googlesource.com/angle/angle/+/refs/heads/main/src/libANGLE/renderer/vulkan/vk_renderer.cpp#6845",
+      "revId": "59db94a530d3279ac4d7998890f7905f0c14450f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
