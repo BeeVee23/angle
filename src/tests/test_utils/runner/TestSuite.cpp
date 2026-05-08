@@ -1459,8 +1459,7 @@ bool TestSuite::parseSingleArg(int *argc, char **argv, int argIndex)
            ParseStringArg("--render-test-output-dir", argc, argv, argIndex,
                           &mTestArtifactDirectory) ||
            ParseStringArg("--isolated-outdir", argc, argv, argIndex, &mTestArtifactDirectory) ||
-           ParseStringArgWithHandling("--gtest_output", argc, argv, argIndex, &mGTestOutput,
-                                      ArgHandling::Preserve) ||
+           ParseStringArg("--gtest_output", argc, argv, argIndex, &mGTestOutput) ||
            ParseFlag("--test-launcher-bot-mode", argc, argv, argIndex, &mBotMode) ||
            ParseFlag("--bot-mode", argc, argv, argIndex, &mBotMode) ||
            ParseFlag("--debug-test-groups", argc, argv, argIndex, &mDebugTestGroups) ||
