@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bac33cd_0b945520",
+        "filename": "src/tests/gl_tests/FramebufferTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 9636,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-08T18:23:33Z",
+      "side": 1,
+      "message": "There is a lot of duplicated or unnecessary work in this test. I\u0027m not sure how much of it really pertains to the bug, did the reporter claim that it\u0027s minimized?\n\nAnyway, @kbr@chromium.org if you get a chance to verify that the test still reproduces the bug (assuming you verified it did before), I\u0027d appreciate it.",
+      "revId": "13223bcead7dd69c6c756aec704450811cc40d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
