@@ -161,6 +161,10 @@ RendererGL::RendererGL(std::unique_ptr<FunctionsGL> functions,
       mNeedsFlushBeforeDeleteTextures(false)
 {
     ASSERT(mFunctions);
+    if (!mFunctions || !display)
+    {
+        return;
+    }
     ApplyFeatureOverrides(&mFeatures, display->getState().featureOverrides);
     if (!display->getState().featureOverrides.allDisabled)
     {
