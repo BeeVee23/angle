@@ -213,6 +213,24 @@
       "parentUuid": "a06a7380_d8efe8e9",
       "revId": "3ddd0bfec44d0d1e364e971ee88c64eee6983915",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71151a51_ddb1ae91",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5794,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-08T01:59:27Z",
+      "side": 1,
+      "message": "I don\u0027t believe so. If the driver natively supports GL_RGB8 (like ARM does), then you do `glTexSubImage2D(GL_RGB8)`, currently we pad the input data to add the missing X channel, but using RGB8 where you linked to would make us directly copy RGB8 over the RGBX AHB.",
+      "parentUuid": "3dc8cad7_f8072951",
+      "revId": "3ddd0bfec44d0d1e364e971ee88c64eee6983915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
