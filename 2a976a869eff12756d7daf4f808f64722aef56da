@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0b0051a_ab93e5eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-08T15:31:18Z",
+      "side": 1,
+      "message": "`",
+      "revId": "2a976a869eff12756d7daf4f808f64722aef56da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0397d1c4_978bc372",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-08T15:31:18Z",
+      "side": 1,
+      "message": "Looks like there was a redundant check here, the enclosing `if` has the same condition, right?\n\n```suggestion\n            if (uniformBufferSize \u003c uniformBlock.pod.dataSize)\n```",
+      "range": {
+        "startLine": 712,
+        "startChar": 0,
+        "endLine": 714,
+        "endChar": 47
+      },
+      "revId": "2a976a869eff12756d7daf4f808f64722aef56da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
