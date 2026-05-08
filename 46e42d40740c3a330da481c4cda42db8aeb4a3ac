@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e482b3fe_45c046b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-05-08T15:19:50Z",
+      "side": 1,
+      "message": "Fails on Pixel 10 GLES\nhttps://ci.chromium.org/ui/p/angle/builders/ci/angle-android-arm64-google-pixel10-rel/176/overview\nI\u0027ll suppress.",
+      "revId": "46e42d40740c3a330da481c4cda42db8aeb4a3ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
