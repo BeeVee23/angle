@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54643172_eb7ea356",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-05-08T21:06:54Z",
+      "side": 1,
+      "message": "If the format is not natively renderable, shouldn\u0027t it fail? The spec says FBO should be incomplete:\n\n```\n If attachment is COLOR_ATTACHMENTi, then image must have a colorrenderable internal format.\n• If attachment is DEPTH_ATTACHMENT, then image must have a depthrenderable internal format.\n• If attachment is STENCIL_ATTACHMENT, then image must have a stencilrenderable internal format.\n```",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 58
+      },
+      "revId": "05ab1441f8ba190d4619e3a15aa685fe476af6ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09fed0b6_0e10c77a",
         "filename": "src/tests/gl_tests/ImageTest.cpp",
         "patchSetId": 4
@@ -31,6 +54,29 @@
       "writtenOn": "2026-05-08T18:30:11Z",
       "side": 1,
       "message": "```suggestion\n    ASSERT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);\n```",
+      "revId": "05ab1441f8ba190d4619e3a15aa685fe476af6ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d469c16d_3ec24cf4",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 10671,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-05-08T21:06:54Z",
+      "side": 1,
+      "message": "This test is passing on pixel 7 and 10 (with fix removed. The reason it passes is because the format you used AHARDWAREBUFFER_FORMAT_Y8Cb8Cr8_420 does not have a renderable fallback format (hasRenderableImageFallbackFormat() returns false). Maybe pick a different format so that the test will fail on bots before the fix?",
+      "range": {
+        "startLine": 10671,
+        "startChar": 0,
+        "endLine": 10671,
+        "endChar": 25
+      },
       "revId": "05ab1441f8ba190d4619e3a15aa685fe476af6ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
