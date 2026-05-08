@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7f5139dd_af0019e1",
+        "filename": "src/libANGLE/renderer/gl/renderergl_utils.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 2688,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-05-08T23:20:42Z",
+      "side": 1,
+      "message": "Done in https://crrev.com/c/7829390 .",
+      "parentUuid": "caf528c3_0f52e531",
+      "range": {
+        "startLine": 2688,
+        "startChar": 60,
+        "endLine": 2688,
+        "endChar": 70
+      },
+      "revId": "7193b3e1cdcd67d5ec22274856160f5b363db5fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a7d39168_dbabe48e",
         "filename": "src/tests/gl_tests/FramebufferTest.cpp",
         "patchSetId": 11
