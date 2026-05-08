@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f285428_66f9960b",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 6477,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-05-08T19:24:32Z",
+      "side": 1,
+      "message": "Agree. And a lot of them are actually `redundant`, not just code duplication. Its a performance issue too. Many things get\u0027s updated twice or three times (noticed last time when working on the driver uniforms). This actually is one of my to do list.",
+      "parentUuid": "a3e32b98_451aeacd",
+      "revId": "266eac4aa665233904778c5a5bd0a3b3071448f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e3a0ea9_d226ffae",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-05-08T15:28:19Z",
       "side": 1,
       "message": "Per our style\n\n```suggestion\n    // Configure program object to be used for functional part of the test\n```",
+      "revId": "266eac4aa665233904778c5a5bd0a3b3071448f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b5b5be3_59aee75f",
+        "filename": "src/tests/gl_tests/GeometryShaderTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1851,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-05-08T19:24:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e3a0ea9_d226ffae",
       "revId": "266eac4aa665233904778c5a5bd0a3b3071448f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
