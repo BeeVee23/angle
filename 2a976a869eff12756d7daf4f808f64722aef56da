@@ -39,6 +39,30 @@
       },
       "revId": "2a976a869eff12756d7daf4f808f64722aef56da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb41e4aa_fa6daf48",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2026-05-08T17:55:55Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "0397d1c4_978bc372",
+      "range": {
+        "startLine": 712,
+        "startChar": 0,
+        "endLine": 714,
+        "endChar": 47
+      },
+      "revId": "2a976a869eff12756d7daf4f808f64722aef56da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
