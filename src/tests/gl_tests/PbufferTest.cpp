@@ -237,6 +237,7 @@ TEST_P(PbufferTest, BindTexImage)
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
     EXPECT_GL_NO_ERROR();
 
+    fprintf(stderr, "\neglBindTexImage...\n");
     eglBindTexImage(window->getDisplay(), mPbuffer, EGL_BACK_BUFFER);
     glViewport(0, 0, getWindowWidth(), getWindowHeight());
     ASSERT_EGL_SUCCESS();
@@ -245,10 +246,12 @@ TEST_P(PbufferTest, BindTexImage)
     glUseProgram(mTextureProgram);
     glUniform1i(mTextureUniformLocation, 0);
 
+    fprintf(stderr, "\nDraw...\n");
     drawQuad(mTextureProgram, "position", 0.5f);
     EXPECT_GL_NO_ERROR();
 
     // Unbind the texture
+    fprintf(stderr, "\neglReleaseTexImage...\n");
     eglReleaseTexImage(window->getDisplay(), mPbuffer, EGL_BACK_BUFFER);
     ASSERT_EGL_SUCCESS();
 
