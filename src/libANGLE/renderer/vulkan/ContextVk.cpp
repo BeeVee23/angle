@@ -5736,12 +5736,6 @@ angle::Result ContextVk::syncState(const gl::Context *context,
                         mGraphicsDirtyBits.set(DIRTY_BIT_DRIVER_UNIFORMS);
                     }
                 }
-                if (mGraphicsDriverUniforms.updateflipXY(
-                        mCurrentRotationDrawFramebuffer, isViewportFlipEnabledForDrawFBO(),
-                        drawFramebufferVk->getSamples(), drawFramebufferVk->getLayerCount() > 1))
-                {
-                    mGraphicsDirtyBits.set(DIRTY_BIT_DRIVER_UNIFORMS);
-                }
                 break;
             }
             case gl::state::DIRTY_BIT_RENDERBUFFER_BINDING:
@@ -6504,6 +6498,13 @@ void ContextVk::onDrawFramebufferRenderPassDescChange(FramebufferVk *framebuffer
     {
         // Otherwise mark the pipeline as dirty.
         invalidateCurrentGraphicsPipeline();
+    }
+
+    if (mGraphicsDriverUniforms.updateflipXY(
+            mCurrentRotationDrawFramebuffer, isViewportFlipEnabledForDrawFBO(),
+            framebufferVk->getSamples(), framebufferVk->getLayerCount() > 1))
+    {
+        mGraphicsDirtyBits.set(DIRTY_BIT_DRIVER_UNIFORMS);
     }
 }
 
