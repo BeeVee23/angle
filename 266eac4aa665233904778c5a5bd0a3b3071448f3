@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3e32b98_451aeacd",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 6477,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-08T15:28:19Z",
+      "side": 1,
+      "message": "Looking at `case gl::state::DIRTY_BIT_DRAW_FRAMEBUFFER_BINDING:`, there is a bunch of duplication. How about adding a helper like `updateFramebufferState` that refactors them?\n\nI see some other stuff that might be missing here, like shouldn\u0027t this function also call `updateColorMasks();`? Maybe there are other non-prerotation stuff that should also be shared.\n\nCould be a follow up definitely, since each of those missing ones needs its own tests etc, but it\u0027d be good to unify these to stop future bugs.",
+      "revId": "266eac4aa665233904778c5a5bd0a3b3071448f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e3a0ea9_d226ffae",
+        "filename": "src/tests/gl_tests/GeometryShaderTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1851,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-08T15:28:19Z",
+      "side": 1,
+      "message": "Per our style\n\n```suggestion\n    // Configure program object to be used for functional part of the test\n```",
+      "revId": "266eac4aa665233904778c5a5bd0a3b3071448f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
