@@ -16,6 +16,24 @@
       "message": "Thank you for the fix. Please add a test in src/tests/gl_tests/ImageTest.cpp, otherwise there is no guarantee that this fix won\u0027t regress in the future.",
       "revId": "e931abd578a0706e12b231d3f6c3cedc5254d026",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69e095e8_91282419",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-08T18:30:23Z",
+      "side": 1,
+      "message": "Marking resolved",
+      "parentUuid": "0b0a6e61_2b43902e",
+      "revId": "e931abd578a0706e12b231d3f6c3cedc5254d026",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
