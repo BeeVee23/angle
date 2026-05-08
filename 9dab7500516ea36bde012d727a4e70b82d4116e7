@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "165245c5_266c11bb",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2026-05-08T20:08:52Z",
+      "side": 1,
+      "message": "Good question!  If `srcBufferBytes` is less than `srcFormatSize` (for example, `srcBufferBytes \u003d\u003d srcFormatSize - 1`), the function has an early exit check on line 302.",
+      "parentUuid": "52735bb1_c78fc5a9",
+      "range": {
+        "startLine": 310,
+        "startChar": 30,
+        "endLine": 310,
+        "endChar": 86
+      },
+      "revId": "9dab7500516ea36bde012d727a4e70b82d4116e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "61245fed_e1660416",
         "filename": "src/tests/gl_tests/InstancingTest.cpp",
         "patchSetId": 2
@@ -71,6 +95,30 @@
       "writtenOn": "2026-05-06T21:46:50Z",
       "side": 1,
       "message": "nit: Right after this CL, there is no longer an OOB.\n\nnit2: Public links in the public codebase.\n\n```suggestion\n// Regression test for out-of-bounds read during divisor emulation. http://crbug.com/500476886\nTEST_P(InstancingTestES3, IncompleteStrideForLastVertex)\n```",
+      "range": {
+        "startLine": 891,
+        "startChar": 0,
+        "endLine": 892,
+        "endChar": 46
+      },
+      "revId": "9dab7500516ea36bde012d727a4e70b82d4116e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a620f62e_79c028df",
+        "filename": "src/tests/gl_tests/InstancingTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 892,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2026-05-08T20:08:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61245fed_e1660416",
       "range": {
         "startLine": 891,
         "startChar": 0,
@@ -98,6 +146,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56c792cf_5502612b",
+        "filename": "src/tests/gl_tests/InstancingTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2026-05-08T20:08:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16151a94_d6b655f0",
+      "revId": "9dab7500516ea36bde012d727a4e70b82d4116e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e1d14d6_6833b582",
@@ -115,6 +181,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b4a1e25_989313ca",
+        "filename": "src/tests/gl_tests/InstancingTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 914,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2026-05-08T20:08:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e1d14d6_6833b582",
+      "revId": "9dab7500516ea36bde012d727a4e70b82d4116e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1660e5f1_aac2c3f4",
@@ -128,6 +212,24 @@
       "writtenOn": "2026-05-06T21:46:50Z",
       "side": 1,
       "message": "Does this have to draw with 512 instances to trigger the bug? Can it be minimized?",
+      "revId": "9dab7500516ea36bde012d727a4e70b82d4116e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "921050df_581734ab",
+        "filename": "src/tests/gl_tests/InstancingTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2026-05-08T20:08:52Z",
+      "side": 1,
+      "message": "Yes, done.",
+      "parentUuid": "1660e5f1_aac2c3f4",
       "revId": "9dab7500516ea36bde012d727a4e70b82d4116e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
