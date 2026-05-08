@@ -39,6 +39,30 @@
       },
       "revId": "696fd989d513b840f54b16a47d74ecb270f22b89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf025e90_424e8995",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 3298,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-08T18:25:10Z",
+      "side": 1,
+      "message": "Marking resolved",
+      "parentUuid": "7607706e_31ed4d10",
+      "range": {
+        "startLine": 3284,
+        "startChar": 0,
+        "endLine": 3298,
+        "endChar": 17
+      },
+      "revId": "696fd989d513b840f54b16a47d74ecb270f22b89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
