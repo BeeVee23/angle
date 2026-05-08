@@ -5721,27 +5721,6 @@ angle::Result ContextVk::syncState(const gl::Context *context,
                 }
 
                 onDrawFramebufferRenderPassDescChange(drawFramebufferVk, nullptr);
-
-                // Update render area in the driver uniforms. Note that these are only used for
-                // surfaces, which always result in DIRTY_BIT_DRAW_FRAMEBUFFER_BINDING being set
-                // from angle::SubjectMessage::SurfaceChanged. For FBOs we leave them stale since
-                // this dirty bit may not get set for attachment dimension change.
-                if (mState.getDrawFramebuffer()->isDefault() && programExecutable != nullptr &&
-                    programExecutable->hasFragCoord())
-                {
-                    if (mGraphicsDriverUniforms.updateRenderArea(
-                            drawFramebufferVk->getState().getDimensions().width,
-                            drawFramebufferVk->getState().getDimensions().height))
-                    {
-                        mGraphicsDirtyBits.set(DIRTY_BIT_DRIVER_UNIFORMS);
-                    }
-                }
-                if (mGraphicsDriverUniforms.updateflipXY(
-                        mCurrentRotationDrawFramebuffer, isViewportFlipEnabledForDrawFBO(),
-                        drawFramebufferVk->getSamples(), drawFramebufferVk->getLayerCount() > 1))
-                {
-                    mGraphicsDirtyBits.set(DIRTY_BIT_DRIVER_UNIFORMS);
-                }
                 break;
             }
             case gl::state::DIRTY_BIT_RENDERBUFFER_BINDING:
@@ -6479,6 +6458,7 @@ angle::Result ContextVk::onFramebufferChange(FramebufferVk *framebufferVk, gl::C
 void ContextVk::onDrawFramebufferRenderPassDescChange(FramebufferVk *framebufferVk,
                                                       bool *renderPassDescChangedOut)
 {
+    const gl::ProgramExecutable *programExecutable = mState.getProgramExecutable();
     ASSERT(getFeatures().supportsFragmentShadingRate.enabled ||
            !framebufferVk->isFoveationEnabled());
 
@@ -6504,6 +6484,27 @@ void ContextVk::onDrawFramebufferRenderPassDescChange(FramebufferVk *framebuffer
     {
         // Otherwise mark the pipeline as dirty.
         invalidateCurrentGraphicsPipeline();
+    }
+
+    // Update render area in the driver uniforms. Note that these are only used for
+    // surfaces, which always result in DIRTY_BIT_DRAW_FRAMEBUFFER_BINDING being set
+    // from angle::SubjectMessage::SurfaceChanged. For FBOs we leave them stale since
+    // this dirty bit may not get set for attachment dimension change.
+    if (mState.getDrawFramebuffer()->isDefault() && programExecutable != nullptr &&
+        programExecutable->hasFragCoord())
+    {
+        if (mGraphicsDriverUniforms.updateRenderArea(
+                framebufferVk->getState().getDimensions().width,
+                framebufferVk->getState().getDimensions().height))
+        {
+            mGraphicsDirtyBits.set(DIRTY_BIT_DRIVER_UNIFORMS);
+        }
+    }
+    if (mGraphicsDriverUniforms.updateflipXY(
+            mCurrentRotationDrawFramebuffer, isViewportFlipEnabledForDrawFBO(),
+            framebufferVk->getSamples(), framebufferVk->getLayerCount() > 1))
+    {
+        mGraphicsDirtyBits.set(DIRTY_BIT_DRIVER_UNIFORMS);
     }
 }
 
