@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdafd677_c5fe02dd",
+        "filename": "src/libANGLE/renderer/gl/renderergl_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2730,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-05-09T14:04:41Z",
+      "side": 1,
+      "message": "Should be `!isMesa \u0026\u0026 isQualcomm`.",
+      "range": {
+        "startLine": 2730,
+        "startChar": 60,
+        "endLine": 2730,
+        "endChar": 70
+      },
+      "revId": "1c82d73dfdb452d458c76b72c0f45b0461eaba3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
