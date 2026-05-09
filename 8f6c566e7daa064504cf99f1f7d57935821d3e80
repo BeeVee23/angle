@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6bb83e1_b1d283fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-05-09T16:36:02Z",
+      "side": 1,
+      "message": "Per comment on https://crrev.com/c/7829390 . Please review.",
+      "revId": "8f6c566e7daa064504cf99f1f7d57935821d3e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
