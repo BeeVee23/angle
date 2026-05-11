@@ -772,6 +772,7 @@ class [[nodiscard]] SaveLoadStorePerfCounters
 
 void ContextVk::flushDescriptorSetUpdates()
 {
+    std::lock_guard<std::mutex> lock(mShareGroupVk->getUpdateDescriptorSetsBuilderMutex());
     mPerfCounters.writeDescriptorSets +=
         mShareGroupVk->getUpdateDescriptorSetsBuilder()->flushDescriptorSetUpdates(getDevice());
 }
@@ -2614,6 +2615,7 @@ ANGLE_INLINE angle::Result ContextVk::handleDirtyTexturesImpl(
 
     if (executable->hasTextures())
     {
+        std::lock_guard<std::mutex> lock(mShareGroupVk->getUpdateDescriptorSetsBuilderMutex());
         ProgramExecutableVk *executableVk = vk::GetImpl(executable);
         ANGLE_TRY(executableVk->updateTexturesDescriptorSet(
             this, getCurrentFrameCount(), mActiveTextures, mState.getSamplers(), pipelineType,
@@ -2914,6 +2916,7 @@ angle::Result ContextVk::handleDirtyShaderResourcesImpl(CommandBufferHelperT *co
     GLbitfield memoryBarriers            = mDeferredMemoryBarriers;
     mDeferredMemoryBarriers              = 0;
 
+    std::lock_guard<std::mutex> lock(mShareGroupVk->getUpdateDescriptorSetsBuilderMutex());
     return executableVk->updateShaderResourcesDescInfo(
         this, commandBufferHelper, vk::GetImpl(mState.getDrawFramebuffer()),
         mState.getOffsetBindingPointerShaderStorageBuffers(),
@@ -2975,6 +2978,7 @@ angle::Result ContextVk::handleDirtyUniformBuffersImpl(CommandBufferT *commandBu
     const VkPhysicalDeviceLimits &limits = mRenderer->getPhysicalDeviceProperties().limits;
     ProgramExecutableVk *executableVk    = vk::GetImpl(executable);
 
+    std::lock_guard<std::mutex> lock(mShareGroupVk->getUpdateDescriptorSetsBuilderMutex());
     return executableVk->updateUniformBuffersDescInfo(
         this, commandBufferHelper, mState.getOffsetBindingPointerUniformBuffers(),
         limits.maxUniformBufferRange, mEmptyBuffer, getCurrentFrameCount(),
@@ -3026,6 +3030,7 @@ angle::Result ContextVk::handleDirtyGraphicsTransformFeedbackBuffersEmulation(
     ProgramExecutableVk *executableVk      = vk::GetImpl(executable);
     vk::BufferHelper *currentUniformBuffer = mDefaultUniformStorage.getCurrentBuffer();
 
+    std::lock_guard<std::mutex> lock(mShareGroupVk->getUpdateDescriptorSetsBuilderMutex());
     return executableVk->updateUniformsAndXfbDescInfo(
         this, currentUniformBuffer, mEmptyBuffer, getCurrentFrameCount(),
         mShareGroupVk->getUpdateDescriptorSetsBuilder(), mState.isTransformFeedbackActiveUnpaused(),
@@ -3145,6 +3150,7 @@ angle::Result ContextVk::handleDirtyUniformsImpl(DirtyBits::Iterator *dirtyBitsI
     ProgramExecutableVk *executableVk = vk::GetImpl(mState.getProgramExecutable());
     TransformFeedbackVk *transformFeedbackVk =
         vk::SafeGetImpl(mState.getCurrentTransformFeedback());
+    std::lock_guard<std::mutex> lock(mShareGroupVk->getUpdateDescriptorSetsBuilderMutex());
     ANGLE_TRY(executableVk->updateUniforms(
         this, getCurrentFrameCount(), mShareGroupVk->getUpdateDescriptorSetsBuilder(),
         &mEmptyBuffer, &mDefaultUniformStorage, mState.isTransformFeedbackActiveUnpaused(),

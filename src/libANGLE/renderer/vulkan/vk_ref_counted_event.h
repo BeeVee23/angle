@@ -510,6 +510,7 @@ class RefCountedEventsGarbageRecycler final
 
     void collectGarbage(const QueueSerial &queueSerial, RefCountedEventCollector &&refCountedEvents)
     {
+        std::lock_guard<std::mutex> lock(mMutex);
         mGarbageCount += refCountedEvents.size();
         mGarbageQueue.emplace(queueSerial, std::move(refCountedEvents));
     }
@@ -517,14 +518,20 @@ class RefCountedEventsGarbageRecycler final
     void recycle(RefCountedEvent &&garbageObject, VkDevice device)
     {
         garbageObject.assertValidAndNoReference();
+        std::lock_guard<std::mutex> lock(mMutex);
         mEventsToReset.emplace_back(std::move(garbageObject));
     }
 
     bool fetch(Renderer *renderer, RefCountedEvent *outObject);
 
-    size_t getGarbageCount() const { return mGarbageCount; }
+    size_t getGarbageCount() const
+    {
+        std::lock_guard<std::mutex> lock(mMutex);
+        return mGarbageCount;
+    }
 
   private:
+    mutable std::mutex mMutex;
     RefCountedEventCollector mEventsToReset;
     std::queue<RefCountedEventsGarbage> mGarbageQueue;
     Recycler<RefCountedEvent> mEventsToReuse;
