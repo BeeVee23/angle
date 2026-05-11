@@ -12,6 +12,7 @@
 
 #include "angle_gl.h"
 #include "common/debug.h"
+#include "libANGLE/formatutils.h"
 
 namespace gl
 {
@@ -580,6 +581,10 @@ GLenum GetSizedFormatInternal(GLenum format, GLenum type)
 
 bool ValidES3Format(GLenum format)
 {
+    if (IsAngleInternalFormat(format))
+    {
+        return false;
+    }
     switch (format)
     {
         case GL_ALPHA:
@@ -638,6 +643,10 @@ bool ValidES3Type(GLenum type)
 
 bool ValidES3FormatCombination(GLenum format, GLenum type, GLenum internalFormat)
 {
+    if (IsAngleInternalFormat(format) || IsAngleInternalFormat(internalFormat))
+    {
+        return false;
+    }
     ASSERT(ValidES3Format(format) && ValidES3Type(type));
 
     switch (format)

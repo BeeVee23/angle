@@ -881,6 +881,35 @@ void LoadRGBA4ToARGB4(const ImageLoadContext &context,
     }
 }
 
+void LoadARGB4ToBGRA4(const ImageLoadContext &context,
+                      size_t width,
+                      size_t height,
+                      size_t depth,
+                      const uint8_t *input,
+                      size_t inputRowPitch,
+                      size_t inputDepthPitch,
+                      uint8_t *output,
+                      size_t outputRowPitch,
+                      size_t outputDepthPitch)
+{
+    for (size_t z = 0; z < depth; z++)
+    {
+        for (size_t y = 0; y < height; y++)
+        {
+            const uint16_t *source =
+                priv::OffsetDataPointer<uint16_t>(input, y, z, inputRowPitch, inputDepthPitch);
+            uint16_t *dest =
+                priv::OffsetDataPointer<uint16_t>(output, y, z, outputRowPitch, outputDepthPitch);
+            for (size_t x = 0; x < width; x++)
+            {
+                uint16_t rgba = source[x];
+                dest[x]       = ((rgba & 0xF000) >> 12) | ((rgba & 0x0F00) >> 4) |
+                          ((rgba & 0x00F0) << 4) | ((rgba & 0x000F) << 12);
+            }
+        }
+    }
+}
+
 void LoadRGBA4ToBGRA8(const ImageLoadContext &context,
                       size_t width,
                       size_t height,

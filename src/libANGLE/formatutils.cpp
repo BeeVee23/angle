@@ -3213,6 +3213,10 @@ angle::FormatID ConvertFormatSignedness(const angle::Format &format)
 
 bool ValidES3InternalFormat(GLenum internalFormat)
 {
+    if (IsAngleInternalFormat(internalFormat))
+    {
+        return false;
+    }
     const InternalFormatInfoMap &formatMap = GetInternalFormatMap();
     return internalFormat != GL_NONE && formatMap.find(internalFormat) != formatMap.end();
 }

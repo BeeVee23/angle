@@ -466,6 +466,10 @@
     "NONE": {
       "GL_UNSIGNED_SHORT_4_4_4_4_REV_EXT": "LoadRGBA4ToRGBA8",
       "GL_UNSIGNED_BYTE": "LoadToNative<GLubyte, 4>"
+    },
+    "B4G4R4A4_UNORM": {
+      "GL_UNSIGNED_SHORT_4_4_4_4_REV_EXT": "LoadARGB4ToBGRA4",
+      "GL_UNSIGNED_BYTE": "LoadRGBA8ToRGBA4"
     }
   },
   "GL_BGR5_A1_ANGLEX": {

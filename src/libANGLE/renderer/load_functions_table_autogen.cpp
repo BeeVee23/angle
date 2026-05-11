@@ -268,6 +268,20 @@ LoadImageFunctionInfo BGR5_A1_ANGLEX_to_default(GLenum type)
     }
 }
 
+LoadImageFunctionInfo BGRA4_ANGLEX_to_B4G4R4A4_UNORM(GLenum type)
+{
+    switch (type)
+    {
+        case GL_UNSIGNED_BYTE:
+            return LoadImageFunctionInfo(LoadRGBA8ToRGBA4, true);
+        case GL_UNSIGNED_SHORT_4_4_4_4_REV_EXT:
+            return LoadImageFunctionInfo(LoadARGB4ToBGRA4, true);
+        default:
+            UNREACHABLE();
+            return LoadImageFunctionInfo(UnreachableLoadFunction, true);
+    }
+}
+
 LoadImageFunctionInfo BGRA4_ANGLEX_to_default(GLenum type)
 {
     switch (type)
@@ -4002,7 +4016,15 @@ LoadFunctionMap GetLoadFunctionsMap(GLenum internalFormat, FormatID angleFormat)
         case GL_BGR5_A1_ANGLEX:
             return BGR5_A1_ANGLEX_to_default;
         case GL_BGRA4_ANGLEX:
-            return BGRA4_ANGLEX_to_default;
+        {
+            switch (angleFormat)
+            {
+                case FormatID::B4G4R4A4_UNORM:
+                    return BGRA4_ANGLEX_to_B4G4R4A4_UNORM;
+                default:
+                    return BGRA4_ANGLEX_to_default;
+            }
+        }
         case GL_BGRA8_EXT:
             return BGRA8_EXT_to_default;
         case GL_BGRA8_SRGB_ANGLEX:
