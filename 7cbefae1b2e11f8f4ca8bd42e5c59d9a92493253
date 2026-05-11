@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f115be92_13d94f11",
+        "filename": "src/tests/gl_tests/InstancingTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-11T20:18:37Z",
+      "side": 1,
+      "message": "nit: please remove this. Any backend of ANGLE should be able to run the test. If it fails on any other backend, that\u0027s another bug to fix. In that case, you can file a new issue (anglebug.com/new) for the specific backend/platform that fails and suppress in `angle_end2end_tests_expectations.txt`.",
+      "range": {
+        "startLine": 894,
+        "startChar": 0,
+        "endLine": 896,
+        "endChar": 36
+      },
+      "revId": "7cbefae1b2e11f8f4ca8bd42e5c59d9a92493253",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
