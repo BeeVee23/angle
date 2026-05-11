@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0965776c_7083a207",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-11T20:31:55Z",
+      "side": 1,
+      "message": "Typo 😄 I meant the extension _text_, since this is adding new validation, right?",
+      "parentUuid": "2ee47df0_84ab6820",
+      "revId": "3369ea75d524c6a4e665c658a7778787351076b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8df656c0_853572bc",
