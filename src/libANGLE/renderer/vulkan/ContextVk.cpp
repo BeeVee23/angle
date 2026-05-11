@@ -772,8 +772,13 @@ class [[nodiscard]] SaveLoadStorePerfCounters
 
 void ContextVk::flushDescriptorSetUpdates()
 {
+    if (getUpdateDescriptorSetsBuilder()->empty())
+    {
+        return;
+    }
+    std::lock_guard<std::mutex> lock(mShareGroupVk->getDescriptorSetUpdateMutex());
     mPerfCounters.writeDescriptorSets +=
-        mShareGroupVk->getUpdateDescriptorSetsBuilder()->flushDescriptorSetUpdates(getDevice());
+        getUpdateDescriptorSetsBuilder()->flushDescriptorSetUpdates(getDevice());
 }
 
 ANGLE_INLINE void ContextVk::onRenderPassFinished(RenderPassClosureReason reason)
@@ -2617,7 +2622,7 @@ ANGLE_INLINE angle::Result ContextVk::handleDirtyTexturesImpl(
         ProgramExecutableVk *executableVk = vk::GetImpl(executable);
         ANGLE_TRY(executableVk->updateTexturesDescriptorSet(
             this, getCurrentFrameCount(), mActiveTextures, mState.getSamplers(), pipelineType,
-            mShareGroupVk->getUpdateDescriptorSetsBuilder()));
+            getUpdateDescriptorSetsBuilder()));
     }
 
     return angle::Result::Continue;
@@ -2919,7 +2924,7 @@ angle::Result ContextVk::handleDirtyShaderResourcesImpl(CommandBufferHelperT *co
         mState.getOffsetBindingPointerShaderStorageBuffers(),
         mState.getOffsetBindingPointerAtomicCounterBuffers(), limits, mEmptyBuffer, memoryBarriers,
         mActiveImages, mState.getImageUnits(), getCurrentFrameCount(),
-        mShareGroupVk->getUpdateDescriptorSetsBuilder());
+        getUpdateDescriptorSetsBuilder());
 }
 
 angle::Result ContextVk::handleDirtyGraphicsShaderResources(DirtyBits::Iterator *dirtyBitsIterator,
@@ -2978,7 +2983,7 @@ angle::Result ContextVk::handleDirtyUniformBuffersImpl(CommandBufferT *commandBu
     return executableVk->updateUniformBuffersDescInfo(
         this, commandBufferHelper, mState.getOffsetBindingPointerUniformBuffers(),
         limits.maxUniformBufferRange, mEmptyBuffer, getCurrentFrameCount(),
-        mShareGroupVk->getUpdateDescriptorSetsBuilder());
+        getUpdateDescriptorSetsBuilder());
 }
 
 angle::Result ContextVk::handleDirtyGraphicsUniformBuffers(DirtyBits::Iterator *dirtyBitsIterator,
@@ -3028,7 +3033,7 @@ angle::Result ContextVk::handleDirtyGraphicsTransformFeedbackBuffersEmulation(
 
     return executableVk->updateUniformsAndXfbDescInfo(
         this, currentUniformBuffer, mEmptyBuffer, getCurrentFrameCount(),
-        mShareGroupVk->getUpdateDescriptorSetsBuilder(), mState.isTransformFeedbackActiveUnpaused(),
+        getUpdateDescriptorSetsBuilder(), mState.isTransformFeedbackActiveUnpaused(),
         transformFeedbackVk);
 }
 
@@ -3146,9 +3151,8 @@ angle::Result ContextVk::handleDirtyUniformsImpl(DirtyBits::Iterator *dirtyBitsI
     TransformFeedbackVk *transformFeedbackVk =
         vk::SafeGetImpl(mState.getCurrentTransformFeedback());
     ANGLE_TRY(executableVk->updateUniforms(
-        this, getCurrentFrameCount(), mShareGroupVk->getUpdateDescriptorSetsBuilder(),
-        &mEmptyBuffer, &mDefaultUniformStorage, mState.isTransformFeedbackActiveUnpaused(),
-        transformFeedbackVk));
+        this, getCurrentFrameCount(), getUpdateDescriptorSetsBuilder(), &mEmptyBuffer,
+        &mDefaultUniformStorage, mState.isTransformFeedbackActiveUnpaused(), transformFeedbackVk));
 
     return angle::Result::Continue;
 }

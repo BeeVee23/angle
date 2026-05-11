@@ -622,6 +622,8 @@ class ProgramExecutableVk : public ProgramExecutableImpl
     vk::DescriptorSetLayoutDesc mDefaultUniformAndXfbSetDesc;
 
     gl::AttachmentsMask mCurrentInputAttachmentsMask;
+
+    mutable std::recursive_mutex mMutex;
 };
 
 }  // namespace rx

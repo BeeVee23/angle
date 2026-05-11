@@ -7360,6 +7360,7 @@ void UpdateDescriptorSetsBuilder::updateWriteDescriptorSet(
 // FramebufferCache implementation.
 void FramebufferCache::destroy(vk::Renderer *renderer)
 {
+    std::lock_guard<angle::SimpleMutex> lock(mMutex);
     renderer->accumulateCacheStats(VulkanCacheType::Framebuffer, mCacheStats);
     for (auto &entry : mPayload)
     {
@@ -7373,6 +7374,7 @@ bool FramebufferCache::get(ContextVk *contextVk,
                            const vk::FramebufferDesc &desc,
                            vk::Framebuffer &framebuffer)
 {
+    std::lock_guard<angle::SimpleMutex> lock(mMutex);
     ASSERT(!contextVk->getFeatures().supportsImagelessFramebuffer.enabled);
 
     auto iter = mPayload.find(desc);
@@ -7391,6 +7393,7 @@ void FramebufferCache::insert(ContextVk *contextVk,
                               const vk::FramebufferDesc &desc,
                               vk::FramebufferHelper &&framebufferHelper)
 {
+    std::lock_guard<angle::SimpleMutex> lock(mMutex);
     ASSERT(!contextVk->getFeatures().supportsImagelessFramebuffer.enabled);
 
     mPayload.emplace(desc, std::move(framebufferHelper));
@@ -7398,6 +7401,7 @@ void FramebufferCache::insert(ContextVk *contextVk,
 
 void FramebufferCache::erase(ContextVk *contextVk, const vk::FramebufferDesc &desc)
 {
+    std::lock_guard<angle::SimpleMutex> lock(mMutex);
     ASSERT(!contextVk->getFeatures().supportsImagelessFramebuffer.enabled);
 
     auto iter = mPayload.find(desc);
@@ -7456,6 +7460,26 @@ void RenderPassCache::clear(ContextVk *contextVk)
     mPayload.clear();
 }
 
+angle::Result RenderPassCache::getCompatibleRenderPass(ContextVk *contextVk,
+                                                       const vk::RenderPassDesc &desc,
+                                                       const vk::RenderPass **renderPassOut)
+{
+    auto outerIt = mPayload.find(desc);
+    if (outerIt != mPayload.end())
+    {
+        InnerCache &innerCache = outerIt->second;
+        ASSERT(!innerCache.empty());
+
+        // Find the first element and return it.
+        *renderPassOut = &innerCache.begin()->second.getRenderPass();
+        mCompatibleRenderPassCacheStats.hit();
+        return angle::Result::Continue;
+    }
+
+    mCompatibleRenderPassCacheStats.missAndIncrementSize();
+    return addCompatibleRenderPass(contextVk, desc, renderPassOut);
+}
+
 // static
 void RenderPassCache::InitializeOpsForCompatibleRenderPass(const vk::RenderPassDesc &desc,
                                                            vk::AttachmentOpsArray *opsOut)
@@ -7506,7 +7530,6 @@ angle::Result RenderPassCache::getRenderPassWithOps(ContextVk *contextVk,
 {
     return getRenderPassWithOpsImpl(contextVk, desc, attachmentOps, true, renderPassOut);
 }
-
 angle::Result RenderPassCache::getRenderPassWithOpsImpl(ContextVk *contextVk,
                                                         const vk::RenderPassDesc &desc,
                                                         const vk::AttachmentOpsArray &attachmentOps,
@@ -8411,6 +8434,7 @@ DescriptorSetLayoutCache::~DescriptorSetLayoutCache()
 
 void DescriptorSetLayoutCache::destroy(vk::Renderer *renderer)
 {
+    std::lock_guard<angle::SimpleMutex> lock(mMutex);
     renderer->accumulateCacheStats(VulkanCacheType::DescriptorSetLayout, mCacheStats);
     ASSERT(AllCacheEntriesHaveUniqueReference(mPayload));
     mPayload.clear();
@@ -8470,6 +8494,7 @@ PipelineLayoutCache::~PipelineLayoutCache()
 
 void PipelineLayoutCache::destroy(vk::Renderer *renderer)
 {
+    std::lock_guard<angle::SimpleMutex> lock(mMutex);
     accumulateCacheStats(renderer);
     ASSERT(AllCacheEntriesHaveUniqueReference(mPayload));
     mPayload.clear();
@@ -8542,6 +8567,7 @@ SamplerYcbcrConversionCache::~SamplerYcbcrConversionCache()
 
 void SamplerYcbcrConversionCache::destroy(vk::Renderer *renderer, bool orphanConversionInfo)
 {
+    std::lock_guard<angle::SimpleMutex> lock(mMutex);
     renderer->accumulateCacheStats(VulkanCacheType::SamplerYcbcrConversion, mCacheStats);
 
     // If the EGL_ANGLE_display_texture_share_group extension is causing some samplers to
@@ -8588,6 +8614,7 @@ angle::Result SamplerYcbcrConversionCache::getSamplerYcbcrConversion(
     const vk::YcbcrConversionDesc &ycbcrConversionDesc,
     VkSamplerYcbcrConversion *vkSamplerYcbcrConversionOut)
 {
+    std::lock_guard<angle::SimpleMutex> lock(mMutex);
     ASSERT(ycbcrConversionDesc.valid());
     ASSERT(vkSamplerYcbcrConversionOut);
 
@@ -8628,6 +8655,7 @@ SamplerCache::~SamplerCache()
 
 void SamplerCache::destroy(vk::Renderer *renderer, bool orphanReferencedSamplers)
 {
+    std::lock_guard<angle::SimpleMutex> lock(mMutex);
     renderer->accumulateCacheStats(VulkanCacheType::Sampler, mCacheStats);
 
     uint32_t count = static_cast<uint32_t>(mPayload.size());
@@ -8660,6 +8688,7 @@ angle::Result SamplerCache::getSampler(ContextVk *contextVk,
                                        const vk::SamplerDesc &desc,
                                        vk::SharedSamplerPtr *samplerOut)
 {
+    std::lock_guard<angle::SimpleMutex> lock(mMutex);
     auto iter = mPayload.find(desc);
     if (iter != mPayload.end())
     {

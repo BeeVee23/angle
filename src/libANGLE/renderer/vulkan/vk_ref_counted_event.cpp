@@ -361,6 +361,7 @@ void RefCountedEventRecycler::recycle(RefCountedEventCollector &&garbageObjects,
 // RefCountedEventsGarbageRecycler implementation.
 RefCountedEventsGarbageRecycler::~RefCountedEventsGarbageRecycler()
 {
+    std::lock_guard<std::mutex> lock(mMutex);
     ASSERT(mEventsToReset.empty());
     ASSERT(mGarbageQueue.empty());
     ASSERT(mEventsToReuse.empty());
@@ -369,6 +370,7 @@ RefCountedEventsGarbageRecycler::~RefCountedEventsGarbageRecycler()
 
 void RefCountedEventsGarbageRecycler::destroy(Renderer *renderer)
 {
+    std::lock_guard<std::mutex> lock(mMutex);
     VkDevice device = renderer->getDevice();
     DestroyRefCountedEvents(device, mEventsToReset);
     ASSERT(mGarbageQueue.empty());
@@ -378,6 +380,7 @@ void RefCountedEventsGarbageRecycler::destroy(Renderer *renderer)
 
 void RefCountedEventsGarbageRecycler::cleanup(Renderer *renderer)
 {
+    std::lock_guard<std::mutex> lock(mMutex);
     // First cleanup already completed events and add to mEventsToReset
     while (!mGarbageQueue.empty())
     {
@@ -404,6 +407,7 @@ void RefCountedEventsGarbageRecycler::cleanup(Renderer *renderer)
 
 bool RefCountedEventsGarbageRecycler::fetch(Renderer *renderer, RefCountedEvent *outObject)
 {
+    std::lock_guard<std::mutex> lock(mMutex);
     if (mEventsToReuse.empty())
     {
         // Retrieve a list of ready to reuse events from renderer.

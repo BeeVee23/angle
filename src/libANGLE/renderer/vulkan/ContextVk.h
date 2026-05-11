@@ -241,6 +241,12 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
 
     // ShareGroup
     ShareGroupVk *getShareGroup() { return mShareGroupVk; }
+
+    UpdateDescriptorSetsBuilder *getUpdateDescriptorSetsBuilder()
+    {
+        return &mUpdateDescriptorSetsBuilder;
+    }
+
     PipelineLayoutCache &getPipelineLayoutCache()
     {
         return mShareGroupVk->getPipelineLayoutCache();
@@ -1676,6 +1682,7 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     gl::state::DirtyBits mPipelineDirtyBitsMask;
 
     ShareGroupVk *mShareGroupVk;
+    UpdateDescriptorSetsBuilder mUpdateDescriptorSetsBuilder;
 
     // This is a special "empty" placeholder buffer for use when we just need a placeholder buffer
     // but not the data. Examples are shader that has no uniform or doesn't use all slots in the
