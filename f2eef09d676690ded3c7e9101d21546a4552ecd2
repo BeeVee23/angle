@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "879e01f8_676a2b90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-11T01:24:54Z",
+      "side": 1,
+      "message": "A handful of duplicate tests under `HardenedContextTest` (ported from webgl tests) could be good.",
+      "revId": "f2eef09d676690ded3c7e9101d21546a4552ecd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
