@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ee47df0_84ab6820",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-05-11T20:24:31Z",
+      "side": 1,
+      "message": "I\u0027m not sure exactly what you\u0027re referencing with the adjusted test. If it was the added texture binding in `BeginPixelLocalStorageANGLE_loadops`, that\u0027s just to fix validation re-ordering.",
+      "parentUuid": "28d603b3_65c5605d",
+      "revId": "3369ea75d524c6a4e665c658a7778787351076b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8df656c0_853572bc",
@@ -31,6 +49,30 @@
       "writtenOn": "2026-05-11T16:57:18Z",
       "side": 1,
       "message": "Why is this change needed?",
+      "range": {
+        "startLine": 6259,
+        "startChar": 0,
+        "endLine": 6263,
+        "endChar": 0
+      },
+      "revId": "3369ea75d524c6a4e665c658a7778787351076b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07eba0ed_8ab89059",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6263,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-05-11T20:24:31Z",
+      "side": 1,
+      "message": "There were two errors here and since I re-ordered the validation, the other error was hit first.",
+      "parentUuid": "8df656c0_853572bc",
       "range": {
         "startLine": 6259,
         "startChar": 0,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b6af240_741dc44e",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6472,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-05-11T20:24:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5463162f_ed5a8b33",
+      "revId": "3369ea75d524c6a4e665c658a7778787351076b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43ee0cad_50ea90a5",
@@ -71,6 +131,24 @@
       "writtenOn": "2026-05-11T16:57:18Z",
       "side": 1,
       "message": "The only reason this fails is because the attachment and the plane have different dimensions. Please document that.",
+      "revId": "3369ea75d524c6a4e665c658a7778787351076b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05830865_072e48c0",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6519,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-05-11T20:24:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43ee0cad_50ea90a5",
       "revId": "3369ea75d524c6a4e665c658a7778787351076b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
