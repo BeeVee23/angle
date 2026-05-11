@@ -51,6 +51,23 @@
       "message": "Alternative looks to be working but it hasn\u0027t been reviewed or landed yet and we shouldn\u0027t just leave our bot red. Let\u0027s push this revert through in the meantime?",
       "revId": "32bb19cb6e69aebf183a4fdb4a06813c17b643b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a67a923_02ca19f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000112
+      },
+      "writtenOn": "2026-05-11T15:38:58Z",
+      "side": 1,
+      "message": "Adding geofflang@ as amer-east time OWNER who can review and land this (or the alternative fix in https://chromium-review.git.corp.google.com/c/angle/angle/+/7833971 if he prefers).",
+      "revId": "32bb19cb6e69aebf183a4fdb4a06813c17b643b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
