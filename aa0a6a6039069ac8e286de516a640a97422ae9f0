@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3281c6ac_0a7f2415",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-05-11T13:10:43Z",
+      "side": 1,
+      "message": "@syoussefi@chromium.org Shouldn\u0027t the Vulkan backend have the same limitation? SPIR-V\u0027s `instanceIndex` also starts from the base value, not 0.\n\n@kbr@chromium.org For consistency, this limitation should be always enabled when in WebGL mode.",
+      "revId": "aa0a6a6039069ac8e286de516a640a97422ae9f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
