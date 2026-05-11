@@ -33,6 +33,58 @@
       "message": "For most backends, it\u0027s more likely that `instanceIdMayOverflow` is false.\n\n```suggestion\n    if (ANGLE_LIKELY(!context-\u003egetLimitations().instanceIdMayOverflow))\n```",
       "revId": "aa0a6a6039069ac8e286de516a640a97422ae9f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f059e4f_46c049ec",
+        "filename": "src/libANGLE/validationES.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-05-11T15:46:52Z",
+      "side": 1,
+      "message": "It seems that D3D11 drivers use 32-bit math and thus need this limitation as well.",
+      "parentUuid": "c0ae02a9_5465de56",
+      "revId": "aa0a6a6039069ac8e286de516a640a97422ae9f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bc97b7c_8d527a97",
+        "filename": "src/tests/gl_tests/BaseInstanceOverflowTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-05-11T15:46:52Z",
+      "side": 1,
+      "message": "ANGLE may generate `INVALID_OPERATION` here if exceeding an implementation-specific limit.",
+      "revId": "aa0a6a6039069ac8e286de516a640a97422ae9f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d98987f_44f6945a",
+        "filename": "src/tests/gl_tests/BaseInstanceOverflowTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-05-11T15:46:52Z",
+      "side": 1,
+      "message": "As an optional follow-up, it might be useful for testing to also put a different value like `0.5` at the wrapped location to confirm whether a driver uses 32-bit math without generating any errors.",
+      "revId": "aa0a6a6039069ac8e286de516a640a97422ae9f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
