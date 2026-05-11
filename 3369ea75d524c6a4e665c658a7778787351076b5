@@ -16,6 +16,63 @@
       "message": "Relying on Alexey\u0027s review, I only took a cursory look. Does the extension test need to be adjusted?",
       "revId": "3369ea75d524c6a4e665c658a7778787351076b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8df656c0_853572bc",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6263,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-05-11T16:57:18Z",
+      "side": 1,
+      "message": "Why is this change needed?",
+      "range": {
+        "startLine": 6259,
+        "startChar": 0,
+        "endLine": 6263,
+        "endChar": 0
+      },
+      "revId": "3369ea75d524c6a4e665c658a7778787351076b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5463162f_ed5a8b33",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6472,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-05-11T16:57:18Z",
+      "side": 1,
+      "message": "Please add two more tests:\n1. A very simple one that successfully begins and interrupts PLS, then enables dithering (valid), and tries to restore PLS (invalid).\n2. A test that confirms that restoring inactive PLS is always valid: call interrupt without begin (valid), make sure the state is incompatible with PLS, call restore (must be valid).",
+      "revId": "3369ea75d524c6a4e665c658a7778787351076b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43ee0cad_50ea90a5",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6519,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-05-11T16:57:18Z",
+      "side": 1,
+      "message": "The only reason this fails is because the attachment and the plane have different dimensions. Please document that.",
+      "revId": "3369ea75d524c6a4e665c658a7778787351076b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
