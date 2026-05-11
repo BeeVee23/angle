@@ -92,6 +92,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86fbbfc3_61cd6b32",
+        "filename": "src/libANGLE/renderer/gl/FramebufferGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-05-11T17:14:09Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "98d9ce0b_8229ecbc",
+      "range": {
+        "startLine": 505,
+        "startChar": 0,
+        "endLine": 512,
+        "endChar": 17
+      },
+      "revId": "8b38deb0b42a5baf1275cf35aca445fef328a358",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "897dc8da_908c7b3a",
@@ -105,6 +129,30 @@
       "writtenOn": "2026-05-11T15:23:52Z",
       "side": 1,
       "message": "```suggestion\n    const bool skipInvalidate \u003d features.dontInvalidateIncompleteFBOs.enabled \u0026\u0026\n                                !checkStatus(context).isComplete();\n\n    // Since this function is just a hint and not available until OpenGL 4.3, only call it if it is\n    // available.\n    if (!skipInvalidate \u0026\u0026 functions-\u003einvalidateSubFramebuffer)\n```",
+      "range": {
+        "startLine": 549,
+        "startChar": 0,
+        "endLine": 557,
+        "endChar": 56
+      },
+      "revId": "8b38deb0b42a5baf1275cf35aca445fef328a358",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de6c0dc7_9ded7ffb",
+        "filename": "src/libANGLE/renderer/gl/FramebufferGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-05-11T17:14:09Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "897dc8da_908c7b3a",
       "range": {
         "startLine": 549,
         "startChar": 0,
