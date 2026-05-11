@@ -76,11 +76,6 @@ class ShareGroupVk : public ShareGroupImpl
     // Temporary workaround until VkSemaphore(s) will be used between different priorities.
     angle::Result lockDefaultContextsPriority(ContextVk *contextVk);
 
-    UpdateDescriptorSetsBuilder *getUpdateDescriptorSetsBuilder()
-    {
-        return &mUpdateDescriptorSetsBuilder;
-    }
-
     void onTextureRelease(TextureVk *textureVk);
 
     angle::Result scheduleMonolithicPipelineCreationTask(
@@ -141,10 +136,8 @@ class ShareGroupVk : public ShareGroupImpl
     egl::ContextPriority mContextsPriority;
     bool mIsContextsPriorityLocked;
 
-    // Storage for vkUpdateDescriptorSets
-    UpdateDescriptorSetsBuilder mUpdateDescriptorSetsBuilder;
-
     // The per shared group buffer pools that all buffers should sub-allocate from.
+    mutable std::mutex mDefaultBufferPoolsMutex;
     vk::BufferPoolPointerArray mDefaultBufferPools;
 
     // The system time when last pruneEmptyBuffer gets called.

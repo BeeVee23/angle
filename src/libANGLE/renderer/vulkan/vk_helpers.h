@@ -402,6 +402,7 @@ class DynamicDescriptorPool final : angle::NonCopyable
     static constexpr uint32_t kMaxSetsPerPoolMax = 512;
     static uint32_t mMaxSetsPerPool;
     static uint32_t mMaxSetsPerPoolMultiplier;
+    mutable std::mutex mMutex;
     std::vector<DescriptorPoolPointer> mDescriptorPools;
     std::vector<VkDescriptorPoolSize> mPoolSizes;
     // This cached handle is used for verifying the layout being used to allocate descriptor sets
@@ -446,6 +447,7 @@ class MetaDescriptorPool final : angle::NonCopyable
     template <typename Accumulator>
     void accumulateDescriptorCacheStats(VulkanCacheType cacheType, Accumulator *accum) const
     {
+        std::lock_guard<std::mutex> lock(mPayloadMutex);
         for (const auto &iter : mPayload)
         {
             const vk::DynamicDescriptorPoolPointer &pool = iter.second;
@@ -455,6 +457,7 @@ class MetaDescriptorPool final : angle::NonCopyable
 
     void resetDescriptorCacheStats()
     {
+        std::lock_guard<std::mutex> lock(mPayloadMutex);
         for (auto &iter : mPayload)
         {
             vk::DynamicDescriptorPoolPointer &pool = iter.second;
@@ -465,6 +468,7 @@ class MetaDescriptorPool final : angle::NonCopyable
     size_t getTotalCacheKeySizeBytes() const
     {
         size_t totalSize = 0;
+        std::lock_guard<std::mutex> lock(mPayloadMutex);
 
         for (const auto &iter : mPayload)
         {
@@ -477,6 +481,7 @@ class MetaDescriptorPool final : angle::NonCopyable
 
   private:
     std::unordered_map<DescriptorSetLayoutDesc, DynamicDescriptorPoolPointer> mPayload;
+    mutable std::mutex mPayloadMutex;
 };
 
 template <typename Pool>
@@ -3419,7 +3424,7 @@ class ImageHelper final : public Resource, public angle::Subject
 
     // Current state.
     DeviceQueueIndex mCurrentDeviceQueueIndex;
-    ImageAccess mCurrentAccess;
+    std::atomic<ImageAccess> mCurrentAccess;
     // For optimizing transition between different shader readonly layouts
     ImageAccess mLastNonShaderReadOnlyAccess;
     VkPipelineStageFlags mCurrentShaderReadStageMask;
