@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "c105f06675f7973875d9d745595ed396b2b1d409",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b49104ea_e863bcbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-05-11T21:12:49Z",
+      "side": 1,
+      "message": "Swapping reviewers since Jonathan isn\u0027t an ANGLE owner.",
+      "revId": "c105f06675f7973875d9d745595ed396b2b1d409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
