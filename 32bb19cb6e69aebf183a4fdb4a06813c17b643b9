@@ -34,6 +34,23 @@
       "parentUuid": "366419cb_e37245dc",
       "revId": "32bb19cb6e69aebf183a4fdb4a06813c17b643b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "663e369b_4b21ba4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000112
+      },
+      "writtenOn": "2026-05-11T15:33:59Z",
+      "side": 1,
+      "message": "Alternative looks to be working but it hasn\u0027t been reviewed or landed yet and we shouldn\u0027t just leave our bot red. Let\u0027s push this revert through in the meantime?",
+      "revId": "32bb19cb6e69aebf183a4fdb4a06813c17b643b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
