@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed8bce7c_ae18c871",
+        "filename": "src/tests/gl_tests/InstancingTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-11T14:49:01Z",
+      "side": 1,
+      "message": "```suggestion\n    std::vector\u003cGLfloat\u003e unusedData(1, 0.3f);\n```",
+      "revId": "5327687b019b1916df462bfaeff7f8fdb6f71a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed71280b_169d1f63",
+        "filename": "src/tests/gl_tests/InstancingTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-11T14:49:01Z",
+      "side": 1,
+      "message": "```suggestion\n    std::vector\u003cGLfloat\u003e instData(64, 0.0f);  // 256 bytes\n    instData[59] \u003d instData[60] \u003d instData[61] \u003d instData[62] \u003d 0.2f;\n```",
+      "revId": "5327687b019b1916df462bfaeff7f8fdb6f71a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50cb3e13_05d78ce0",
+        "filename": "src/tests/gl_tests/InstancingTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 944,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-11T14:49:01Z",
+      "side": 1,
+      "message": "```suggestion\n    glDrawArraysInstanced(GL_POINTS, 0, 1, divisor + 1);\n    EXPECT_PIXEL_COLOR_NEAR(0, 0, GLColor(127, 127, 127, 127), 1);\n```",
+      "revId": "5327687b019b1916df462bfaeff7f8fdb6f71a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -256,6 +256,24 @@
       "parentUuid": "1660e5f1_aac2c3f4",
       "revId": "9dab7500516ea36bde012d727a4e70b82d4116e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1aa4985_a8a73fa7",
+        "filename": "src/tests/gl_tests/InstancingTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-11T14:49:01Z",
+      "side": 1,
+      "message": "Thank you. Based on that, I added a suggestion to make the test also verify that emulation is correct, not just that it doesn\u0027t crash. It\u0027s blind code, let me know if it doesn\u0027t work and I\u0027ll debug it for you.\n\nIf this is not in your expertise, please ignore and I\u0027ll follow up.",
+      "parentUuid": "921050df_581734ab",
+      "revId": "9dab7500516ea36bde012d727a4e70b82d4116e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
