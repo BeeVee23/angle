@@ -81,6 +81,30 @@
       },
       "revId": "72ac053af2b58c6d73aef32a5cfabc70943650ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70fa897e_66ff868a",
+        "filename": "src/tests/gl_tests/DrawBaseVertexBaseInstanceTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-11T15:10:21Z",
+      "side": 1,
+      "message": "Ok, I think instead we should be using `ANGLE_UNSAFE_BUFFERS(expr)` with a `// SAFETY: reason` above it now. These whole-file suppressions are there to let the existing code compile while preventing new additions.",
+      "parentUuid": "781fd4a6_e4e34525",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "72ac053af2b58c6d73aef32a5cfabc70943650ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
