@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0ebdfd16_8910a9be",
+        "filename": "src/libANGLE/validationES.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-05-11T14:51:30Z",
+      "side": 1,
+      "message": "That\u0027s likely supposed to mean `min({att[0].limit * att[0].divisor, att[1].limit * att[1].divisor, ...})`.",
+      "parentUuid": "3a633fdd_1e3b5eca",
+      "revId": "72ac053af2b58c6d73aef32a5cfabc70943650ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e7ece8e6_945a3c38",
         "filename": "src/tests/gl_tests/DrawBaseVertexBaseInstanceTest.cpp",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2026-05-11T14:39:39Z",
       "side": 1,
       "message": "Don\u0027t need this?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "72ac053af2b58c6d73aef32a5cfabc70943650ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "781fd4a6_e4e34525",
+        "filename": "src/tests/gl_tests/DrawBaseVertexBaseInstanceTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-05-11T14:51:30Z",
+      "side": 1,
+      "message": "Triggered by L1411.",
+      "parentUuid": "e7ece8e6_945a3c38",
       "range": {
         "startLine": 10,
         "startChar": 0,
