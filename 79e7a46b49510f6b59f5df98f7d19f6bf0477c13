@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d4df31c_3f1ee54c",
+        "filename": "src/libANGLE/validationESEXT.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2026,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-05-11T21:48:50Z",
+      "side": 1,
+      "message": "nit (could be addressed in a follow-up): It\u0027s more than just a global state as validation also includes the FBO state.",
+      "revId": "79e7a46b49510f6b59f5df98f7d19f6bf0477c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
