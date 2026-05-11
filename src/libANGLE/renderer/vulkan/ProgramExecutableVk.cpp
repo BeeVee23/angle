@@ -687,6 +687,7 @@ void ProgramExecutableVk::destroy(const gl::Context *context)
 
 void ProgramExecutableVk::resetLayout(ContextVk *contextVk)
 {
+    std::lock_guard<std::recursive_mutex> lock(mMutex);
     if (!mPipelineLayout)
     {
         ASSERT(mGraphicsProgramInfos.empty());
@@ -746,6 +747,7 @@ void ProgramExecutableVk::resetLayout(ContextVk *contextVk)
 
 void ProgramExecutableVk::reset(ContextVk *contextVk)
 {
+    std::lock_guard<std::recursive_mutex> lock(mMutex);
     resetLayout(contextVk);
 
     if (mPipelineCache.valid())
@@ -896,6 +898,7 @@ void ProgramExecutableVk::save(ContextVk *contextVk,
 
 void ProgramExecutableVk::clearVariableInfoMap()
 {
+    std::lock_guard<std::recursive_mutex> lock(mMutex);
     mVariableInfoMap.clear();
 }
 
@@ -905,6 +908,7 @@ angle::Result ProgramExecutableVk::getPipelineCacheWarmUpTasks(
     vk::PipelineProtectedAccess pipelineProtectedAccess,
     std::vector<std::shared_ptr<LinkSubTask>> *postLinkSubTasksOut)
 {
+    std::lock_guard<std::recursive_mutex> lock(mMutex);
     ASSERT(!postLinkSubTasksOut || postLinkSubTasksOut->empty());
 
     const vk::GraphicsPipelineSubset subset = GetWarmUpSubset(renderer->getFeatures());
@@ -1121,6 +1125,7 @@ angle::Result ProgramExecutableVk::warmUpGraphicsPipelineCache(
 
 void ProgramExecutableVk::waitForPostLinkTasksImpl(ContextVk *contextVk)
 {
+    std::lock_guard<std::recursive_mutex> lock(mMutex);
     const std::vector<std::shared_ptr<rx::LinkSubTask>> &postLinkSubTasks =
         mExecutable->getPostLinkSubTasks();
 
@@ -1157,6 +1162,7 @@ void ProgramExecutableVk::waitForGraphicsPostLinkTasks(
     ContextVk *contextVk,
     const vk::GraphicsPipelineDesc &currentGraphicsPipelineDesc)
 {
+    std::lock_guard<std::recursive_mutex> lock(mMutex);
     ASSERT(mExecutable->hasLinkedShaderStage(gl::ShaderType::Vertex));
 
     if (mExecutable->getPostLinkSubTasks().empty())
@@ -1186,6 +1192,7 @@ void ProgramExecutableVk::waitForGraphicsPostLinkTasks(
 
 angle::Result ProgramExecutableVk::mergePipelineCacheToRenderer(vk::ErrorContext *context) const
 {
+    std::lock_guard<std::recursive_mutex> lock(mMutex);
     // Merge the cache with Renderer's
     if (context->getFeatures().mergeProgramPipelineCachesToGlobalCache.enabled)
     {
@@ -1606,6 +1613,7 @@ angle::Result ProgramExecutableVk::getGraphicsPipeline(ContextVk *contextVk,
                                                        const vk::GraphicsPipelineDesc **descPtrOut,
                                                        vk::PipelineHelper **pipelineOut)
 {
+    std::lock_guard<std::recursive_mutex> lock(mMutex);
     ProgramTransformOptions transformOptions = getTransformOptions(contextVk, desc);
 
     ANGLE_TRY(initGraphicsShaderPrograms(contextVk, transformOptions));
@@ -1724,6 +1732,7 @@ angle::Result ProgramExecutableVk::getOrCreateComputePipeline(
     vk::PipelineProtectedAccess pipelineProtectedAccess,
     vk::PipelineHelper **pipelineOut)
 {
+    std::lock_guard<std::recursive_mutex> lock(mMutex);
     ASSERT(mExecutable->hasLinkedShaderStage(gl::ShaderType::Compute));
 
     vk::ComputePipelineOptions pipelineOptions =
@@ -1741,6 +1750,7 @@ angle::Result ProgramExecutableVk::createPipelineLayout(
     DescriptorSetLayoutCache *descriptorSetLayoutCache,
     gl::ActiveTextureArray<TextureVk *> *activeTextures)
 {
+    std::lock_guard<std::recursive_mutex> lock(mMutex);
     vk::Renderer *renderer                     = context->getRenderer();
     const gl::ShaderBitSet &linkedShaderStages = mExecutable->getLinkedShaderStages();
 
@@ -1879,6 +1889,7 @@ angle::Result ProgramExecutableVk::initializeDescriptorPools(
     DescriptorSetLayoutCache *descriptorSetLayoutCache,
     vk::DescriptorSetArray<vk::MetaDescriptorPool> *metaDescriptorPools)
 {
+    std::lock_guard<std::recursive_mutex> lock(mMutex);
     ANGLE_TRY((*metaDescriptorPools)[DescriptorSetIndex::UniformsAndXfb].bindCachedDescriptorPool(
         context, mDefaultUniformAndXfbSetDesc, 1, descriptorSetLayoutCache,
         &mDynamicDescriptorPools[DescriptorSetIndex::UniformsAndXfb]));
@@ -2054,6 +2065,7 @@ angle::Result ProgramExecutableVk::updateTexturesDescriptorSet(
     PipelineType pipelineType,
     UpdateDescriptorSetsBuilder *updateBuilder)
 {
+    std::lock_guard<std::recursive_mutex> lock(mMutex);
     if (context->getFeatures().descriptorSetCache.enabled)
     {
         vk::SharedDescriptorSetCacheKey newSharedCacheKey;
@@ -2112,6 +2124,7 @@ angle::Result ProgramExecutableVk::updateUniformsAndXfbDescInfo(
     bool activeUnpaused,
     TransformFeedbackVk *transformFeedbackVk)
 {
+    std::lock_guard<std::recursive_mutex> lock(mMutex);
     mDefaultUniformAndXfbDescriptorDescBuilder.updateUniformsAndXfb(
         context, *getExecutable(), mDefaultUniformAndXfbWriteDescriptorDescs, currentUniformBuffer,
         emptyBuffer, activeUnpaused, transformFeedbackVk);
@@ -2137,6 +2150,7 @@ angle::Result ProgramExecutableVk::updateUniformBuffersDescInfo(
     uint32_t currentFrameCount,
     UpdateDescriptorSetsBuilder *updateBuilder)
 {
+    std::lock_guard<std::recursive_mutex> lock(mMutex);
     const gl::ProgramExecutable *executable = getExecutable();
     for (size_t blockIndex : executable->getActiveUniformBufferBlocks())
     {
@@ -2241,6 +2255,7 @@ angle::Result ProgramExecutableVk::updateShaderResourcesDescInfo(
     uint32_t currentFrameCount,
     UpdateDescriptorSetsBuilder *updateBuilder)
 {
+    std::lock_guard<std::recursive_mutex> lock(mMutex);
     const gl::ProgramExecutable *executable = getExecutable();
 
     const bool hasImages               = executable->hasImages();
@@ -2401,6 +2416,7 @@ angle::Result ProgramExecutableVk::updateUniforms(vk::Context *context,
                                                   bool isTransformFeedbackActiveUnpaused,
                                                   TransformFeedbackVk *transformFeedbackVk)
 {
+    std::lock_guard<std::recursive_mutex> lock(mMutex);
     ASSERT(mDefaultUniformBlocksDirty.any());
 
     vk::BufferHelper *defaultUniformBuffer;

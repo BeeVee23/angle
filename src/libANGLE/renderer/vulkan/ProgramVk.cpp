@@ -144,7 +144,9 @@ class LinkTaskVk final : public vk::ErrorContext, public LinkTask
         // Forward any errors
         if (mErrorCode != VK_SUCCESS)
         {
-            contextVk->handleError(mErrorCode, mErrorFile, mErrorFunction, mErrorLine);
+            contextVk->handleError(mErrorCode, mErrorFile ? mErrorFile : "Unknown File",
+                                   mErrorFunction ? mErrorFunction : "Unknown Function",
+                                   mErrorLine);
             return angle::Result::Stop;
         }
 
