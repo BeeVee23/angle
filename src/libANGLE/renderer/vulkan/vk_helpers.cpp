@@ -3802,6 +3802,8 @@ angle::Result DynamicDescriptorPool::allocateDescriptorSet(
     ASSERT(!mDescriptorPools.empty());
     ASSERT(descriptorSetLayout.getHandle() == mCachedDescriptorSetLayout);
 
+    std::lock_guard<std::mutex> lock(mMutex);
+
     if (allocateFromExistingPool(context, descriptorSetLayout, descriptorSetOut))
     {
         return angle::Result::Continue;
@@ -3832,6 +3834,8 @@ angle::Result DynamicDescriptorPool::getOrAllocateDescriptorSet(
     Renderer *renderer = context->getRenderer();
     ASSERT(context->getFeatures().descriptorSetCache.enabled);
     bool success;
+
+    std::lock_guard<std::mutex> lock(mMutex);
 
     // First scan the descriptorSet cache.
     DescriptorSetLRUListIterator listIterator;
@@ -3911,6 +3915,7 @@ void DynamicDescriptorPool::releaseCachedDescriptorSet(Renderer *renderer,
                                                        const DescriptorSetDesc &desc)
 {
     ASSERT(renderer->getFeatures().descriptorSetCache.enabled);
+    std::lock_guard<std::mutex> lock(mMutex);
     DescriptorSetLRUListIterator listIter;
     // Remove from the cache hash map. Note that we can't delete it until refcount goes to 0
     if (mDescriptorSetCache.eraseDescriptorSet(desc, &listIter))
@@ -3931,6 +3936,7 @@ void DynamicDescriptorPool::destroyCachedDescriptorSet(Renderer *renderer,
                                                        const DescriptorSetDesc &desc)
 {
     ASSERT(renderer->getFeatures().descriptorSetCache.enabled);
+    std::lock_guard<std::mutex> lock(mMutex);
     DescriptorSetLRUListIterator listIter;
     // Remove from the cache hash map. Note that we can't delete it until refcount goes to 0
     if (mDescriptorSetCache.eraseDescriptorSet(desc, &listIter))
@@ -3980,6 +3986,7 @@ void DynamicDescriptorPool::destroyUnusedPool(Renderer *renderer,
 void DynamicDescriptorPool::checkAndDestroyUnusedPool(Renderer *renderer)
 {
     ASSERT(renderer->getFeatures().descriptorSetCache.enabled);
+    std::lock_guard<std::mutex> lock(mMutex);
     for (auto pool : mDescriptorPools)
     {
         pool->cleanupPendingGarbage();
@@ -6983,8 +6990,9 @@ void ImageHelper::setCurrentImageAccess(Renderer *renderer, ImageAccess newAcces
         return;
     }
 
+    const ImageAccess currentAccess = mCurrentAccess.load();
     mLastNonShaderReadOnlyAccess =
-        !IsShaderReadOnlyAccess(mCurrentAccess) ? mCurrentAccess : mLastNonShaderReadOnlyAccess;
+        !IsShaderReadOnlyAccess(currentAccess) ? currentAccess : mLastNonShaderReadOnlyAccess;
     // Force the use of BarrierType::Pipeline in the next barrierImpl call
     mLastNonShaderReadOnlyEvent.release(renderer);
     mCurrentShaderReadStageMask = IsShaderReadOnlyAccess(newAccess)
@@ -9767,7 +9775,7 @@ void ImageHelper::copyStateAndMoveStorageFrom(ImageHelper *other)
     mSamples            = other->mSamples;
     mImageSerial        = other->mImageSerial;
 
-    mCurrentAccess                = other->mCurrentAccess;
+    mCurrentAccess                = other->mCurrentAccess.load();
     mCurrentDeviceQueueIndex      = other->mCurrentDeviceQueueIndex;
     mLastNonShaderReadOnlyAccess  = other->mLastNonShaderReadOnlyAccess;
     mCurrentShaderReadStageMask   = other->mCurrentShaderReadStageMask;
@@ -13164,6 +13172,7 @@ MetaDescriptorPool::~MetaDescriptorPool()
 
 void MetaDescriptorPool::destroy(Renderer *renderer)
 {
+    std::lock_guard<std::mutex> lock(mPayloadMutex);
     for (auto &iter : mPayload)
     {
         DynamicDescriptorPoolPointer &pool = iter.second;
@@ -13184,6 +13193,8 @@ angle::Result MetaDescriptorPool::bindCachedDescriptorPool(
         // No need for descriptorSet pool.
         return angle::Result::Continue;
     }
+
+    std::lock_guard<std::mutex> lock(mPayloadMutex);
 
     auto cacheIter = mPayload.find(descriptorSetLayoutDesc);
     if (cacheIter != mPayload.end())

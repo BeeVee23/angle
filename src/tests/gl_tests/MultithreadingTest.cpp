@@ -4640,6 +4640,104 @@ TEST_P(MultithreadingTest, EGLImageRaceCreateAndDestroy)
         eglMakeCurrent(dpy, window->getSurface(), window->getSurface(), window->getContext()));
 }
 
+// Test that MetaDescriptorPool rehashing doesn't cause a use-after-free
+// when multiple threads share a context and compile/use different programs.
+TEST_P(MultithreadingTestES3, MetaDescriptorPoolRehashUAF)
+{
+    ANGLE_SKIP_TEST_IF(!platformSupportsMultithreading());
+
+    EGLWindow *window = getEGLWindow();
+    EGLDisplay dpy    = window->getDisplay();
+    EGLConfig config  = window->getConfig();
+
+    EGLint pbufferAttributes[] = {
+        EGL_WIDTH, 16, EGL_HEIGHT, 16, EGL_NONE, EGL_NONE,
+    };
+    EGLSurface sharedSurface = eglCreatePbufferSurface(dpy, config, pbufferAttributes);
+    EXPECT_EGL_SUCCESS();
+    EGLContext sharedCtx = createMultithreadedContext(window, EGL_NO_CONTEXT);
+    EXPECT_NE(EGL_NO_CONTEXT, sharedCtx);
+
+    constexpr size_t kThreadCount = 4;
+    std::vector<std::thread> threads(kThreadCount);
+    std::atomic<uint32_t> numOfContextsCreated(0);
+    std::mutex mutex;
+
+    std::vector<GLuint> programs;
+    for (int i = 0; i < 50; i++)
+    {
+        std::string fs = "#version 300 es\nprecision highp float;\n";
+        for (int u = 0; u <= i; u++)
+        {
+            fs += "uniform float u" + std::to_string(u) + ";\n";
+        }
+        fs += "out vec4 o;\nvoid main() {\n";
+        fs += "  float v = 0.0;\n";
+        for (int u = 0; u <= i; u++)
+        {
+            fs += "  v += u" + std::to_string(u) + ";\n";
+        }
+        fs += "  o = vec4(v);\n}\n";
+
+        GLuint program = CompileProgram(essl3_shaders::vs::Simple(), fs.c_str());
+        if (program)
+        {
+            programs.push_back(program);
+        }
+    }
+
+    for (size_t threadIdx = 0; threadIdx < kThreadCount; threadIdx++)
+    {
+        threads[threadIdx] = std::thread([&]() {
+            EGLSurface surface = EGL_NO_SURFACE;
+            EGLContext ctx     = EGL_NO_CONTEXT;
+
+            {
+                std::lock_guard<decltype(mutex)> lock(mutex);
+                surface = eglCreatePbufferSurface(dpy, config, pbufferAttributes);
+                EXPECT_EGL_SUCCESS();
+                ctx = createMultithreadedContext(window, sharedCtx);
+                EXPECT_NE(EGL_NO_CONTEXT, ctx);
+                EXPECT_EGL_TRUE(eglMakeCurrent(dpy, surface, surface, ctx));
+                EXPECT_EGL_SUCCESS();
+                numOfContextsCreated++;
+            }
+
+            while (numOfContextsCreated < kThreadCount)
+            {
+                std::this_thread::yield();
+            }
+
+            // Bind programs to trigger MetaDescriptorPool rehash
+            for (GLuint program : programs)
+            {
+                glUseProgram(program);
+                glDrawArrays(GL_TRIANGLES, 0, 3);
+            }
+
+            EXPECT_EGL_TRUE(eglMakeCurrent(dpy, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT));
+            {
+                std::lock_guard<decltype(mutex)> lock(mutex);
+                eglDestroySurface(dpy, surface);
+                eglDestroyContext(dpy, ctx);
+            }
+        });
+    }
+
+    for (std::thread &thread : threads)
+    {
+        thread.join();
+    }
+
+    for (GLuint program : programs)
+    {
+        glDeleteProgram(program);
+    }
+
+    eglDestroySurface(dpy, sharedSurface);
+    eglDestroyContext(dpy, sharedCtx);
+}
+
 ANGLE_INSTANTIATE_TEST(
     MultithreadingTest,
     ES2_METAL(),

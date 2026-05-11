@@ -402,6 +402,7 @@ class DynamicDescriptorPool final : angle::NonCopyable
     static constexpr uint32_t kMaxSetsPerPoolMax = 512;
     static uint32_t mMaxSetsPerPool;
     static uint32_t mMaxSetsPerPoolMultiplier;
+    mutable std::mutex mMutex;
     std::vector<DescriptorPoolPointer> mDescriptorPools;
     std::vector<VkDescriptorPoolSize> mPoolSizes;
     // This cached handle is used for verifying the layout being used to allocate descriptor sets
@@ -446,6 +447,7 @@ class MetaDescriptorPool final : angle::NonCopyable
     template <typename Accumulator>
     void accumulateDescriptorCacheStats(VulkanCacheType cacheType, Accumulator *accum) const
     {
+        std::lock_guard<std::mutex> lock(mPayloadMutex);
         for (const auto &iter : mPayload)
         {
             const vk::DynamicDescriptorPoolPointer &pool = iter.second;
@@ -455,6 +457,7 @@ class MetaDescriptorPool final : angle::NonCopyable
 
     void resetDescriptorCacheStats()
     {
+        std::lock_guard<std::mutex> lock(mPayloadMutex);
         for (auto &iter : mPayload)
         {
             vk::DynamicDescriptorPoolPointer &pool = iter.second;
@@ -465,6 +468,7 @@ class MetaDescriptorPool final : angle::NonCopyable
     size_t getTotalCacheKeySizeBytes() const
     {
         size_t totalSize = 0;
+        std::lock_guard<std::mutex> lock(mPayloadMutex);
 
         for (const auto &iter : mPayload)
         {
@@ -477,6 +481,7 @@ class MetaDescriptorPool final : angle::NonCopyable
 
   private:
     std::unordered_map<DescriptorSetLayoutDesc, DynamicDescriptorPoolPointer> mPayload;
+    mutable std::mutex mPayloadMutex;
 };
 
 template <typename Pool>
@@ -1326,6 +1331,7 @@ class ImageRenderPassUsage
   public:
     RenderPassUsageFlags &flags(const void *renderPassCommands)
     {
+        std::lock_guard<angle::SimpleMutex> lock(mMutex);
         size_t i = findRenderPassIndex(renderPassCommands);
         if (i != kInvalidIndex)
         {
@@ -1337,6 +1343,7 @@ class ImageRenderPassUsage
 
     const RenderPassUsageFlags getFlags(const void *renderPassCommands) const
     {
+        std::lock_guard<angle::SimpleMutex> lock(mMutex);
         size_t i = findRenderPassIndex(renderPassCommands);
         if (i != kInvalidIndex)
         {
@@ -1347,6 +1354,7 @@ class ImageRenderPassUsage
 
     void reset(const void *renderPassCommands)
     {
+        std::lock_guard<angle::SimpleMutex> lock(mMutex);
         size_t i = findRenderPassIndex(renderPassCommands);
         if (i != kInvalidIndex)
         {
@@ -1356,6 +1364,7 @@ class ImageRenderPassUsage
 
     bool hasAttachmentUsage() const
     {
+        std::lock_guard<angle::SimpleMutex> lock(mMutex);
         for (auto &entry : mRenderPassUsageFlags)
         {
             if (entry.usageFlags[RenderPassUsage::RenderTargetAttachment])
@@ -1365,8 +1374,38 @@ class ImageRenderPassUsage
         }
         return false;
     }
-    bool empty() const { return mRenderPassUsageFlags.empty(); }
-    void clear() { mRenderPassUsageFlags.clear(); }
+    bool empty() const
+    {
+        std::lock_guard<angle::SimpleMutex> lock(mMutex);
+        return mRenderPassUsageFlags.empty();
+    }
+    void clear()
+    {
+        std::lock_guard<angle::SimpleMutex> lock(mMutex);
+        mRenderPassUsageFlags.clear();
+    }
+
+    ImageRenderPassUsage &operator=(const ImageRenderPassUsage &other)
+    {
+        if (this != &other)
+        {
+            std::lock_guard<angle::SimpleMutex> lock(mMutex);
+            std::lock_guard<angle::SimpleMutex> otherLock(other.mMutex);
+            mRenderPassUsageFlags = other.mRenderPassUsageFlags;
+        }
+        return *this;
+    }
+
+    ImageRenderPassUsage &operator=(ImageRenderPassUsage &&other)
+    {
+        if (this != &other)
+        {
+            std::lock_guard<angle::SimpleMutex> lock(mMutex);
+            std::lock_guard<angle::SimpleMutex> otherLock(other.mMutex);
+            mRenderPassUsageFlags = std::move(other.mRenderPassUsageFlags);
+        }
+        return *this;
+    }
 
   private:
     size_t findRenderPassIndex(const void *renderPassCommands) const
@@ -1387,6 +1426,7 @@ class ImageRenderPassUsage
         const void *renderPassCommands;
         RenderPassUsageFlags usageFlags;
     };
+    mutable angle::SimpleMutex mMutex;
     angle::FastVector<RenderPassAndImageUsageFlags, 1> mRenderPassUsageFlags;
     static constexpr size_t kInvalidIndex = -1;
 };
@@ -3419,7 +3459,7 @@ class ImageHelper final : public Resource, public angle::Subject
 
     // Current state.
     DeviceQueueIndex mCurrentDeviceQueueIndex;
-    ImageAccess mCurrentAccess;
+    std::atomic<ImageAccess> mCurrentAccess;
     // For optimizing transition between different shader readonly layouts
     ImageAccess mLastNonShaderReadOnlyAccess;
     VkPipelineStageFlags mCurrentShaderReadStageMask;

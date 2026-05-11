@@ -27,9 +27,14 @@ class TextureUpload
     ~TextureUpload() { resetPrevTexture(); }
     angle::Result onMutableTextureUpload(ContextVk *contextVk, TextureVk *newTexture);
     void onTextureRelease(TextureVk *textureVk);
-    void resetPrevTexture() { mPrevUploadedMutableTexture = nullptr; }
+    void resetPrevTexture()
+    {
+        std::lock_guard<std::mutex> lock(mMutex);
+        mPrevUploadedMutableTexture = nullptr;
+    }
 
   private:
+    mutable std::mutex mMutex;
     // Keep track of the previously stored texture. Used to flush mutable textures.
     TextureVk *mPrevUploadedMutableTexture;
 };
@@ -76,10 +81,7 @@ class ShareGroupVk : public ShareGroupImpl
     // Temporary workaround until VkSemaphore(s) will be used between different priorities.
     angle::Result lockDefaultContextsPriority(ContextVk *contextVk);
 
-    UpdateDescriptorSetsBuilder *getUpdateDescriptorSetsBuilder()
-    {
-        return &mUpdateDescriptorSetsBuilder;
-    }
+    std::mutex &getDescriptorSetUpdateMutex() const { return mDescriptorSetUpdateMutex; }
 
     void onTextureRelease(TextureVk *textureVk);
 
@@ -117,7 +119,7 @@ class ShareGroupVk : public ShareGroupImpl
     vk::Renderer *mRenderer;
 
     // Tracks the total number of frames rendered.
-    uint32_t mCurrentFrameCount;
+    std::atomic<uint32_t> mCurrentFrameCount;
 
     // VkFramebuffer caches
     FramebufferCache mFramebufferCache;
@@ -141,10 +143,12 @@ class ShareGroupVk : public ShareGroupImpl
     egl::ContextPriority mContextsPriority;
     bool mIsContextsPriorityLocked;
 
-    // Storage for vkUpdateDescriptorSets
-    UpdateDescriptorSetsBuilder mUpdateDescriptorSetsBuilder;
+    // Mutex for vkUpdateDescriptorSets. While the builders are thread-local,
+    // host access to a shared descriptor set MUST be synchronized.
+    mutable std::mutex mDescriptorSetUpdateMutex;
 
     // The per shared group buffer pools that all buffers should sub-allocate from.
+    mutable std::mutex mDefaultBufferPoolsMutex;
     vk::BufferPoolPointerArray mDefaultBufferPools;
 
     // The system time when last pruneEmptyBuffer gets called.

@@ -158,6 +158,8 @@ angle::Result ShareGroupVk::updateContextsPriority(ContextVk *contextVk,
 
 void ShareGroupVk::onDestroy(const egl::Display *display)
 {
+    waitForCurrentMonolithicPipelineCreationTask();
+
     mRefCountedEventsGarbageRecycler.destroy(mRenderer);
 
     // If any context uses display texture share group, it is expected that a
@@ -165,6 +167,7 @@ void ShareGroupVk::onDestroy(const egl::Display *display)
     // non-empty BufferBlock will be put into Renderer's orphan list instead.
     // Same with samplers in the sampler cache.
     const bool hasDisplayTextureShareGroup = mState.hasAnyContextWithDisplayTextureShareGroup();
+    std::lock_guard<std::mutex> lock(mDefaultBufferPoolsMutex);
     for (std::unique_ptr<vk::BufferPool> &pool : mDefaultBufferPools)
     {
         if (pool)
@@ -246,6 +249,7 @@ void ShareGroupVk::waitForCurrentMonolithicPipelineCreationTask()
 
 angle::Result TextureUpload::onMutableTextureUpload(ContextVk *contextVk, TextureVk *newTexture)
 {
+    std::lock_guard<std::mutex> lock(mMutex);
     // This feature is currently disabled in the case of display-level texture sharing.
     ASSERT(!contextVk->hasDisplayTextureShareGroup());
     ASSERT(!newTexture->isImmutable());
@@ -282,9 +286,10 @@ angle::Result TextureUpload::onMutableTextureUpload(ContextVk *contextVk, Textur
 
 void TextureUpload::onTextureRelease(TextureVk *textureVk)
 {
+    std::lock_guard<std::mutex> lock(mMutex);
     if (mPrevUploadedMutableTexture == textureVk)
     {
-        resetPrevTexture();
+        mPrevUploadedMutableTexture = nullptr;
     }
 }
 
@@ -305,6 +310,7 @@ vk::BufferPool *ShareGroupVk::getDefaultBufferPool(VkDeviceSize size,
                                                    uint32_t memoryTypeIndex,
                                                    BufferUsageType usageType)
 {
+    std::lock_guard<std::mutex> lock(mDefaultBufferPoolsMutex);
     if (!mDefaultBufferPools[memoryTypeIndex])
     {
         const vk::Allocator &allocator = mRenderer->getAllocator();
@@ -332,6 +338,7 @@ void ShareGroupVk::pruneDefaultBufferPools()
         return;
     }
 
+    std::lock_guard<std::mutex> lock(mDefaultBufferPoolsMutex);
     for (std::unique_ptr<vk::BufferPool> &pool : mDefaultBufferPools)
     {
         if (pool)
@@ -368,6 +375,7 @@ bool ShareGroupVk::isDueForBufferPoolPrune()
 
 void ShareGroupVk::calculateTotalBufferCount(size_t *bufferCount, VkDeviceSize *totalSize) const
 {
+    std::lock_guard<std::mutex> lock(mDefaultBufferPoolsMutex);
     *bufferCount = 0;
     *totalSize   = 0;
     for (const std::unique_ptr<vk::BufferPool> &pool : mDefaultBufferPools)
@@ -382,6 +390,7 @@ void ShareGroupVk::calculateTotalBufferCount(size_t *bufferCount, VkDeviceSize *
 
 void ShareGroupVk::logBufferPools() const
 {
+    std::lock_guard<std::mutex> lock(mDefaultBufferPoolsMutex);
     for (size_t i = 0; i < mDefaultBufferPools.size(); i++)
     {
         const std::unique_ptr<vk::BufferPool> &pool = mDefaultBufferPools[i];

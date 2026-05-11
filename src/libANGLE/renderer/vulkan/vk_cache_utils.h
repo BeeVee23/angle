@@ -2607,6 +2607,7 @@ class FramebufferCache final : angle::NonCopyable
     bool empty() const { return mPayload.empty(); }
 
   private:
+    mutable angle::SimpleMutex mMutex;
     angle::HashMap<vk::FramebufferDesc, vk::FramebufferHelper> mPayload;
     CacheStats mCacheStats;
 };
@@ -2621,25 +2622,9 @@ class RenderPassCache final : angle::NonCopyable
     void destroy(ContextVk *contextVk);
     void clear(ContextVk *contextVk);
 
-    ANGLE_INLINE angle::Result getCompatibleRenderPass(ContextVk *contextVk,
-                                                       const vk::RenderPassDesc &desc,
-                                                       const vk::RenderPass **renderPassOut)
-    {
-        auto outerIt = mPayload.find(desc);
-        if (outerIt != mPayload.end())
-        {
-            InnerCache &innerCache = outerIt->second;
-            ASSERT(!innerCache.empty());
-
-            // Find the first element and return it.
-            *renderPassOut = &innerCache.begin()->second.getRenderPass();
-            mCompatibleRenderPassCacheStats.hit();
-            return angle::Result::Continue;
-        }
-
-        mCompatibleRenderPassCacheStats.missAndIncrementSize();
-        return addCompatibleRenderPass(contextVk, desc, renderPassOut);
-    }
+    angle::Result getCompatibleRenderPass(ContextVk *contextVk,
+                                          const vk::RenderPassDesc &desc,
+                                          const vk::RenderPass **renderPassOut);
 
     angle::Result getRenderPassWithOps(ContextVk *contextVk,
                                        const vk::RenderPassDesc &desc,
@@ -2660,7 +2645,6 @@ class RenderPassCache final : angle::NonCopyable
                                            const vk::AttachmentOpsArray &attachmentOps,
                                            bool updatePerfCounters,
                                            const vk::RenderPass **renderPassOut);
-
     angle::Result addCompatibleRenderPass(ContextVk *contextVk,
                                           const vk::RenderPassDesc &desc,
                                           const vk::RenderPass **renderPassOut);
@@ -2905,6 +2889,7 @@ class SamplerCache final : public HasCacheStats<VulkanCacheType::Sampler>
                              vk::SharedSamplerPtr *samplerOut);
 
   private:
+    mutable angle::SimpleMutex mMutex;
     std::unordered_map<vk::SamplerDesc, vk::SharedSamplerPtr> mPayload;
 };
 
@@ -2923,6 +2908,7 @@ class SamplerYcbcrConversionCache final
                                             VkSamplerYcbcrConversion *vkSamplerYcbcrConversionOut);
 
   private:
+    mutable angle::SimpleMutex mMutex;
     using SamplerYcbcrConversionMap =
         std::unordered_map<vk::YcbcrConversionDesc, vk::SamplerYcbcrConversion>;
     SamplerYcbcrConversionMap mExternalFormatPayload;
@@ -3037,6 +3023,8 @@ class UpdateDescriptorSetsBuilder final : angle::NonCopyable
 
     // Returns the number of written descriptor sets.
     uint32_t flushDescriptorSetUpdates(VkDevice device);
+
+    bool empty() const { return mWriteDescriptorSets.empty(); }
 
     void updateWriteDescriptorSet(vk::Renderer *renderer,
                                   const vk::DescriptorSetDescBuilder &descriptorSetDescBuilder,
