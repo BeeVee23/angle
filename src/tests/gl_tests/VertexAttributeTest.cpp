@@ -6319,6 +6319,43 @@ TEST_P(VertexAttributeUint8Test, ConvertUint8IndexAtEndOfBuffer)
     ASSERT_GL_NO_ERROR();
 }
 
+// Regression test for a bug where vertex conversion logic in Vulkan backend would
+// miscalculate the number of vertices when an unaligned offset was used near the
+// end of the buffer. This could lead to an out-of-bounds read during conversion.
+TEST_P(VertexAttributeTest, UnalignedOffsetAndPartialLastVertex)
+{
+    // The bug was in the Vulkan backend's vertex conversion path.
+    // Unaligned offsets trigger conversion if the GPU cannot handle them directly.
+    ANGLE_SKIP_TEST_IF(!IsVulkan());
+
+    ANGLE_GL_PROGRAM(program, essl1_shaders::vs::Simple(), essl1_shaders::fs::Red());
+    glUseProgram(program);
+    GLint posLoc = glGetAttribLocation(program, essl1_shaders::PositionAttrib());
+    ASSERT_NE(-1, posLoc);
+
+    // Create a buffer of 10 bytes.
+    // Vertex: 2 floats (8 bytes).
+    // Stride: 8 bytes.
+    // Offset: 1 byte (unaligned).
+    // Available range: 10 - 1 = 9 bytes.
+    // 9 bytes is enough for 1 vertex (8 bytes) starting at offset 1 and ending at 9.
+    // A second vertex would start at offset 1 + 8 = 9 and end at 9 + 8 = 17 (OOB).
+    // The old buggy logic would calculate (9 + 8 - 1) / 8 = 2 vertices.
+    const size_t kBufferSize = 10;
+    std::vector<uint8_t> data(kBufferSize, 0);
+    GLBuffer buf;
+    glBindBuffer(GL_ARRAY_BUFFER, buf);
+    glBufferData(GL_ARRAY_BUFFER, kBufferSize, data.data(), GL_STATIC_DRAW);
+
+    glEnableVertexAttribArray(posLoc);
+    // Use an unaligned offset (1) to trigger conversion on Vulkan backends that don't support it.
+    glVertexAttribPointer(posLoc, 2, GL_FLOAT, GL_FALSE, 8, reinterpret_cast<void *>(1));
+
+    // Draw 1 vertex.
+    glDrawArrays(GL_POINTS, 0, 1);
+    ASSERT_GL_NO_ERROR();
+}
+
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(VertexAttributeUint8Test);
 ANGLE_INSTANTIATE_TEST_ES3_AND(VertexAttributeUint8Test,
                                ES3_VULKAN().disable(Feature::SupportsIndexTypeUint8),
