@@ -6319,6 +6319,140 @@ TEST_P(VertexAttributeUint8Test, ConvertUint8IndexAtEndOfBuffer)
     ASSERT_GL_NO_ERROR();
 }
 
+class VertexAttributeResizeDefaultTest : public ANGLETest<>
+{
+  protected:
+    VertexAttributeResizeDefaultTest()
+    {
+        setWindowWidth(128);
+        setWindowHeight(128);
+        setConfigRedBits(8);
+        setConfigGreenBits(8);
+        setConfigBlueBits(8);
+        setConfigAlphaBits(8);
+    }
+};
+
+// Tests that cached pointers in VertexArrayVk are reset if the DynamicBuffer for default attribute
+// is resized. See crbug.com/502812366.
+TEST_P(VertexAttributeResizeDefaultTest, ResizeAndSwitch)
+{
+    // Program 1: Uses attribute 0.
+    ANGLE_GL_PROGRAM(prog1,
+                     "#version 300 es\n"
+                     "layout(location = 0) in vec4 pos;\n"
+                     "void main() { gl_Position = pos; gl_PointSize = 1.0; }",
+                     "#version 300 es\n"
+                     "precision mediump float;\n"
+                     "out vec4 col;\n"
+                     "void main() { col = vec4(1); }");
+
+    // Program 2: Uses attribute 5.
+    ANGLE_GL_PROGRAM(prog2,
+                     "#version 300 es\n"
+                     "layout(location = 5) in vec4 pos;\n"
+                     "void main() { gl_Position = pos; gl_PointSize = 1.0; }",
+                     "#version 300 es\n"
+                     "precision mediump float;\n"
+                     "out vec4 col;\n"
+                     "void main() { col = vec4(1); }");
+
+    GLVertexArray vao1, vao2;
+
+    // Bind vertex array 1 and cache default attribute 0 pointer.
+    glBindVertexArray(vao1);
+    glUseProgram(prog1);
+    glDisableVertexAttribArray(0);
+    glVertexAttrib4f(0, 0, 0, 0, 1);
+    glDrawArrays(GL_POINTS, 0, 1);
+    ASSERT_GL_NO_ERROR();
+
+    // Bind vertex array 2 and force a resize of DynamicBuffer by setting divisor on large buffer.
+    glBindVertexArray(vao2);
+    GLBuffer buf;
+    glBindBuffer(GL_ARRAY_BUFFER, buf);
+    glBufferData(GL_ARRAY_BUFFER, 1024, nullptr, GL_STATIC_DRAW);
+    glEnableVertexAttribArray(0);
+    glVertexAttribPointer(0, 4, GL_FLOAT, GL_FALSE, 0, nullptr);
+    glVertexAttribDivisor(0, 300);
+
+    // Draw enough instances to force a large allocation in mStreamedVertexBuffers. This ensures
+    // old BufferHelper is destroyed.
+    glDrawArraysInstanced(GL_POINTS, 0, 1, 2000);
+    ASSERT_GL_NO_ERROR();
+    glFinish();
+
+    // Rebind vertex array 1 which had the cached pointer. The pointer should be reset before it's
+    // used.
+    glBindVertexArray(vao1);
+    glUseProgram(prog2);
+    glDrawArrays(GL_POINTS, 0, 1);
+    ASSERT_GL_NO_ERROR();
+}
+
+// Tests that cache pointers in VertexArrayVk are reset if the DynamicBuffer for default attribute
+// is resized. This also ensures there are no default active attributes when next draw after
+// switching VAOs happen. See crbug.com/502812366.
+TEST_P(VertexAttributeResizeDefaultTest, ResizeAndSwitchWithNoDefaultAttribsActive)
+{
+    // Program 1: Uses attribute 0.
+    ANGLE_GL_PROGRAM(prog1,
+                     "#version 300 es\n"
+                     "layout(location = 0) in vec4 pos;\n"
+                     "void main() { gl_Position = pos; gl_PointSize = 1.0; }",
+                     "#version 300 es\n"
+                     "precision mediump float;\n"
+                     "out vec4 col;\n"
+                     "void main() { col = vec4(1); }");
+
+    // Program 2: Uses attribute 5.
+    ANGLE_GL_PROGRAM(prog2,
+                     "#version 300 es\n"
+                     "layout(location = 5) in vec4 pos;\n"
+                     "void main() { gl_Position = pos; gl_PointSize = 1.0; }",
+                     "#version 300 es\n"
+                     "precision mediump float;\n"
+                     "out vec4 col;\n"
+                     "void main() { col = vec4(1); }");
+
+    GLVertexArray vao1, vao2;
+
+    // Bind vertex array 1 and cache default attribute 0 pointer.
+    glBindVertexArray(vao1);
+    glUseProgram(prog1);
+    glDisableVertexAttribArray(0);
+    glVertexAttrib4f(0, 0, 0, 0, 1);
+    glDrawArrays(GL_POINTS, 0, 1);
+    ASSERT_GL_NO_ERROR();
+
+    // Bind vertex array 2 and force a resize of DynamicBuffer by setting divisor on large buffer.
+    glBindVertexArray(vao2);
+    GLBuffer buf;
+    glBindBuffer(GL_ARRAY_BUFFER, buf);
+    glBufferData(GL_ARRAY_BUFFER, 1024, nullptr, GL_STATIC_DRAW);
+    glEnableVertexAttribArray(0);
+    glVertexAttribPointer(0, 4, GL_FLOAT, GL_FALSE, 0, nullptr);
+    glVertexAttribDivisor(0, 300);
+
+    // Draw enough instances to force a large allocation in mStreamedVertexBuffers. This ensures
+    // old BufferHelper is destroyed.
+    glDrawArraysInstanced(GL_POINTS, 0, 1, 2000);
+    ASSERT_GL_NO_ERROR();
+    glFinish();
+
+    // Rebind vertex array 1 and enable attribute 5 before switching to program 2 so there are no
+    // active default attributes. The pointer should be reset before it's used.
+    glBindVertexArray(vao1);
+    glEnableVertexAttribArray(5);
+    glBindBuffer(GL_ARRAY_BUFFER, buf);
+    glVertexAttribPointer(5, 4, GL_FLOAT, GL_FALSE, 0, nullptr);
+    glUseProgram(prog2);
+    glDrawArrays(GL_POINTS, 0, 1);
+    ASSERT_GL_NO_ERROR();
+}
+
+ANGLE_INSTANTIATE_TEST_ES3(VertexAttributeResizeDefaultTest);
+
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(VertexAttributeUint8Test);
 ANGLE_INSTANTIATE_TEST_ES3_AND(VertexAttributeUint8Test,
                                ES3_VULKAN().disable(Feature::SupportsIndexTypeUint8),
