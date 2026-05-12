@@ -40,6 +40,30 @@
       ],
       "revId": "f66e14aa2a4012ca535e33aa9a426a5722c3732b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea10e985_0e28b271",
+        "filename": "extensions/ANGLE_blob_cache.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-05-12T19:34:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f87661f_434907a9",
+      "range": {
+        "startLine": 61,
+        "startChar": 20,
+        "endLine": 61,
+        "endChar": 42
+      },
+      "revId": "f66e14aa2a4012ca535e33aa9a426a5722c3732b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
