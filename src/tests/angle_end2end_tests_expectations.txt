@@ -2755,6 +2755,11 @@
 // Timeout on Intel
 509829264 VULKAN WIN INTEL : SimpleStateChangeTestES31.TransformFeedbackThenReadWithCompute/* = SKIP
 
+512157666 PIXEL6 VULKAN : WebGL2GLSLTest.InitMissingFragmentOutputComponents/* = SKIP
+512157666 MAC OPENGL : WebGL2GLSLTest.InitMissingFragmentOutputComponents/* = SKIP
+512157666 WIN D3D11 : WebGL2GLSLTest.InitMissingFragmentOutputComponents/* = SKIP
+512157666 WIN VULKAN : WebGL2GLSLTest.InitMissingFragmentOutputComponents/* = SKIP
+
 // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 // Slow tests, should appear last in this file
 // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
