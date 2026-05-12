@@ -16,6 +16,24 @@
       "message": "Hi Geoff and Shahbaz,\n\nCould you please take a look?\n\n\nIs my `git cl format` correctly configured? It sounds like the presubmit is forcing me to run it to applythe follow-ups.",
       "revId": "f636e47e010ff060570c95c060ffb1d0cde682a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33b2c2d5_f5561d2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-12T14:58:32Z",
+      "side": 1,
+      "message": "It\u0027s odd, our [line length limit is 100](https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/.clang-format;l\u003d13), but this is change is wrapping comments to 80\n\nIt\u0027d be good to figure out why this is happening, because otherwise `git cl format` is going to make unnecessary changes in your future changes",
+      "parentUuid": "85038f24_8b446957",
+      "revId": "f636e47e010ff060570c95c060ffb1d0cde682a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
