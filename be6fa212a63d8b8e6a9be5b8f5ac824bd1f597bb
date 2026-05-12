@@ -46,6 +46,30 @@
       },
       "revId": "be6fa212a63d8b8e6a9be5b8f5ac824bd1f597bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5a01dac_99159177",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 23509,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-05-12T19:02:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b95ba20b_b847a00f",
+      "range": {
+        "startLine": 23509,
+        "startChar": 30,
+        "endLine": 23509,
+        "endChar": 33
+      },
+      "revId": "be6fa212a63d8b8e6a9be5b8f5ac824bd1f597bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
