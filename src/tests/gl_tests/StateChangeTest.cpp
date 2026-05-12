@@ -10448,8 +10448,9 @@ TEST_P(StateChangeTestES3, PrimitiveRestart)
     ASSERT_GL_NO_ERROR();
 }
 
-// Tests a bug in the Metal back-end where unaligned element array buffer offsets
-// combined with primitive restart and type conversion cause incorrect draw splitting.
+// Tests that primitive restart works correctly when combined with unaligned element array buffer
+// offsets and index type conversion (some backends do not support unsigned byte indices natively
+// and need to convert them).
 TEST_P(StateChangeTestES3, PrimitiveRestartUnalignedByteOffset)
 {
     ANGLE_GL_PROGRAM(program, essl1_shaders::vs::Simple(), essl1_shaders::fs::UniformColor());
@@ -10461,12 +10462,14 @@ TEST_P(StateChangeTestES3, PrimitiveRestartUnalignedByteOffset)
     GLint posAttrib = glGetAttribLocation(program, essl1_shaders::PositionAttrib());
     ASSERT_EQ(0, posAttrib);
 
-    // Vertices for 2 triangles
-    // Triangle 1: Left half of the screen
-    // Triangle 2: Right half of the screen
+    // Two triangles forming a full-screen quad split along the diagonal.
+    // Triangle 1: upper-left half  (-1,-1), (1,1), (-1,1)
+    // Triangle 2: lower-right half (-1,-1), (1,-1), (1,1)
+    // The diagonal edge runs from (-1,-1) to (1,1), sitting at x=0 when y=0,
+    // so sample points at (w/4,h/2) and (3w/4,h/2) are well inside their triangles.
     std::vector<Vector3> positionData = {
-        {-1.0f, -1.0f, 0.0f}, {0.0f, 1.0f, 0.0f}, {0.0f, -1.0f, 0.0f}, // Triangle 1
-        {0.0f, -1.0f, 0.0f},  {0.0f, 1.0f, 0.0f}, {1.0f, -1.0f, 0.0f}  // Triangle 2
+        {-1.0f, -1.0f, 0.0f}, {1.0f, 1.0f, 0.0f},  {-1.0f, 1.0f, 0.0f},  // Triangle 1
+        {-1.0f, -1.0f, 0.0f}, {1.0f, -1.0f, 0.0f}, {1.0f, 1.0f, 0.0f}    // Triangle 2
     };
 
     // Indices with 2 dummy bytes at the beginning to create an unaligned offset.
@@ -10492,19 +10495,16 @@ TEST_P(StateChangeTestES3, PrimitiveRestartUnalignedByteOffset)
     glClear(GL_COLOR_BUFFER_BIT);
 
     glEnable(GL_PRIMITIVE_RESTART_FIXED_INDEX);
-    glUniform4f(colorLoc, 1, 0, 0, 1); // Red
+    glUniform4f(colorLoc, 1, 0, 0, 1);  // Red
 
     // Draw with offset 2 (skipping 0xAA, 0xBB)
     // Count is 7 (3 indices for Tri 1, 1 restart index, 3 indices for Tri 2)
     glDrawElements(GL_TRIANGLES, 7, GL_UNSIGNED_BYTE, reinterpret_cast<const void *>(2));
 
-    // Verify results:
-    // If the bug is present, Triangle 2 will likely not be drawn because the
-    // restart index calculation will be off by 2 elements.
-    // Triangle 1 (left side) should be red.
-    EXPECT_PIXEL_COLOR_EQ(w / 4, h / 2, GLColor::red);
-    // Triangle 2 (right side) should also be red.
-    EXPECT_PIXEL_COLOR_EQ(3 * w / 4, h / 2, GLColor::red);
+    // Verify results. If the bug is present, Triangle 2 will not be drawn because
+    // the restart index detection is off by the 2-byte offset.
+    EXPECT_PIXEL_COLOR_EQ(w / 4, h / 2, GLColor::red);      // inside Triangle 1
+    EXPECT_PIXEL_COLOR_EQ(3 * w / 4, h / 2, GLColor::red);  // inside Triangle 2
 
     ASSERT_GL_NO_ERROR();
 }
