@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0e6d6ee_790a0df2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-05-12T17:22:52Z",
+      "side": 1,
+      "message": "Shabi, Brian, PTAL.\nTested on top of crrev.com/c/7798385 in\nhttps://ci.chromium.org/ui/p/angle/builders/try/angle-try-android-arm64-google-pixel10-rel/17/overview",
+      "revId": "80e3c03d9849faa2475b3f53bea0a800736b0860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
