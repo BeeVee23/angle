@@ -16,6 +16,24 @@
       "message": "This is already being fixed in https://chromium-review.git.corp.google.com/c/angle/angle/+/7823123",
       "revId": "242cb26a6986a27871ca4171e35d81104b8cb0c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f92d246_3c6f5c60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-05-12T21:04:44Z",
+      "side": 1,
+      "message": "The duplicated work here is unfortunate. How can we avoid this in the future?",
+      "parentUuid": "cba6d605_7b3d68d2",
+      "revId": "242cb26a6986a27871ca4171e35d81104b8cb0c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
