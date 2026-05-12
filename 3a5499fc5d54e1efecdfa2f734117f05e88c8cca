@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97ea2143_20bd5799",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-05-12T19:10:20Z",
+      "side": 1,
+      "message": "lgtm+2\n\nMaybe Geoff would like to look at this too?\n\nA couple of questions, nothing blocking submission of this CL.",
+      "revId": "3a5499fc5d54e1efecdfa2f734117f05e88c8cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6484a63_045b3414",
+        "filename": "src/libANGLE/renderer/metal/ContextMtl.mm",
+        "patchSetId": 5
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-05-12T19:10:20Z",
+      "side": 1,
+      "message": "I found it a little confusing that this always casts the incoming pointer to size_t, but later code decides whether to use it (if it\u0027s an offset into a buffer object) or not (if client side indices are being used). Is there a way to inexpensively check the mode here, and either pass `reinterpret_cast\u003csize_t\u003e(indices)` or 0? And later, check that the offset\u0027s 0 if client indices are being used?",
+      "revId": "3a5499fc5d54e1efecdfa2f734117f05e88c8cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a18cdf9_5e8cc3c2",
+        "filename": "src/libANGLE/renderer/metal/VertexArrayMtl.mm",
+        "patchSetId": 5
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-05-12T19:10:20Z",
+      "side": 1,
+      "message": "Per above I wonder whether it\u0027s feasible to CHECK that `originalOffsetInBytes` is 0 here, and pass 0 at a higher level.",
+      "revId": "3a5499fc5d54e1efecdfa2f734117f05e88c8cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0316a6e6_d87508ad",
+        "filename": "src/tests/gl_tests/StateChangeTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 10475,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-05-12T19:10:20Z",
+      "side": 1,
+      "message": "Could you describe why the offset becomes unaligned when the two dummy bytes are inserted at the beginning? At the OpenGL API level the type of the indices is unsigned byte, so any offset should be a valid alignment. And if these are expanded to unsigned short indices internally, every byte becomes 2 bytes during index conversion, so I don\u0027t understand how inserting 2 bytes at the beginning causes later indices to become unaligned even after conversion.",
+      "revId": "3a5499fc5d54e1efecdfa2f734117f05e88c8cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "430c3fdb_cbd9a823",
+        "filename": "src/tests/gl_tests/StateChangeTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 10530,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-05-12T19:10:20Z",
+      "side": 1,
+      "message": "Similar question here.",
+      "revId": "3a5499fc5d54e1efecdfa2f734117f05e88c8cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
