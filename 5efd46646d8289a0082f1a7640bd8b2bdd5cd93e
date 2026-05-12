@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "5efd46646d8289a0082f1a7640bd8b2bdd5cd93e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a62cc958_58ab732d",
+        "filename": "infra/config/angle_v2_ci.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-05-12T16:36:23Z",
+      "side": 1,
+      "message": "Like I asked in crrev.com/c/7783679, I prefer Perf builders to have their own category.",
+      "range": {
+        "startLine": 282,
+        "startChar": 20,
+        "endLine": 282,
+        "endChar": 37
+      },
+      "revId": "5efd46646d8289a0082f1a7640bd8b2bdd5cd93e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
