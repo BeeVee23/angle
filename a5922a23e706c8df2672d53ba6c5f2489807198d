@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb3fc2d8_515b4283",
+        "filename": "src/libANGLE/renderer/metal/mtl_render_utils.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-12T14:47:42Z",
+      "side": 1,
+      "message": "nit: Please associate TODOs with http://anglebug.com/NNNNNNN links",
+      "revId": "a5922a23e706c8df2672d53ba6c5f2489807198d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b25a473e_afca1931",
         "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
         "patchSetId": 1
