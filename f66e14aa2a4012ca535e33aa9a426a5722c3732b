@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f87661f_434907a9",
+        "filename": "extensions/ANGLE_blob_cache.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-05-12T19:28:11Z",
+      "side": 1,
+      "message": "One more:\n`BlobCacheCallbacksANGLE`",
+      "range": {
+        "startLine": 61,
+        "startChar": 20,
+        "endLine": 61,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6c7a2ad3_2cd7e0ef",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "extensions/ANGLE_blob_cache.txt",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "    are accepted by BlobCacheCallbacksANGLE, are defined as:\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f66e14aa2a4012ca535e33aa9a426a5722c3732b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
