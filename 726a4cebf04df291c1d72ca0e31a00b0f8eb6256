@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c2f07d5_553053d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-05-12T13:56:32Z",
+      "side": 1,
+      "message": "Shabi: PTAL and submit when you approve.",
+      "revId": "726a4cebf04df291c1d72ca0e31a00b0f8eb6256",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
