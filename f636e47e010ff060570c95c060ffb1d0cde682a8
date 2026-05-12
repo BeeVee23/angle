@@ -34,6 +34,24 @@
       "parentUuid": "85038f24_8b446957",
       "revId": "f636e47e010ff060570c95c060ffb1d0cde682a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cba731e_ec4c5daf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1174429
+      },
+      "writtenOn": "2026-05-12T15:15:53Z",
+      "side": 1,
+      "message": "The link you posted is for clang. This is GN.\n\nI took a look. `git cl format` is using the builtin GN formatter. It used 80 columns. This is the default and this isn\u0027t configurable.\n\nhttps://source.chromium.org/gn/gn/+/main:src/gn/command_format.cc;l\u003d94?q\u003dsrc%2Fgn%2Fcommand_format.cc\n\n\nSo, your version of `git cl format` should match mine in theory.",
+      "parentUuid": "33b2c2d5_f5561d2f",
+      "revId": "f636e47e010ff060570c95c060ffb1d0cde682a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
