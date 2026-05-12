@@ -16,6 +16,23 @@
       "message": "Brian, PTAL.",
       "revId": "93003a7776a373a69cc2d7d5e5699537ec91d30d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cc5e0cd_8e333862",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-05-12T17:39:06Z",
+      "side": 1,
+      "message": "Sample roll failing to sync perfetto crrev.com/c/7841292:\nhttps://ci.chromium.org/ui/p/angle/builders/try/angle-cq-android-arm-dbg/292/overview\n```\n[0:22:11] running \"git --git-dir /b/s/w/ir/cache/git/android.googlesource.com-platform-external-perfetto rev-parse HEAD\" in \"/b/s/w/ir/cache/git/android.googlesource.com-platform-external-perfetto\"\n[0:22:11] running \"git --git-dir /b/s/w/ir/cache/git/android.googlesource.com-platform-external-perfetto cat-file -e 840992f80ca5ba7b0615a06be5b80f2afee8562e^{commit}\" in \"/b/s/w/ir/cache/git/android.googlesource.com-platform-external-perfetto\"\n[0:22:11] fatal: Not a valid object name 840992f80ca5ba7b0615a06be5b80f2afee8562e^{commit}\n[0:22:11] Commit with hash \"840992f80ca5ba7b0615a06be5b80f2afee8562e\" not found\n```",
+      "revId": "93003a7776a373a69cc2d7d5e5699537ec91d30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
