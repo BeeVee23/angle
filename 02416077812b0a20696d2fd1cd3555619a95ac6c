@@ -33,6 +33,23 @@
       "message": "LTS LGTM",
       "revId": "02416077812b0a20696d2fd1cd3555619a95ac6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e25f21ef_03cb711a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540017
+      },
+      "writtenOn": "2026-05-12T17:13:09Z",
+      "side": 1,
+      "message": "Here also: The bug was approved for M144 LTS. PTAL syoussefi@ and giovax@",
+      "revId": "02416077812b0a20696d2fd1cd3555619a95ac6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
