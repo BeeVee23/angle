@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "049e8b02_e55d1cd2",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 6342,
+      "author": {
+        "id": 1146978
+      },
+      "writtenOn": "2026-05-12T20:19:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ffc91c8_84d76100",
+      "revId": "f6f00621e2e4c90a8d1ce7c42616e8d6a4dd3624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a8fb949_4da0b0bd",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-05-12T16:59:59Z",
       "side": 1,
       "message": "I know the AI only cares about reproducing the crash, but do you think you could turn these into functional tests? I.e. draw triangles and expect the right color in the output?\n\nI\u0027m asking because clearly this scenario is untested, and while the test ensures no crash, we can\u0027t be sure we\u0027re actually correctly handling this pattern even after the fix.",
+      "revId": "f6f00621e2e4c90a8d1ce7c42616e8d6a4dd3624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65933852_c1058a6c",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 6390,
+      "author": {
+        "id": 1146978
+      },
+      "writtenOn": "2026-05-12T20:19:23Z",
+      "side": 1,
+      "message": "I added some expectations that draw happens as expected. Take a look and let me know what you think.",
+      "parentUuid": "4a8fb949_4da0b0bd",
       "revId": "f6f00621e2e4c90a8d1ce7c42616e8d6a4dd3624",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
