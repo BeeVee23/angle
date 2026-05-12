@@ -70,6 +70,24 @@
       "parentUuid": "3cba731e_ec4c5daf",
       "revId": "f636e47e010ff060570c95c060ffb1d0cde682a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffafda37_dd0617d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-12T15:44:53Z",
+      "side": 1,
+      "message": "Ah ok, that\u0027s fine. GN changes, I\u0027m not too worried about. Still strange that we could commit 100-col lines and now you can\u0027t anymore :-?",
+      "parentUuid": "f396e7df_9df7c1de",
+      "revId": "f636e47e010ff060570c95c060ffb1d0cde682a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
