@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46d5f453_cc8cb624",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 23509,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-05-12T00:37:52Z",
+      "side": 1,
+      "message": "To make it simple, can\u0027t you just use `essl1_shaders::vs::Simple()` and pass `uniform float u_zeroval` directly to `kFS`?",
+      "range": {
+        "startLine": 23509,
+        "startChar": 30,
+        "endLine": 23509,
+        "endChar": 33
+      },
+      "revId": "be6fa212a63d8b8e6a9be5b8f5ac824bd1f597bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
