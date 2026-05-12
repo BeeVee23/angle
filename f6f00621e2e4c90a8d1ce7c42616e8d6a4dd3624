@@ -69,6 +69,24 @@
       "parentUuid": "4a8fb949_4da0b0bd",
       "revId": "f6f00621e2e4c90a8d1ce7c42616e8d6a4dd3624",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "668eb6b2_fb025307",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 6390,
+      "author": {
+        "id": 1146978
+      },
+      "writtenOn": "2026-05-12T20:20:26Z",
+      "side": 1,
+      "message": "FWIW it\u0027s been a while since I\u0027ve worked with GL and I\u0027m not familiar with the existing ANGLE tests so there might be better ways to do this.",
+      "parentUuid": "65933852_c1058a6c",
+      "revId": "f6f00621e2e4c90a8d1ce7c42616e8d6a4dd3624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
