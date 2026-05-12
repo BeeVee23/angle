@@ -50,6 +50,24 @@
       "message": "Strange that we use the version from Android. Seems like something that should be resolved at some point?",
       "revId": "93003a7776a373a69cc2d7d5e5699537ec91d30d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d301a808_6a889fdf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-05-12T17:46:45Z",
+      "side": 1,
+      "message": "Per crrev.com/c/5245648, Chromium\u0027s version also came from Android at some point.\nSo yes, it seems like we should follow Chromium and get it from the same location, if it works.\nSkipping sync for now seems like a faster option to get the autoroll going.",
+      "parentUuid": "0cad8943_22858a6f",
+      "revId": "93003a7776a373a69cc2d7d5e5699537ec91d30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
