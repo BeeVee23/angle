@@ -16,6 +16,24 @@
       "message": "FYI, there are also a bunch of things in the translator to clean up",
       "revId": "1d7e5fc0941fe2cf6199bd172b9f11b5a39d9be0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "081b2336_17405d26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1130144
+      },
+      "writtenOn": "2026-05-12T21:25:28Z",
+      "side": 1,
+      "message": "Indeed, I sure can. Shall we land this CL and do the shader translation work as followup or do everything in one giant CL? I do not feel strongly either way.",
+      "parentUuid": "e7b38bf7_2587d2c0",
+      "revId": "1d7e5fc0941fe2cf6199bd172b9f11b5a39d9be0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
