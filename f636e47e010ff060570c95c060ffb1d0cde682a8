@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85038f24_8b446957",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1228344
+      },
+      "writtenOn": "2026-05-12T13:36:56Z",
+      "side": 1,
+      "message": "Hi Geoff and Shahbaz,\n\nCould you please take a look?\n\n\nIs my `git cl format` correctly configured? It sounds like the presubmit is forcing me to run it to applythe follow-ups.",
+      "revId": "f636e47e010ff060570c95c060ffb1d0cde682a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
