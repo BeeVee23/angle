@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ffc91c8_84d76100",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 6342,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-12T16:59:59Z",
+      "side": 1,
+      "message": "One more nit, we use `R\"(...)\"` style for the strings now, please style the strings [like this](https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/tests/gl_tests/VertexAttributeTest.cpp;l\u003d4185;drc\u003dbbcfc3c0f7d3c60bd81d85877036541641b3af99)",
+      "revId": "f6f00621e2e4c90a8d1ce7c42616e8d6a4dd3624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a8fb949_4da0b0bd",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 6390,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-12T16:59:59Z",
+      "side": 1,
+      "message": "I know the AI only cares about reproducing the crash, but do you think you could turn these into functional tests? I.e. draw triangles and expect the right color in the output?\n\nI\u0027m asking because clearly this scenario is untested, and while the test ensures no crash, we can\u0027t be sure we\u0027re actually correctly handling this pattern even after the fix.",
+      "revId": "f6f00621e2e4c90a8d1ce7c42616e8d6a4dd3624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
