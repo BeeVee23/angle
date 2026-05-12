@@ -10448,6 +10448,67 @@ TEST_P(StateChangeTestES3, PrimitiveRestart)
     ASSERT_GL_NO_ERROR();
 }
 
+// Tests a bug in the Metal back-end where unaligned element array buffer offsets
+// combined with primitive restart and type conversion cause incorrect draw splitting.
+TEST_P(StateChangeTestES3, PrimitiveRestartUnalignedByteOffset)
+{
+    ANGLE_GL_PROGRAM(program, essl1_shaders::vs::Simple(), essl1_shaders::fs::UniformColor());
+    glUseProgram(program);
+
+    GLint colorLoc = glGetUniformLocation(program, angle::essl1_shaders::ColorUniform());
+    ASSERT_NE(colorLoc, -1);
+
+    GLint posAttrib = glGetAttribLocation(program, essl1_shaders::PositionAttrib());
+    ASSERT_EQ(0, posAttrib);
+
+    // Vertices for 2 triangles
+    // Triangle 1: Left half of the screen
+    // Triangle 2: Right half of the screen
+    std::vector<Vector3> positionData = {
+        {-1.0f, -1.0f, 0.0f}, {0.0f, 1.0f, 0.0f}, {0.0f, -1.0f, 0.0f}, // Triangle 1
+        {0.0f, -1.0f, 0.0f},  {0.0f, 1.0f, 0.0f}, {1.0f, -1.0f, 0.0f}  // Triangle 2
+    };
+
+    // Indices with 2 dummy bytes at the beginning to create an unaligned offset.
+    // 0xFF is the primitive restart index.
+    // The actual indices we want to draw start at index 2: [0, 1, 2, 0xFF, 3, 4, 5]
+    std::array<GLubyte, 9> indices = {0xAA, 0xBB, 0, 1, 2, 0xFF, 3, 4, 5};
+
+    GLBuffer posBuffer;
+    glBindBuffer(GL_ARRAY_BUFFER, posBuffer);
+    glBufferData(GL_ARRAY_BUFFER, positionData.size() * sizeof(positionData[0]),
+                 positionData.data(), GL_STATIC_DRAW);
+    glVertexAttribPointer(posAttrib, 3, GL_FLOAT, GL_FALSE, 0, nullptr);
+    glEnableVertexAttribArray(posAttrib);
+
+    GLBuffer indexBuffer;
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, indexBuffer);
+    glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indices), indices.data(), GL_STATIC_DRAW);
+
+    const int w = getWindowWidth();
+    const int h = getWindowHeight();
+
+    glClearColor(0, 0, 0, 1);
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    glEnable(GL_PRIMITIVE_RESTART_FIXED_INDEX);
+    glUniform4f(colorLoc, 1, 0, 0, 1); // Red
+
+    // Draw with offset 2 (skipping 0xAA, 0xBB)
+    // Count is 7 (3 indices for Tri 1, 1 restart index, 3 indices for Tri 2)
+    glDrawElements(GL_TRIANGLES, 7, GL_UNSIGNED_BYTE, reinterpret_cast<const void *>(2));
+
+    // Verify results:
+    // If the bug is present, Triangle 2 will likely not be drawn because the
+    // restart index calculation will be off by 2 elements.
+    // Triangle 1 (left side) should be red.
+    EXPECT_PIXEL_COLOR_EQ(w / 4, h / 2, GLColor::red);
+    // Triangle 2 (right side) should also be red.
+    EXPECT_PIXEL_COLOR_EQ(3 * w / 4, h / 2, GLColor::red);
+
+    ASSERT_GL_NO_ERROR();
+}
+
 // Tests that primitive restart for patches can be queried when tessellation shaders are available,
 // and that its value is independent of whether primitive restart is enabled.
 TEST_P(StateChangeTestES31, PrimitiveRestartForPatchQuery)
