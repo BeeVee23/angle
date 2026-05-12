@@ -802,9 +802,11 @@ angle::Result ContextMtl::drawElementsImpl(const gl::Context *context,
     // indices.
     // It's safe to use idxBuffer in this case, as it will contain the same count and restart ranges
     // as drawIdxBuffer.
+    size_t originalStartIndex =
+        reinterpret_cast<size_t>(indices) / gl::GetDrawElementsTypeSize(type);
     const std::vector<DrawCommandRange> drawCommands =
         mVertexArray->getDrawIndices(context, type, convertedType, originalMode, mode, idxBuffer,
-                                     (uint32_t)count, convertedOffset);
+                                     (uint32_t)count, originalStartIndex, convertedOffset);
 
     bool isNoOp = false;
     ANGLE_TRY(setupDraw(context, 0, count, instances, type, indices, false, &isNoOp));
