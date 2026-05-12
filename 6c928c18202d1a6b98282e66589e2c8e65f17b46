@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91d6bc22_36fee4da",
+        "filename": "src/libANGLE/formatutils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-12T14:35:54Z",
+      "side": 1,
+      "message": "nit: please associate TODOs with an `http://anglebug.com/NNNNNNN` link that can expand on what needs to be done and why",
+      "revId": "6c928c18202d1a6b98282e66589e2c8e65f17b46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7128acf8_cbd88874",
+        "filename": "src/libANGLE/renderer/wgpu/TextureWgpu.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-12T14:35:54Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "6c928c18202d1a6b98282e66589e2c8e65f17b46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
