@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b25a473e_afca1931",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5826,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-05-12T12:41:29Z",
+      "side": 1,
+      "message": "ANGLE may generate `GL_INVALID_OPERATION` here if rejecting the buffer size before attempting the allocation.",
+      "revId": "a5922a23e706c8df2672d53ba6c5f2489807198d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
