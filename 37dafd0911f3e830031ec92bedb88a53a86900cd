@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bca622e2_b70732bb",
+        "filename": "src/libANGLE/renderer/metal/SurfaceMtl.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-05-12T14:55:56Z",
+      "side": 1,
+      "message": "Please update the comment at `Context::onSwapChainImageChanged` to mention that the Metal backend uses this.",
+      "revId": "37dafd0911f3e830031ec92bedb88a53a86900cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
