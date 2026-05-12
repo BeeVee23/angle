@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4565c2ff_ad42e8ad",
+        "filename": "src/libANGLE/formatutils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1835,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-05-12T16:00:55Z",
+      "side": 1,
+      "message": "This function never uses `area.depth` yet all call sites have to pass it to create an `Extents` struct (and those that don\u0027t have depth have to pass zero). Wouldn\u0027t it be more clear to pass width and height explicitly?",
+      "revId": "6c928c18202d1a6b98282e66589e2c8e65f17b46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "91d6bc22_36fee4da",
         "filename": "src/libANGLE/formatutils.h",
         "patchSetId": 2
