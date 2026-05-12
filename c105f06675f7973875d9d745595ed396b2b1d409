@@ -33,6 +33,23 @@
       "message": "Swapping reviewers since Jonathan isn\u0027t an ANGLE owner.",
       "revId": "c105f06675f7973875d9d745595ed396b2b1d409",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e04798b5_3771bb40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-05-12T15:23:47Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "c105f06675f7973875d9d745595ed396b2b1d409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
