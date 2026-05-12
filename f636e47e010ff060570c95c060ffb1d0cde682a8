@@ -88,6 +88,24 @@
       "parentUuid": "f396e7df_9df7c1de",
       "revId": "f636e47e010ff060570c95c060ffb1d0cde682a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da9a9803_cd337e5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1174429
+      },
+      "writtenOn": "2026-05-12T15:47:18Z",
+      "side": 1,
+      "message": "Thanks!\n\nI tried to find the root cause, but it isn\u0027t clear to me yet.\n\nFrom GN side:\n```\nThe GN formatter was enabled in git cl format on February 5, 2016, with the following commit:\n\n  Commit: 8b61f11e220a7865f3728254e2eae395473f779e\n  Author: kylechar@chromium.org\n  Summary: \"Make \u0027git cl format\u0027 format GN files.\"\n```\n\nFrom angle side:\n```\n  A couple of other notable milestones related to GN formatting in ANGLE:\n   * October 2, 2015 (Commit 5a85bee22a): The first time gn format was manually run on ANGLE\u0027s GN files by developers.\n   * February 21, 2020 (Commit 468dfed31d): A bulk reformat of all GN files in the repository was performed because unmodified, unformatted lines were blocking the Commit Queue (CQ) when\n     developers touched nearby code.\n```\n\nAll of them are old commits. So I don\u0027t know.",
+      "parentUuid": "ffafda37_dd0617d2",
+      "revId": "f636e47e010ff060570c95c060ffb1d0cde682a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
