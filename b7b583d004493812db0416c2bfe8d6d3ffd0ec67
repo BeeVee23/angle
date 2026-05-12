@@ -248,6 +248,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "35ffc420_8c749a5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-12T19:09:09Z",
+      "side": 1,
+      "message": "This has been stalled for more than a year now, I\u0027d say go for it (unless somehow Joel\u0027s _just_ got back to this).\n\nYou\u0027d need to delete the Change-Id tag so a new CL is created. Ideally, please upload this CL as-is once, then address comments. That way, we can see the diff with this CL by comparing with PatchSet 1.",
+      "parentUuid": "65e44a4b_f13ec81b",
+      "revId": "b7b583d004493812db0416c2bfe8d6d3ffd0ec67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d5df1bc_94412688",
         "filename": "BUILD.gn",
         "patchSetId": 3
