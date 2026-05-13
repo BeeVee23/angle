@@ -33,6 +33,24 @@
       "message": "I think the main problem is that we track mCurrentArrayBuffer*** within VertexArrayVk instead of ContextVk. But the default attribute state not just depend on vertex array, but also depends on program. When we switch VAO, some of the states not get dirty because VAO sync code only look at VAO state not program state. I think the cleaner fix really should move mCurrentArrayBuffer*** to ContextVk, then this bug will automatically gets fixed. But that is much bigger change. For now this looks good to me. Thanks for fixing it.",
       "revId": "63762531be7b86e60bb095844b38e7882e32d729",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a1da850_4b5acc43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-13T01:52:56Z",
+      "side": 1,
+      "message": "Charlie, would you mind jutting your idea down in anglebug.com/new so it\u0027s not lost?",
+      "parentUuid": "c9858373_444b15e1",
+      "revId": "63762531be7b86e60bb095844b38e7882e32d729",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
