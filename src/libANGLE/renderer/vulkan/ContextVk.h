@@ -925,6 +925,93 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     void invalidateGraphicsDriverUniforms();
     void invalidateDriverUniforms();
 
+    void setCurrentVertexArrayBuffer(size_t attribIndex,
+                                     const vk::BufferHelper &bufferHelper,
+                                     VkBuffer buffer,
+                                     VkDeviceSize bufferOffset,
+                                     VkDeviceSize bufferSize,
+                                     GLuint stride)
+    {
+        mCurrentArrayBuffers[attribIndex]            = &bufferHelper;
+        mCurrentArrayBufferSerial[attribIndex]       = bufferHelper.getBufferSerial();
+        mCurrentArrayBufferHandles[attribIndex]      = buffer;
+        mCurrentArrayBufferOffsets[attribIndex]      = bufferOffset;
+        mCurrentArrayBufferSizes[attribIndex]        = bufferSize;
+        mVertexInputBindingDescs[attribIndex].stride = stride;
+    }
+    void resetCurrentVertexArrayBuffer(size_t attribIndex, GLuint stride)
+    {
+        mCurrentArrayBuffers[attribIndex]            = &mEmptyBuffer;
+        mCurrentArrayBufferSerial[attribIndex]       = mEmptyBuffer.getBufferSerial();
+        mCurrentArrayBufferHandles[attribIndex]      = mEmptyBuffer.getBuffer().getHandle();
+        mCurrentArrayBufferOffsets[attribIndex]      = mEmptyBuffer.getOffset();
+        mCurrentArrayBufferSizes[attribIndex]        = mEmptyBuffer.getSize();
+        mVertexInputBindingDescs[attribIndex].stride = stride;
+    }
+    void setVertexInputBindingDescDivisor(vk::Renderer *renderer,
+                                          size_t attribIndex,
+                                          GLuint divisor)
+    {
+        if (divisor != 0)
+        {
+            mVertexInputBindingDescs[attribIndex].inputRate =
+                static_cast<VkVertexInputRate>(VK_VERTEX_INPUT_RATE_INSTANCE);
+            mVertexInputBindingDescs[attribIndex].divisor = divisor;
+        }
+        else
+        {
+            mVertexInputBindingDescs[attribIndex].inputRate =
+                static_cast<VkVertexInputRate>(VK_VERTEX_INPUT_RATE_VERTEX);
+            mVertexInputBindingDescs[attribIndex].divisor = mDivisorForVertexInputRateVertex;
+        }
+    }
+    void setCurrentArrayBufferDivisor(size_t attribIndex, GLuint divisor)
+    {
+        mVertexInputBindingDescs[attribIndex].divisor = divisor;
+    }
+    void setVertexInputAttribDescFormat(size_t attribIndex, angle::FormatID formatID)
+    {
+        const vk::Format &format                    = mRenderer->getFormat(formatID);
+        mVertexInputAttribDescs[attribIndex].format = format.getActualBufferVkFormat(mRenderer);
+    }
+    void setVertexInputAttribDescOffset(size_t attribIndex, GLint relativeOffset)
+    {
+        mVertexInputAttribDescs[attribIndex].offset = relativeOffset;
+    }
+    const gl::AttribArray<VkVertexInputAttributeDescription2EXT> &getVertexInputAttribDescs() const
+    {
+        return mVertexInputAttribDescs;
+    }
+    const gl::AttribArray<VkVertexInputBindingDescription2EXT> &getVertexInputBindingDescs() const
+    {
+        return mVertexInputBindingDescs;
+    }
+    const gl::AttribArray<VkDeviceSize> &getCurrentArrayBufferOffsets() const
+    {
+        return mCurrentArrayBufferOffsets;
+    }
+    const gl::AttribArray<vk::BufferSerial> &getCurrentArrayBufferSerials() const
+    {
+        return mCurrentArrayBufferSerial;
+    }
+    const gl::AttribArray<vk::BufferHelper *> &getCurrentArrayBuffers() const
+    {
+        return mCurrentArrayBuffers;
+    }
+
+    void setCurrentArrayBufferRelativeOffset(size_t attribIndex, GLuint offset)
+    {
+        mVertexInputAttribDescs[attribIndex].offset = offset;
+    }
+    void setCurrentArrayBufferVkFormat(size_t attribIndex, VkFormat format)
+    {
+        mVertexInputAttribDescs[attribIndex].format = format;
+    }
+    void setCurrentArrayBufferStride(size_t attribIndex, GLuint stride)
+    {
+        mVertexInputBindingDescs[attribIndex].stride = stride;
+    }
+
   private:
     // Dirty bits.
     enum DirtyBitType : size_t
@@ -1568,6 +1655,23 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
 
     // "Current Value" aka default vertex attribute state.
     gl::AttributesMask mDirtyDefaultAttribsMask;
+    // Divisor value if vertex inputRate is VK_VERTEX_INPUT_RATE_VERTEX. This maybe 0 or 1 depends
+    // on feature bit.
+    uint32_t mDivisorForVertexInputRateVertex;
+
+    gl::AttribArray<VkBuffer> mCurrentArrayBufferHandles;
+    gl::AttribArray<VkDeviceSize> mCurrentArrayBufferOffsets;
+    gl::AttribArray<VkDeviceSize> mCurrentArrayBufferSizes;
+    gl::AttribArray<vk::BufferHelper *> mCurrentArrayBuffers;
+    // Tracks BufferSerial of mCurrentArrayBuffers since they are always valid to access.
+    gl::AttribArray<vk::BufferSerial> mCurrentArrayBufferSerial;
+    // Tracks the default attribute format ID
+    gl::AttribArray<angle::FormatID> mDefaultAttribFormatIDs;
+
+    // These struct are defined by VK_EXT_vertex_input_dynamic_state, for convenience, we these to
+    // store offset/divisor even when vertexInputDynamicState not supported.
+    gl::AttribArray<VkVertexInputBindingDescription2EXT> mVertexInputBindingDescs;
+    gl::AttribArray<VkVertexInputAttributeDescription2EXT> mVertexInputAttribDescs;
 
     // DynamicBuffers for streaming vertex data from client memory pointer as well as for default
     // attributes. mHasInFlightStreamedVertexBuffers indicates if the dynamic buffer has any

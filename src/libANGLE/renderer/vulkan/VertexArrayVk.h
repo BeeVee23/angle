@@ -74,67 +74,8 @@ class VertexArrayVk : public VertexArrayImpl
                                              vk::BufferHelper **indexBufferOut,
                                              vk::BufferHelper **indirectBufferOut);
 
-    const gl::AttribArray<VkBuffer> &getCurrentArrayBufferHandles() const
-    {
-        return mCurrentArrayBufferHandles;
-    }
-
-    const gl::AttribArray<VkDeviceSize> &getCurrentArrayBufferOffsets() const
-    {
-        return mCurrentArrayBufferOffsets;
-    }
-
-    const gl::AttribArray<VkDeviceSize> &getCurrentArrayBufferSizes() const
-    {
-        return mCurrentArrayBufferSizes;
-    }
-
-    const gl::AttribArray<VkVertexInputBindingDescription2EXT> &getVertexInputBindingDescs() const
-    {
-        return mVertexInputBindingDescs;
-    }
-
-    const gl::AttribArray<VkVertexInputAttributeDescription2EXT> &getVertexInputAttribDescs() const
-    {
-        return mVertexInputAttribDescs;
-    }
-
-    GLuint getCurrentArrayBufferRelativeOffset(size_t attribIndex) const
-    {
-        return mVertexInputAttribDescs[attribIndex].offset;
-    }
-
-    VkFormat getCurrentArrayBufferVkFormat(size_t attribIndex) const
-    {
-        return mVertexInputAttribDescs[attribIndex].format;
-    }
-
-    angle::FormatID getCurrentArrayBufferFormatID(size_t attribIndex) const
-    {
-        return mCurrentEnabledAttribsMask.test(attribIndex)
-                   ? mState.getVertexAttribute(attribIndex).format->id
-                   : mDefaultAttribFormatIDs[attribIndex];
-    }
-
-    GLuint getCurrentArrayBufferStride(size_t attribIndex) const
-    {
-        return mVertexInputBindingDescs[attribIndex].stride;
-    }
-
-    GLuint getCurrentArrayBufferDivisor(size_t attribIndex) const
-    {
-        return mVertexInputBindingDescs[attribIndex].divisor;
-    }
-
     // Update mCurrentElementArrayBuffer based on the vertex array state
     void updateCurrentElementArrayBuffer();
-
-    vk::BufferHelper *getCurrentElementArrayBuffer() const { return mCurrentElementArrayBuffer; }
-
-    const gl::AttribArray<vk::BufferHelper *> &getCurrentArrayBuffers() const
-    {
-        return mCurrentArrayBuffers;
-    }
 
     angle::Result convertIndexBufferGPU(ContextVk *contextVk,
                                         BufferVk *bufferVk,
@@ -196,28 +137,6 @@ class VertexArrayVk : public VertexArrayImpl
                                             const gl::VertexBinding &binding,
                                             size_t attribIndex);
 
-    void setVertexInputAttribDescFormat(vk::Renderer *renderer,
-                                        size_t attribIndex,
-                                        angle::FormatID formatID);
-
-    void setVertexInputBindingDescDivisor(vk::Renderer *renderer,
-                                          size_t attribIndex,
-                                          GLuint divisor);
-
-    gl::AttribArray<VkBuffer> mCurrentArrayBufferHandles;
-    gl::AttribArray<VkDeviceSize> mCurrentArrayBufferOffsets;
-    gl::AttribArray<VkDeviceSize> mCurrentArrayBufferSizes;
-    gl::AttribArray<vk::BufferHelper *> mCurrentArrayBuffers;
-    // Tracks BufferSerial of mCurrentArrayBuffers since they are always valid to access.
-    gl::AttribArray<vk::BufferSerial> mCurrentArrayBufferSerial;
-    // Tracks the default attribute format ID
-    gl::AttribArray<angle::FormatID> mDefaultAttribFormatIDs;
-
-    // These struct are defined by VK_EXT_vertex_input_dynamic_state, for convenience, we these to
-    // store offset/divisor even when vertexInputDynamicState not supported.
-    gl::AttribArray<VkVertexInputBindingDescription2EXT> mVertexInputBindingDescs;
-    gl::AttribArray<VkVertexInputAttributeDescription2EXT> mVertexInputAttribDescs;
-
     vk::BufferHelper *mCurrentElementArrayBuffer;
 
     // Cached element array buffers for improving performance.
@@ -238,10 +157,6 @@ class VertexArrayVk : public VertexArrayImpl
     // Track client and/or emulated attribs that we have to stream their buffer contents
     gl::AttributesMask mStreamingVertexAttribsMask;
     gl::AttributesMask mNeedsConversionAttribsMask;
-
-    // Divisor value if vertex inputRate is VK_VERTEX_INPUT_RATE_VERTEX. This maybe 0 or 1 depends
-    // on feature bit.
-    uint32_t mDivisorForVertexInputRateVertex;
 };
 }  // namespace rx
 

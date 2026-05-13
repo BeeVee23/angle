@@ -136,6 +136,7 @@ constexpr angle::PackedEnumMap<gl::PrimitiveMode, gl::PrimitiveMode> kPrimitiveT
 constexpr VkBufferUsageFlags kVertexBufferUsage = VK_BUFFER_USAGE_VERTEX_BUFFER_BIT;
 constexpr size_t kDynamicVertexDataSizeLarge    = 128 * 1024;
 constexpr size_t kDynamicVertexDataSizeSmall    = 16 * 1024;
+constexpr size_t kDefaultValueSize              = sizeof(gl::VertexAttribCurrentValueData::Values);
 
 bool CanMultiDrawIndirectUseCmd(ContextVk *contextVk,
                                 VertexArrayVk *vertexArray,
@@ -828,6 +829,14 @@ ContextVk::ContextVk(const gl::State &state, gl::ErrorSet *errorSet, vk::Rendere
       mFlipViewportForDrawFramebuffer(false),
       mFlipViewportForReadFramebuffer(false),
       mIsAnyHostVisibleBufferWritten(false),
+      mCurrentArrayBufferHandles{},
+      mCurrentArrayBufferOffsets{},
+      mCurrentArrayBufferSizes{},
+      mCurrentArrayBuffers{},
+      mDefaultAttribFormatIDs{},
+      mVertexInputBindingDescs{},
+      mVertexInputAttribDescs{},
+      mCurrentElementArrayBuffer(nullptr),
       mImageWithTileMemory(nullptr),
       mCurrentQueueSerialIndex(kInvalidQueueSerialIndex),
       mInitialContextPriority(renderer->getDriverPriority(GetContextPriority(state))),
@@ -1410,6 +1419,40 @@ angle::Result ContextVk::initialize(const angle::ImageLoadContext &imageLoadCont
     emptyBufferInfo.pQueueFamilyIndices         = nullptr;
     constexpr VkMemoryPropertyFlags kMemoryType = VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT;
     ANGLE_TRY(mEmptyBuffer.init(this, emptyBufferInfo, kMemoryType));
+
+    mCurrentArrayBufferHandles.fill(mEmptyBuffer.getBuffer().getHandle());
+    mCurrentArrayBufferOffsets.fill(0);
+    mCurrentArrayBufferSizes.fill(0);
+    mCurrentArrayBuffers.fill(&mEmptyBuffer);
+    // When supportsVertexInputDynamicState is enabled,
+    // VUID-VkVertexInputBindingDescription2EXT-divisor-06227 requires divisor to be 1 when
+    // inputRate is VK_VERTEX_INPUT_RATE_VERTEX. When supportsVertexInputDynamicState is disabled,
+    // the divisor goes through GraphicsPipelineDesc struct, which is a packed structure. It uses
+    // "0" divisor value to indicate it is VK_VERTEX_INPUT_RATE_VERTEX.
+    mDivisorForVertexInputRateVertex =
+        getFeatures().supportsVertexInputDynamicState.enabled ? 1 : 0;
+
+    for (uint32_t attribIndex = 0; attribIndex < mVertexInputBindingDescs.size(); attribIndex++)
+    {
+        mVertexInputBindingDescs[attribIndex] = VkVertexInputBindingDescription2EXT{
+            VK_STRUCTURE_TYPE_VERTEX_INPUT_BINDING_DESCRIPTION_2_EXT,
+            nullptr,
+            attribIndex,
+            0,
+            static_cast<VkVertexInputRate>(VK_VERTEX_INPUT_RATE_VERTEX),
+            mDivisorForVertexInputRateVertex};
+    }
+
+    for (uint32_t attribIndex = 0; attribIndex < mVertexInputAttribDescs.size(); attribIndex++)
+    {
+        mVertexInputAttribDescs[attribIndex] = VkVertexInputAttributeDescription2EXT{
+            VK_STRUCTURE_TYPE_VERTEX_INPUT_ATTRIBUTE_DESCRIPTION_2_EXT,
+            nullptr,
+            attribIndex,
+            attribIndex,
+            VK_FORMAT_R8G8B8A8_UNORM,
+            0};
+    }
 
     // If the share group has one context and is about to add the second one, the first context's
     // mutable textures should be flushed.
@@ -9191,5 +9234,40 @@ void ContextVk::restoreAllGraphicsState()
     mGraphicsDirtyBits |= allDrawStateDirtyBits;
     // update all pushConstants for future draw calls
     invalidateGraphicsDriverUniforms();
+}
+
+angle::Result ContextVk::updateDefaultAttrib(size_t attribIndex)
+{
+    VertexArrayVk *vertexArrayVk = getVertexArray();
+    ASSERT(!vertexArrayVk->getState().getEnabledAttributesMask()[attribIndex]);
+    vk::BufferHelper *bufferHelper;
+    ANGLE_TRY(allocateStreamedVertexBuffer(attribIndex, kDefaultValueSize, &bufferHelper));
+
+    const gl::VertexAttribCurrentValueData &defaultValue =
+        mState.getVertexAttribCurrentValues()[attribIndex];
+    uint8_t *ptr = bufferHelper->getMappedMemory();
+    memcpy(ptr, &defaultValue.Values, kDefaultValueSize);
+    ANGLE_TRY(bufferHelper->flush(mRenderer));
+    VkBuffer buffer;
+    VkDeviceSize bufferOffset;
+    if (getFeatures().supportsBindVertexBuffers2.enabled)
+    {
+        buffer       = bufferHelper->getBuffer().getHandle();
+        bufferOffset = bufferHelper->getOffset();
+    }
+    else
+    {
+        buffer = bufferHelper->getBufferForVertexArray(this, kDefaultValueSize, &bufferOffset)
+                     .getHandle();
+    }
+    setCurrentVertexArrayBuffer(attribIndex, *bufferHelper, buffer, bufferOffset, kDefaultValueSize,
+                                0);
+
+    setVertexInputBindingDescDivisor(mRenderer, attribIndex, 0);
+
+    setDefaultPackedInput(this, attribIndex, &mDefaultAttribFormatIDs[attribIndex]);
+    setVertexInputAttribDescFormat(attribIndex, mDefaultAttribFormatIDs[attribIndex]);
+
+    return angle::Result::Continue;
 }
 }  // namespace rx
