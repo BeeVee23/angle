@@ -257,6 +257,34 @@ declare_args() {
 }
 
 declare_args() {
+  # PartitionAlloc is Chrome's memory allocator.
+  #
+  # This can be used to:
+  # - Align Angle benchmark results closer with in-browser behavior.
+  # - Turn most UAFs in Angle's internal pointers into safe crashes.
+  #
+  # While GCC is supported, it still lacks CI coverage to catch regressions.
+  # Therefore, we disable it by default on GCC builds for now.
+  #
+  # Note that Angle CQ enables `checkout_angle_partition_alloc` by default so
+  # that it can be used in tests/benchmarks. This is not the case for local
+  # development, you need to add:
+  # ```
+  #    "custom_vars": {
+  #      "checkout_angle_partition_alloc": True,
+  #    },
+  # ```
+  # to your .gclient config.
+  # TODO(b/503180635): Enable PartitionAlloc on Windows and Android standalone builds.
+  # Currently it is disabled because:
+  # - On Windows, it leads to heap mismatch crashes in trace tests (DLLs vs EXE).
+  # - On Android, it leads to systematic test failures (likely startup crashes).
+  angle_use_partition_alloc =
+      angle_standalone && is_clang && checkout_angle_partition_alloc &&
+      !is_win && !is_android
+}
+
+declare_args() {
   # ASTC emulation is only built on standalone non-android builds
   angle_has_astc_encoder = angle_has_build && angle_standalone && !is_android
 }
