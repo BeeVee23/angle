@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2aa5c587_65cb54ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1560837
+      },
+      "writtenOn": "2026-05-13T23:53:53Z",
+      "side": 1,
+      "message": "IIUC for VK_ANDROID_external_format_resolve it shouldn\u0027t need to be natively renderable, it just needs to not try to respecify.",
+      "parentUuid": "54643172_eb7ea356",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 58
+      },
+      "revId": "05ab1441f8ba190d4619e3a15aa685fe476af6ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09fed0b6_0e10c77a",
         "filename": "src/tests/gl_tests/ImageTest.cpp",
         "patchSetId": 4
@@ -37,6 +61,24 @@
       "writtenOn": "2026-05-08T18:30:11Z",
       "side": 1,
       "message": "nit: please add a comment before the test. We require it, but PRESUBMIT can\u0027t always catch this; it\u0027s tricky.",
+      "revId": "05ab1441f8ba190d4619e3a15aa685fe476af6ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "775bbbe1_f5c7d5a0",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 10644,
+      "author": {
+        "id": 1560837
+      },
+      "writtenOn": "2026-05-13T23:53:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09fed0b6_0e10c77a",
       "revId": "05ab1441f8ba190d4619e3a15aa685fe476af6ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "307e8318_ded4e5ad",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 10666,
+      "author": {
+        "id": 1560837
+      },
+      "writtenOn": "2026-05-13T23:53:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c80562c1_f441ff47",
+      "revId": "05ab1441f8ba190d4619e3a15aa685fe476af6ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d469c16d_3ec24cf4",
@@ -71,6 +131,30 @@
       "writtenOn": "2026-05-08T21:06:54Z",
       "side": 1,
       "message": "This test is passing on pixel 7 and 10 (with fix removed. The reason it passes is because the format you used AHARDWAREBUFFER_FORMAT_Y8Cb8Cr8_420 does not have a renderable fallback format (hasRenderableImageFallbackFormat() returns false). Maybe pick a different format so that the test will fail on bots before the fix?",
+      "range": {
+        "startLine": 10671,
+        "startChar": 0,
+        "endLine": 10671,
+        "endChar": 25
+      },
+      "revId": "05ab1441f8ba190d4619e3a15aa685fe476af6ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5697268a_c205314c",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 10671,
+      "author": {
+        "id": 1560837
+      },
+      "writtenOn": "2026-05-13T23:53:53Z",
+      "side": 1,
+      "message": "There was an issue with the original test setup where I wasn\u0027t able to run it on my local android intel device, the test now fails on the device without the fix and passes with it. I don\u0027t have pixel devices to test against.",
+      "parentUuid": "d469c16d_3ec24cf4",
       "range": {
         "startLine": 10671,
         "startChar": 0,
