@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a37e3c3b_f01ba719",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-05-13T18:55:49Z",
+      "side": 1,
+      "message": "I just reviewed crrev.com/c/7845513 that properly formats BUILD.gn, so could you please wait till it lands and remove the No-Presubmit?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 18
+      },
+      "revId": "1724e91e428c53b5a76b2725bb72540f2c76a9c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "87c7af11_051f3c3c",
