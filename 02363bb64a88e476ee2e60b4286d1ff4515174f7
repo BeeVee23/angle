@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d65c9d46_c7be40b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-05-13T17:48:25Z",
+      "side": 1,
+      "message": "Dashboard appears to be ingesting data from the src-side testers successfully.",
+      "revId": "02363bb64a88e476ee2e60b4286d1ff4515174f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
