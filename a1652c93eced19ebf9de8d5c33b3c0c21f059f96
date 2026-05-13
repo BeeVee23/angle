@@ -16,6 +16,23 @@
       "message": "Hit yet another case of this bad warning in a WIP change, it\u0027s better removed than worked around with `default`",
       "revId": "a1652c93eced19ebf9de8d5c33b3c0c21f059f96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2aa6a74_68e06a07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-05-13T18:59:53Z",
+      "side": 1,
+      "message": "I\u0027ll CQ this, since there is another change crrev.com/c/7841855 wanting to modify BUILD.gn and I\u0027d like it to be based on the one properly formatted here.",
+      "revId": "a1652c93eced19ebf9de8d5c33b3c0c21f059f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
