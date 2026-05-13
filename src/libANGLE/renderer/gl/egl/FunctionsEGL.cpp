@@ -270,11 +270,15 @@ egl::Error FunctionsEGL::initialize(EGLAttrib platformType, EGLNativeDisplayType
         }
     }
 
-    if (mEGLDisplay != EGL_NO_DISPLAY &&
-        mFnPtrs->initializePtr(mEGLDisplay, &majorVersion, &minorVersion) != EGL_TRUE)
+    EGLint major = 0;
+    EGLint minor = 0;
+    if (mEGLDisplay != EGL_NO_DISPLAY && mFnPtrs->initializePtr(mEGLDisplay, &major, &minor) != EGL_TRUE)
     {
         mEGLDisplay = EGL_NO_DISPLAY;
     }
+    majorVersion = static_cast<int>(major);
+    minorVersion = static_cast<int>(minor);
+
     if (mEGLDisplay == EGL_NO_DISPLAY)
     {
         // If no display was available, try to fallback to the first available
@@ -501,10 +505,14 @@ EGLDisplay FunctionsEGL::getNativeDisplay(int *major, int *minor)
     // Look for the first native device that gives us a valid display.
     for (const EGLDeviceEXT device : devices)
     {
+        EGLint majorEGL = 0;
+        EGLint minorEGL = 0;
         EGLDisplay display = getPlatformDisplayEXTPtr(EGL_PLATFORM_DEVICE_EXT, device, nullptr);
         if (mFnPtrs->getErrorPtr() == EGL_SUCCESS &&
-            mFnPtrs->initializePtr(display, major, minor) == EGL_TRUE)
+            mFnPtrs->initializePtr(display, &majorEGL, &minorEGL) == EGL_TRUE)
         {
+            *major = static_cast<int>(majorEGL);
+            *minor = static_cast<int>(minorEGL);
             return display;
         }
     }
