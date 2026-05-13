@@ -86,6 +86,23 @@
       "message": "Thanks for the review!",
       "revId": "63762531be7b86e60bb095844b38e7882e32d729",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5895c7b0_124c1270",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146978
+      },
+      "writtenOn": "2026-05-13T17:53:52Z",
+      "side": 1,
+      "message": "I don\u0027t have +2 permission so one of you will have to submit",
+      "revId": "63762531be7b86e60bb095844b38e7882e32d729",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
