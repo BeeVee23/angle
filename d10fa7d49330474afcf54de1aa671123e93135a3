@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9311670a_a7a2f0da",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2026-05-13T17:49:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0754a205_d87140b5",
+      "range": {
+        "startLine": 548,
+        "startChar": 12,
+        "endLine": 548,
+        "endChar": 20
+      },
+      "revId": "d10fa7d49330474afcf54de1aa671123e93135a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54cd4de9_4b0a972e",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-05-13T14:40:57Z",
       "side": 1,
       "message": "Default attribs are empty, right?  Another spot for a comment.",
+      "range": {
+        "startLine": 3948,
+        "startChar": 66,
+        "endLine": 3948,
+        "endChar": 81
+      },
+      "revId": "d10fa7d49330474afcf54de1aa671123e93135a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c416e6d0_0c2d61b9",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 3948,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2026-05-13T17:49:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54cd4de9_4b0a972e",
       "range": {
         "startLine": 3948,
         "startChar": 66,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "355afcb1_505d6e2f",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 11327,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2026-05-13T17:49:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "eccb2185_e4b6580d",
+      "range": {
+        "startLine": 11327,
+        "startChar": 29,
+        "endLine": 11327,
+        "endChar": 49
+      },
+      "revId": "d10fa7d49330474afcf54de1aa671123e93135a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08718cc4_c19ae612",
@@ -83,6 +155,30 @@
       "writtenOn": "2026-05-13T14:40:57Z",
       "side": 1,
       "message": "It looks like the code is identical here - maybe move it to a helper rather than duplicate the comment?  `CreateEGLImageKHR` can just call `CreateEGLImage` perhaps.",
+      "range": {
+        "startLine": 765,
+        "startChar": 0,
+        "endLine": 773,
+        "endChar": 5
+      },
+      "revId": "d10fa7d49330474afcf54de1aa671123e93135a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b63d386_aab5b634",
+        "filename": "util/capture/trace_fixture.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2026-05-13T17:49:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08718cc4_c19ae612",
       "range": {
         "startLine": 765,
         "startChar": 0,
