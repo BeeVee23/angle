@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "48b4f06f_249f1c51",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-05-13T19:06:23Z",
+      "side": 1,
+      "message": "The presubmit is now failing due to this line being too long (\u003e 72)",
+      "revId": "93a24dd9aaa4db41a05619f651edfa4cbde37b4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "473f9c18_0e55d927",
