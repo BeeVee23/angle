@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b86dc3a3_eef8eedb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126674
+      },
+      "writtenOn": "2026-05-13T01:39:27Z",
+      "side": 1,
+      "message": "Note: presubmit failure is due to change in \"gn format\"\u0027s comment wrapping, and unrelated to this change.",
+      "revId": "29134be325c3c2905c8a04e1bd8b7d80acb3bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
