@@ -21,7 +21,8 @@
         "IsBinaryDataCompressed": false,
         "IsBindGeneratesResourcesEnabled": true,
         "IsRobustResourceInitEnabled": false,
-        "IsWebGLCompatibilityEnabled": false
+        "IsWebGLCompatibilityEnabled": false,
+        "IsHardenedContextEnabled": false
     },
     "BinaryMetadata": {
         "BlockCount": 1,
