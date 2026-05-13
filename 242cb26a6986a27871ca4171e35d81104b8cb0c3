@@ -34,6 +34,24 @@
       "parentUuid": "cba6d605_7b3d68d2",
       "revId": "242cb26a6986a27871ca4171e35d81104b8cb0c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f37e1560_4cb20a7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-13T01:49:59Z",
+      "side": 1,
+      "message": "There were two simultaneous reports, one internal, one external. Perhaps an automatic service could try to find duplicates and notify on the issue that it might be a duplicate.\n\nHard to tell if this is going to be common place because the same AI is used by many people to do the same thing, or rare because we\u0027ve fixed most of it now and a small future trickle could be handled by the ANGLE team alone (and there\u0027d be less confusion)",
+      "parentUuid": "9f92d246_3c6f5c60",
+      "revId": "242cb26a6986a27871ca4171e35d81104b8cb0c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
