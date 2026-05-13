@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ae3fe3d_256145db",
+        "filename": "src/libANGLE/renderer/metal/ContextMtl.mm",
+        "patchSetId": 5
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 4655997
+      },
+      "writtenOn": "2026-05-13T15:19:59Z",
+      "side": 1,
+      "message": "How about I pass `indices` as `originalOffsetOrClientPtr` parameter?",
+      "parentUuid": "c6484a63_045b3414",
+      "revId": "3a5499fc5d54e1efecdfa2f734117f05e88c8cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a18cdf9_5e8cc3c2",
@@ -48,6 +66,24 @@
       "writtenOn": "2026-05-12T19:10:20Z",
       "side": 1,
       "message": "Per above I wonder whether it\u0027s feasible to CHECK that `originalOffsetInBytes` is 0 here, and pass 0 at a higher level.",
+      "revId": "3a5499fc5d54e1efecdfa2f734117f05e88c8cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a2d6e65_a68fa2a5",
+        "filename": "src/libANGLE/renderer/metal/VertexArrayMtl.mm",
+        "patchSetId": 5
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 4655997
+      },
+      "writtenOn": "2026-05-13T15:19:59Z",
+      "side": 1,
+      "message": "I changed the parameter to `originalOffsetOrClientPtr` which is just the original `indices` parameter of the `glDrawElements*`. Hope it makes it clearer.",
+      "parentUuid": "2a18cdf9_5e8cc3c2",
       "revId": "3a5499fc5d54e1efecdfa2f734117f05e88c8cca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90f69e68_e317cdc6",
+        "filename": "src/tests/gl_tests/StateChangeTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 10475,
+      "author": {
+        "id": 4655997
+      },
+      "writtenOn": "2026-05-13T15:19:59Z",
+      "side": 1,
+      "message": "There are several ways to make the pool\u0027s offset different from the original offset.\n1. Either keep updating the element buffer so it will eventually allocate a new conversion\u0027s segment from the pool buffer with offset !\u003d 0.\n2. Or using offset not multiples of 4. The index conversion wants to align the buffer to multiples of 4. Hence if we use offset\u003d2 (like the previous version of the test) it will result in the disparity between the pool\u0027s offset and the original offset.\n\nSince this is a bit confusing and implementation detailed, I have changed the test to just updating the element buffer multiple times.",
+      "parentUuid": "0316a6e6_d87508ad",
+      "revId": "3a5499fc5d54e1efecdfa2f734117f05e88c8cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "430c3fdb_cbd9a823",
@@ -82,6 +136,24 @@
       "writtenOn": "2026-05-12T19:10:20Z",
       "side": 1,
       "message": "Similar question here.",
+      "revId": "3a5499fc5d54e1efecdfa2f734117f05e88c8cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d6ed2f4_ff05427e",
+        "filename": "src/tests/gl_tests/StateChangeTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 10530,
+      "author": {
+        "id": 4655997
+      },
+      "writtenOn": "2026-05-13T15:19:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "430c3fdb_cbd9a823",
       "revId": "3a5499fc5d54e1efecdfa2f734117f05e88c8cca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
