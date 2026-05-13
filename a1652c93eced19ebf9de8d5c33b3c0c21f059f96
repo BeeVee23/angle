@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b28df907_85cf4d5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-13T14:09:23Z",
+      "side": 1,
+      "message": "Hit yet another case of this bad warning in a WIP change, it\u0027s better removed than worked around with `default`",
+      "revId": "a1652c93eced19ebf9de8d5c33b3c0c21f059f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
