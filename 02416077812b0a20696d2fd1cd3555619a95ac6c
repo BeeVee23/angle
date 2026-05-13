@@ -67,6 +67,23 @@
       "message": "LTS Sheriff: LGTM",
       "revId": "02416077812b0a20696d2fd1cd3555619a95ac6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcca684c_d642dbc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540017
+      },
+      "writtenOn": "2026-05-13T17:32:13Z",
+      "side": 1,
+      "message": "Same here in the follow-up: syoussefi@ do you mind merging this? I don\u0027t have permissions to submit. Thank you.",
+      "revId": "02416077812b0a20696d2fd1cd3555619a95ac6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
