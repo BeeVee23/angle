@@ -123,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f70c9ac_466d306c",
+        "filename": "src/tests/gl_tests/StateChangeTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 10475,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-05-13T19:23:02Z",
+      "side": 1,
+      "message": "Thanks for explaining to me.",
+      "parentUuid": "90f69e68_e317cdc6",
+      "revId": "3a5499fc5d54e1efecdfa2f734117f05e88c8cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "430c3fdb_cbd9a823",

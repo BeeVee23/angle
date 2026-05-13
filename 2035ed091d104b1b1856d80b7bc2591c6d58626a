@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "589f6700_e71a4811",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-05-13T19:23:02Z",
+      "side": 1,
+      "message": "Thank you Quyen - still lgtm. Not necessary to wait for my re-review; just a couple of additional questions.",
+      "revId": "2035ed091d104b1b1856d80b7bc2591c6d58626a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a724cf7_a0850a56",
+        "filename": "src/tests/gl_tests/StateChangeTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 10506,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-05-13T19:23:02Z",
+      "side": 1,
+      "message": "Does this upload, which goes to offset 0 in the element array buffer, sufficiently cover the changed code paths?",
+      "revId": "2035ed091d104b1b1856d80b7bc2591c6d58626a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cac9782_c78a7f14",
+        "filename": "src/tests/gl_tests/StateChangeTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 10510,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-05-13T19:23:02Z",
+      "side": 1,
+      "message": "Both of the draw calls in this test use offset 0 into the element array buffer - is that sufficient code coverage?",
+      "revId": "2035ed091d104b1b1856d80b7bc2591c6d58626a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
