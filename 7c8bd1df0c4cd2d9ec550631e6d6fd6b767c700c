@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd610289_f77db10d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-14T20:27:09Z",
+      "side": 1,
+      "message": "Alexey pointed out that SPIR-V provides this as a built-in (anglebug.com/513278988), let me put this in WIP and hook that up instead. Hopefully no driver bugs will be encountered.",
+      "revId": "7c8bd1df0c4cd2d9ec550631e6d6fd6b767c700c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
