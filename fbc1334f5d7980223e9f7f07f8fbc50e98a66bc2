@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5a643fb_c61bd36b",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1443,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-05-14T18:56:13Z",
+      "side": 1,
+      "message": "Shouldn\u0027t it allocate less memory if there is a base instance?",
+      "range": {
+        "startLine": 1443,
+        "startChar": 61,
+        "endLine": 1443,
+        "endChar": 73
+      },
+      "revId": "fbc1334f5d7980223e9f7f07f8fbc50e98a66bc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
