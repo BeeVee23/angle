@@ -46,6 +46,30 @@
       },
       "revId": "ea4d5f219c4c4a9d63e2aa3c10fc20d30300a8b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eddd09bf_0e3c6c12",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-05-14T20:03:26Z",
+      "side": 1,
+      "message": "fyi - it is gralloc that alloc\u0027s AHBs, not the (vulkan) driver\nGiven the usage flags, gralloc (and the vendor\u0027s gralloc backend) decide the layout\n\nAlso, for functional testing purposes it should be fine even if the allocation is not fully optimal, right?",
+      "parentUuid": "2953d0e7_5f37e170",
+      "range": {
+        "startLine": 9,
+        "startChar": 18,
+        "endLine": 9,
+        "endChar": 54
+      },
+      "revId": "ea4d5f219c4c4a9d63e2aa3c10fc20d30300a8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
