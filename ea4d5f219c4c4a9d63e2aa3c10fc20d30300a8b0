@@ -190,6 +190,30 @@
       },
       "revId": "ea4d5f219c4c4a9d63e2aa3c10fc20d30300a8b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "079c173e_3e5a5672",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-05-14T20:34:54Z",
+      "side": 1,
+      "message": "going to resolve the comment since i dont want to hold up this review but ...\n\n\u003e Bit this is specially with EGLClientBuffer, which ANGLE allocates AHB internally\n\nthis is not correct, angle is incapable of allocating an AHB, it just calls the AHB API `AHardwareBuffer_allocate`. It is _only_ gralloc that is capable of allocating an AHB",
+      "parentUuid": "c6efa745_fe703f27",
+      "range": {
+        "startLine": 9,
+        "startChar": 18,
+        "endLine": 9,
+        "endChar": 54
+      },
+      "revId": "ea4d5f219c4c4a9d63e2aa3c10fc20d30300a8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
