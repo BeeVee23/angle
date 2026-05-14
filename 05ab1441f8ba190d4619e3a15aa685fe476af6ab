@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d4e44ef7_14043f85",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-05-14T03:32:22Z",
+      "side": 1,
+      "message": "You can try this to see if it also fix your bug https://crrev.com/c/7847732",
+      "parentUuid": "8c77b5fd_97e0e5db",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 58
+      },
+      "revId": "05ab1441f8ba190d4619e3a15aa685fe476af6ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09fed0b6_0e10c77a",
         "filename": "src/tests/gl_tests/ImageTest.cpp",
         "patchSetId": 4
