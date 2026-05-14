@@ -118,6 +118,30 @@
       },
       "revId": "ea4d5f219c4c4a9d63e2aa3c10fc20d30300a8b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53b493bd_9f648e43",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-05-14T20:20:55Z",
+      "side": 1,
+      "message": "For AHB, yes, we have tests covering both. \n\nBit this is specially with `EGLClientBuffer`, which ANGLE allocates AHB internally. There is no way user can request CPU access (https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/common/android_util.cpp;drc\u003d44eee492c8b0a8ca17bb286a3826308a10ef0c3f;l\u003d185).\n\nYes, we could modify ANGLE to allocate AHB in a way that CPU access is possible, but like I described above, you may end up with less optimal AHB allocation just because of test needs, which is bad. \n\nSo really we can\u0027t have reliable CPU initialize data. I think mali driver happens to have AHB lock work even if we did not request CPU access. But on pixel 10 and other devices, they just fail. Either we early out not having the test coverage, or like what this CL does, use GPU to upload data.",
+      "parentUuid": "99b407f1_253aadab",
+      "range": {
+        "startLine": 9,
+        "startChar": 18,
+        "endLine": 9,
+        "endChar": 54
+      },
+      "revId": "ea4d5f219c4c4a9d63e2aa3c10fc20d30300a8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
