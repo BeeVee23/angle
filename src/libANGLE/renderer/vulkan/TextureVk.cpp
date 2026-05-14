@@ -4830,6 +4830,9 @@ angle::Result TextureVk::ensureRenderableWithFormat(ContextVk *contextVk,
         return angle::Result::Continue;
     }
 
+    // External memory should not get here.
+    ASSERT(!mImage->isBackedByExternalMemory());
+
     mRequiredFormatSupport = vk::ImageFormatSupport::Renderable;
     if (!mImage)
     {

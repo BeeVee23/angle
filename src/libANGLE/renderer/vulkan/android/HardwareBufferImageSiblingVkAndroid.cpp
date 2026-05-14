@@ -387,9 +387,12 @@ angle::Result HardwareBufferImageSiblingVkAndroid::initImpl(DisplayVk *displayVk
     bool isDepthOrStencilFormat      = imageFormat.hasDepthOrStencilBits();
     mFormat                          = gl::Format(vkFormat->getIntendedGLFormat());
 
+    static constexpr VkFormatFeatureFlagBits kFormatFeatureRenderableBits =
+        VK_FORMAT_FEATURE_COLOR_ATTACHMENT_BIT | VK_FORMAT_FEATURE_DEPTH_STENCIL_ATTACHMENT_BIT;
     bool externalRenderTargetSupported =
         isExternal && renderer->getFeatures().supportsExternalFormatResolve.enabled &&
-        bufferFormatResolveProperties.colorAttachmentFormat != VK_FORMAT_UNDEFINED;
+        bufferFormatResolveProperties.colorAttachmentFormat != VK_FORMAT_UNDEFINED &&
+        (bufferFormatProperties.formatFeatures & kFormatFeatureRenderableBits) != 0;
     // Can assume based on us getting here already. The supportsYUVSamplerConversion
     // check below should serve as a backup otherwise.
     bool externalTexturingSupported = isExternal;
