@@ -305,6 +305,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccadf78c_e9c5e333",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1127,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-05-14T23:59:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4113304f_7ab0f806",
+      "revId": "ea4d5f219c4c4a9d63e2aa3c10fc20d30300a8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a460ae81_7001524d",
@@ -318,6 +336,24 @@
       "writtenOn": "2026-05-14T23:48:58Z",
       "side": 1,
       "message": "Can we remove the `originalColorspace`, and just use `srgbColorspace`?\n\n```\nconst bool srgbColorspace \u003d\n                attribListHasSrgbColorspace(attribsImage, kColorspaceAttributeIndex);\n\nif (srgbColorspace)\n{\n    glDisable(GL_FRAMEBUFFER_SRGB_EXT);\n}\n// ... code in between\nif (srgbColorspace)\n{\n    glEnable(GL_FRAMEBUFFER_SRGB_EXT);\n}\n```",
+      "revId": "ea4d5f219c4c4a9d63e2aa3c10fc20d30300a8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10c19a1c_cd6cb7d7",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1152,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-05-14T23:59:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a460ae81_7001524d",
       "revId": "ea4d5f219c4c4a9d63e2aa3c10fc20d30300a8b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
