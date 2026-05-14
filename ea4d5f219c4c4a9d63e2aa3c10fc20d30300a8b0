@@ -214,6 +214,30 @@
       },
       "revId": "ea4d5f219c4c4a9d63e2aa3c10fc20d30300a8b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a891ccf_30f61a3e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1460807
+      },
+      "writtenOn": "2026-05-14T20:35:32Z",
+      "side": 1,
+      "message": "Per `AHardwareBuffer_lock` api contract at https://developer.android.com/ndk/reference/group/a-hardware-buffer#ahardwarebuffer_lock\n\n\u003e If a write flag is passed, it must have been created with AHARDWAREBUFFER_USAGE_CPU_WRITE_RARELY or AHARDWAREBUFFER_USAGE_CPU_WRITE_OFTEN.\n\nThere\u0027s no cts to enforce `AHardwareBuffer_lock` must fail when cpu bits are missing from the alloc. Being able to lock such AHB is undefined behavior, there\u0027s no transfer blit done behind the scene like `gbm_bo_map`.",
+      "parentUuid": "c6efa745_fe703f27",
+      "range": {
+        "startLine": 9,
+        "startChar": 18,
+        "endLine": 9,
+        "endChar": 54
+      },
+      "revId": "ea4d5f219c4c4a9d63e2aa3c10fc20d30300a8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
