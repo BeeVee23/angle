@@ -22,6 +22,30 @@
       },
       "revId": "fbc1334f5d7980223e9f7f07f8fbc50e98a66bc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "561615be_17f978e6",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1443,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-14T20:01:42Z",
+      "side": 1,
+      "message": "No, because the draw call is still going to skip `baseInstance` attributes, so unfortunately we need `baseInstance` padding at the start of the buffer.",
+      "parentUuid": "b5a643fb_c61bd36b",
+      "range": {
+        "startLine": 1443,
+        "startChar": 61,
+        "endLine": 1443,
+        "endChar": 73
+      },
+      "revId": "fbc1334f5d7980223e9f7f07f8fbc50e98a66bc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
