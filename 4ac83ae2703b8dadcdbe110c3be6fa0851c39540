@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5837f568_806bda19",
+        "filename": "src/libANGLE/renderer/vulkan/SyncVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-05-14T23:53:56Z",
+      "side": 1,
+      "message": "Question: Why `\u003e 0` instead of `!\u003d 0`?",
+      "range": {
+        "startLine": 545,
+        "startChar": 30,
+        "endLine": 545,
+        "endChar": 49
+      },
+      "revId": "4ac83ae2703b8dadcdbe110c3be6fa0851c39540",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
