@@ -142,6 +142,30 @@
       },
       "revId": "ea4d5f219c4c4a9d63e2aa3c10fc20d30300a8b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "172085a8_44fcfe14",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1460807
+      },
+      "writtenOn": "2026-05-14T20:24:03Z",
+      "side": 1,
+      "message": "\u003e Bit this is specially with EGLClientBuffer, which ANGLE allocates AHB internally. There is no way user can request CPU access\n\nThanks for the additional info. Makes sense to do the staging transfer. In that case, better avoid locking the ahb completely since no cpu bits are requested. Some impl might allow to lock (since there\u0027s no cts enforcement) and you\u0027d end up writing linear data to a tiled ahb.",
+      "parentUuid": "53b493bd_9f648e43",
+      "range": {
+        "startLine": 9,
+        "startChar": 18,
+        "endLine": 9,
+        "endChar": 54
+      },
+      "revId": "ea4d5f219c4c4a9d63e2aa3c10fc20d30300a8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
