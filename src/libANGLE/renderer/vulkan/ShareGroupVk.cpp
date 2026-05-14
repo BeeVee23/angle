@@ -270,7 +270,7 @@ angle::Result TextureUpload::onMutableTextureUpload(ContextVk *contextVk, Textur
     if (mPrevUploadedMutableTexture->isMutableTextureConsistentlySpecifiedForFlush())
     {
         ANGLE_TRY(mPrevUploadedMutableTexture->ensureImageInitialized(
-            contextVk, ImageMipLevels::EnabledLevels));
+            contextVk, ImageMipLevels::EnabledLevels, EnsureReadImageViews::Created));
         contextVk->getPerfCounters().mutableTexturesUploaded++;
     }
 
