@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab53528a_48491e2d",
+        "filename": "src/libANGLE/renderer/vulkan/vk_ref_counted_event.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-14T01:35:49Z",
+      "side": 1,
+      "message": "While you\u0027re here, we looked at using a built-in to make the compiler assume UNREACHABLE is never hit. That didn\u0027t go well because we\u0027ve been misusing it like here, so the suggestion below is equivalent currently, but it\u0027s more appropriate because in a build like that, you don\u0027t want the compiler to assume this is actually unreachable\n\n```suggestion\n                ASSERT(false);\n```",
+      "revId": "5a82a50dc72487d1212ee0bc0a38094fa55bd43f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
