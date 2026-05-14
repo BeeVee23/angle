@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3467e43b_08e7fcb3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-05-14T19:34:41Z",
+      "side": 1,
+      "message": "any reason we cant create the AHB with `AHARDWAREBUFFER_USAGE_CPU_READ_RARELY` and `AHARDWAREBUFFER_USAGE_CPU_WRITE_RARELY`?",
+      "range": {
+        "startLine": 9,
+        "startChar": 18,
+        "endLine": 9,
+        "endChar": 54
+      },
+      "revId": "ea4d5f219c4c4a9d63e2aa3c10fc20d30300a8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
