@@ -2142,8 +2142,8 @@ angle::Result ContextVk::handleDirtyGraphicsDefaultAttribs(DirtyBits::Iterator *
     {
         attribsMask = mDirtyDefaultAttribsMask;
         attribsMask &= ~vertexArrayVk->getCurrentEnabledAttribsMask();
-        attribsMask &= mState.getProgramExecutable()->getAttributesMask();
     }
+    attribsMask &= mState.getProgramExecutable()->getAttributesMask();
 
     for (size_t attribIndex : attribsMask)
     {
