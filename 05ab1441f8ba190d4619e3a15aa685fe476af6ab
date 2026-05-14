@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8c77b5fd_97e0e5db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-05-14T02:40:10Z",
+      "side": 1,
+      "message": "Right, the YUV format does not need to be natively renderable, but bufferFormatResolveProperties.colorAttachmentFormat needs to be renderable. I think the real bug here is that in `HardwareBufferImageSiblingVkAndroid::initImpl()`, \n```\n    bool externalRenderTargetSupported \u003d\n        isExternal \u0026\u0026 renderer-\u003egetFeatures().supportsExternalFormatResolve.enabled \u0026\u0026\n        bufferFormatResolveProperties.colorAttachmentFormat !\u003d VK_FORMAT_UNDEFINED;\n```\n`externalRenderTargetSupported` likely is true while `bufferFormatResolveProperties.colorAttachmentFormat` (which I believe is `VK_FORMAT_R8G8B8_UNORM`) is not renderable.\n\nSo the fix should be in your vulkan driver: if you set `colorAttachmentFormat`, it should be renderable format. Otherwise, set it to `VK_FORMAT_UNDEFINED`.\n\nANGLE probably should also check that and set `externalRenderTargetSupported` to false if it is not renderable.",
+      "parentUuid": "2aa5c587_65cb54ad",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 58
+      },
+      "revId": "05ab1441f8ba190d4619e3a15aa685fe476af6ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09fed0b6_0e10c77a",
         "filename": "src/tests/gl_tests/ImageTest.cpp",
         "patchSetId": 4
@@ -155,6 +179,30 @@
       "side": 1,
       "message": "There was an issue with the original test setup where I wasn\u0027t able to run it on my local android intel device, the test now fails on the device without the fix and passes with it. I don\u0027t have pixel devices to test against.",
       "parentUuid": "d469c16d_3ec24cf4",
+      "range": {
+        "startLine": 10671,
+        "startChar": 0,
+        "endLine": 10671,
+        "endChar": 25
+      },
+      "revId": "05ab1441f8ba190d4619e3a15aa685fe476af6ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26e3a0f7_c37b7897",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 10671,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-05-14T02:40:10Z",
+      "side": 1,
+      "message": "Thanks. I tried with new test on all my pixel devices, still no repro. The reason is that the YUV format is all using RGB8 format as renderable format and RGB8 is renderable. So I don\u0027t think this actually is reproducible on pixel devices. But I can reproduce the crash if I force RGB8 to not renderable.",
+      "parentUuid": "5697268a_c205314c",
       "range": {
         "startLine": 10671,
         "startChar": 0,
