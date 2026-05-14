@@ -46,6 +46,30 @@
       },
       "revId": "4ac83ae2703b8dadcdbe110c3be6fa0851c39540",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfda3d3e_038a0bad",
+        "filename": "src/libANGLE/renderer/vulkan/SyncVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-05-14T23:58:40Z",
+      "side": 1,
+      "message": "Nice! Thanks.",
+      "parentUuid": "519ae488_4b503082",
+      "range": {
+        "startLine": 545,
+        "startChar": 30,
+        "endLine": 545,
+        "endChar": 49
+      },
+      "revId": "4ac83ae2703b8dadcdbe110c3be6fa0851c39540",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
