@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74e9f064_ce41694e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-05-14T22:06:02Z",
+      "side": 1,
+      "message": "I was wondering whether the tests here are right to expect `0.0`?",
+      "revId": "0e6e34571ce1d927929fe6c6645367dd51fc55f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
