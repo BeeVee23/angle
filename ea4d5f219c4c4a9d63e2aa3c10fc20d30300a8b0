@@ -94,6 +94,30 @@
       },
       "revId": "ea4d5f219c4c4a9d63e2aa3c10fc20d30300a8b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99b407f1_253aadab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-05-14T20:13:54Z",
+      "side": 1,
+      "message": "AFAIK, there is no way for the graphics stack to enforce linear / tiling layout of an AHB (allocated by gralloc). Also, there are cases where vulkan layout is marked as optimal but the underlying memory layout is still linear (due to some implementation defined reasons)\n\nAHB lock APIs are supposed to be portable and reliable, i\u0027d strongly recommend leveraging those APIs by adding CPU read/ write flags",
+      "parentUuid": "71e496ec_c1670360",
+      "range": {
+        "startLine": 9,
+        "startChar": 18,
+        "endLine": 9,
+        "endChar": 54
+      },
+      "revId": "ea4d5f219c4c4a9d63e2aa3c10fc20d30300a8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
