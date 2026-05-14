@@ -238,6 +238,30 @@
       },
       "revId": "ea4d5f219c4c4a9d63e2aa3c10fc20d30300a8b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "994895e9_52486233",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1460807
+      },
+      "writtenOn": "2026-05-14T20:37:19Z",
+      "side": 1,
+      "message": "\u003e this is not correct, angle is incapable of allocating an AHB, it just calls the AHB API AHardwareBuffer_allocate. It is only gralloc that is capable of allocating an AHB\n\nI think Charlie was referring to the usage bits are resolved/picked within ANGLE internally.",
+      "parentUuid": "2a891ccf_30f61a3e",
+      "range": {
+        "startLine": 9,
+        "startChar": 18,
+        "endLine": 9,
+        "endChar": 54
+      },
+      "revId": "ea4d5f219c4c4a9d63e2aa3c10fc20d30300a8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
