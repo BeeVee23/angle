@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e35b944f_678f38ae",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2146,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-14T21:46:07Z",
+      "side": 1,
+      "message": "Regression test?",
+      "revId": "19c57aaa3ba8893a0a8d6539b43022e187ab75fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
