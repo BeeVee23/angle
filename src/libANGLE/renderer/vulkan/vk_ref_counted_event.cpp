@@ -61,6 +61,8 @@ bool RefCountedEvent::init(Context *context, EventStage eventStage)
                 // high chance that we may have a leak somewhere. This macro should help us catch
                 // such potential bugs in the bots if that happens.
                 UNREACHABLE();
+                // Ensure memory is freed and pointer is nulled
+                SafeDelete(mHandle);
                 // If still fail to create, we just return. An invalid event will trigger
                 // pipelineBarrier code path
                 return false;
