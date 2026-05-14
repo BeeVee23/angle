@@ -70,6 +70,30 @@
       },
       "revId": "ea4d5f219c4c4a9d63e2aa3c10fc20d30300a8b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71e496ec_c1670360",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1460807
+      },
+      "writtenOn": "2026-05-14T20:06:30Z",
+      "side": 1,
+      "message": "it could depend on what the test is doing, or it\u0027d be better to test both separately if tiling is concerned (cover both linear and potentially-tiled cases)",
+      "parentUuid": "2953d0e7_5f37e170",
+      "range": {
+        "startLine": 9,
+        "startChar": 18,
+        "endLine": 9,
+        "endChar": 54
+      },
+      "revId": "ea4d5f219c4c4a9d63e2aa3c10fc20d30300a8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
