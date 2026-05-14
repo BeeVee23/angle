@@ -25,6 +25,17 @@ enum class TextureUpdateResult
     ImageRespecified,
 };
 
+enum class EnsureReadImageViews
+{
+    // No need to init views yet
+    No,
+    // Ensure that read views for the current state have been created.
+    Created,
+    // Drop all views and recreate the read image views.  This is used when some state that
+    // affects all views has changed.
+    Refreshed,
+};
+
 class TextureVk : public TextureImpl, public angle::ObserverInterface
 {
   public:
@@ -269,8 +280,11 @@ class TextureVk : public TextureImpl, public angle::ObserverInterface
         mY2YSampler.reset();
     }
 
-    // Normally, initialize the image with enabled mipmap level counts.
-    angle::Result ensureImageInitialized(ContextVk *contextVk, ImageMipLevels mipLevels);
+    // Initialize the image with enabled mipmap level counts if not already.  It also ensures that
+    // read views are created if not already.
+    angle::Result ensureImageInitialized(ContextVk *contextVk,
+                                         ImageMipLevels mipLevels,
+                                         EnsureReadImageViews views);
 
     vk::ImageOrBufferViewSubresourceSerial getImageViewSubresourceSerial(
         const gl::SamplerState &samplerState,
@@ -394,9 +408,6 @@ class TextureVk : public TextureImpl, public angle::ObserverInterface
                         uint32_t imageLevelOffset,
                         uint32_t imageLayerOffset,
                         bool selfOwned);
-
-    vk::ImageViewHelper &getImageViews() { return mImageView; }
-    const vk::ImageViewHelper &getImageViews() const { return mImageView; }
 
     angle::Result ensureRenderableWithFormat(ContextVk *contextVk,
                                              const vk::Format &format,
@@ -556,7 +567,7 @@ class TextureVk : public TextureImpl, public angle::ObserverInterface
                                         vk::ImageHelper *srcImage,
                                         vk::ImageHelper *dstImage);
     angle::Result reinitImageAsRenderable(ContextVk *contextVk, const vk::Format &format);
-    angle::Result initImageViews(ContextVk *contextVk, uint32_t levelCount);
+    angle::Result initReadImageViews(ContextVk *contextVk, uint32_t levelCount);
     void initSingleLayerRenderTargets(ContextVk *contextVk,
                                       GLuint layerCount,
                                       gl::LevelIndex levelIndexGL,
