@@ -88,6 +88,24 @@
       "parentUuid": "91d2f8c7_e227cfda",
       "revId": "1b10b65722dd17f5b50139e4f46afab56947ea45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6b16996_e68b2fae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-05-15T21:48:57Z",
+      "side": 1,
+      "message": "Pixel 10 and S25 both have nullColorAttachmentWithExternalFormatResolve \u003d\u003d true.   \n\nOn S25, before this CL, I am seeing `VUID-vkCmdDraw-dynamicRenderingUnusedAttachments-08912`. AFter this CL, that VVL is gone, but now is seeing `VUID-VkGraphicsPipelineCreateInfo-externalFormatResolve-09309`.",
+      "parentUuid": "300446e7_3248b16a",
+      "revId": "1b10b65722dd17f5b50139e4f46afab56947ea45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
