@@ -63,6 +63,30 @@
       },
       "revId": "0e6e34571ce1d927929fe6c6645367dd51fc55f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d718abbd_e2ecd6e2",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 23831,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-05-15T20:35:28Z",
+      "side": 1,
+      "message": "Added the P6 Vulkan back due to bot failure. Also, combined cases where both GLES and Vulkan fail",
+      "parentUuid": "481690d0_6d70b901",
+      "range": {
+        "startLine": 23830,
+        "startChar": 2,
+        "endLine": 23831,
+        "endChar": 22
+      },
+      "revId": "0e6e34571ce1d927929fe6c6645367dd51fc55f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
