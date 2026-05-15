@@ -118,6 +118,30 @@
       },
       "revId": "ae9f8fd7a25ce36e3a29c41aca9dfad29fbaf70f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73a49d77_f2f0791c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-15T15:19:58Z",
+      "side": 1,
+      "message": "Thank you Alexey. Mohan, are you satisfied with this? In Vulkan analogy, \"texture image state\" affects VkImage, while \"texture state\" affects VkImageView. That\u0027s why my understand was also that changing BASE/MAX (affecting VkImageView) should not respecify the image.",
+      "parentUuid": "32d89ebb_67f0b1a8",
+      "range": {
+        "startLine": 11,
+        "startChar": 29,
+        "endLine": 12,
+        "endChar": 59
+      },
+      "revId": "ae9f8fd7a25ce36e3a29c41aca9dfad29fbaf70f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
