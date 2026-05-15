@@ -22,6 +22,30 @@
       },
       "revId": "ae9f8fd7a25ce36e3a29c41aca9dfad29fbaf70f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc0705c8_ebf886c2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-15T02:01:58Z",
+      "side": 1,
+      "message": "https://registry.khronos.org/OpenGL/extensions/OES/OES_EGL_image.txt\n\nI see kind of conflicting statements, not sure what the right answer is. There is the part I quoted, that says respecification happens if any \"image array in the texture object\" and specifically calls out `glTexImage2D` and `glGenerateMipmap`. There is this issue:\n\n```\n1. What happens if an application tries to specify a new mipmap\n   level (or respecify an existing mipmap level) for a texture\n   object that was originally specified using\n   EGLImageTargetTexture2D (e.g., by subsequent calls to\n   {Copy}TexImage, GenerateMipmapOES, and/or setting the\n   texture\u0027s GENERATE_MIPMAP_SGIS parameter to TRUE) ?\n\n   RESOLVED:  If the application respecifies any properties of\n   an EGLImage target texture, the GL should allocate additional\n   memory for the respecified object, copying any data from\n   previously-specified levels (including those in the EGLImage\n   source).  The respecified texture object will not be an\n   EGLImage target, potentially orphaning the EGLImage.\n```\n\nThe issue asks what happens if the texture levels are added / respecified. But the _answer_ says \"If the application respecifies any properties\". It\u0027s not clear to me that \"any property\" here includes BASE/MAX level, because they don\u0027t modify the texture\u0027s images.\n\nThe extension is written against GLES 2.0, where BASE/MAX level didn\u0027t exist.",
+      "parentUuid": "b33b3bd7_e2ddd2f7",
+      "range": {
+        "startLine": 11,
+        "startChar": 29,
+        "endLine": 12,
+        "endChar": 59
+      },
+      "revId": "ae9f8fd7a25ce36e3a29c41aca9dfad29fbaf70f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
