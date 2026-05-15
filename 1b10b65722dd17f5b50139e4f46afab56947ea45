@@ -34,6 +34,24 @@
       "parentUuid": "30a8625f_f7ea0b7c",
       "revId": "1b10b65722dd17f5b50139e4f46afab56947ea45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "644b92d6_fcdad511",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-15T17:27:14Z",
+      "side": 1,
+      "message": "Does IMG set `nullColorAttachmentWithExternalFormatResolve`? You do get the VVL errors on ARM though, don\u0027t you?",
+      "parentUuid": "53e3053b_3fc27c84",
+      "revId": "1b10b65722dd17f5b50139e4f46afab56947ea45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
