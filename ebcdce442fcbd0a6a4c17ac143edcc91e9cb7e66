@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5294463_9b3c1f6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-05-15T17:18:34Z",
+      "side": 1,
+      "message": "This broke many tests on iOS simulator, could you PTAL?\nhttps://ci.chromium.org/ui/p/chromium/builders/ci/ios-angle-intel/131094/overview",
+      "revId": "ebcdce442fcbd0a6a4c17ac143edcc91e9cb7e66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
