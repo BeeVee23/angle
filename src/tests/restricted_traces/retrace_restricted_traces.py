@@ -26,6 +26,10 @@ from difflib import unified_diff
 from gen_restricted_traces import read_json as read_json, write_json as write_json
 from pathlib import Path
 
+import glob
+from contextlib import contextmanager
+from check_attribute_interleaving import analyze_trace_for_interleaved_attributes, apply_change_list_to_trace_files
+
 SCRIPT_DIR = str(pathlib.Path(__file__).resolve().parent)
 PY_UTILS = str(pathlib.Path(SCRIPT_DIR) / '..' / 'py_utils')
 if PY_UTILS not in sys.path:
@@ -255,6 +259,62 @@ def upgrade_single_trace(args, trace_binary, trace, out_path, no_overwrite, c_so
     return True
 
 
+@contextmanager
+def preprocessed_trace_for_upgrade(args, trace):
+    trace_dir = os.path.join(SCRIPT_DIR, trace)
+    backup_dir = os.path.join(SCRIPT_DIR, '_attrib_check_backup')
+
+    should_merge_attributes = False
+    output_stats, change_list = analyze_trace_for_interleaved_attributes(trace_dir)
+
+    trace_attributes_already_merged = output_stats['ExistingNonZeroOffsetForClientArray'] != 0
+    interleaved_attribute_detected = output_stats['FullyMergedGroupCount'] != 0 or output_stats[
+        'PartiallyMergedGroupCount'] != 0
+    assert interleaved_attribute_detected and not trace_attributes_already_merged
+
+    if args.merge_attributes and interleaved_attribute_detected:
+        should_merge_attributes = True
+
+    try:
+        if should_merge_attributes:
+            # If there is interleaving, make a backup of the trace in backup_dir, and change the trace.
+            if os.path.exists(backup_dir):
+                shutil.rmtree(backup_dir)
+            shutil.copytree(trace_dir, backup_dir)
+
+            # Apply the updates
+            chmod_directory(trace_dir, stat.S_IWRITE | stat.S_IREAD)
+            apply_change_list_to_trace_files(trace_dir, change_list)
+
+            # Recompile
+            run_autoninja(args)
+
+        elif interleaved_attribute_detected:
+            print(
+                'Potential interleaved attributed detected | Groups with fully merged attributes: {} | Groups with partially merged attributes: {}\nTo upgrade the trace with the detected interleaved attributes merged, use the flag `-m` or `--merge-attributes`.'
+                .format(output_stats['FullyMergedGroupCount'],
+                        output_stats['PartiallyMergedGroupCount']))
+
+        yield
+
+    finally:
+        if should_merge_attributes:
+            shutil.rmtree(trace_dir)
+            shutil.copytree(backup_dir, trace_dir)
+            shutil.rmtree(backup_dir)
+
+            # Clean up object files to avoid running stale trace later.
+            obj_files = glob.glob(
+                os.path.join(args.gn_path, '**/*{}*'.format(trace)), recursive=True)
+            for obj in obj_files:
+                if '.ninja' in obj:
+                    continue
+                if os.path.isdir(obj):
+                    shutil.rmtree(obj)
+                elif os.path.exists(obj):
+                    os.remove(obj)
+
+
 def upgrade_traces(args, traces):
     run_autoninja(args)
     trace_binary = os.path.join(args.gn_path, args.test_suite)
@@ -262,9 +322,10 @@ def upgrade_traces(args, traces):
     failures = []
 
     for trace in angle_test_util.FilterTests(traces, args.traces):
-        if not upgrade_single_trace(args, trace_binary, trace, args.out_path, args.no_overwrite,
-                                    args.c_sources):
-            failures += [trace]
+        with preprocessed_trace_for_upgrade(args, trace):
+            if not upgrade_single_trace(args, trace_binary, trace, args.out_path,
+                                        args.no_overwrite, args.c_sources):
+                failures += [trace]
 
     if failures:
         print('The following traces failed to upgrade:\n')
@@ -606,6 +667,11 @@ def main():
         action='store_true')
     upgrade_parser.add_argument(
         '-c', '--c-sources', help='Output to c sources instead of cpp.', action='store_true')
+    upgrade_parser.add_argument(
+        '-m',
+        '--merge-attributes',
+        help='Merge detected interleaved attributes (if any).',
+        action='store_true')
     add_upgrade_args(upgrade_parser)
     upgrade_parser.add_argument(
         '--show-test-stdout', help='Log test output.', action='store_true', default=False)
