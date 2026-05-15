@@ -190,6 +190,30 @@
       },
       "revId": "ae9f8fd7a25ce36e3a29c41aca9dfad29fbaf70f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1617d129_f8cd4951",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-05-15T18:21:40Z",
+      "side": 1,
+      "message": "\u003e that\u0027s why it\u0027s a little tricky to know what that etc includes\n\u003e So basically all you need to do is ... nothing\n\nif doing nothing is fine, do we need to handle this explicitly by adding a branch instruction just for a corner-case app that changes max level of an EGLImage target?\n\nim inclined to interpret changes to _any attribute_ of the texture (excluding any changes to the content) as a respecification but will defer the call to you folks",
+      "parentUuid": "20d9fcc7_18633300",
+      "range": {
+        "startLine": 11,
+        "startChar": 29,
+        "endLine": 12,
+        "endChar": 59
+      },
+      "revId": "ae9f8fd7a25ce36e3a29c41aca9dfad29fbaf70f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
