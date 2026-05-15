@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dab9aa83_d6cdf793",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 4492,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-15T14:48:09Z",
+      "side": 0,
+      "message": "Please adapt the PoC to an end2end test in `TransformFeedbackTest.cpp`, where the test does transform feedback and verifies the query results. Given the wrong stride, I expect the test to fail in that verification.",
+      "revId": "ca3a627b72709b6fd4b56a1517ff1a926f7c3fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
