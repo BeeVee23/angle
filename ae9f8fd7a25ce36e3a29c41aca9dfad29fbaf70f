@@ -94,6 +94,30 @@
       },
       "revId": "ae9f8fd7a25ce36e3a29c41aca9dfad29fbaf70f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32d89ebb_67f0b1a8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-05-15T14:54:52Z",
+      "side": 1,
+      "message": "From OpenGL point of view, base/max levels are parts of the _texture_ state, while dimensions and format are parts of the _texture image_ state.\n\nThe full quote from `EGL_KHR_image_base` is:\n```\n    Respecification: When the size, format, or other attributes of an\n               EGLImage sibling are changed via client API calls such as\n               gl*TexImage*. Respecification usually will result in\n               orphaning the sibling. Note that changing the pixel values of\n               the sibling (e.g. by rendering to it or by calling\n               gl*TexSubImage*) does not constitute respecification.\n```\n\nSince base/max levels are set with `glTexParameter*` commands, I think they should not case a respecification.",
+      "parentUuid": "ac01395f_b6c59098",
+      "range": {
+        "startLine": 11,
+        "startChar": 29,
+        "endLine": 12,
+        "endChar": 59
+      },
+      "revId": "ae9f8fd7a25ce36e3a29c41aca9dfad29fbaf70f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
