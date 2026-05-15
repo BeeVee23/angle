@@ -1,5 +1,5 @@
 {
-	"lucicfg": "1.46.2",
+	"lucicfg": "1.46.3",
 	"packages": [
 		{
 			"name": "@angle-project",
@@ -25,7 +25,7 @@
 			"name": "@chromium-targets",
 			"source": {
 				"repo": "https://chromium.googlesource.com/chromium/src/+/refs/heads/main",
-				"revision": "8af0e1445595dca1427fc4b5da2db0867ef8106b",
+				"revision": "dc80a657497fce6164d1567051feebc961538996",
 				"path": "infra/config/targets"
 			},
 			"deps": [
