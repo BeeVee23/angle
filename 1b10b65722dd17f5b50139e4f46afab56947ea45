@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30a8625f_f7ea0b7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-15T15:38:37Z",
+      "side": 1,
+      "message": "I\u0027ve verified locally that `--gtest_filter\u003dImageTestES3.*RenderToYUV*` passes on Pixel 8. Not sure if our Pixel 10 bots have the extension (I noticed this because of a VVL error, which I guess it means Pixel 10 is not running these tests), could you please verify on IMG and Qualcomm that this change is fine? I\u0027m mostly concerned swapping the VkFormat for the external format (which is the right thing to do per spec) is going to hit a driver bug.",
+      "revId": "1b10b65722dd17f5b50139e4f46afab56947ea45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
