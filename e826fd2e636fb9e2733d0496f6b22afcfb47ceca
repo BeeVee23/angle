@@ -16,6 +16,24 @@
       "message": "Does this universally fail on Vulkan, or only on old drivers (without VK_EXT_transform_feedback)? `GetVerticesNeededForDraw` is not usable when geometry/tessellation shaders are involved; it works for the metal backend, but I don\u0027t think an adjustment in draw\u0027s count could be a universal solution.\n\nWhat I\u0027m trying to get at is, perhaps the root cause is somewhere else.",
       "revId": "e826fd2e636fb9e2733d0496f6b22afcfb47ceca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18320557_533932c0",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 2731,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2026-05-15T17:49:20Z",
+      "side": 1,
+      "message": "Yes, the round down solution is not suitable for all backends. That\u0027s why I only apply it to the Metal backend in this CL.\n\nYou can see on this [tryjpb](https://ci.chromium.org/ui/p/angle/builders/try/angle-cq-linux-x64-rel/2514/overview), it failed on `ES3_Vulkan_NoSupportsTransformFeedbackExtension` as well. Which probably means the emulation path has the same bug.",
+      "parentUuid": "22ee8737_aa88b1da",
+      "revId": "e826fd2e636fb9e2733d0496f6b22afcfb47ceca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
