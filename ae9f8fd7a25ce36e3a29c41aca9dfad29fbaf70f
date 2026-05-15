@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b33b3bd7_e2ddd2f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-05-15T01:09:34Z",
+      "side": 1,
+      "message": "i maybe missing something here but respecifying the attributes of a texture will result in orphaning, so we need to disconnect from the eglimage. Could you clarify what part of the spec you are quoting from?",
+      "range": {
+        "startLine": 11,
+        "startChar": 29,
+        "endLine": 12,
+        "endChar": 59
+      },
+      "revId": "ae9f8fd7a25ce36e3a29c41aca9dfad29fbaf70f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
