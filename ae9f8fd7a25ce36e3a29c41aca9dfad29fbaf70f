@@ -70,6 +70,30 @@
       },
       "revId": "ae9f8fd7a25ce36e3a29c41aca9dfad29fbaf70f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac01395f_b6c59098",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-05-15T11:41:51Z",
+      "side": 1,
+      "message": "```\nThe respecified texture object will not be an EGLImage target, potentially\norphaning the EGLImage.\n```\nthat should resolve your question about target texture being diconnected, right?\n\naccording to `EGL_KHR_image_base` respecification is \"When the size, format, or other attributes of an EGLImage sibling are changed via client API calls ...\". I\u0027d consider mip levels as attributes of a texture",
+      "parentUuid": "1adddd64_8b064b4e",
+      "range": {
+        "startLine": 11,
+        "startChar": 29,
+        "endLine": 12,
+        "endChar": 59
+      },
+      "revId": "ae9f8fd7a25ce36e3a29c41aca9dfad29fbaf70f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
