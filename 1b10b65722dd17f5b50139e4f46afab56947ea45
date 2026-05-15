@@ -52,6 +52,24 @@
       "parentUuid": "53e3053b_3fc27c84",
       "revId": "1b10b65722dd17f5b50139e4f46afab56947ea45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91d2f8c7_e227cfda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-05-15T17:43:52Z",
+      "side": 1,
+      "message": "Right, verified it was generating VVL with RenderToYUVAHB  and RenderToYUVAHBWithDepth tests and this CL fixes that. Why there was no skip rule in expetctaion file? I guess is bots driver too old not supporting the extension?",
+      "parentUuid": "644b92d6_fcdad511",
+      "revId": "1b10b65722dd17f5b50139e4f46afab56947ea45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
