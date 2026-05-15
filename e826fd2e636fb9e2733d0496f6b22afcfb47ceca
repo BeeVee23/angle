@@ -34,6 +34,24 @@
       "parentUuid": "22ee8737_aa88b1da",
       "revId": "e826fd2e636fb9e2733d0496f6b22afcfb47ceca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e8c0bb1_0e4f3dc0",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 2731,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-15T17:52:31Z",
+      "side": 1,
+      "message": "Yes, I expected as much. In that case, please make this specific to the failing configs. You can do:\n\n```\n513536751 VULKAN : TransformFeedbackTest.InstancedOverflowIncompletePrimitive/*NoSupportsTransformFeedbackExtension* \u003d SKIP\n```\n\nAnd if we have bots that don\u0027t have the extension, like swiftshader, you can add a specific skip for it:\n\n```\n513536751 VULKAN SWIFTSHADER : TransformFeedbackTest.InstancedOverflowIncompletePrimitive/* \u003d SKIP\n```",
+      "parentUuid": "18320557_533932c0",
+      "revId": "e826fd2e636fb9e2733d0496f6b22afcfb47ceca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
