@@ -33,6 +33,23 @@
       "message": "Please, take a look.",
       "revId": "15d50cafd2b32ce491866d613b47eb18a53b9e53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0e1daf6_d5495d58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-05-15T17:58:04Z",
+      "side": 1,
+      "message": "LGTM, should be easy to verify with a test.",
+      "revId": "15d50cafd2b32ce491866d613b47eb18a53b9e53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
