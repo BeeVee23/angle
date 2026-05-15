@@ -1285,6 +1285,8 @@ group("angle_abseil") {
 
     public_configs = [ ":angle_abseil_config" ]
   }
+
+  visibility = [ "./*" ]
 }
 
 config("angle_compression_config") {
