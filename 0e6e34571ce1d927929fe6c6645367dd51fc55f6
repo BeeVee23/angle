@@ -39,6 +39,30 @@
       },
       "revId": "0e6e34571ce1d927929fe6c6645367dd51fc55f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "481690d0_6d70b901",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 23831,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-05-15T20:15:33Z",
+      "side": 1,
+      "message": "Done. Two of the skipped tests were removed as a result. Thanks.",
+      "parentUuid": "8a247e08_c64aa6e1",
+      "range": {
+        "startLine": 23830,
+        "startChar": 2,
+        "endLine": 23831,
+        "endChar": 22
+      },
+      "revId": "0e6e34571ce1d927929fe6c6645367dd51fc55f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
