@@ -142,6 +142,30 @@
       },
       "revId": "ae9f8fd7a25ce36e3a29c41aca9dfad29fbaf70f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07be3532_87506107",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-05-15T16:34:42Z",
+      "side": 1,
+      "message": "\u003e are you satisfied with this?\n\nthe spec says \"changed via client API calls such as gl*TexImage*\", the usage of \"such as\" implies that the spec is just giving an example and not providing a comprehensive list of APIs.\n\nGiven that with `EGL_KHR_image_base` an EGLImage is created out of a single level of an EGLimage source and the EGLImage target is created out of such an EGLImage, im not sure what it means to change the levels of the texture target without disconnecting from the EGLImage siblings",
+      "parentUuid": "73a49d77_f2f0791c",
+      "range": {
+        "startLine": 11,
+        "startChar": 29,
+        "endLine": 12,
+        "endChar": 59
+      },
+      "revId": "ae9f8fd7a25ce36e3a29c41aca9dfad29fbaf70f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
