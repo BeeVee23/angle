@@ -22,6 +22,30 @@
       },
       "revId": "e0479fcf4a55444fc27ffb222705a0db213ace6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad547c9a_8393ccf4",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 9777,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2026-05-15T22:05:01Z",
+      "side": 1,
+      "message": "Again from conversation, moved into function and called from this location.",
+      "parentUuid": "8bdee122_f5501b4f",
+      "range": {
+        "startLine": 9777,
+        "startChar": 0,
+        "endLine": 9777,
+        "endChar": 95
+      },
+      "revId": "e0479fcf4a55444fc27ffb222705a0db213ace6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
