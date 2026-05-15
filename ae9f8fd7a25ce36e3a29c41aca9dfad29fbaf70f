@@ -166,6 +166,30 @@
       },
       "revId": "ae9f8fd7a25ce36e3a29c41aca9dfad29fbaf70f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20d9fcc7_18633300",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-15T17:25:51Z",
+      "side": 1,
+      "message": "\u003e the spec says \"changed via client API calls such as glTexImage\", the usage of \"such as\" implies that the spec is just giving an example and not providing a comprehensive list of APIs.\n\nRight, and that\u0027s why it\u0027s a little tricky to know what that `etc` includes.\n\n\u003e im not sure what it means to change the levels of the texture target without disconnecting from the EGLImage siblings\n\nChanging BASE level makes the texture incomplete (I added a test for it in one of these CLs, also why I renamed the test to it changing the MAX level), and changing the MAX level is ineffective because only one level exists anyway. So basically all you need to do is ... nothing (as opposed to respecify).",
+      "parentUuid": "07be3532_87506107",
+      "range": {
+        "startLine": 11,
+        "startChar": 29,
+        "endLine": 12,
+        "endChar": 59
+      },
+      "revId": "ae9f8fd7a25ce36e3a29c41aca9dfad29fbaf70f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
