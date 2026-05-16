@@ -3348,96 +3348,150 @@ class SpirvDepthStencilInputRemover final : angle::NonCopyable
   public:
     SpirvDepthStencilInputRemover() {}
 
-    TransformationState transformName(spirv::IdRef id, spirv::LiteralString name);
-    TransformationState transformDecorate(spirv::IdRef id,
+    enum class transformInputAttachmentType
+    {
+        DEPTH_INPUT,
+        STENCIL_INPUT,
+    };
+
+    TransformationState transformName(transformInputAttachmentType inputAttachmentType,
+                                      spirv::IdRef id,
+                                      spirv::LiteralString name);
+    TransformationState transformDecorate(transformInputAttachmentType inputAttachmentType,
+                                          spirv::IdRef id,
                                           spv::Decoration decoration,
                                           const spirv::LiteralIntegerList &decorationValues,
                                           spirv::Blob *blobOut);
-    TransformationState transformVariable(spirv::IdResultType typeId,
+    TransformationState transformVariable(transformInputAttachmentType inputAttachmentType,
+                                          spirv::IdResultType typeId,
                                           spirv::IdResult id,
                                           spirv::Blob *blobOut);
-    TransformationState transformLoad(spirv::IdResultType typeId,
+    TransformationState transformLoad(transformInputAttachmentType inputAttachmentType,
+                                      spirv::IdResultType typeId,
                                       spirv::IdResult id,
                                       spirv::IdRef pointerId,
                                       spirv::Blob *blobOut);
 
-    TransformationState transformImageRead(const uint32_t *instruction, spirv::Blob *blobOut);
+    TransformationState transformImageRead(transformInputAttachmentType inputAttachmentType,
+                                           const uint32_t *instruction,
+                                           spirv::Blob *blobOut);
 
-    void modifyEntryPointInterfaceList(spirv::IdRefList *interfaceList, spirv::Blob *blobOut);
+    void modifyEntryPointInterfaceList(transformInputAttachmentType inputAttachmentType,
+                                       spirv::IdRefList *interfaceList,
+                                       spirv::Blob *blobOut);
 
-    void writePendingDeclarations(spirv::Blob *blobOut);
+    void writePendingDeclarations(transformInputAttachmentType inputAttachmentType,
+                                  spirv::Blob *blobOut);
 
   private:
-    bool isDepthStencilInput(spirv::IdRef id)
-    {
-        return id == sh::vk::spirv::kIdDepthInputAttachment ||
-               id == sh::vk::spirv::kIdStencilInputAttachment;
-    }
+    bool isDepthInput(spirv::IdRef id) { return id == sh::vk::spirv::kIdDepthInputAttachment; }
+
+    bool isStencilInput(spirv::IdRef id) { return id == sh::vk::spirv::kIdStencilInputAttachment; }
 
     spirv::IdRef mVec4ZeroId;
     spirv::IdRef mIVec4ZeroId;
 
-    std::vector<spirv::IdRef> mImageReadParamIdsToRemove;
+    std::vector<spirv::IdRef> mDepthImageReadParamIdsToRemove;
+    std::vector<spirv::IdRef> mStencilImageReadParamIdsToRemove;
 };
 
-TransformationState SpirvDepthStencilInputRemover::transformName(spirv::IdRef id,
-                                                                 spirv::LiteralString name)
+TransformationState SpirvDepthStencilInputRemover::transformName(
+    transformInputAttachmentType inputAttachmentType,
+    spirv::IdRef id,
+    spirv::LiteralString name)
 {
-    // Both depth and stencil input variables are removed, so remove their debug info too
-    return isDepthStencilInput(id) ? TransformationState::Transformed
-                                   : TransformationState::Unchanged;
+    if (inputAttachmentType == transformInputAttachmentType::DEPTH_INPUT)
+    {
+        return isDepthInput(id) ? TransformationState::Transformed : TransformationState::Unchanged;
+    }
+    else
+    {
+        ASSERT(inputAttachmentType == transformInputAttachmentType::STENCIL_INPUT);
+        return isStencilInput(id) ? TransformationState::Transformed
+                                  : TransformationState::Unchanged;
+    }
 }
 
 TransformationState SpirvDepthStencilInputRemover::transformDecorate(
+    transformInputAttachmentType inputAttachmentType,
     spirv::IdRef id,
     spv::Decoration decoration,
     const spirv::LiteralIntegerList &decorationValues,
     spirv::Blob *blobOut)
 {
     // Both depth and stencil input variables are removed, so remove their decorations too
-    return isDepthStencilInput(id) ? TransformationState::Transformed
-                                   : TransformationState::Unchanged;
+    if (inputAttachmentType == transformInputAttachmentType::DEPTH_INPUT)
+    {
+        return isDepthInput(id) ? TransformationState::Transformed : TransformationState::Unchanged;
+    }
+    else
+    {
+        ASSERT(inputAttachmentType == transformInputAttachmentType::STENCIL_INPUT);
+        return isStencilInput(id) ? TransformationState::Transformed
+                                  : TransformationState::Unchanged;
+    }
 }
 
-TransformationState SpirvDepthStencilInputRemover::transformVariable(spirv::IdResultType typeId,
-                                                                     spirv::IdResult id,
-                                                                     spirv::Blob *blobOut)
+TransformationState SpirvDepthStencilInputRemover::transformVariable(
+    transformInputAttachmentType inputAttachmentType,
+    spirv::IdResultType typeId,
+    spirv::IdResult id,
+    spirv::Blob *blobOut)
 {
     // Both depth and stencil input variables are removed
-    return isDepthStencilInput(id) ? TransformationState::Transformed
-                                   : TransformationState::Unchanged;
-}
-
-TransformationState SpirvDepthStencilInputRemover::transformLoad(spirv::IdResultType typeId,
-                                                                 spirv::IdResult id,
-                                                                 spirv::IdRef pointerId,
-                                                                 spirv::Blob *blobOut)
-{
-    if (isDepthStencilInput(pointerId))
+    if (inputAttachmentType == transformInputAttachmentType::DEPTH_INPUT)
     {
-        // Both depth and stencil input variables are removed, so OpLoad from them needs to be
-        // removed.  Later, OpImageRead from the result of this instruction should also be removed,
-        // so keep that in |mImageReadParamIdsToRemove|.
-        mImageReadParamIdsToRemove.push_back(id);
-
-        // The result of OpLoad for the stencil attachment is decorated with RelaxedPrecision.  At
-        // this point, we have passed the OpDecorate section; instead of adding another pass to
-        // either discover this ID earlier or remove the OpDecorate later, this instruction is
-        // simply replaced with OpCopyObject given the ivec4(0) constant.  The driver would
-        // eliminate it as dead code.
-        if (pointerId == sh::vk::spirv::kIdStencilInputAttachment)
-        {
-            spirv::WriteCopyObject(blobOut, ID::IVec4, id, mIVec4ZeroId);
-        }
-
-        return TransformationState::Transformed;
+        return isDepthInput(id) ? TransformationState::Transformed : TransformationState::Unchanged;
     }
-
-    return TransformationState::Unchanged;
+    else
+    {
+        ASSERT(inputAttachmentType == transformInputAttachmentType::STENCIL_INPUT);
+        return isStencilInput(id) ? TransformationState::Transformed
+                                  : TransformationState::Unchanged;
+    }
 }
 
-TransformationState SpirvDepthStencilInputRemover::transformImageRead(const uint32_t *instruction,
-                                                                      spirv::Blob *blobOut)
+TransformationState SpirvDepthStencilInputRemover::transformLoad(
+    transformInputAttachmentType inputAttachmentType,
+    spirv::IdResultType typeId,
+    spirv::IdResult id,
+    spirv::IdRef pointerId,
+    spirv::Blob *blobOut)
+{
+    if (inputAttachmentType == transformInputAttachmentType::DEPTH_INPUT)
+    {
+        if (isDepthInput(pointerId))
+        {
+            // Both depth and stencil input variables are removed, so OpLoad from them needs to be
+            // removed.  Later, OpImageRead from the result of this instruction should also be
+            // removed, so keep that in |mImageReadParamIdsToRemove|.
+            mDepthImageReadParamIdsToRemove.push_back(id);
+            return TransformationState::Transformed;
+        }
+        return TransformationState::Unchanged;
+    }
+    else
+    {
+        ASSERT(inputAttachmentType == transformInputAttachmentType::STENCIL_INPUT);
+        if (isStencilInput(pointerId))
+        {
+            mStencilImageReadParamIdsToRemove.push_back(id);
+            // The result of OpLoad for the stencil attachment is decorated with RelaxedPrecision.
+            // At this point, we have passed the OpDecorate section; instead of adding another pass
+            // to either discover this ID earlier or remove the OpDecorate later, this instruction
+            // is simply replaced with OpCopyObject given the ivec4(0) constant.  The driver would
+            // eliminate it as dead code.
+            spirv::WriteCopyObject(blobOut, ID::IVec4, id, mIVec4ZeroId);
+            return TransformationState::Transformed;
+        }
+        return TransformationState::Unchanged;
+    }
+}
+
+TransformationState SpirvDepthStencilInputRemover::transformImageRead(
+    transformInputAttachmentType inputAttachmentType,
+    const uint32_t *instruction,
+    spirv::Blob *blobOut)
 {
     spirv::IdResultType idResultType;
     spirv::IdResult idResult;
@@ -3449,45 +3503,80 @@ TransformationState SpirvDepthStencilInputRemover::transformImageRead(const uint
     spirv::ParseImageRead(instruction, &idResultType, &idResult, &image, &coordinate,
                           &imageOperands, &imageOperandIdsList);
 
-    if (std::find(mImageReadParamIdsToRemove.begin(), mImageReadParamIdsToRemove.end(), image) !=
-        mImageReadParamIdsToRemove.end())
+    if (inputAttachmentType == transformInputAttachmentType::DEPTH_INPUT)
     {
-        // Replace the OpImageRead from removed images with OpCopyObject from [i]vec4(0).
-        ASSERT(idResultType == ID::Vec4 || idResultType == ID::IVec4);
-        spirv::WriteCopyObject(blobOut, idResultType, idResult,
-                               idResultType == ID::Vec4 ? mVec4ZeroId : mIVec4ZeroId);
-        return TransformationState::Transformed;
+        if (std::find(mDepthImageReadParamIdsToRemove.begin(),
+                      mDepthImageReadParamIdsToRemove.end(),
+                      image) != mDepthImageReadParamIdsToRemove.end())
+        {
+            ASSERT(idResultType == ID::Vec4);
+            spirv::WriteCopyObject(blobOut, idResultType, idResult, mVec4ZeroId);
+            return TransformationState::Transformed;
+        }
+    }
+    else
+    {
+        ASSERT(inputAttachmentType == transformInputAttachmentType::STENCIL_INPUT);
+        if (std::find(mStencilImageReadParamIdsToRemove.begin(),
+                      mStencilImageReadParamIdsToRemove.end(),
+                      image) != mStencilImageReadParamIdsToRemove.end())
+        {
+            ASSERT(inputAttachmentType == transformInputAttachmentType::STENCIL_INPUT);
+            ASSERT(idResultType == ID::IVec4);
+            spirv::WriteCopyObject(blobOut, idResultType, idResult, mIVec4ZeroId);
+            return TransformationState::Transformed;
+        }
     }
 
     return TransformationState::Unchanged;
 }
 
-void SpirvDepthStencilInputRemover::modifyEntryPointInterfaceList(spirv::IdRefList *interfaceList,
-                                                                  spirv::Blob *blobOut)
+void SpirvDepthStencilInputRemover::modifyEntryPointInterfaceList(
+    transformInputAttachmentType inputAttachmentType,
+    spirv::IdRefList *interfaceList,
+    spirv::Blob *blobOut)
 {
     // Remove the depth and stencil input variables from the interface list.
     size_t writeIndex = 0;
     for (size_t index = 0; index < interfaceList->size(); ++index)
     {
         spirv::IdRef id((*interfaceList)[index]);
-        if (!isDepthStencilInput(id))
+        if (inputAttachmentType == transformInputAttachmentType::DEPTH_INPUT)
         {
-            (*interfaceList)[writeIndex] = id;
-            ++writeIndex;
+            if (!isDepthInput(id))
+            {
+                (*interfaceList)[writeIndex] = id;
+                ++writeIndex;
+            }
+        }
+        else
+        {
+            if (!isStencilInput(id))
+            {
+                (*interfaceList)[writeIndex] = id;
+                ++writeIndex;
+            }
         }
     }
 
     interfaceList->resize_down(writeIndex);
 }
 
-void SpirvDepthStencilInputRemover::writePendingDeclarations(spirv::Blob *blobOut)
+void SpirvDepthStencilInputRemover::writePendingDeclarations(
+    transformInputAttachmentType inputAttachmentType,
+    spirv::Blob *blobOut)
 {
     // Add vec4(0) and uvec4(0) declarations for future use.
-    mVec4ZeroId  = SpirvTransformerBase::GetNewId(blobOut);
-    mIVec4ZeroId = SpirvTransformerBase::GetNewId(blobOut);
-
-    spirv::WriteConstantNull(blobOut, ID::Vec4, mVec4ZeroId);
-    spirv::WriteConstantNull(blobOut, ID::IVec4, mIVec4ZeroId);
+    if (inputAttachmentType == transformInputAttachmentType::DEPTH_INPUT)
+    {
+        mVec4ZeroId = SpirvTransformerBase::GetNewId(blobOut);
+        spirv::WriteConstantNull(blobOut, ID::Vec4, mVec4ZeroId);
+    }
+    else
+    {
+        mIVec4ZeroId = SpirvTransformerBase::GetNewId(blobOut);
+        spirv::WriteConstantNull(blobOut, ID::IVec4, mIVec4ZeroId);
+    }
 }
 
 // Helper class that adds dithering emulation by adding an offset matrix to color outputs.
@@ -4213,9 +4302,17 @@ void SpirvTransformer::transformInstruction()
 // present in the original shader need to be done here.
 void SpirvTransformer::writePendingDeclarations()
 {
-    if (mOptions.removeDepthStencilInput)
+    if (mOptions.removeDepthInput)
     {
-        mDepthStencilInputRemover.writePendingDeclarations(mSpirvBlobOut);
+        mDepthStencilInputRemover.writePendingDeclarations(
+            SpirvDepthStencilInputRemover::transformInputAttachmentType::DEPTH_INPUT,
+            mSpirvBlobOut);
+    }
+    if (mOptions.removeStencilInput)
+    {
+        mDepthStencilInputRemover.writePendingDeclarations(
+            SpirvDepthStencilInputRemover::transformInputAttachmentType::STENCIL_INPUT,
+            mSpirvBlobOut);
     }
     if (mOptions.ditherControl != 0)
     {
@@ -4501,11 +4598,21 @@ TransformationState SpirvTransformer::transformDecorate(const uint32_t *instruct
         }
     }
 
-    if (mOptions.removeDepthStencilInput)
+    if (mOptions.removeDepthInput)
     {
-        if (mDepthStencilInputRemover.transformDecorate(id, decoration, decorationValues,
-                                                        mSpirvBlobOut) ==
-            TransformationState::Transformed)
+        if (mDepthStencilInputRemover.transformDecorate(
+                SpirvDepthStencilInputRemover::transformInputAttachmentType::DEPTH_INPUT, id,
+                decoration, decorationValues, mSpirvBlobOut) == TransformationState::Transformed)
+        {
+            return TransformationState::Transformed;
+        }
+    }
+
+    if (mOptions.removeStencilInput)
+    {
+        if (mDepthStencilInputRemover.transformDecorate(
+                SpirvDepthStencilInputRemover::transformInputAttachmentType::STENCIL_INPUT, id,
+                decoration, decorationValues, mSpirvBlobOut) == TransformationState::Transformed)
         {
             return TransformationState::Transformed;
         }
@@ -4674,9 +4781,20 @@ TransformationState SpirvTransformer::transformName(const uint32_t *instruction)
     spirv::LiteralString name;
     spirv::ParseName(instruction, &id, &name);
 
-    if (mOptions.removeDepthStencilInput)
+    if (mOptions.removeDepthInput)
     {
-        if (mDepthStencilInputRemover.transformName(id, name) == TransformationState::Transformed)
+        if (mDepthStencilInputRemover.transformName(
+                SpirvDepthStencilInputRemover::transformInputAttachmentType::DEPTH_INPUT, id,
+                name) == TransformationState::Transformed)
+        {
+            return TransformationState::Transformed;
+        }
+    }
+    if (mOptions.removeStencilInput)
+    {
+        if (mDepthStencilInputRemover.transformName(
+                SpirvDepthStencilInputRemover::transformInputAttachmentType::STENCIL_INPUT, id,
+                name) == TransformationState::Transformed)
         {
             return TransformationState::Transformed;
         }
@@ -4724,9 +4842,17 @@ TransformationState SpirvTransformer::transformEntryPoint(const uint32_t *instru
     {
         mVaryingPrecisionFixer.modifyEntryPointInterfaceList(entryPointList(), &interfaceList);
     }
-    if (mOptions.removeDepthStencilInput)
+    if (mOptions.removeDepthInput)
     {
-        mDepthStencilInputRemover.modifyEntryPointInterfaceList(&interfaceList, mSpirvBlobOut);
+        mDepthStencilInputRemover.modifyEntryPointInterfaceList(
+            SpirvDepthStencilInputRemover::transformInputAttachmentType::DEPTH_INPUT,
+            &interfaceList, mSpirvBlobOut);
+    }
+    if (mOptions.removeStencilInput)
+    {
+        mDepthStencilInputRemover.modifyEntryPointInterfaceList(
+            SpirvDepthStencilInputRemover::transformInputAttachmentType::STENCIL_INPUT,
+            &interfaceList, mSpirvBlobOut);
     }
     if (mOptions.ditherControl != 0)
     {
@@ -4839,7 +4965,7 @@ TransformationState SpirvTransformer::transformExtInst(const uint32_t *instructi
 
 TransformationState SpirvTransformer::transformLoad(const uint32_t *instruction)
 {
-    if (!mOptions.removeDepthStencilInput)
+    if (!mOptions.removeDepthInput && !mOptions.removeStencilInput)
     {
         return TransformationState::Unchanged;
     }
@@ -4849,7 +4975,19 @@ TransformationState SpirvTransformer::transformLoad(const uint32_t *instruction)
     spirv::IdRef pointerId;
     ParseLoad(instruction, &typeId, &id, &pointerId, nullptr);
 
-    return mDepthStencilInputRemover.transformLoad(typeId, id, pointerId, mSpirvBlobOut);
+    if (mOptions.removeDepthInput)
+    {
+        if (mDepthStencilInputRemover.transformLoad(
+                SpirvDepthStencilInputRemover::transformInputAttachmentType::DEPTH_INPUT, typeId,
+                id, pointerId, mSpirvBlobOut) == TransformationState::Transformed)
+        {
+            return TransformationState::Transformed;
+        }
+    }
+
+    return mDepthStencilInputRemover.transformLoad(
+        SpirvDepthStencilInputRemover::transformInputAttachmentType::STENCIL_INPUT, typeId, id,
+        pointerId, mSpirvBlobOut);
 }
 
 TransformationState SpirvTransformer::transformTypeStruct(const uint32_t *instruction)
@@ -4899,10 +5037,21 @@ TransformationState SpirvTransformer::transformVariable(const uint32_t *instruct
         }
     }
 
-    if (mOptions.removeDepthStencilInput)
+    if (mOptions.removeDepthInput)
     {
-        if (mDepthStencilInputRemover.transformVariable(typeId, id, mSpirvBlobOut) ==
-            TransformationState::Transformed)
+        if (mDepthStencilInputRemover.transformVariable(
+                SpirvDepthStencilInputRemover::transformInputAttachmentType::DEPTH_INPUT, typeId,
+                id, mSpirvBlobOut) == TransformationState::Transformed)
+        {
+            return TransformationState::Transformed;
+        }
+    }
+
+    if (mOptions.removeStencilInput)
+    {
+        if (mDepthStencilInputRemover.transformVariable(
+                SpirvDepthStencilInputRemover::transformInputAttachmentType::STENCIL_INPUT, typeId,
+                id, mSpirvBlobOut) == TransformationState::Transformed)
         {
             return TransformationState::Transformed;
         }
@@ -4944,10 +5093,20 @@ TransformationState SpirvTransformer::transformTypeImage(const uint32_t *instruc
 
 TransformationState SpirvTransformer::transformImageRead(const uint32_t *instruction)
 {
-    if (mOptions.removeDepthStencilInput)
+    if (mOptions.removeDepthInput)
     {
-        if (mDepthStencilInputRemover.transformImageRead(instruction, mSpirvBlobOut) ==
-            TransformationState::Transformed)
+        if (mDepthStencilInputRemover.transformImageRead(
+                SpirvDepthStencilInputRemover::transformInputAttachmentType::DEPTH_INPUT,
+                instruction, mSpirvBlobOut) == TransformationState::Transformed)
+        {
+            return TransformationState::Transformed;
+        }
+    }
+    if (mOptions.removeStencilInput)
+    {
+        if (mDepthStencilInputRemover.transformImageRead(
+                SpirvDepthStencilInputRemover::transformInputAttachmentType::STENCIL_INPUT,
+                instruction, mSpirvBlobOut) == TransformationState::Transformed)
         {
             return TransformationState::Transformed;
         }
