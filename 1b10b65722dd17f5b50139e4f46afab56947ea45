@@ -124,6 +124,24 @@
       "parentUuid": "c6b16996_e68b2fae",
       "revId": "1b10b65722dd17f5b50139e4f46afab56947ea45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bea78869_d758a797",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-05-16T17:13:27Z",
+      "side": 1,
+      "message": "Since it was broken before, so you can go ahead land this CL. I will take a look of remaining failure on S25.",
+      "parentUuid": "f615c6b5_becc0a6f",
+      "revId": "1b10b65722dd17f5b50139e4f46afab56947ea45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
