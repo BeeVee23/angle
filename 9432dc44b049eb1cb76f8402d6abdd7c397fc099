@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dab4f290_0e8de3a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-05-16T18:06:54Z",
+      "side": 1,
+      "message": "PTAL\n\nhttps://chromium-review.git.corp.google.com/c/angle/angle/+/7853704 is a sample roll with this in place, seems to work fine.\n\nNot enabling autosubmit since we\u0027ll need to pause the roller and make sure that this dependency and `//build` are in sync before submitting.",
+      "revId": "9432dc44b049eb1cb76f8402d6abdd7c397fc099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
