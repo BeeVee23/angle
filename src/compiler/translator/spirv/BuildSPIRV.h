@@ -422,7 +422,9 @@ class SPIRVBuilder : angle::NonCopyable
     spirv::IdRef getIvecConstant(int32_t value, int size);
     spirv::IdRef getVecConstant(float value, int size);
     spirv::IdRef getCompositeConstant(spirv::IdRef typeId, const spirv::IdRefList &values);
-    spirv::IdRef getNullConstant(spirv::IdRef typeId);
+    spirv::IdRef getNullConstant(
+        spirv::IdRef typeId,
+        spirv::IdRef reservedConstantId = spirv::IdRef(vk::spirv::kIdInvalid));
 
     // Test whether |id| was emitted via getCompositeConstant (i.e. it's the
     // result of an OpConstantComposite instruction in this module).  Lets
@@ -503,7 +505,10 @@ class SPIRVBuilder : angle::NonCopyable
     spirv::IdRef getBasicConstantHelper(uint32_t value,
                                         TBasicType type,
                                         angle::HashMap<uint32_t, spirv::IdRef> *constants);
-    spirv::IdRef getNullVectorConstantHelper(TBasicType type, int size);
+    spirv::IdRef getNullVectorConstantHelper(
+        TBasicType type,
+        int size,
+        spirv::IdRef reservedConstantId = spirv::IdRef(vk::spirv::kIdInvalid));
     spirv::IdRef getVectorConstantHelper(spirv::IdRef valueId, TBasicType type, int size);
 
     uint32_t nextUnusedBinding();

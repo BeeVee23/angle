@@ -1041,6 +1041,9 @@ void SPIRVBuilder::predefineCommonTypes()
                          spirv::LiteralContextDependentNumber(value));
     mFloatConstants.insert({value, id});
 
+    getNullVectorConstantHelper(EbtFloat, 4, spirv::IdRef(kIdVec4Zero));
+    getNullVectorConstantHelper(EbtInt, 4, spirv::IdRef(kIdIVec4Zero));
+
     // A few type pointers that are helpful for the SPIR-V transformer
     if (mShaderType != gl::ShaderType::Compute)
     {
@@ -1719,7 +1722,7 @@ spirv::IdRef SPIRVBuilder::getFloatConstant(float value)
     return getBasicConstantHelper(asUint.u, EbtFloat, &mFloatConstants);
 }
 
-spirv::IdRef SPIRVBuilder::getNullConstant(spirv::IdRef typeId)
+spirv::IdRef SPIRVBuilder::getNullConstant(spirv::IdRef typeId, spirv::IdRef reservedConstantId)
 {
     if (typeId >= mNullConstants.size())
     {
@@ -1728,7 +1731,8 @@ spirv::IdRef SPIRVBuilder::getNullConstant(spirv::IdRef typeId)
 
     if (!mNullConstants[typeId].valid())
     {
-        const spirv::IdRef constantId = getNewId({});
+        const spirv::IdRef constantId =
+            reservedConstantId.valid() ? reservedConstantId : getNewId({});
         mNullConstants[typeId]        = constantId;
 
         spirv::WriteConstantNull(&mSpirvTypeAndConstantDecls, typeId, constantId);
@@ -1737,13 +1741,15 @@ spirv::IdRef SPIRVBuilder::getNullConstant(spirv::IdRef typeId)
     return mNullConstants[typeId];
 }
 
-spirv::IdRef SPIRVBuilder::getNullVectorConstantHelper(TBasicType type, int size)
+spirv::IdRef SPIRVBuilder::getNullVectorConstantHelper(TBasicType type,
+                                                       int size,
+                                                       spirv::IdRef reservedConstantId)
 {
     SpirvType vecType;
     vecType.type        = type;
     vecType.primarySize = static_cast<uint8_t>(size);
 
-    return getNullConstant(getSpirvTypeData(vecType, nullptr).id);
+    return getNullConstant(getSpirvTypeData(vecType, nullptr).id, reservedConstantId);
 }
 
 spirv::IdRef SPIRVBuilder::getVectorConstantHelper(spirv::IdRef valueId, TBasicType type, int size)
