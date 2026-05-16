@@ -436,6 +436,15 @@ bool RenderTargetVk::hasDefinedStencilContent() const
     return image->hasSubresourceDefinedStencilContent(mLevelIndexGL, mLayerIndex, mLayerCount);
 }
 
+bool RenderTargetVk::hasDepthFormatBits() const
+{
+    return getImageActualFormat().depthBits > 0;
+}
+bool RenderTargetVk::hasStencilFormatBits() const
+{
+    return getImageActualFormat().stencilBits > 0;
+}
+
 void RenderTargetVk::invalidateEntireContent(ContextVk *contextVk,
                                              bool *preferToKeepContentsDefinedOut)
 {

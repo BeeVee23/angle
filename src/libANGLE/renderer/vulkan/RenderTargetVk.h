@@ -140,6 +140,8 @@ class RenderTargetVk final : public FramebufferAttachmentRenderTarget
 
     bool hasDefinedContent() const;
     bool hasDefinedStencilContent() const;
+    bool hasDepthFormatBits() const;
+    bool hasStencilFormatBits() const;
     // Mark content as undefined so that certain optimizations are possible such as using DONT_CARE
     // as loadOp of the render target in the next renderpass.  If |preferToKeepContentsDefinedOut|
     // is set to true, it's preferred to ignore the invalidation due to image format and device
