@@ -106,6 +106,24 @@
       "parentUuid": "300446e7_3248b16a",
       "revId": "1b10b65722dd17f5b50139e4f46afab56947ea45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f615c6b5_becc0a6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-16T01:31:08Z",
+      "side": 1,
+      "message": "Hmm, which test is that? VUID 09309 failing means color attachment count is not 1... which shouldn\u0027t be?",
+      "parentUuid": "c6b16996_e68b2fae",
+      "revId": "1b10b65722dd17f5b50139e4f46afab56947ea45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
