@@ -16,6 +16,24 @@
       "message": "PS2 addresses the unresolved review comments from CL 6164683:\n- Yuly: GN variable rename per your $wayland_dir preference; third_party/wayland/BUILD.gn added (copied from Chromium); expat autoroll wired up; X11 depth-bits revert; non-wayland-build-broken concern fixed via OSWindow::New signature updates in 5 platforms.\n- rop: SPDX LGPL-2.0/LGPL-2.1; mirrored LICENSE-gtk/LICENSE-kde so presubmits can find them without submodule sync.\n\nTwo changes beyond the explicit comments:\n- Wayland submodule bumped 1.23.0 → 1.24.0 (matches Chromium\u0027s pin + the requirement declared in the copied wayland_version.gni).\n- Added missing wl_surface_commit for xdg-shell\u0027s initial configure handshake in WaylandWindow.cpp.\n\nHappy to split, restructure, or address follow-ups.",
       "revId": "afb801214690d974e86a207886b602548838782c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9d537df_6fc123cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4825344
+      },
+      "writtenOn": "2026-05-17T07:07:30Z",
+      "side": 1,
+      "message": "PS3 fills input / decoration / lifecycle / focus / Vulkan-WSI gaps from PS1. Feature parity with X11 within what Wayland\u0027s protocol allows",
+      "parentUuid": "4ddcb61c_aceecc9c",
+      "revId": "afb801214690d974e86a207886b602548838782c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
