@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae717331_714f987b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-05-18T18:28:57Z",
+      "side": 1,
+      "message": "typo: `syncDirtyDisabledAttrib()` --\u003e `syncDirtyDisabledAttribs()`",
+      "range": {
+        "startLine": 45,
+        "startChar": 15,
+        "endLine": 45,
+        "endChar": 38
+      },
+      "revId": "60f18769fc4c8594aecf0b44787e43c6ccb6ad96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12af0097_2ca96989",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1077,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-05-18T18:28:57Z",
+      "side": 1,
+      "message": "Maybe it is clearer to rename it to `disabledInactiveAttribBits`?",
+      "revId": "60f18769fc4c8594aecf0b44787e43c6ccb6ad96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a8379e8_bb14bc3e",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-05-18T18:28:57Z",
+      "side": 1,
+      "message": "The comment does not seem to match with the code?",
+      "range": {
+        "startLine": 240,
+        "startChar": 4,
+        "endLine": 240,
+        "endChar": 43
+      },
+      "revId": "60f18769fc4c8594aecf0b44787e43c6ccb6ad96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
