@@ -16,6 +16,69 @@
       "message": "PTAL\n\nhttps://chromium-review.git.corp.google.com/c/angle/angle/+/7853704 is a sample roll with this in place, seems to work fine.\n\nNot enabling autosubmit since we\u0027ll need to pause the roller and make sure that this dependency and `//build` are in sync before submitting.",
       "revId": "9432dc44b049eb1cb76f8402d6abdd7c397fc099",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c1a3c8f_99cef167",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-05-18T14:24:39Z",
+      "side": 1,
+      "message": "@geofflang@chromium.org this add clangd, not sure if you wanted it unconditional, or behind `checkout_clangd`, like Chromium has.",
+      "revId": "9432dc44b049eb1cb76f8402d6abdd7c397fc099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbc55b0e_18264624",
+        "filename": "DEPS",
+        "patchSetId": 3
+      },
+      "lineNbr": 881,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-05-18T14:24:39Z",
+      "side": 1,
+      "message": "ANGLE doesn\u0027t use this, please remove or add `checkout_clang_tidy` condition",
+      "range": {
+        "startLine": 881,
+        "startChar": 34,
+        "endLine": 881,
+        "endChar": 44
+      },
+      "revId": "9432dc44b049eb1cb76f8402d6abdd7c397fc099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "907df4bf_f1ec1b0d",
+        "filename": "DEPS",
+        "patchSetId": 3
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-05-18T14:24:39Z",
+      "side": 1,
+      "message": "ditto, please remove or add `checkout_clang_coverage_tools` condition.",
+      "range": {
+        "startLine": 895,
+        "startChar": 34,
+        "endLine": 895,
+        "endChar": 52
+      },
+      "revId": "9432dc44b049eb1cb76f8402d6abdd7c397fc099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
