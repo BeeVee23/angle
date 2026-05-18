@@ -41,6 +41,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f6798cb_118d6880",
+        "filename": "src/libANGLE/validationCL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1789,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-05-18T22:50:35Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3fc1f8b8_17ce7c50",
+      "revId": "36c997ce6e0004bed1f54a8930e4035fb8f28f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fc29fe9_6dbee153",
@@ -54,6 +72,24 @@
       "writtenOn": "2026-04-24T14:37:52Z",
       "side": 1,
       "message": "This cast should be unnecessary too since `size_t \u003e\u003d unsigned long`",
+      "revId": "36c997ce6e0004bed1f54a8930e4035fb8f28f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84824850_806c5336",
+        "filename": "src/libANGLE/validationCL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1796,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-05-18T22:50:35Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3fc29fe9_6dbee153",
       "revId": "36c997ce6e0004bed1f54a8930e4035fb8f28f3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
