@@ -18,9 +18,12 @@ angle_white_box_tests_win_sources = [
 ]
 angle_white_box_tests_vulkan_sources = [
   "gl_tests/VulkanDescriptorSetTest.cpp",
+  "gl_tests/VulkanForeignImageTest.cpp",
   "gl_tests/VulkanFormatTablesTest.cpp",
   "gl_tests/VulkanFramebufferTest.cpp",
   "gl_tests/VulkanMultithreadingTest.cpp",
   "gl_tests/VulkanUniformUpdatesTest.cpp",
+  "test_utils/VulkanHelper.cpp",
+  "test_utils/VulkanHelper.h",
 ]
 angle_white_box_tests_metal_sources = [ "gl_tests/BufferPoolTestMetal.mm" ]

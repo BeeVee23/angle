@@ -760,6 +760,7 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
 
     // For testing only.
     void setDefaultUniformBlocksMinSizeForTesting(size_t minSize);
+    void injectVulkanSubmitErrorForTesting() { mInjectSubmitError = true; }
 
     vk::BufferHelper &getEmptyBuffer() { return mEmptyBuffer; }
 
@@ -1645,6 +1646,9 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     // Whether a flush was requested, but is deferred as an optimization to avoid breaking the
     // render pass.
     bool mHasDeferredRenderPassFlush;
+
+    // For testing only.
+    bool mInjectSubmitError;
 
     // Whether this context has produced any commands so far.  While the renderer already skips
     // vkQueueSubmit when there is no command recorded, this variable allows glFlush itself to be

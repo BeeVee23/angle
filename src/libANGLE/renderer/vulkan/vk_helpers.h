@@ -2799,6 +2799,7 @@ class ImageHelper final : public Resource, public angle::Subject
     bool isReleasedToExternal() const { return mIsReleasedToExternal; }
     // Returns true if the image was sourced from the FOREIGN queue.
     bool isForeignImage() const { return mIsForeignImage; }
+    void setForeignImageForTesting(bool isForeign) { mIsForeignImage = isForeign; }
     // Returns true if the image is owned by a foreign entity.
     bool isReleasedToForeign() const
     {
