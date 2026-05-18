@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc48235e_55e628bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-05-18T19:32:28Z",
+      "side": 1,
+      "message": "Alexey or Quyen (or Geoff who is out today): could you please review as soon as possible? This fix is small and self-contained enough that I plan to ask for merge-back to Chrome Stable. It\u0027s likely broken many WebGL apps.",
+      "revId": "33c26bca7048e64cb87df8de613cd8d4c405fb5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
