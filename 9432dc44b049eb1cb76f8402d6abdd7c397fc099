@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b05d22a_7a6e8b78",
+        "filename": "DEPS",
+        "patchSetId": 3
+      },
+      "lineNbr": 881,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-05-18T21:24:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbc55b0e_18264624",
+      "range": {
+        "startLine": 881,
+        "startChar": 34,
+        "endLine": 881,
+        "endChar": 44
+      },
+      "revId": "9432dc44b049eb1cb76f8402d6abdd7c397fc099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "907df4bf_f1ec1b0d",
@@ -71,6 +95,30 @@
       "writtenOn": "2026-05-18T14:24:39Z",
       "side": 1,
       "message": "ditto, please remove or add `checkout_clang_coverage_tools` condition.",
+      "range": {
+        "startLine": 895,
+        "startChar": 34,
+        "endLine": 895,
+        "endChar": 52
+      },
+      "revId": "9432dc44b049eb1cb76f8402d6abdd7c397fc099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f46841e0_f61ac0d3",
+        "filename": "DEPS",
+        "patchSetId": 3
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-05-18T21:24:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "907df4bf_f1ec1b0d",
       "range": {
         "startLine": 895,
         "startChar": 34,
