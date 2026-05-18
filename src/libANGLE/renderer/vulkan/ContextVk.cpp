@@ -840,6 +840,7 @@ ContextVk::ContextVk(const gl::State &state, gl::ErrorSet *errorSet, vk::Rendere
       mQueryEventType(GraphicsEventCmdBuf::NotInQueryCmd),
       mPrimaryBufferEventCounter(0),
       mHasDeferredRenderPassFlush(false),
+      mInjectSubmitError(false),
       mHasAnyCommandsPendingSubmission(false),
       mIsInColorFramebufferFetchMode(false),
       mAllowRenderPassToReactivate(true),
@@ -7560,105 +7561,119 @@ angle::Result ContextVk::flushAndSubmitCommands(const vk::Semaphore *signalSemap
                                                 const vk::SharedExternalFence *externalFence,
                                                 QueueSubmitReason queueSubmitReason)
 {
-    // Even if render pass does not have any command, we may still need to submit it in case it has
-    // CLEAR loadOp.
-    bool someCommandsNeedFlush =
-        !mOutsideRenderPassCommands->empty() || mRenderPassCommands->started();
-    bool someCommandAlreadyFlushedNeedsSubmit =
-        mLastFlushedQueueSerial != mLastSubmittedQueueSerial;
-    bool someOtherReasonNeedsSubmit = signalSemaphore != nullptr || externalFence != nullptr ||
-                                      mCommandState.hasWaitSemaphoresPendingSubmission() ||
-                                      hasForeignImagesToTransition();
-
-    if (!someCommandsNeedFlush && !someCommandAlreadyFlushedNeedsSubmit &&
-        !someOtherReasonNeedsSubmit)
-    {
-        // We have nothing to submit.
-        return angle::Result::Continue;
-    }
-
-    ANGLE_TRACE_EVENT0("gpu.angle", "ContextVk::flushAndSubmitCommands");
-    if (someCommandsNeedFlush)
-    {
-        // If any of secondary command buffer not empty, we need to do flush
-        // Avoid calling vkQueueSubmit() twice, since submitCommands() below will do that.
-        ANGLE_TRY(
-            flushCommandsAndEndRenderPassWithoutSubmit(RenderPassClosureReason::SubmitCommands));
-    }
-    else if (someCommandAlreadyFlushedNeedsSubmit)
-    {
-        // This is when someone already called flushCommandsAndEndRenderPassWithoutQueueSubmit.
-        // Nothing to flush but we have some command to submit.
-        ASSERT(mLastFlushedQueueSerial.valid());
-        ASSERT(QueueSerialsHaveDifferentIndexOrSmaller(mLastSubmittedQueueSerial,
-                                                       mLastFlushedQueueSerial));
-    }
-
-    const bool outsideRenderPassWritesToBuffer =
-        mOutsideRenderPassCommands->getAndResetHasHostVisibleBufferWrite();
-    const bool renderPassWritesToBuffer =
-        mRenderPassCommands->getAndResetHasHostVisibleBufferWrite();
-    if (mIsAnyHostVisibleBufferWritten || outsideRenderPassWritesToBuffer ||
-        renderPassWritesToBuffer)
-    {
-        // Make sure all writes to host-visible buffers are flushed.  We have no way of knowing
-        // whether any buffer will be mapped for readback in the future, and we can't afford to
-        // flush and wait on a one-pipeline-barrier command buffer on every map().
-        VkMemoryBarrier memoryBarrier = {};
-        memoryBarrier.sType           = VK_STRUCTURE_TYPE_MEMORY_BARRIER;
-        memoryBarrier.srcAccessMask   = VK_ACCESS_MEMORY_WRITE_BIT;
-        memoryBarrier.dstAccessMask   = VK_ACCESS_HOST_READ_BIT | VK_ACCESS_HOST_WRITE_BIT;
-
-        mOutsideRenderPassCommands->getCommandBuffer().memoryBarrier(
-            mRenderer->getSupportedBufferWritePipelineStageMask(), VK_PIPELINE_STAGE_HOST_BIT,
-            memoryBarrier);
-        mIsAnyHostVisibleBufferWritten = false;
-    }
-
-    // This will handle any commands that might be recorded above as well as flush any wait
-    // semaphores.
-    ANGLE_TRY(flushOutsideRenderPassCommands());
-
-    if (mLastFlushedQueueSerial == mLastSubmittedQueueSerial)
-    {
-        // We have to do empty submission...
-        ASSERT(!someCommandsNeedFlush);
-        mLastFlushedQueueSerial = mOutsideRenderPassCommands->getQueueSerial();
-        generateOutsideRenderPassCommandsQueueSerial();
-    }
-
-    // We must add the per context dynamic buffers into resourceUseList before submission so that
-    // they get retained properly until GPU completes. We do not add current buffer into
-    // resourceUseList since they never get reused or freed until context gets destroyed, at which
-    // time we always wait for GPU to finish before destroying the dynamic buffers.
-    mDefaultUniformStorage.updateQueueSerialAndReleaseInFlightBuffers(this,
-                                                                      mLastFlushedQueueSerial);
-
-    if (mHasInFlightStreamedVertexBuffers.any())
-    {
-        for (size_t attribIndex : mHasInFlightStreamedVertexBuffers)
+    const angle::Result result = [&]() -> angle::Result {
+        if (mInjectSubmitError)
         {
-            mStreamedVertexBuffers[attribIndex].updateQueueSerialAndReleaseInFlightBuffers(
-                this, mLastFlushedQueueSerial);
+            mInjectSubmitError = false;
+            return angle::Result::Stop;
         }
-        mHasInFlightStreamedVertexBuffers.reset();
+        // Even if render pass does not have any command, we may still need to submit it in case it
+        // has CLEAR loadOp.
+        bool someCommandsNeedFlush =
+            !mOutsideRenderPassCommands->empty() || mRenderPassCommands->started();
+        bool someCommandAlreadyFlushedNeedsSubmit =
+            mLastFlushedQueueSerial != mLastSubmittedQueueSerial;
+        bool someOtherReasonNeedsSubmit = signalSemaphore != nullptr || externalFence != nullptr ||
+                                          mCommandState.hasWaitSemaphoresPendingSubmission() ||
+                                          hasForeignImagesToTransition();
+
+        if (!someCommandsNeedFlush && !someCommandAlreadyFlushedNeedsSubmit &&
+            !someOtherReasonNeedsSubmit)
+        {
+            // We have nothing to submit.
+            return angle::Result::Continue;
+        }
+
+        ANGLE_TRACE_EVENT0("gpu.angle", "ContextVk::flushAndSubmitCommands");
+        if (someCommandsNeedFlush)
+        {
+            // If any of secondary command buffer not empty, we need to do flush
+            // Avoid calling vkQueueSubmit() twice, since submitCommands() below will do that.
+            ANGLE_TRY(flushCommandsAndEndRenderPassWithoutSubmit(
+                RenderPassClosureReason::SubmitCommands));
+        }
+        else if (someCommandAlreadyFlushedNeedsSubmit)
+        {
+            // This is when someone already called flushCommandsAndEndRenderPassWithoutQueueSubmit.
+            // Nothing to flush but we have some command to submit.
+            ASSERT(mLastFlushedQueueSerial.valid());
+            ASSERT(QueueSerialsHaveDifferentIndexOrSmaller(mLastSubmittedQueueSerial,
+                                                           mLastFlushedQueueSerial));
+        }
+
+        const bool outsideRenderPassWritesToBuffer =
+            mOutsideRenderPassCommands->getAndResetHasHostVisibleBufferWrite();
+        const bool renderPassWritesToBuffer =
+            mRenderPassCommands->getAndResetHasHostVisibleBufferWrite();
+        if (mIsAnyHostVisibleBufferWritten || outsideRenderPassWritesToBuffer ||
+            renderPassWritesToBuffer)
+        {
+            // Make sure all writes to host-visible buffers are flushed.  We have no way of knowing
+            // whether any buffer will be mapped for readback in the future, and we can't afford to
+            // flush and wait on a one-pipeline-barrier command buffer on every map().
+            VkMemoryBarrier memoryBarrier = {};
+            memoryBarrier.sType           = VK_STRUCTURE_TYPE_MEMORY_BARRIER;
+            memoryBarrier.srcAccessMask   = VK_ACCESS_MEMORY_WRITE_BIT;
+            memoryBarrier.dstAccessMask   = VK_ACCESS_HOST_READ_BIT | VK_ACCESS_HOST_WRITE_BIT;
+
+            mOutsideRenderPassCommands->getCommandBuffer().memoryBarrier(
+                mRenderer->getSupportedBufferWritePipelineStageMask(), VK_PIPELINE_STAGE_HOST_BIT,
+                memoryBarrier);
+            mIsAnyHostVisibleBufferWritten = false;
+        }
+
+        // This will handle any commands that might be recorded above as well as flush any wait
+        // semaphores.
+        ANGLE_TRY(flushOutsideRenderPassCommands());
+
+        if (mLastFlushedQueueSerial == mLastSubmittedQueueSerial)
+        {
+            // We have to do empty submission...
+            ASSERT(!someCommandsNeedFlush);
+            mLastFlushedQueueSerial = mOutsideRenderPassCommands->getQueueSerial();
+            generateOutsideRenderPassCommandsQueueSerial();
+        }
+
+        // We must add the per context dynamic buffers into resourceUseList before submission so
+        // that they get retained properly until GPU completes. We do not add current buffer into
+        // resourceUseList since they never get reused or freed until context gets destroyed, at
+        // which time we always wait for GPU to finish before destroying the dynamic buffers.
+        mDefaultUniformStorage.updateQueueSerialAndReleaseInFlightBuffers(this,
+                                                                          mLastFlushedQueueSerial);
+
+        if (mHasInFlightStreamedVertexBuffers.any())
+        {
+            for (size_t attribIndex : mHasInFlightStreamedVertexBuffers)
+            {
+                mStreamedVertexBuffers[attribIndex].updateQueueSerialAndReleaseInFlightBuffers(
+                    this, mLastFlushedQueueSerial);
+            }
+            mHasInFlightStreamedVertexBuffers.reset();
+        }
+
+        prepareToSubmitAllCommands();
+        ANGLE_TRY(submitCommands(signalSemaphore, externalFence, queueSubmitReason));
+        mCommandsPendingSubmissionCount = 0;
+        mRenderPassCountSinceSubmit     = 0;
+
+        ASSERT(!mCommandState.hasWaitSemaphoresPendingSubmission());
+        ASSERT(mOutsideRenderPassCommands->getQueueSerial() > mLastSubmittedQueueSerial);
+
+        mHasAnyCommandsPendingSubmission = false;
+        onRenderPassFinished(RenderPassClosureReason::AlreadySpecifiedElsewhere);
+
+        // Since we just about to flush, deferred flush is no longer deferred.
+        mHasDeferredRenderPassFlush = false;
+
+        return angle::Result::Continue;
+    }();
+
+    if (result != angle::Result::Continue)
+    {
+        forgetAllForeignImagesOnError();
     }
 
-    prepareToSubmitAllCommands();
-    ANGLE_TRY(submitCommands(signalSemaphore, externalFence, queueSubmitReason));
-    mCommandsPendingSubmissionCount = 0;
-    mRenderPassCountSinceSubmit     = 0;
-
-    ASSERT(!mCommandState.hasWaitSemaphoresPendingSubmission());
-    ASSERT(mOutsideRenderPassCommands->getQueueSerial() > mLastSubmittedQueueSerial);
-
-    mHasAnyCommandsPendingSubmission    = false;
-    onRenderPassFinished(RenderPassClosureReason::AlreadySpecifiedElsewhere);
-
-    // Since we just about to flush, deferred flush is no longer deferred.
-    mHasDeferredRenderPassFlush = false;
-
-    return angle::Result::Continue;
+    return result;
 }
 
 angle::Result ContextVk::finishImpl(QueueSubmitReason queueSubmitReason)
