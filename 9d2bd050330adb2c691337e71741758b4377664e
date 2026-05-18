@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee90cb72_a9c28c44",
+        "filename": "DEPS",
+        "patchSetId": 3
+      },
+      "lineNbr": 1153,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-05-18T15:24:16Z",
+      "side": 1,
+      "message": "This is 621M in my Chromium checkout (613M of these is `gtk`).\nI\u0027m sure we\u0027ll have some unhappy customers if we have everyone checking this out.\n@syoussefi@chromium.org should we gate this with some `checkout_angle_wayland` gclient variable?",
+      "range": {
+        "startLine": 1137,
+        "startChar": 0,
+        "endLine": 1153,
+        "endChar": 4
+      },
+      "revId": "9d2bd050330adb2c691337e71741758b4377664e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9998a0cd_d72c7f3c",
+        "filename": "scripts/roll_chromium_deps.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-05-18T15:24:16Z",
+      "side": 1,
+      "message": "We\u0027ve moved to https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/scripts/roll_chromium_deps_v2.py, please make these changes there.\nIt\u0027s OK to keep them here as well, so that the files are in sync, but there is a chance this obsolete script will be deleted soon.\n\nAlso, please add `third_party/wayland-protocols/kde` and `third_party/wayland-protocols/gtk`.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 40
+      },
+      "revId": "9d2bd050330adb2c691337e71741758b4377664e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b71f594_9e227cea",
+        "filename": "third_party/expat/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-05-18T15:24:16Z",
+      "side": 1,
+      "message": "Note that this file seems to be a bit out of date with Chromium\u0027s one.\nI don\u0027t mind, just thought you might want to keep them in sync.",
+      "revId": "9d2bd050330adb2c691337e71741758b4377664e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d83424ca_3ccc94f5",
+        "filename": "third_party/wayland/README.chromium",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-05-18T15:24:16Z",
+      "side": 1,
+      "message": "Update Mechanism: Autoroll\nVersion: N/A\nRevision: DEPS",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 24
+      },
+      "revId": "9d2bd050330adb2c691337e71741758b4377664e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a752dd7_c6e51a9d",
+        "filename": "third_party/wayland/README.chromium",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-05-18T15:24:16Z",
+      "side": 1,
+      "message": "no",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 0
+      },
+      "revId": "9d2bd050330adb2c691337e71741758b4377664e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
