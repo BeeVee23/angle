@@ -111,6 +111,30 @@
       },
       "revId": "0e6e34571ce1d927929fe6c6645367dd51fc55f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "162b2566_67001e5d",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 23831,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-05-18T18:34:51Z",
+      "side": 1,
+      "message": "Yes, the bot uses a much older version. That is probably the reason.",
+      "parentUuid": "c18f32ef_0c6ec513",
+      "range": {
+        "startLine": 23830,
+        "startChar": 2,
+        "endLine": 23831,
+        "endChar": 22
+      },
+      "revId": "0e6e34571ce1d927929fe6c6645367dd51fc55f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
