@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "438f9d8f_4164fb3c",
+        "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-05-18T22:46:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "183ec1bd_1ef3165b",
+      "revId": "4e6f13b6522a90ee8aff07ecfdea35a8b21abb06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8e95a21d_2783724a",
         "filename": "src/libANGLE/validationCL.cpp",
         "patchSetId": 2
