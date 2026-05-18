@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39fece8e_8a684b1c",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-05-18T22:43:15Z",
+      "side": 1,
+      "message": "nit: technically should be `formatString`... perhaps we add that change to this review?",
+      "range": {
+        "startLine": 243,
+        "startChar": 64,
+        "endLine": 243,
+        "endChar": 79
+      },
+      "revId": "172be93f3664414762d0bf6f1bbd048ec9b2e267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
