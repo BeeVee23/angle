@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e703368c_ecc96d68",
+        "filename": "src/libANGLE/Constants.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-05-18T23:22:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6a4c9ac7_ebf020ba",
+      "revId": "385a4dc07c7b093cff6ca5045d040dd1c041e343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37868e9c_60d5ac84",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ba1381a_71a69655",
+        "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-05-18T23:22:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37868e9c_60d5ac84",
+      "revId": "385a4dc07c7b093cff6ca5045d040dd1c041e343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54ab403d_3a4fc5e4",
@@ -48,6 +84,30 @@
       "writtenOn": "2026-04-24T14:27:56Z",
       "side": 1,
       "message": "nit: Not sure the comment is providing any value\n\n```suggestion\n    uint32_t getWorkGroupSizeMultiple() const;\n```",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 78
+      },
+      "revId": "385a4dc07c7b093cff6ca5045d040dd1c041e343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc7acd11_8d74fab0",
+        "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-05-18T23:22:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "54ab403d_3a4fc5e4",
       "range": {
         "startLine": 55,
         "startChar": 0,
@@ -77,6 +137,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cdcae28c_0c763670",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 3807,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-05-18T23:22:57Z",
+      "side": 1,
+      "message": "just to clarify, was missing the:\n```\nif (getFeatures().supportsAmdShaderCoreProperties.enabled)\n    {\n        mEnabledDeviceExtensions.push_back(VK_AMD_SHADER_CORE_PROPERTIES_EXTENSION_NAME);\n    }\n```\ncorrect?",
+      "parentUuid": "4ede307f_2478642f",
+      "revId": "385a4dc07c7b093cff6ca5045d040dd1c041e343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0b5c600c_352cfc63",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.h",
         "patchSetId": 2
@@ -88,6 +166,30 @@
       "writtenOn": "2026-04-24T14:27:56Z",
       "side": 1,
       "message": "Maybe one day we can clean it up if needed, but we do have vendor extensions mixed with others above\n\n```suggestion\n    VkPhysicalDeviceTextureCompressionASTC3DFeaturesEXT mTextureCompressionASTC3DFeatures;\n    VkPhysicalDeviceShaderCorePropertiesAMD mShaderCorePropertiesAMD;\n```",
+      "range": {
+        "startLine": 942,
+        "startChar": 0,
+        "endLine": 945,
+        "endChar": 69
+      },
+      "revId": "385a4dc07c7b093cff6ca5045d040dd1c041e343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1adf26c_b54e73c5",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 945,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-05-18T23:22:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0b5c600c_352cfc63",
       "range": {
         "startLine": 942,
         "startChar": 0,
