@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92418f6f_fb2350e5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-05-18T19:01:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae717331_714f987b",
+      "range": {
+        "startLine": 45,
+        "startChar": 15,
+        "endLine": 45,
+        "endChar": 38
+      },
+      "revId": "60f18769fc4c8594aecf0b44787e43c6ccb6ad96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12af0097_2ca96989",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ead0c73f_9d92624e",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1077,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-05-18T19:01:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12af0097_2ca96989",
+      "revId": "60f18769fc4c8594aecf0b44787e43c6ccb6ad96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a8379e8_bb14bc3e",
@@ -54,6 +96,30 @@
       "writtenOn": "2026-05-18T18:28:57Z",
       "side": 1,
       "message": "The comment does not seem to match with the code?",
+      "range": {
+        "startLine": 240,
+        "startChar": 4,
+        "endLine": 240,
+        "endChar": 43
+      },
+      "revId": "60f18769fc4c8594aecf0b44787e43c6ccb6ad96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f359fbc_0a714851",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-05-18T19:01:17Z",
+      "side": 1,
+      "message": "Updated comment to make it more explicit.",
+      "parentUuid": "0a8379e8_bb14bc3e",
       "range": {
         "startLine": 240,
         "startChar": 4,
