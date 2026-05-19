@@ -87,6 +87,24 @@
       "parentUuid": "28247111_020dfe5a",
       "revId": "4c5c0221fb0953f9017ec946bf19a8b515244b55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15aa177d_caaf092e",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-05-19T18:31:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4efaccd_8400fd38",
+      "revId": "4c5c0221fb0953f9017ec946bf19a8b515244b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
