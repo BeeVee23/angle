@@ -486,6 +486,9 @@ class Framebuffer final : public angle::ObserverInterface,
     static const FramebufferID kDefaultDrawFramebufferHandle;
 
   private:
+    void markAttachmentsUninitialized(const Context *context,
+                                      size_t count,
+                                      const GLenum *attachments);
     bool detachResourceById(Context *context, GLenum resourceType, GLuint resourceId);
     bool detachMatchingAttachment(Context *context,
                                   FramebufferAttachment *attachment,
