@@ -543,6 +543,7 @@ angle::Result FramebufferGL::invalidateSub(const gl::Context *context,
     StateManagerGL *stateManager = GetStateManagerGL(context);
 
     const angle::FeaturesGL &features = GetFeaturesGL(context);
+
     const bool skipInvalidate =
         features.dontInvalidateIncompleteFBOs.enabled && !checkStatus(context).isComplete();
 
