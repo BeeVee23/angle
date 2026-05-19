@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b4dd43e_34cdbf73",
+        "filename": "src/tests/gl_tests/WebGLCompatibilityTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 4416,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-05-19T11:41:02Z",
+      "side": 1,
+      "message": "While here, could you please fix the typos (should be `Consistency` and `inconsistent` above)?",
+      "range": {
+        "startLine": 4416,
+        "startChar": 53,
+        "endLine": 4416,
+        "endChar": 64
+      },
+      "revId": "47356fbc85dba6aa535df29da545cfb9ffb87dbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
