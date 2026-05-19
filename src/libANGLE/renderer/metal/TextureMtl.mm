@@ -1032,6 +1032,10 @@ angle::Result TextureMtl::ensureNativeStorageCreated(const gl::Context *context,
                 // view of the native texture at this index later.
                 imageToTransfer = nullptr;
             }
+            else if (imageToTransfer)
+            {
+                UNREACHABLE();
+            }
         }
     }
 
@@ -1039,6 +1043,8 @@ angle::Result TextureMtl::ensureNativeStorageCreated(const gl::Context *context,
     {
         clearImagesAssociatedWithStorage();
     }
+
+    onStateChange(angle::SubjectMessage::SubjectChanged);
 
     return angle::Result::Continue;
 }
@@ -1884,10 +1890,7 @@ angle::Result TextureMtl::getAttachmentRenderTarget(const gl::Context *context,
                                                     GLsizei samples,
                                                     FramebufferAttachmentRenderTarget **rtOut)
 {
-    ANGLE_TRY(ensureNativeStorageCreated(context, true));
-
     ContextMtl *contextMtl = mtl::GetImpl(context);
-    ANGLE_CHECK(contextMtl, mNativeTextureStorage, gl::err::kInternalError, GL_INVALID_OPERATION);
 
     RenderTargetMtl *rtt;
     ANGLE_TRY(getRenderTarget(contextMtl, imageIndex, samples, &rtt));
