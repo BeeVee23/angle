@@ -530,6 +530,9 @@ class Framebuffer final : public angle::ObserverInterface,
                           GLsizei samples);
 
     void markAttachmentsInitialized(const DrawBufferMask &color, bool depth, bool stencil);
+    void markAttachmentsUninitialized(const Context *context,
+                                      size_t count,
+                                      const GLenum *attachments);
 
     // Checks that we have a partially masked clear:
     // * some color channels are masked out

@@ -4153,6 +4153,8 @@ void Renderer11::initializeFrontendFeatures(angle::FrontendFeatures *features) c
     {
         d3d11::InitializeFrontendFeatures(mAdapterDescription, features);
     }
+
+    ANGLE_FEATURE_CONDITION(features, setNeedInitOnInvalidation, true);
 }
 
 DeviceImpl *Renderer11::createEGLDevice()
