@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "449fac6a_999935fd",
+        "filename": "src/libANGLE/renderer/metal/mtl_render_utils.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-05-19T14:18:27Z",
+      "side": 1,
+      "message": "removed instead.",
+      "parentUuid": "cb3fc2d8_515b4283",
+      "revId": "a5922a23e706c8df2672d53ba6c5f2489807198d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b25a473e_afca1931",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-05-12T12:41:29Z",
       "side": 1,
       "message": "ANGLE may generate `GL_INVALID_OPERATION` here if rejecting the buffer size before attempting the allocation.",
+      "revId": "a5922a23e706c8df2672d53ba6c5f2489807198d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2e05f21_e6252983",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5826,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-05-19T14:18:27Z",
+      "side": 1,
+      "message": "Only if it generates *expected* invalid operation for this particular test.\nWe don\u0027t expect that *today*.",
+      "parentUuid": "b25a473e_afca1931",
       "revId": "a5922a23e706c8df2672d53ba6c5f2489807198d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
