@@ -16,6 +16,24 @@
       "message": "I think this should be an assert. In the worst case, we\u0027ll get a NPE crash on the next line.",
       "revId": "4d51b657eebaa4f5798880403c792281781c6107",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2419bb4_93fb4108",
+        "filename": "src/libANGLE/TransformFeedback.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-05-19T10:26:34Z",
+      "side": 1,
+      "message": "I think it\u0027s another way around: if it ever happens, an ASSERT is NPE on release. The `if` protects against the NPE in release.\nIt\u0027s existing code just moved around, maybe it could be addressed in future patch?",
+      "parentUuid": "b2a3dc2f_6011fc66",
+      "revId": "4d51b657eebaa4f5798880403c792281781c6107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
