@@ -33,6 +33,23 @@
       "message": "+Cody and Yuxin because this touches frame capture code that ANGLE-for-Android might care about.",
       "revId": "36348e76627ef1040e397d85ef1424ab04d0b4c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d1fd44a_b00f6fe6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-05-19T13:59:37Z",
+      "side": 1,
+      "message": "It looks right to me but Alexey understands this the best.",
+      "revId": "36348e76627ef1040e397d85ef1424ab04d0b4c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
