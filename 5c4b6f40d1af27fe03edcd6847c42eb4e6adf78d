@@ -101,6 +101,24 @@
       "message": "The refactors about clip/cull distance size checks during program link can also be a split change?\n\nI do wonder why you need these though (in CompiledShaderState etc), doesn\u0027t CollectVariables pick these sizes up and so this function can figure it out?",
       "revId": "5c4b6f40d1af27fe03edcd6847c42eb4e6adf78d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28376887_6e1e956b",
+        "filename": "src/libANGLE/ProgramLinkedResources.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 2287,
+      "author": {
+        "id": 1359667
+      },
+      "writtenOn": "2026-05-19T17:04:42Z",
+      "side": 1,
+      "message": "This function doesn\u0027t have enough info to figure it out. Mainly due to sizes can be implicitly sized by not redeclaring via gl_PerVertex block. Thus, I passed these values into this function. If the fields were sized in the shader via redeclaration, the function can figure it out.",
+      "parentUuid": "346b7957_3f0a9be6",
+      "revId": "5c4b6f40d1af27fe03edcd6847c42eb4e6adf78d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
