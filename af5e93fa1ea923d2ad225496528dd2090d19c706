@@ -33,6 +33,24 @@
       "message": "Looks like we can reduce the number of suppressions by expecting unwritten alpha to be 1.0 (this would also match texture sampling from missing channels).",
       "revId": "af5e93fa1ea923d2ad225496528dd2090d19c706",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65d86c58_7aefdd64",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 21978,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-05-19T14:26:03Z",
+      "side": 1,
+      "message": "But which value is it supposed to be? \n1. Random value red, green, blue, or alpha.\n2. Randomly 0 or 255 red, green, blue, or alpha.\n3. Non-ranomly 0 red, green, blue, randomly 0 or 255 alpha\n4. Non-randomly 0 red, green, blue, alpha\n5. Non-randomly 0 red, green, blue, 255 alpha\n\nI vote for 4.",
+      "parentUuid": "c1db0007_c86191cb",
+      "revId": "af5e93fa1ea923d2ad225496528dd2090d19c706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
