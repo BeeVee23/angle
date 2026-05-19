@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2060ce78_22db4484",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119849
+      },
+      "writtenOn": "2026-05-19T15:24:39Z",
+      "side": 1,
+      "message": "That\u0027s quite a bit more effort than I hoped to put in this given it\u0027s only reachable in Chromium on (Linux, Android) Nvidia. But fair, do you know the following:\n\n - Of a test in ANGLE I could base this in that would do something similar for 2D or 3D textures with checking that using pack parameters with a PBO works correctly? The original CL that added that code relied on dEQP tests?\n - How to force turn on workarounds in tests?\n - Combinations of formats/type that would fail when not going through `GetTexSubImageFormat`?",
+      "parentUuid": "d611830e_1bc03446",
+      "revId": "9eca7fdd503d4bc877fb0eb2555dfe639e6048fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c1f2153e_b28d1939",
         "filename": "src/libANGLE/renderer/gl/TextureGL.cpp",
         "patchSetId": 1
@@ -37,6 +55,23 @@
         "endLine": 545,
         "endChar": 68
       },
+      "revId": "9eca7fdd503d4bc877fb0eb2555dfe639e6048fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99eba937_dcf47809",
+        "filename": "src/libANGLE/renderer/gl/TextureGL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1119849
+      },
+      "writtenOn": "2026-05-19T15:24:39Z",
+      "side": 1,
+      "message": "Also add it here",
       "revId": "9eca7fdd503d4bc877fb0eb2555dfe639e6048fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
