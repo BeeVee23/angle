@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "952b56db_e0254a62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-05-19T10:15:04Z",
+      "side": 1,
+      "message": "yes, but in later commit?",
+      "parentUuid": "f1ab48e6_c8e6741b",
+      "revId": "18751107040bb67f176c7aad5daa4f3853842475",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84667b08_0ff14147",
@@ -54,6 +72,24 @@
       "writtenOn": "2026-05-12T13:03:53Z",
       "side": 1,
       "message": "Either lines L794, L800, and L813 are not needed, or L834 should refer to `{pixel_bytes_msaa}`. Likely the former.",
+      "revId": "18751107040bb67f176c7aad5daa4f3853842475",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9db7e58_f543ae0a",
+        "filename": "src/libANGLE/renderer/metal/gen_mtl_format_table.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-05-19T10:15:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b003327_ba5d32ad",
       "revId": "18751107040bb67f176c7aad5daa4f3853842475",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
