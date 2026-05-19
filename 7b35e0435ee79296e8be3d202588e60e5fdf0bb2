@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "156a77ff_b6b07406",
+        "filename": "src/libANGLE/renderer/metal/mtl_buffer_pool.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-05-19T14:04:28Z",
+      "side": 1,
+      "message": "nit: Maybe name it `allocateAndMap` to make it more obvious at call sites.",
+      "revId": "7b35e0435ee79296e8be3d202588e60e5fdf0bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40895dd8_7887b750",
+        "filename": "src/libANGLE/renderer/metal/mtl_render_utils.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 1790,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-05-19T14:04:28Z",
+      "side": 1,
+      "message": "If this offset cannot overflow 32-bits, there should be an assert before the cast.",
+      "revId": "7b35e0435ee79296e8be3d202588e60e5fdf0bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b9efb30_10ed1a1a",
+        "filename": "src/libANGLE/renderer/metal/mtl_render_utils.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 1791,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-05-19T14:04:28Z",
+      "side": 1,
+      "message": "nit: This cast and the variable are likely not needed since the value is only used for the assert at L1800.",
+      "revId": "7b35e0435ee79296e8be3d202588e60e5fdf0bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
