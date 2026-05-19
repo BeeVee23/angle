@@ -69,6 +69,24 @@
       "parentUuid": "b25a473e_afca1931",
       "revId": "a5922a23e706c8df2672d53ba6c5f2489807198d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37909522_9191b055",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5826,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-05-19T14:41:51Z",
+      "side": 1,
+      "message": "The `ValidateBufferData` has that today and the limit is enforced at least for GL and Vulkan backends.",
+      "parentUuid": "b2e05f21_e6252983",
+      "revId": "a5922a23e706c8df2672d53ba6c5f2489807198d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
