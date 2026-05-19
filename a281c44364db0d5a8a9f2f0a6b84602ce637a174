@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44a71b3a_76e9ca99",
+        "filename": "src/libANGLE/validationES.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 974,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-19T15:05:37Z",
+      "side": 1,
+      "message": "nit: this might be a bit of premature optimization, maybe we can just remove the hint instead of the `#if`s? I mean it\u0027s not even correct; a build that includes metal doesn\u0027t necessarily mean that metal is used at runtime.",
+      "range": {
+        "startLine": 969,
+        "startChar": 0,
+        "endLine": 974,
+        "endChar": 6
+      },
+      "revId": "a281c44364db0d5a8a9f2f0a6b84602ce637a174",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd1c7a68_8f4fd2c5",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 2764,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-19T15:05:37Z",
+      "side": 1,
+      "message": "These need to be more specific. Other than the swiftshader one, the others are covering multiple backends. If the test fails in all of them, it\u0027s best to be specific about them all (i.e. split by backend) since the fixes for them are going to be separate.",
+      "revId": "a281c44364db0d5a8a9f2f0a6b84602ce637a174",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
