@@ -51,6 +51,24 @@
       "parentUuid": "c1db0007_c86191cb",
       "revId": "af5e93fa1ea923d2ad225496528dd2090d19c706",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfe9f25a_dc4e2482",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 21978,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-05-19T14:30:00Z",
+      "side": 1,
+      "message": "I meant 5 as it would match native behavior of some platforms and also match the spec-defined texture sampling from missing channels. Could be done in a follow-up CL though.",
+      "parentUuid": "65d86c58_7aefdd64",
+      "revId": "af5e93fa1ea923d2ad225496528dd2090d19c706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
