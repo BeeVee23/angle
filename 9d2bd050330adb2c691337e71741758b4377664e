@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "346f5990_792b64d6",
+        "filename": "DEPS",
+        "patchSetId": 3
+      },
+      "lineNbr": 1153,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-19T15:15:56Z",
+      "side": 1,
+      "message": "Yeah that\u0027s going to be a problem. @ted.lin0000@gmail.com what exactly are the KDE and GTK checkouts for? Are they for test support, or the ANGLE library itself needs them? Can they be made optional? (like if another DE adds wayland protocols, do we have to add support for all of them?)\n\nIn parallel: can a repo like https://github.com/KDE/plasma-wayland-protocols be setup for gtk so checkout would be lightweight?",
+      "parentUuid": "ee90cb72_a9c28c44",
+      "range": {
+        "startLine": 1137,
+        "startChar": 0,
+        "endLine": 1153,
+        "endChar": 4
+      },
+      "revId": "9d2bd050330adb2c691337e71741758b4377664e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9998a0cd_d72c7f3c",
         "filename": "scripts/roll_chromium_deps.py",
         "patchSetId": 3
