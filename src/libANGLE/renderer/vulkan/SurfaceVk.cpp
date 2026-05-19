@@ -14,6 +14,7 @@
 #include "libANGLE/renderer/vulkan/SurfaceVk.h"
 
 #include "common/debug.h"
+#include "common/system_utils.h"
 #include "libANGLE/Context.h"
 #include "libANGLE/Display.h"
 #include "libANGLE/Overlay.h"
@@ -27,12 +28,122 @@
 #include "libANGLE/renderer/vulkan/vk_renderer.h"
 #include "libANGLE/trace.h"
 
+#if defined(ANGLE_PLATFORM_ANDROID)
+#    include <android/native_window.h>
+#    include <system/window.h>
+#    include <vndk/window.h>
+
+#    ifndef NATIVE_WINDOW_SR_WIDTH
+#        define NATIVE_WINDOW_SR_WIDTH 0x6545
+#    endif
+#    ifndef NATIVE_WINDOW_SR_HEIGHT
+#        define NATIVE_WINDOW_SR_HEIGHT 0x6546
+#    endif
+#endif  // defined(ANGLE_PLATFORM_ANDROID)
+
 namespace rx
 {
 
 namespace
 {
 angle::SubjectIndex kAnySurfaceImageSubjectIndex = 0;
+
+bool IsSRSwapchainLogEnabled()
+{
+    static const bool kEnabled = []() {
+        const std::string value = angle::GetEnvironmentVarOrAndroidProperty(
+            "ANGLE_SR_SWAP_LOG", "debug.angle.sr_swap_log");
+        return !value.empty() && value != "0" && value != "false" && value != "False";
+    }();
+    return kEnabled;
+}
+
+// Temporary: when debug.testprop is "103", replace reported surface extent from
+// NATIVE_WINDOW_SR_WIDTH/HEIGHT. Used from queryAndAdjustSurfaceCaps and getUserExtentsImpl.
+void MaybeApplySRNativeWindowExtentOverride(EGLNativeWindowType nativeWindow, VkExtent2D *extent)
+{
+#if defined(ANGLE_PLATFORM_ANDROID)
+    // Not a syscall errno; distinguishes "no native window" from successful query returning 0.
+    constexpr int kSrQuerySkippedNullNativeWindow = -9900;
+
+    const std::string srExtentOverrideProp =
+        angle::GetEnvironmentVarOrUnCachedAndroidProperty("", "debug.testprop");
+    if (srExtentOverrideProp == "103")
+    {
+        ANativeWindow *window = reinterpret_cast<ANativeWindow *>(nativeWindow);
+        int srWidth           = 0;
+        int srHeight          = 0;
+        const ANativeWindowQuery srWidthQuery =
+            static_cast<ANativeWindowQuery>(NATIVE_WINDOW_SR_WIDTH);
+        const ANativeWindowQuery srHeightQuery =
+            static_cast<ANativeWindowQuery>(NATIVE_WINDOW_SR_HEIGHT);
+        const int srWidthResult  = window != nullptr
+                                       ? ANativeWindow_query(window, srWidthQuery, &srWidth)
+                                       : kSrQuerySkippedNullNativeWindow;
+        const int srHeightResult = window != nullptr
+                                       ? ANativeWindow_query(window, srHeightQuery, &srHeight)
+                                       : kSrQuerySkippedNullNativeWindow;
+
+        if (IsSRSwapchainLogEnabled())
+        {
+            const bool widthSkippedNoWindow  = (srWidthResult == kSrQuerySkippedNullNativeWindow);
+            const bool heightSkippedNoWindow = (srHeightResult == kSrQuerySkippedNullNativeWindow);
+            const bool widthSucceeded        = window != nullptr && srWidthResult == 0;
+            const bool heightSucceeded       = window != nullptr && srHeightResult == 0;
+            const bool widthFailed           = window != nullptr && srWidthResult < 0 &&
+                                     srWidthResult != kSrQuerySkippedNullNativeWindow;
+            const bool heightFailed = window != nullptr && srHeightResult < 0 &&
+                                      srHeightResult != kSrQuerySkippedNullNativeWindow;
+
+            WARN() << "[SR-SWAP] SR extent override enabled (prop==103)"
+                   << " nativeWindow=" << nativeWindow << " windowPtr=" << window
+                   << " rawReturnCodes(w,h)=(" << srWidthResult << "," << srHeightResult << ")"
+                   << " rawValues(w,h)=(" << srWidth << "," << srHeight << ")"
+                   << " widthInterpretation="
+                   << (widthSkippedNoWindow ? "skipped(no_native_window)"
+                       : widthFailed        ? "FAILED(system errno from -retcode)"
+                       : widthSucceeded     ? (srWidth == 0 ? "OK(SR disabled -> 0)" : "OK")
+                                            : "?")
+                   << " heightInterpretation="
+                   << (heightSkippedNoWindow ? "skipped(no_native_window)"
+                       : heightFailed        ? "FAILED(system errno from -retcode)"
+                       : heightSucceeded     ? (srHeight == 0 ? "OK(SR disabled -> 0)" : "OK")
+                                             : "?");
+            if (widthFailed)
+            {
+                WARN() << "[SR-SWAP] NATIVE_WINDOW_SR_WIDTH query failed errno=" << -srWidthResult;
+            }
+            if (heightFailed)
+            {
+                WARN() << "[SR-SWAP] NATIVE_WINDOW_SR_HEIGHT query failed errno="
+                       << -srHeightResult;
+            }
+        }
+
+        if (window != nullptr && srWidthResult == 0 && srHeightResult == 0 && srWidth > 0 &&
+            srHeight > 0)
+        {
+            if (srWidth < srHeight)
+            {
+                std::swap(srWidth, srHeight);
+            }
+            extent->width  = static_cast<uint32_t>(srWidth);
+            extent->height = static_cast<uint32_t>(srHeight);
+            if (IsSRSwapchainLogEnabled())
+            {
+                WARN() << "[SR-SWAP] SR extent override applied (SR extents active)"
+                       << " extent=" << extent->width << "x" << extent->height;
+            }
+        }
+        else if (IsSRSwapchainLogEnabled())
+        {
+            WARN() << "[SR-SWAP] SR extent override not applied"
+                   << ": override only runs when BOTH queries succeed (ret==0) AND both dims > 0"
+                   << " ((0,0) with ret==0 means SR disabled, not failure).";
+        }
+    }
+#endif
+}
 
 // Special value for currentExtent if surface size is determined by the swapchain's extent.  See
 // the VkSurfaceCapabilitiesKHR spec for more details.
@@ -2100,6 +2211,7 @@ angle::Result WindowSurfaceVk::queryAndAdjustSurfaceCaps(
         surfaceCapsOut->currentExtent.height = windowExtents.height;
     }
 
+    MaybeApplySRNativeWindowExtentOverride(mNativeWindowType, &surfaceCapsOut->currentExtent);
     adjustSurfaceExtent(&surfaceCapsOut->currentExtent);
 
     return angle::Result::Continue;
@@ -2154,6 +2266,15 @@ angle::Result WindowSurfaceVk::prepareSwapchainForAcquireNextImage(vk::ErrorCont
             surfaceCaps.currentExtent.width == curSurfaceWidth &&
             surfaceCaps.currentExtent.height == curSurfaceHeight && minImageCount == mMinImageCount)
         {
+            if (IsSRSwapchainLogEnabled())
+            {
+                WARN() << "[SR-SWAP] prepareSwapchainForAcquireNextImage: no-change fast-path"
+                       << " extent=" << surfaceCaps.currentExtent.width << "x"
+                       << surfaceCaps.currentExtent.height << " preTransform=" << mPreTransform
+                       << " minImageCount=" << minImageCount
+                       << " swapchainValid=" << isSwapchainValid
+                       << " surfaceSizedBySwapchain=" << mIsSurfaceSizedBySwapchain;
+            }
             return angle::Result::Continue;
         }
 
@@ -2170,6 +2291,18 @@ angle::Result WindowSurfaceVk::prepareSwapchainForAcquireNextImage(vk::ErrorCont
         invalidateSwapchain(renderer);
     }
     ASSERT(mSwapchain == VK_NULL_HANDLE);
+
+    if (IsSRSwapchainLogEnabled())
+    {
+        WARN() << "[SR-SWAP] prepareSwapchainForAcquireNextImage: (re)creating swapchain"
+               << " oldExtent=" << mWidth << "x" << mHeight
+               << " newExtent=" << surfaceCaps.currentExtent.width << "x"
+               << surfaceCaps.currentExtent.height << " oldPreTransform=" << mPreTransform
+               << " newPreTransform=" << surfaceCaps.currentTransform
+               << " oldMinImageCount=" << mMinImageCount << " newMinImageCount=" << minImageCount
+               << " swapchainWasValid=" << isSwapchainValid
+               << " surfaceSizedBySwapchain=" << mIsSurfaceSizedBySwapchain;
+    }
 
     {
         // Lock protects individual |mWidth| and |mHeight| writes from this thread and reads from
@@ -3117,6 +3250,13 @@ void WindowSurfaceVk::deferAcquireNextImage()
 
     // Swapchain may be recreated in prepareSwapchainForAcquireNextImage() call.
     setSizeState(SurfaceSizeState::Unresolved);
+
+    if (IsSRSwapchainLogEnabled())
+    {
+        WARN() << "[SR-SWAP] deferAcquireNextImage: state->Unacquired, sizeState->Unresolved"
+               << " extent=" << mWidth << "x" << mHeight
+               << " swapchainValid=" << (mSwapchain != VK_NULL_HANDLE);
+    }
 }
 
 angle::Result WindowSurfaceVk::doDeferredAcquireNextImage(vk::ErrorContext *context)
@@ -3126,6 +3266,12 @@ angle::Result WindowSurfaceVk::doDeferredAcquireNextImage(vk::ErrorContext *cont
     // acquired. Avoid this, by skipping the prepare call.
     if (mAcquireOperation.state == ImageAcquireState::Unacquired)
     {
+        if (IsSRSwapchainLogEnabled())
+        {
+            WARN() << "[SR-SWAP] doDeferredAcquireNextImage: calling "
+                      "prepareSwapchainForAcquireNextImage"
+                   << " extent(cached)=" << mWidth << "x" << mHeight;
+        }
         ANGLE_TRY(prepareSwapchainForAcquireNextImage(context));
     }
     ASSERT(mSwapchain != VK_NULL_HANDLE);
@@ -3139,10 +3285,21 @@ angle::Result WindowSurfaceVk::doDeferredAcquireNextImage(vk::ErrorContext *cont
         result = acquireNextSwapchainImage(context);
         if (result == VK_SUCCESS)
         {
+            if (IsSRSwapchainLogEnabled())
+            {
+                WARN() << "[SR-SWAP] doDeferredAcquireNextImage: acquireNextSwapchainImage success"
+                       << " attempt=" << attempt << " imageIndex=" << mCurrentSwapchainImageIndex
+                       << " extent=" << mWidth << "x" << mHeight;
+            }
             break;
         }
 
         // Always invalidate the swapchain in case of the failure.
+        if (IsSRSwapchainLogEnabled())
+        {
+            WARN() << "[SR-SWAP] doDeferredAcquireNextImage: acquireNextSwapchainImage failed"
+                   << " attempt=" << attempt << " VkResult=" << result;
+        }
         invalidateSwapchain(context->getRenderer());
 
         ASSERT(result != VK_SUBOPTIMAL_KHR);
@@ -3156,6 +3313,12 @@ angle::Result WindowSurfaceVk::doDeferredAcquireNextImage(vk::ErrorContext *cont
         // Do not recreate the swapchain if it's the last attempt.
         if (attempt < kMaxAttempts)
         {
+            if (IsSRSwapchainLogEnabled())
+            {
+                WARN() << "[SR-SWAP] doDeferredAcquireNextImage: retry "
+                          "prepareSwapchainForAcquireNextImage"
+                       << " attempt=" << attempt;
+            }
             ANGLE_TRY(prepareSwapchainForAcquireNextImage(context));
         }
     }
@@ -3206,6 +3369,11 @@ VkResult WindowSurfaceVk::acquireNextSwapchainImage(vk::ErrorContext *context)
 
     if (IsImageAcquireFailed(result))
     {
+        if (IsSRSwapchainLogEnabled())
+        {
+            WARN() << "[SR-SWAP] acquireNextSwapchainImage: vkAcquireNextImageKHR failed"
+                   << " VkResult=" << result << " extent(cached)=" << mWidth << "x" << mHeight;
+        }
         ASSERT(mSizeState == SurfaceSizeState::Unresolved);
         return result;
     }
@@ -3213,6 +3381,13 @@ VkResult WindowSurfaceVk::acquireNextSwapchainImage(vk::ErrorContext *context)
 
     mCurrentSwapchainImageIndex = mAcquireOperation.unlockedAcquireResult.imageIndex;
     ASSERT(!isSharedPresentMode() || mCurrentSwapchainImageIndex == 0);
+
+    if (IsSRSwapchainLogEnabled())
+    {
+        WARN() << "[SR-SWAP] acquireNextSwapchainImage: vkAcquireNextImageKHR ok"
+               << " imageIndex=" << mCurrentSwapchainImageIndex << " extent=" << mWidth << "x"
+               << mHeight;
+    }
 
     SwapchainImage &image = mSwapchainImages[mCurrentSwapchainImageIndex];
 
@@ -3484,6 +3659,7 @@ angle::Result WindowSurfaceVk::getUserExtentsImpl(vk::ErrorContext *context,
         *extentOut = surfaceCaps.currentExtent;
     }
 
+    MaybeApplySRNativeWindowExtentOverride(mNativeWindowType, extentOut);
     adjustSurfaceExtent(extentOut);
 
     // Must return current surface size if swapchain recreate will be skipped in the future
