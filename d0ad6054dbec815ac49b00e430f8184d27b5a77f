@@ -34,6 +34,24 @@
       "parentUuid": "1d45a625_55cac1e0",
       "revId": "d0ad6054dbec815ac49b00e430f8184d27b5a77f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "606a9c07_c21f3ac7",
+        "filename": "util/linux/wayland/WaylandWindow.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-19T18:39:15Z",
+      "side": 1,
+      "message": "Ack, thanks for the explanation.",
+      "parentUuid": "52028a8a_29275167",
+      "revId": "d0ad6054dbec815ac49b00e430f8184d27b5a77f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
