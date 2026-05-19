@@ -16,6 +16,24 @@
       "message": "Capture changes LGTM.\n\n+Shabi to approve the change to Vulkan backend, which is required to read back external textures.",
       "revId": "b45e411309b6d5d0857e5931bd02538653babe8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "776911a1_e8af0283",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-19T15:29:15Z",
+      "side": 1,
+      "message": "LGTM. I\u0027d use an ASSERT rather than unreachable.",
+      "parentUuid": "147bde7e_43a3526d",
+      "revId": "b45e411309b6d5d0857e5931bd02538653babe8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
