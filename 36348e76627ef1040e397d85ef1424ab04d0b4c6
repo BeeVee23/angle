@@ -50,6 +50,132 @@
       "message": "It looks right to me but Alexey understands this the best.",
       "revId": "36348e76627ef1040e397d85ef1424ab04d0b4c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e550cc6_af4e26e9",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 4875,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-19T14:14:24Z",
+      "side": 1,
+      "message": "nit: As soon as the CL lands, there is no bug. The language should make sense to someone reading this a year from now:\n\n```suggestion\n// Test that indexed setters from GL_OES_draw_buffers_indexed work with YUV rendering. \n// Regression test for a bug in ValidateDrawStates that only checked the non-indexed blend state.\n```",
+      "range": {
+        "startLine": 4871,
+        "startChar": 0,
+        "endLine": 4875,
+        "endChar": 44
+      },
+      "revId": "36348e76627ef1040e397d85ef1424ab04d0b4c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a178a25f_69a1d1d7",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 4909,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-19T14:14:24Z",
+      "side": 1,
+      "message": "Same nit + inclusive language:\n\n```suggestion\n    // Test non-indexed blend enable\n```",
+      "revId": "36348e76627ef1040e397d85ef1424ab04d0b4c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "428e2b7c_eedc8b4d",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 4915,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-19T14:14:24Z",
+      "side": 1,
+      "message": "```suggestion\n    // Test non-indexed partial color mask\n```",
+      "revId": "36348e76627ef1040e397d85ef1424ab04d0b4c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c55efcf3_253c868f",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 4923,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-19T14:14:24Z",
+      "side": 1,
+      "message": "```suggestion\n    // Test indexed blend enable\n```",
+      "range": {
+        "startLine": 4921,
+        "startChar": 0,
+        "endLine": 4923,
+        "endChar": 56
+      },
+      "revId": "36348e76627ef1040e397d85ef1424ab04d0b4c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31604a7f_597599e7",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 4931,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-19T14:14:24Z",
+      "side": 1,
+      "message": "Old bug description belongs in the issue tracker\n\n```suggestion\n    EXPECT_GL_ERROR(GL_INVALID_OPERATION);\n```",
+      "range": {
+        "startLine": 4927,
+        "startChar": 0,
+        "endLine": 4931,
+        "endChar": 42
+      },
+      "revId": "36348e76627ef1040e397d85ef1424ab04d0b4c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bba5c20a_b0daebbb",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 4934,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-19T14:14:24Z",
+      "side": 1,
+      "message": "```suggestion\n    // Test indexed partial color mask\n```",
+      "range": {
+        "startLine": 4934,
+        "startChar": 0,
+        "endLine": 4934,
+        "endChar": 67
+      },
+      "revId": "36348e76627ef1040e397d85ef1424ab04d0b4c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
