@@ -539,10 +539,10 @@ angle::Result TextureGL::setSubImagePaddingWorkaround(const gl::Context *context
         // Upload all but the last slice
         if (area.depth > 1)
         {
-            ANGLE_GL_TRY(context,
-                         functions->texSubImage3D(ToGLenum(target), static_cast<GLint>(level),
-                                                  area.x, area.y, area.z, area.width, area.height,
-                                                  area.depth - 1, format, type, pixels));
+            ANGLE_GL_TRY(context, functions->texSubImage3D(
+                                      ToGLenum(target), static_cast<GLint>(level), area.x, area.y,
+                                      area.z, area.width, area.height, area.depth - 1,
+                                      glFormat.format, glFormat.type, pixels));
         }
 
         // Upload the last slice but its last row
@@ -564,10 +564,10 @@ angle::Result TextureGL::setSubImagePaddingWorkaround(const gl::Context *context
         size_t lastRowOffset =
             skipBytes + (area.depth - 1) * imageBytes + (area.height - 1) * rowBytes;
         const GLubyte *lastRowPixels = pixels + lastRowOffset;
-        ANGLE_GL_TRY(context,
-                     functions->texSubImage3D(ToGLenum(target), static_cast<GLint>(level), area.x,
-                                              area.y + area.height - 1, area.z + area.depth - 1,
-                                              area.width, 1, 1, format, type, lastRowPixels));
+        ANGLE_GL_TRY(context, functions->texSubImage3D(
+                                  ToGLenum(target), static_cast<GLint>(level), area.x,
+                                  area.y + area.height - 1, area.z + area.depth - 1, area.width, 1,
+                                  1, glFormat.format, glFormat.type, lastRowPixels));
     }
     else
     {
@@ -576,9 +576,10 @@ angle::Result TextureGL::setSubImagePaddingWorkaround(const gl::Context *context
         // Upload all but the last row
         if (area.height > 1)
         {
-            ANGLE_GL_TRY(context, functions->texSubImage2D(
-                                      ToGLenum(target), static_cast<GLint>(level), area.x, area.y,
-                                      area.width, area.height - 1, format, type, pixels));
+            ANGLE_GL_TRY(context,
+                         functions->texSubImage2D(ToGLenum(target), static_cast<GLint>(level),
+                                                  area.x, area.y, area.width, area.height - 1,
+                                                  glFormat.format, glFormat.type, pixels));
         }
 
         // Upload the last row "manually"
@@ -586,9 +587,10 @@ angle::Result TextureGL::setSubImagePaddingWorkaround(const gl::Context *context
 
         size_t lastRowOffset         = skipBytes + (area.height - 1) * rowBytes;
         const GLubyte *lastRowPixels = pixels + lastRowOffset;
-        ANGLE_GL_TRY(context, functions->texSubImage2D(ToGLenum(target), static_cast<GLint>(level),
-                                                       area.x, area.y + area.height - 1, area.width,
-                                                       1, format, type, lastRowPixels));
+        ANGLE_GL_TRY(context,
+                     functions->texSubImage2D(ToGLenum(target), static_cast<GLint>(level), area.x,
+                                              area.y + area.height - 1, area.width, 1,
+                                              glFormat.format, glFormat.type, lastRowPixels));
     }
 
     return angle::Result::Continue;
