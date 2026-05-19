@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "51238783_0ae027ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-19T15:46:15Z",
+      "side": 1,
+      "message": "Yes I realize that, I\u0027d still rather go slower and be more thorough, it pays off in the long run.\n\n1) You should be able to find plenty of tests in `ReadPixelsTest.cpp` and `TextureTest.cpp` for both pack and unpack buffer tests (grep for `PACK`). You can force the feature on with something like this:\n\n```\n ANGLE_INSTANTIATE_TEST_ES3_AND(ReadPixelsPBODrawTest,\n                                ES3_VULKAN().enable(Feature::ForceFallbackFormat),\n+                               ES3_OPENGL().enable(Feature::PackLastRowSeparatelyForPaddingInclusion));\n```\n\n2) There\u0027s an `Unpack...` feature for texture data upload.\n\n3) I don\u0027t know offhand, presumably the bug report has one in the PoC?",
+      "parentUuid": "2060ce78_22db4484",
+      "revId": "9eca7fdd503d4bc877fb0eb2555dfe639e6048fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c1f2153e_b28d1939",
         "filename": "src/libANGLE/renderer/gl/TextureGL.cpp",
         "patchSetId": 1
