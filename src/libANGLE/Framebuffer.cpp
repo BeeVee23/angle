@@ -1642,10 +1642,40 @@ bool Framebuffer::partialClearNeedsInit(const Context *context,
     }
 
     // Scissors can affect clearing.
-    // TODO(jmadill): Check for complete scissor overlap.
     if (glState.isScissorTestEnabled())
     {
-        return true;
+        const Rectangle &scissor = glState.getScissor();
+
+        for (size_t colorIndex : color)
+        {
+            const FramebufferAttachment &attachment = mState.mColorAttachments[colorIndex];
+            if (attachment.isAttached())
+            {
+                Extents size = attachment.getSize();
+                if (!scissor.encloses(Rectangle(0, 0, size.width, size.height)))
+                {
+                    return true;
+                }
+            }
+        }
+
+        if (depth && mState.mDepthAttachment.isAttached())
+        {
+            Extents size = mState.mDepthAttachment.getSize();
+            if (!scissor.encloses(Rectangle(0, 0, size.width, size.height)))
+            {
+                return true;
+            }
+        }
+
+        if (stencil && mState.mStencilAttachment.isAttached())
+        {
+            Extents size = mState.mStencilAttachment.getSize();
+            if (!scissor.encloses(Rectangle(0, 0, size.width, size.height)))
+            {
+                return true;
+            }
+        }
     }
 
     // If colors masked, we must clear before we clear. Do a simple check.
