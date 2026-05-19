@@ -2053,6 +2053,15 @@ angle::Result StateManagerGL::syncState(const gl::Context *context,
         return angle::Result::Continue;
     }
 
+    // Handle transform feedback state synchronization first. If transitioning to an active state,
+    // it will bind the program associated with the transform feedback. The actual current active
+    // program needs to be synchronized afterwards. This can happen if we are syncing a call to
+    // BeginTransformFeedback, PauseTransformFeedback, UseProgram all at once.
+    if (glAndLocalDirtyBits.test(gl::state::DIRTY_BIT_TRANSFORM_FEEDBACK_BINDING))
+    {
+        syncTransformFeedbackState(context);
+    }
+
     // TODO(jmadill): Investigate only syncing vertex state for active attributes
     for (auto iter = glAndLocalDirtyBits.begin(), endIter = glAndLocalDirtyBits.end();
          iter != endIter; ++iter)
@@ -2399,7 +2408,7 @@ angle::Result StateManagerGL::syncState(const gl::Context *context,
                 updateProgramImageBindings(context);
                 break;
             case gl::state::DIRTY_BIT_TRANSFORM_FEEDBACK_BINDING:
-                syncTransformFeedbackState(context);
+                // No-op. Synchronized before the dirty bit loop.
                 break;
             case gl::state::DIRTY_BIT_SHADER_STORAGE_BUFFER_BINDING:
                 updateProgramStorageBufferBindings(context);
