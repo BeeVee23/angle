@@ -16,6 +16,24 @@
       "message": "Where are these headers? FYI, we use full (ish) paths to headers",
       "revId": "d0ad6054dbec815ac49b00e430f8184d27b5a77f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52028a8a_29275167",
+        "filename": "util/linux/wayland/WaylandWindow.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 4825344
+      },
+      "writtenOn": "2026-05-19T18:15:49Z",
+      "side": 1,
+      "message": "These are wayland-scanner-generated headers. The XML sources are in third_party/wayland-protocols/src/{stable/xdg-shell,unstable/xdg-decoration}/, and the headers are emitted to $root_gen_dir/third_party/wayland-protocols/src/.../. The bare-basename include style is set by the wayland_protocol() GN template at third_party/wayland/wayland_protocol.gni:113-117, which is byte-for-byte identical to Chromium\u0027s third_party/wayland/wayland_protocol.gni — so this matches how Chromium consumes its own generated wayland protocol headers. It also matches the existing ANGLE convention for generated headers: src/common/angle_version.h:11-12 includes \"ANGLEShaderProgramVersion.h\" and \"angle_commit.h\" from $root_gen_dir/angle/ the same way.",
+      "parentUuid": "1d45a625_55cac1e0",
+      "revId": "d0ad6054dbec815ac49b00e430f8184d27b5a77f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
