@@ -1606,6 +1606,8 @@ angle::Result Framebuffer::discard(const Context *context, size_t count, const G
     // can be no-ops, so we should probably do that to ensure consistency.
     // TODO(jmadill): WebGL behaviour, and robust resource init behaviour without WebGL.
 
+    markAttachmentsUninitialized(context, count, attachments);
+
     return mImpl->discard(context, count, attachments);
 }
 
@@ -1616,6 +1618,8 @@ angle::Result Framebuffer::invalidate(const Context *context,
     // Back-ends might make the contents of the FBO undefined. In WebGL 2.0, invalidate operations
     // can be no-ops, so we should probably do that to ensure consistency.
     // TODO(jmadill): WebGL behaviour, and robust resource init behaviour without WebGL.
+
+    markAttachmentsUninitialized(context, count, attachments);
 
     return mImpl->invalidate(context, count, attachments);
 }
@@ -1638,10 +1642,40 @@ bool Framebuffer::partialClearNeedsInit(const Context *context,
     }
 
     // Scissors can affect clearing.
-    // TODO(jmadill): Check for complete scissor overlap.
     if (glState.isScissorTestEnabled())
     {
-        return true;
+        const Rectangle &scissor = glState.getScissor();
+
+        for (size_t colorIndex : color)
+        {
+            const FramebufferAttachment &attachment = mState.mColorAttachments[colorIndex];
+            if (attachment.isAttached())
+            {
+                Extents size = attachment.getSize();
+                if (!scissor.encloses(Rectangle(0, 0, size.width, size.height)))
+                {
+                    return true;
+                }
+            }
+        }
+
+        if (depth && mState.mDepthAttachment.isAttached())
+        {
+            Extents size = mState.mDepthAttachment.getSize();
+            if (!scissor.encloses(Rectangle(0, 0, size.width, size.height)))
+            {
+                return true;
+            }
+        }
+
+        if (stencil && mState.mStencilAttachment.isAttached())
+        {
+            Extents size = mState.mStencilAttachment.getSize();
+            if (!scissor.encloses(Rectangle(0, 0, size.width, size.height)))
+            {
+                return true;
+            }
+        }
     }
 
     // If colors masked, we must clear before we clear. Do a simple check.
@@ -1696,6 +1730,29 @@ angle::Result Framebuffer::invalidateSub(const Context *context,
     // Back-ends might make the contents of the FBO undefined. In WebGL 2.0, invalidate operations
     // can be no-ops, so we should probably do that to ensure consistency.
     // TODO(jmadill): Make a invalidate no-op in WebGL 2.0.
+
+    if (context->isRobustResourceInitEnabled())
+    {
+        bool allEnclosed = true;
+        for (size_t i = 0; i < count; ++i)
+        {
+            const FramebufferAttachment *attachment = mState.getAttachment(context, attachments[i]);
+            if (attachment)
+            {
+                Extents size = attachment->getSize();
+                if (!area.encloses(Rectangle(0, 0, size.width, size.height)))
+                {
+                    allEnclosed = false;
+                    break;
+                }
+            }
+        }
+
+        if (allEnclosed)
+        {
+            markAttachmentsUninitialized(context, count, attachments);
+        }
+    }
 
     return mImpl->invalidateSub(context, count, attachments, area);
 }
@@ -2688,6 +2745,26 @@ void Framebuffer::markAttachmentsInitialized(const DrawBufferMask &color, bool d
     {
         mState.mStencilAttachment.setInitState(InitState::Initialized);
         mState.mResourceNeedsInit.reset(DIRTY_BIT_STENCIL_ATTACHMENT);
+    }
+}
+
+void Framebuffer::markAttachmentsUninitialized(const Context *context,
+                                               size_t count,
+                                               const GLenum *attachments)
+{
+    if (!context->getFrontendFeatures().setNeedInitOnInvalidation.enabled)
+    {
+        return;
+    }
+
+    for (size_t i = 0; i < count; ++i)
+    {
+        const FramebufferAttachment *attachment = mState.getAttachment(context, attachments[i]);
+        if (attachment)
+        {
+            attachment->setInitState(InitState::MayNeedInit);
+            attachment->getResource()->onStateChange(angle::SubjectMessage::SubjectChanged);
+        }
     }
 }
 
