@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ffdaaa3_b680036b",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 21970,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-05-19T11:49:24Z",
+      "side": 1,
+      "message": "There should also be tests for signed and unsigned integer outputs.",
+      "revId": "af5e93fa1ea923d2ad225496528dd2090d19c706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1db0007_c86191cb",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 21978,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-05-19T11:49:24Z",
+      "side": 1,
+      "message": "Looks like we can reduce the number of suppressions by expecting unwritten alpha to be 1.0 (this would also match texture sampling from missing channels).",
+      "revId": "af5e93fa1ea923d2ad225496528dd2090d19c706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
