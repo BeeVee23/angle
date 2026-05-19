@@ -22,6 +22,40 @@
       },
       "revId": "172be93f3664414762d0bf6f1bbd048ec9b2e267",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80aab424_f938eb39",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-19T14:51:22Z",
+      "side": 1,
+      "message": "This looks a little strange, even though correct AFICT, especially since `data` is a reference. FWIW, we take output parameters as `*` instead of `\u0026` to make it clear (`*data \u003d ...` is clear that it has a side effect).\n\nMight as well do a `memcpy` here and early out?",
+      "revId": "172be93f3664414762d0bf6f1bbd048ec9b2e267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0d2ec7e_1b63e39e",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-19T14:51:22Z",
+      "side": 1,
+      "message": "In a format string like this: `%d something %u`, specifier becomes `d something `. Is that handled correctly? I think you can still make this a little easier to follow. If instead of looking for `%`, you look for `kPrintfConversionSpecifiers + \"%\"`, then the rest of the code is pretty much untouched, except `specifier` will _only_ contain the specifier.\n\nSome helpers might be simplified, like `getPrintfConversionSpecifier` could look at the last letter instead of searching for the conversion specifier.",
+      "revId": "172be93f3664414762d0bf6f1bbd048ec9b2e267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
