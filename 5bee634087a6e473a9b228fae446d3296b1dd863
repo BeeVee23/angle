@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65a3c021_6a12f864",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-19T17:39:09Z",
+      "side": 1,
+      "message": "super nit:\n\n```suggestion\nClose X11 client connection after XNVCtrl calls\n```",
+      "revId": "5bee634087a6e473a9b228fae446d3296b1dd863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
