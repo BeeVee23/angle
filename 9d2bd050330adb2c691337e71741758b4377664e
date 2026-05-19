@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18cbbad3_f69c5d72",
+        "filename": "DEPS",
+        "patchSetId": 3
+      },
+      "lineNbr": 1153,
+      "author": {
+        "id": 4825344
+      },
+      "writtenOn": "2026-05-19T17:20:42Z",
+      "side": 1,
+      "message": "Done in PS5 — dropped both wayland-protocols/kde and wayland-protocols/gtk entirely rather than gating them. Investigation showed they have zero ANGLE consumers. They were inherited from copying Chromium\u0027s BUILD.gn but never wired up.\n\nRemoved in the same CL: the BUILD.gn rules (gtk_primary_selection_protocol, gtk_shell_protocol, org_kde_kwin_idle) and the matching entries in both scripts/roll_chromium_deps.py and scripts/roll_chromium_deps_v2.py",
+      "parentUuid": "346f5990_792b64d6",
+      "range": {
+        "startLine": 1137,
+        "startChar": 0,
+        "endLine": 1153,
+        "endChar": 4
+      },
+      "revId": "9d2bd050330adb2c691337e71741758b4377664e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9998a0cd_d72c7f3c",
