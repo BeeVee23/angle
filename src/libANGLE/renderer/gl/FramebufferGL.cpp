@@ -543,8 +543,30 @@ angle::Result FramebufferGL::invalidateSub(const gl::Context *context,
     StateManagerGL *stateManager = GetStateManagerGL(context);
 
     const angle::FeaturesGL &features = GetFeaturesGL(context);
-    const bool skipInvalidate =
+
+    bool allEnclosed = true;
+    for (size_t i = 0; i < count; ++i)
+    {
+        const gl::FramebufferAttachment *attachment = mState.getAttachment(context, attachments[i]);
+        if (attachment)
+        {
+            gl::Extents size = attachment->getSize();
+            if (!area.encloses(gl::Rectangle(0, 0, size.width, size.height)))
+            {
+                allEnclosed = false;
+                break;
+            }
+        }
+    }
+
+    const bool skipInvalidateIncompleteFBO =
         features.dontInvalidateIncompleteFBOs.enabled && !checkStatus(context).isComplete();
+
+    // Skip invalidating sub-regions to avoid the driver setting a specific region as undefined.
+    // For full invalidation, we rely on the front-end to set the attachment to need initialization.
+    const bool skipInvalidateSubregion = context->isRobustResourceInitEnabled() && !allEnclosed;
+
+    const bool skipInvalidate = skipInvalidateIncompleteFBO || skipInvalidateSubregion;
 
     // Since this function is just a hint and not available until OpenGL 4.3, only call it if it is
     // available.
