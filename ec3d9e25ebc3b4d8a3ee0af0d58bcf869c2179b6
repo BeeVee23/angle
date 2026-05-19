@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45596fd1_1735fb56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-05-19T22:15:02Z",
+      "side": 1,
+      "message": "FYI, Alexey and I chatted and he\u0027s comfortable moving forward with this; he does have some follow-up suggestions which we\u0027ll probably do under separate bugs.",
+      "revId": "ec3d9e25ebc3b4d8a3ee0af0d58bcf869c2179b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
