@@ -27,6 +27,7 @@
 
 #if defined(ANGLE_PLATFORM_WINDOWS)
 #    include <VersionHelpers.h>
+#    include "third_party/renderdoc/src/renderdoc_app.h"
 #endif  // defined(ANGLE_PLATFORM_WINDOWS)
 
 #if defined(ANGLE_HAS_RAPIDJSON)
@@ -1567,6 +1568,67 @@ void ANGLETestBase::checkD3D11SDKLayersMessages()
 
     SafeRelease(infoQueue);
 #endif  // defined(ANGLE_ENABLE_D3D11)
+}
+
+#if defined(ANGLE_PLATFORM_WINDOWS)
+static RENDERDOC_API_1_1_2 *GetRenderDocAPI()
+{
+    static RENDERDOC_API_1_1_2 *api = []() -> RENDERDOC_API_1_1_2 * {
+        HMODULE mod = GetModuleHandleA("renderdoc.dll");
+        if (!mod)
+            return nullptr;
+        pRENDERDOC_GetAPI getApi =
+            reinterpret_cast<pRENDERDOC_GetAPI>(GetProcAddress(mod, "RENDERDOC_GetAPI"));
+        if (!getApi)
+            return nullptr;
+        RENDERDOC_API_1_1_2 *result = nullptr;
+        getApi(eRENDERDOC_API_Version_1_1_2, reinterpret_cast<void **>(&result));
+        return result;
+    }();
+    return api;
+}
+
+#endif  // defined(ANGLE_PLATFORM_WINDOWS)
+
+void *ANGLETestBase::getRenderDocDevice()
+{
+#if defined(ANGLE_ENABLE_D3D11)
+    if (!mFixture || !mFixture->eglWindow ||
+        mFixture->eglWindow->getDisplay() == EGL_NO_DISPLAY)
+        return nullptr;
+    const char *ext = eglQueryString(mFixture->eglWindow->getDisplay(), EGL_EXTENSIONS);
+    if (!ext || !strstr(ext, "EGL_EXT_device_query"))
+        return nullptr;
+    EGLAttrib angleDevice = 0, device = 0;
+    if (!eglQueryDisplayAttribEXT(mFixture->eglWindow->getDisplay(), EGL_DEVICE_EXT, &angleDevice))
+        return nullptr;
+    if (!eglQueryDeviceAttribEXT(reinterpret_cast<EGLDeviceEXT>(angleDevice),
+                                 EGL_D3D11_DEVICE_ANGLE, &device))
+        return nullptr;
+    return reinterpret_cast<void *>(device);
+#else
+    return nullptr;
+#endif
+}
+
+void ANGLETestBase::beginFrameCapture()
+{
+#if defined(ANGLE_PLATFORM_WINDOWS)
+    RENDERDOC_API_1_1_2 *rdoc = GetRenderDocAPI();
+    if (!rdoc)
+        return;
+    rdoc->StartFrameCapture(getRenderDocDevice(), nullptr);
+#endif
+}
+
+void ANGLETestBase::endFrameCapture()
+{
+#if defined(ANGLE_PLATFORM_WINDOWS)
+    RENDERDOC_API_1_1_2 *rdoc = GetRenderDocAPI();
+    if (!rdoc)
+        return;
+    rdoc->EndFrameCapture(getRenderDocDevice(), nullptr);
+#endif
 }
 
 void ANGLETestBase::setWindowWidth(int width)

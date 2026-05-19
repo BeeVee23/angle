@@ -434,6 +434,9 @@ class ANGLETestBase : public ::testing::Test
     void ANGLETestTearDown();
     void ANGLETestTearDownCL();
 
+    void beginFrameCapture();
+    void endFrameCapture();
+
     virtual void swapBuffers();
 
     void setupQuadVertexBuffer(GLfloat positionAttribZ, GLfloat positionAttribXYScale);
@@ -607,6 +610,7 @@ class ANGLETestBase : public ::testing::Test
   private:
     void checkD3D11SDKLayersMessages();
     void checkUnsupportedExtensions();
+    void *getRenderDocDevice();
 
     void drawQuad(GLuint program,
                   const std::string &positionAttribName,
