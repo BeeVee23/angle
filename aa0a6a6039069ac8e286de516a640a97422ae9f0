@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eddb696a_71aa115d",
+        "filename": "src/libANGLE/validationES.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-05-19T16:31:20Z",
+      "side": 1,
+      "message": "Given that Vulkan\u0027s built-in SPIR-V instance index matches MSL semantics, I think this limitation should be enabled there as well.\n\nAs such, it will be _likely_ enabled (should probably also enable it on GL to avoid not yet found driver bugs).",
+      "parentUuid": "9f059e4f_46c049ec",
+      "revId": "aa0a6a6039069ac8e286de516a640a97422ae9f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7bc97b7c_8d527a97",
         "filename": "src/tests/gl_tests/BaseInstanceOverflowTest.cpp",
         "patchSetId": 1
