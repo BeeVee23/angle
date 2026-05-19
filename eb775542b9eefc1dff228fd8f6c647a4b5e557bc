@@ -16,6 +16,29 @@
       "message": "4 out 5 Yuly\u0027s comments are addresed in patchset 4. I am not very sure about gtk checkout size concern or if special handling is necessary",
       "revId": "eb775542b9eefc1dff228fd8f6c647a4b5e557bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9287d04_79a95721",
+        "filename": "third_party/wayland/README.chromium",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-05-19T12:37:28Z",
+      "side": 1,
+      "message": "no, since it\u0027s not shipped?",
+      "range": {
+        "startLine": 9,
+        "startChar": 19,
+        "endLine": 9,
+        "endChar": 22
+      },
+      "revId": "eb775542b9eefc1dff228fd8f6c647a4b5e557bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
