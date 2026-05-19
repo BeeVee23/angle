@@ -12,6 +12,9 @@
 
 #include "image_util/copyimage.h"
 
+#include <cstddef>
+#include <limits>
+
 namespace angle
 {
 
@@ -33,8 +36,9 @@ void CopyBGRA8ToRGBA8Fast(const uint8_t *source,
 {
     for (int y = 0; y < destHeight; ++y)
     {
-        const uint32_t *src32 = reinterpret_cast<const uint32_t *>(source + y * srcYAxisPitch);
-        uint32_t *dest32      = reinterpret_cast<uint32_t *>(dest + y * destYAxisPitch);
+        const uint32_t *src32 =
+            reinterpret_cast<const uint32_t *>(source + ptrdiff_t{y} * srcYAxisPitch);
+        uint32_t *dest32      = reinterpret_cast<uint32_t *>(dest + ptrdiff_t{y} * destYAxisPitch);
         const uint32_t *end32 = src32 + destWidth;
         while (src32 != end32)
         {
@@ -54,7 +58,7 @@ void CopyRGBA8ToRGBA8Fast(const uint8_t *source,
     // whole source to the dest in a single memcpy operation.
     if (destYAxisPitch == destWidth * 4 && srcYAxisPitch == destWidth * 4)
     {
-        size_t totalSize = destHeight * destWidth * 4;
+        size_t totalSize = size_t{4} * destHeight * destWidth;
         memcpy(dest, source, totalSize);
         return;
     }
@@ -63,9 +67,9 @@ void CopyRGBA8ToRGBA8Fast(const uint8_t *source,
     // line.
     for (int y = 0; y < destHeight; ++y)
     {
-        const uint8_t *src = source + y * srcYAxisPitch;
-        uint8_t *dst       = dest + y * destYAxisPitch;
-        memcpy(dst, src, destWidth * 4);
+        const uint8_t *src = source + ptrdiff_t{y} * srcYAxisPitch;
+        uint8_t *dst       = dest + ptrdiff_t{y} * destYAxisPitch;
+        memcpy(dst, src, size_t{4} * destWidth);
     }
 }
 }  // namespace
@@ -87,9 +91,9 @@ void CopyBGRA8ToRGBA8(const uint8_t *source,
 
     for (int y = 0; y < destHeight; ++y)
     {
-        uint8_t *dst       = dest + y * destYAxisPitch;
-        const uint8_t *src = source + y * srcYAxisPitch;
-        const uint8_t *end = src + destWidth * srcXAxisPitch;
+        uint8_t *dst       = dest + ptrdiff_t{y} * destYAxisPitch;
+        const uint8_t *src = source + ptrdiff_t{y} * srcYAxisPitch;
+        const uint8_t *end = src + ptrdiff_t{destWidth} * srcXAxisPitch;
 
         while (src != end)
         {
@@ -118,9 +122,9 @@ void CopyRGBA8ToRGBA8(const uint8_t *source,
 
     for (int y = 0; y < destHeight; ++y)
     {
-        uint8_t *dst       = dest + y * destYAxisPitch;
-        const uint8_t *src = source + y * srcYAxisPitch;
-        const uint8_t *end = src + destWidth * srcXAxisPitch;
+        uint8_t *dst       = dest + ptrdiff_t{y} * destYAxisPitch;
+        const uint8_t *src = source + ptrdiff_t{y} * srcYAxisPitch;
+        const uint8_t *end = src + ptrdiff_t{destWidth} * srcXAxisPitch;
 
         while (src != end)
         {
