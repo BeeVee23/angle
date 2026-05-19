@@ -69,6 +69,24 @@
       "parentUuid": "65d86c58_7aefdd64",
       "revId": "af5e93fa1ea923d2ad225496528dd2090d19c706",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b26a5e8d_3f10678d",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 21978,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-19T17:16:08Z",
+      "side": 1,
+      "message": "\u003e texture sampling from missing channels\n\nWhat makes you say the alpha channel is missing?\n\n```\nclass GLSLTest : public ANGLETest\u003c\u003e\n{\n  protected:\n    GLSLTest()\n    {\n        ...\n        setConfigAlphaBits(8);\n    }\n    ...\n};\nclass WebGL2GLSLTest : public GLSLTest\n{\n  protected:\n    WebGL2GLSLTest() { setWebGLCompatibilityEnabled(true); }\n};\n```\n\nAlso FYI, this seems relevant: https://chromium-review.googlesource.com/c/angle/angle/+/7806928",
+      "parentUuid": "bfe9f25a_dc4e2482",
+      "revId": "af5e93fa1ea923d2ad225496528dd2090d19c706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
