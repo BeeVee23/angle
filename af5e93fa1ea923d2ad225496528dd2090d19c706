@@ -87,6 +87,24 @@
       "parentUuid": "bfe9f25a_dc4e2482",
       "revId": "af5e93fa1ea923d2ad225496528dd2090d19c706",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "928fa623_83b54be5",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 21978,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-05-19T17:19:32Z",
+      "side": 1,
+      "message": "I\u0027m saying that if WebGL is going to standardize values of missing shader output components, it would make sense to use the same convention that is used for texture sampling.",
+      "parentUuid": "b26a5e8d_3f10678d",
+      "revId": "af5e93fa1ea923d2ad225496528dd2090d19c706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
