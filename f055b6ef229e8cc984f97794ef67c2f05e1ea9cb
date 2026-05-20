@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "548071ca_5c18c4b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-05-20T17:31:30Z",
+      "side": 1,
+      "message": "LGTM, please add yourself in AUTHORS file per https://chromium.googlesource.com/angle/angle/+/HEAD/doc/ContributingCode.md#legal",
+      "revId": "f055b6ef229e8cc984f97794ef67c2f05e1ea9cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e20349c_84929bb7",
