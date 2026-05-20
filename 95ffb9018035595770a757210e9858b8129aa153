@@ -16,6 +16,24 @@
       "message": "CL has been approved, pausing the roller and getting this in sync with ToT.",
       "revId": "95ffb9018035595770a757210e9858b8129aa153",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c303ddee_9628c001",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-05-20T17:42:00Z",
+      "side": 1,
+      "message": "crrev.com/c/7865095 is a roll in progress, will need to wait until that\u0027s finished before updating this CL.",
+      "parentUuid": "1a0241dc_cfca9d93",
+      "revId": "95ffb9018035595770a757210e9858b8129aa153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
