@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3989c08b_1414cf1a",
+        "filename": "src/libANGLE/Framebuffer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-20T18:45:57Z",
+      "side": 1,
+      "message": "Please don\u0027t reinvent `angle::Result` 😊 This should return `angle::Result`, and the bool return value would be a `bool *needsInitOut`.",
+      "revId": "59eacf8a82f43d9517d3e48e56d58fa22bfaad81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
