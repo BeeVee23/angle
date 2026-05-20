@@ -531,7 +531,7 @@ bool HasFramebufferFetch(const TExtensionBehavior &extBehavior,
 }
 
 template <typename Variable>
-Variable *FindShaderVariable(std::vector<Variable> *vars, const ImmutableString &name)
+Variable *FindShaderVariable(std::vector<Variable> *vars, const std::string &name)
 {
     for (Variable &var : *vars)
     {
@@ -545,7 +545,7 @@ Variable *FindShaderVariable(std::vector<Variable> *vars, const ImmutableString 
 }
 
 ShaderVariable *FindIOBlockShaderVariable(std::vector<ShaderVariable> *vars,
-                                          const ImmutableString &name)
+                                          const std::string &name)
 {
     for (ShaderVariable &var : *vars)
     {
@@ -559,7 +559,7 @@ ShaderVariable *FindIOBlockShaderVariable(std::vector<ShaderVariable> *vars,
 }
 
 ShaderVariable *FindUniformFieldShaderVariable(std::vector<ShaderVariable> *vars,
-                                               const ImmutableString &name,
+                                               const std::string &name,
                                                const char *prefix)
 {
     for (ShaderVariable &var : *vars)
@@ -585,7 +585,7 @@ ShaderVariable *FindUniformFieldShaderVariable(std::vector<ShaderVariable> *vars
 }
 
 ShaderVariable *FindUniformShaderVariable(std::vector<ShaderVariable> *vars,
-                                          const ImmutableString &name)
+                                          const std::string &name)
 {
     for (ShaderVariable &var : *vars)
     {
@@ -1253,6 +1253,15 @@ void TranslatorSPIRV::assignSpirvIds(TIntermBlock *root)
 
         uint32_t *variableId                = nullptr;
         std::vector<ShaderVariable> *fields = nullptr;
+        std::string unmangledBlockName      = "";
+        if (type.getInterfaceBlock())
+        {
+            unmangledBlockName =
+                UnmangleWebGLName(type.getInterfaceBlock()->name().data(), getShaderSpec());
+        }
+        std::string unmangledSymbolName =
+            UnmangleWebGLName(symbol->getName().data(), getShaderSpec());
+
         if (type.isInterfaceBlock())
         {
             if (qualifier == EvqPerVertexIn)
@@ -1267,43 +1276,42 @@ void TranslatorSPIRV::assignSpirvIds(TIntermBlock *root)
             else if (IsVaryingIn(qualifier))
             {
                 ShaderVariable *varying =
-                    FindIOBlockShaderVariable(&mInputVaryings, type.getInterfaceBlock()->name());
+                    FindIOBlockShaderVariable(&mInputVaryings, unmangledBlockName);
                 variableId = &varying->id;
                 fields     = &varying->fields;
             }
             else if (IsVaryingOut(qualifier))
             {
                 ShaderVariable *varying =
-                    FindIOBlockShaderVariable(&mOutputVaryings, type.getInterfaceBlock()->name());
+                    FindIOBlockShaderVariable(&mOutputVaryings, unmangledBlockName);
                 variableId = &varying->id;
                 fields     = &varying->fields;
             }
             else if (IsStorageBuffer(qualifier))
             {
                 InterfaceBlock *block =
-                    FindShaderVariable(&mShaderStorageBlocks, type.getInterfaceBlock()->name());
+                    FindShaderVariable(&mShaderStorageBlocks, unmangledBlockName);
                 variableId = &block->id;
             }
             else
             {
-                InterfaceBlock *block =
-                    FindShaderVariable(&mUniformBlocks, type.getInterfaceBlock()->name());
+                InterfaceBlock *block = FindShaderVariable(&mUniformBlocks, unmangledBlockName);
                 variableId = &block->id;
             }
         }
         else if (qualifier == EvqUniform)
         {
-            ShaderVariable *uniform = FindUniformShaderVariable(&mUniforms, symbol->getName());
+            ShaderVariable *uniform = FindUniformShaderVariable(&mUniforms, unmangledSymbolName);
             variableId              = &uniform->id;
         }
         else if (qualifier == EvqAttribute || qualifier == EvqVertexIn)
         {
-            ShaderVariable *attribute = FindShaderVariable(&mAttributes, symbol->getName());
+            ShaderVariable *attribute = FindShaderVariable(&mAttributes, unmangledSymbolName);
             variableId                = &attribute->id;
         }
         else if (IsShaderIn(qualifier))
         {
-            ShaderVariable *varying = FindShaderVariable(&mInputVaryings, symbol->getName());
+            ShaderVariable *varying = FindShaderVariable(&mInputVaryings, unmangledSymbolName);
             variableId              = &varying->id;
             fields                  = &varying->fields;
         }
@@ -1318,12 +1326,13 @@ void TranslatorSPIRV::assignSpirvIds(TIntermBlock *root)
                 name = ImmutableString(name.data() + 3, name.length() - 3);
             }
 
-            ShaderVariable *output = FindShaderVariable(&mOutputVariables, name);
+            ShaderVariable *output =
+                FindShaderVariable(&mOutputVariables, std::string(name.data(), name.length()));
             variableId             = &output->id;
         }
         else if (IsShaderOut(qualifier))
         {
-            ShaderVariable *varying = FindShaderVariable(&mOutputVaryings, symbol->getName());
+            ShaderVariable *varying = FindShaderVariable(&mOutputVaryings, unmangledSymbolName);
             variableId              = &varying->id;
             fields                  = &varying->fields;
         }

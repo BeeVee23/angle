@@ -282,6 +282,22 @@ bool strtof_clamp(const std::string &str, float *value, bool preserveDenorms)
     return !gl::isInf(*value);
 }
 
+std::string UnmangleWebGLName(const std::string &name, ShShaderSpec shaderSpec)
+{
+    if (IsWebGLBasedSpec(shaderSpec))
+    {
+        if (name == "_webgl_packed")
+        {
+            return "packed";
+        }
+        if (name == "_webgl_shared")
+        {
+            return "shared";
+        }
+    }
+    return name;
+}
+
 GLenum GLVariableType(const TType &type)
 {
     switch (type.getBasicType())

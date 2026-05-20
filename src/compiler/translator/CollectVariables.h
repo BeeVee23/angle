@@ -32,7 +32,8 @@ void CollectVariables(TIntermBlock *root,
                       TSymbolTable *symbolTable,
                       GLenum shaderType,
                       const TExtensionBehavior &extensionBehavior,
-                      bool transformFloatUniformToFP16);
+                      bool transformFloatUniformToFP16,
+                      ShShaderSpec shaderSpec);
 }  // namespace sh
 
 #endif  // COMPILER_TRANSLATOR_COLLECTVARIABLES_H_

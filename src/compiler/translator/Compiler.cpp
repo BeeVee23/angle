@@ -42,6 +42,7 @@
 #include "compiler/translator/tree_ops/RemoveInactiveInterfaceVariables.h"
 #include "compiler/translator/tree_ops/RemoveUnreferencedVariables.h"
 #include "compiler/translator/tree_ops/RemoveUnusedFramebufferFetch.h"
+#include "compiler/translator/tree_ops/RenameWebGLReservedIdentifiers.h"
 #include "compiler/translator/tree_ops/RewritePixelLocalStorage.h"
 #include "compiler/translator/tree_ops/ScalarizeVecAndMatConstructorArgs.h"
 #include "compiler/translator/tree_ops/SeparateDeclarations.h"
@@ -827,6 +828,14 @@ bool TCompiler::checkAndSimplifyAST(TIntermBlock *root,
         return false;
     }
 
+    if (IsWebGLBasedSpec(mShaderSpec))
+    {
+        if (!RenameWebGLReservedIdentifiers(this, root, &mSymbolTable))
+        {
+            return false;
+        }
+    }
+
     // Some AST validation cannot be done until an AST pass is done.
     mValidateASTOptions.validateNoStatementsAfterBranch = false;
     mValidateASTOptions.validateMultiDeclarations       = false;
@@ -1518,8 +1527,8 @@ void TCompiler::collectVariables(TIntermBlock *root)
     CollectVariables(root, &mAttributes, &mOutputVariables, &mUniforms, &mInputVaryings,
                      &mOutputVaryings, &mSharedVariables, &mUniformBlocks, &mShaderStorageBlocks,
                      mResources.UserVariableNamePrefix, mResources.HashFunction, &mSymbolTable,
-                     mShaderType, mExtensionBehavior,
-                     mCompileOptions.transformFloatUniformTo16Bits);
+                     mShaderType, mExtensionBehavior, mCompileOptions.transformFloatUniformTo16Bits,
+                     mShaderSpec);
     collectInterfaceBlocks();
     mVariablesCollected = true;
 }

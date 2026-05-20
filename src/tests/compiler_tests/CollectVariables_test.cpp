@@ -2136,3 +2136,165 @@ void main()
     EXPECT_TRUE(output.active);
     EXPECT_EQ(1, output.index);
 }
+
+class CollectVariablesWebGL2Test : public CollectVariablesTest
+{
+  public:
+    CollectVariablesWebGL2Test() : CollectVariablesTest(GL_VERTEX_SHADER) {}
+
+  protected:
+    void initTranslator(const ShBuiltInResources &resources) override
+    {
+        mTranslator.reset(new TranslatorGLSL(mShaderType, SH_WEBGL2_SPEC, SH_GLSL_150_CORE_OUTPUT));
+        ASSERT_TRUE(mTranslator->Init(resources));
+    }
+};
+
+class CollectVariablesWebGL2FragmentTest : public CollectVariablesTest
+{
+  public:
+    CollectVariablesWebGL2FragmentTest() : CollectVariablesTest(GL_FRAGMENT_SHADER) {}
+
+  protected:
+    void initTranslator(const ShBuiltInResources &resources) override
+    {
+        mTranslator.reset(new TranslatorGLSL(mShaderType, SH_WEBGL2_SPEC, SH_GLSL_150_CORE_OUTPUT));
+        ASSERT_TRUE(mTranslator->Init(resources));
+    }
+};
+
+class CollectHashedWebGL2VariablesTest : public CollectVariablesWebGL2Test
+{
+  protected:
+    void SetUp() override
+    {
+        ShBuiltInResources resources;
+        sh::InitBuiltInResources(&resources);
+        resources.HashFunction = SimpleTestHash;
+        initTranslator(resources);
+    }
+};
+
+// Test that uniform block named "packed" or "shared" is accepted in WebGL2 and collected.
+TEST_F(CollectVariablesWebGL2Test, AcceptPackedAndSharedUniformBlockNames)
+{
+    const std::string &shaderString =
+        R"(#version 300 es
+        uniform packed {
+            vec4 val1;
+        };
+        uniform shared {
+            vec4 val2;
+        };
+        void main() {
+            gl_Position = val1 + val2;
+        })";
+
+    compile(shaderString);
+
+    const auto &uniformBlocks = mTranslator->getUniformBlocks();
+    ASSERT_EQ(2u, uniformBlocks.size());
+
+    EXPECT_EQ("packed", uniformBlocks[0].name);
+    EXPECT_EQ(DecorateName("_webgl_packed"), uniformBlocks[0].mappedName);
+    EXPECT_EQ("shared", uniformBlocks[1].name);
+    EXPECT_EQ(DecorateName("_webgl_shared"), uniformBlocks[1].mappedName);
+}
+
+// Test that struct named "packed" or "shared" is accepted in WebGL2 and collected.
+TEST_F(CollectVariablesWebGL2Test, AcceptPackedAndSharedStructNames)
+{
+    const std::string &shaderString =
+        R"(#version 300 es
+        struct packed {
+            vec4 val;
+        };
+        struct shared {
+            vec4 val;
+        };
+        uniform packed u1;
+        uniform shared u2;
+        void main() {
+            gl_Position = u1.val + u2.val;
+        })";
+
+    compile(shaderString);
+
+    const auto &uniforms = mTranslator->getUniforms();
+    ASSERT_EQ(2u, uniforms.size());
+
+    EXPECT_EQ("u1", uniforms[0].name);
+    EXPECT_EQ("packed", uniforms[0].structOrBlockName);
+    EXPECT_EQ("u2", uniforms[1].name);
+    EXPECT_EQ("shared", uniforms[1].structOrBlockName);
+}
+
+// Test that struct members named "packed" or "shared" are accepted and collected.
+TEST_F(CollectVariablesWebGL2Test, AcceptPackedAndSharedStructMemberNames)
+{
+    const std::string &shaderString =
+        R"(#version 300 es
+        struct S {
+            vec4 packed;
+            vec4 shared;
+        };
+        uniform S u;
+        void main() {
+            gl_Position = u.packed + u.shared;
+        })";
+
+    compile(shaderString);
+
+    const auto &uniforms = mTranslator->getUniforms();
+    ASSERT_EQ(1u, uniforms.size());
+
+    const ShaderVariable &uniform = uniforms[0];
+    ASSERT_EQ(2u, uniform.fields.size());
+
+    EXPECT_EQ("packed", uniform.fields[0].name);
+    EXPECT_EQ(DecorateName("_webgl_packed"), uniform.fields[0].mappedName);
+    EXPECT_EQ("shared", uniform.fields[1].name);
+    EXPECT_EQ(DecorateName("_webgl_shared"), uniform.fields[1].mappedName);
+}
+
+// Test that function names and local variables named "packed" or "shared" are accepted.
+TEST_F(CollectVariablesWebGL2Test, AcceptPackedAndSharedFunctionAndLocalNames)
+{
+    const std::string &shaderString =
+        R"(#version 300 es
+        vec4 packed(vec4 shared) {
+            vec4 packed = shared;
+            return packed;
+        }
+        void main() {
+            gl_Position = packed(vec4(1.0));
+        })";
+
+    compile(shaderString);
+}
+
+// Test that uniform block named "packed" or "shared" is hashed correctly when hashing is enabled.
+TEST_F(CollectHashedWebGL2VariablesTest, HashedPackedAndSharedUniformBlockNames)
+{
+    const std::string &shaderString =
+        R"(#version 300 es
+        uniform packed {
+            vec4 val1;
+        };
+        uniform shared {
+            vec4 val2;
+        };
+        void main() {
+            gl_Position = val1 + val2;
+        })";
+
+    compile(shaderString);
+
+    const auto &uniformBlocks = mTranslator->getUniformBlocks();
+    ASSERT_EQ(2u, uniformBlocks.size());
+
+    EXPECT_EQ("packed", uniformBlocks[0].name);
+    EXPECT_EQ("webgl_d", uniformBlocks[0].mappedName);
+    EXPECT_EQ("shared", uniformBlocks[1].name);
+    EXPECT_EQ("webgl_d", uniformBlocks[1].mappedName);
+}

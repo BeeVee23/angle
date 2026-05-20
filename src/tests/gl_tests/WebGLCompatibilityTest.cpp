@@ -7560,6 +7560,302 @@ void main()
     }
 }
 
+// Test that "packed" and "shared" can be used as identifiers in various places in WebGL 1 shaders.
+TEST_P(WebGLCompatibilityTest, AcceptPackedAndSharedIdentifiers)
+{
+    // ESSL 1.00 shader
+    constexpr char kVS[] =
+        R"(precision mediump float;
+        struct S {
+            vec4 packed;
+            vec4 shared;
+        };
+        uniform S packed_struct;
+        attribute vec4 shared_attrib;
+        varying vec4 packed_varying;
+        vec4 packed_func(vec4 val) {
+            vec4 shared_local = val;
+            return shared_local;
+        }
+        void main() {
+            packed_varying = packed_struct.packed + packed_struct.shared + shared_attrib;
+            gl_Position = packed_func(packed_varying);
+        })";
+
+    constexpr char kFS[] =
+        R"(precision mediump float;
+        struct S {
+            vec4 packed;
+            vec4 shared;
+        };
+        uniform S packed_struct;
+        varying vec4 packed_varying;
+        void main() {
+            gl_FragColor = packed_varying + packed_struct.packed + packed_struct.shared;
+        })";
+
+    ANGLE_GL_PROGRAM(program, kVS, kFS);
+    glUseProgram(program);
+    ASSERT_GL_NO_ERROR();
+
+    // Verify we can look up uniforms by their original names
+    GLint packed_struct_packed_loc = glGetUniformLocation(program, "packed_struct.packed");
+    EXPECT_NE(-1, packed_struct_packed_loc);
+    GLint packed_struct_shared_loc = glGetUniformLocation(program, "packed_struct.shared");
+    EXPECT_NE(-1, packed_struct_shared_loc);
+
+    // Verify attribute lookup
+    GLint shared_attrib_loc = glGetAttribLocation(program, "shared_attrib");
+    EXPECT_NE(-1, shared_attrib_loc);
+}
+
+// Test that "packed" and "shared" can be used as uniform block names and instance names in WebGL 2.
+TEST_P(WebGL2CompatibilityTest, AcceptPackedAndSharedUniformBlocks)
+{
+    constexpr char kVS[] =
+        R"(#version 300 es
+        precision mediump float;
+        uniform packed {
+            vec4 val;
+        } shared_instance;
+        uniform shared {
+            vec4 val;
+        } packed_instance;
+        void main() {
+            gl_Position = shared_instance.val + packed_instance.val;
+        })";
+
+    constexpr char kFS[] =
+        R"(#version 300 es
+        precision mediump float;
+        uniform packed {
+            vec4 val;
+        } shared_instance;
+        uniform shared {
+            vec4 val;
+        } packed_instance;
+        out vec4 my_FragColor;
+        void main() {
+            my_FragColor = shared_instance.val + packed_instance.val;
+        })";
+
+    ANGLE_GL_PROGRAM(program, kVS, kFS);
+    glUseProgram(program);
+    ASSERT_GL_NO_ERROR();
+
+    // Verify uniform block indices
+    GLuint packed_block_index = glGetUniformBlockIndex(program, "packed");
+    EXPECT_NE(GL_INVALID_INDEX, packed_block_index);
+    GLuint shared_block_index = glGetUniformBlockIndex(program, "shared");
+    EXPECT_NE(GL_INVALID_INDEX, shared_block_index);
+}
+
+// Test that deeply nested struct members and array elements named "packed" and "shared"
+// can be accessed, their uniform locations fetched, and set correctly via rendering.
+TEST_P(WebGL2CompatibilityTest, NestedStructUniformsPackedShared)
+{
+    // VS is simple pass-through
+    constexpr char kVS[] =
+        R"(#version 300 es
+        in vec4 position;
+        void main() {
+            gl_Position = position;
+        })";
+
+    // FS has deeply nested structs with "packed" and "shared" members
+    constexpr char kFS[] =
+        R"(#version 300 es
+        precision mediump float;
+
+        struct Level3 {
+            uvec4 packed;
+            uvec4 shared;
+        };
+
+        struct Level2 {
+            Level3 l3[2];
+            uvec4 normal;
+        };
+
+        struct Level1 {
+            Level2 l2;
+            Level3 l3_direct;
+        };
+
+        uniform Level1 u_l1[2];
+
+        layout(location = 0) out uvec4 fragColor;
+
+        void main() {
+            uvec4 result = u_l1[0].l2.l3[0].packed +
+                           u_l1[0].l2.l3[1].shared +
+                           u_l1[0].l2.normal +
+                           u_l1[0].l3_direct.packed +
+                           u_l1[1].l2.l3[0].shared +
+                           u_l1[1].l3_direct.shared;
+            fragColor = result;
+        })";
+
+    ANGLE_GL_PROGRAM(program, kVS, kFS);
+    glUseProgram(program);
+    ASSERT_GL_NO_ERROR();
+
+    // Fetch locations
+    GLint loc1 = glGetUniformLocation(program, "u_l1[0].l2.l3[0].packed");
+    EXPECT_NE(-1, loc1);
+    GLint loc2 = glGetUniformLocation(program, "u_l1[0].l2.l3[1].shared");
+    EXPECT_NE(-1, loc2);
+    GLint loc3 = glGetUniformLocation(program, "u_l1[0].l2.normal");
+    EXPECT_NE(-1, loc3);
+    GLint loc4 = glGetUniformLocation(program, "u_l1[0].l3_direct.packed");
+    EXPECT_NE(-1, loc4);
+    GLint loc5 = glGetUniformLocation(program, "u_l1[1].l2.l3[0].shared");
+    EXPECT_NE(-1, loc5);
+    GLint loc6 = glGetUniformLocation(program, "u_l1[1].l3_direct.shared");
+    EXPECT_NE(-1, loc6);
+
+    // Set values
+    const GLuint val1[] = {1, 2, 3, 4};
+    const GLuint val2[] = {5, 6, 7, 8};
+    const GLuint val3[] = {9, 10, 11, 12};
+    const GLuint val4[] = {13, 14, 15, 16};
+    const GLuint val5[] = {17, 18, 19, 20};
+    const GLuint val6[] = {21, 22, 23, 24};
+
+    glUniform4uiv(loc1, 1, val1);
+    glUniform4uiv(loc2, 1, val2);
+    glUniform4uiv(loc3, 1, val3);
+    glUniform4uiv(loc4, 1, val4);
+    glUniform4uiv(loc5, 1, val5);
+    glUniform4uiv(loc6, 1, val6);
+    ASSERT_GL_NO_ERROR();
+
+    // Set up Framebuffer with RGBA8UI attachment
+    GLFramebuffer fbo;
+    glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+
+    GLRenderbuffer rbo;
+    glBindRenderbuffer(GL_RENDERBUFFER, rbo);
+    glRenderbufferStorage(GL_RENDERBUFFER, GL_RGBA8UI, 1, 1);
+    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER, rbo);
+    ASSERT_GL_NO_ERROR();
+    ASSERT_GLENUM_EQ(GL_FRAMEBUFFER_COMPLETE, glCheckFramebufferStatus(GL_FRAMEBUFFER));
+
+    // Render
+    drawQuad(program, "position", 0.5f, 1.0f, true);
+    ASSERT_GL_NO_ERROR();
+
+    // Read back
+    GLuint pixels[4] = {0};
+    glReadPixels(0, 0, 1, 1, GL_RGBA_INTEGER, GL_UNSIGNED_INT, pixels);
+    ASSERT_GL_NO_ERROR();
+
+    // Verify
+    EXPECT_EQ(66u, pixels[0]);
+    EXPECT_EQ(72u, pixels[1]);
+    EXPECT_EQ(78u, pixels[2]);
+    EXPECT_EQ(84u, pixels[3]);
+}
+
+// Test that "packed" and "shared" can be used chained together in nested structs,
+// verifying all 4 combinations: packed.packed, packed.shared, shared.packed, shared.shared.
+TEST_P(WebGL2CompatibilityTest, NestedStructUniformsPackedSharedChained)
+{
+    constexpr char kVS[] =
+        R"(#version 300 es
+        in vec4 position;
+        void main() {
+            gl_Position = position;
+        })";
+
+    constexpr char kFS[] =
+        R"(#version 300 es
+        precision mediump float;
+
+        struct Bottom {
+            uvec4 val;
+        };
+
+        struct MiddlePacked {
+            Bottom packed;
+            Bottom shared;
+        };
+
+        struct MiddleShared {
+            Bottom packed;
+            Bottom shared;
+        };
+
+        struct Top {
+            MiddlePacked packed;
+            MiddleShared shared;
+        };
+
+        uniform Top u_top;
+
+        layout(location = 0) out uvec4 fragColor;
+
+        void main() {
+            uvec4 result = u_top.packed.packed.val +
+                           u_top.packed.shared.val +
+                           u_top.shared.packed.val +
+                           u_top.shared.shared.val;
+            fragColor = result;
+        })";
+
+    ANGLE_GL_PROGRAM(program, kVS, kFS);
+    glUseProgram(program);
+    ASSERT_GL_NO_ERROR();
+
+    // Fetch locations
+    GLint loc1 = glGetUniformLocation(program, "u_top.packed.packed.val");
+    EXPECT_NE(-1, loc1);
+    GLint loc2 = glGetUniformLocation(program, "u_top.packed.shared.val");
+    EXPECT_NE(-1, loc2);
+    GLint loc3 = glGetUniformLocation(program, "u_top.shared.packed.val");
+    EXPECT_NE(-1, loc3);
+    GLint loc4 = glGetUniformLocation(program, "u_top.shared.shared.val");
+    EXPECT_NE(-1, loc4);
+
+    // Set values
+    const GLuint val1[] = {1, 2, 3, 4};
+    const GLuint val2[] = {5, 6, 7, 8};
+    const GLuint val3[] = {9, 10, 11, 12};
+    const GLuint val4[] = {13, 14, 15, 16};
+
+    glUniform4uiv(loc1, 1, val1);
+    glUniform4uiv(loc2, 1, val2);
+    glUniform4uiv(loc3, 1, val3);
+    glUniform4uiv(loc4, 1, val4);
+    ASSERT_GL_NO_ERROR();
+
+    // Set up Framebuffer with RGBA8UI attachment
+    GLFramebuffer fbo;
+    glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+
+    GLRenderbuffer rbo;
+    glBindRenderbuffer(GL_RENDERBUFFER, rbo);
+    glRenderbufferStorage(GL_RENDERBUFFER, GL_RGBA8UI, 1, 1);
+    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER, rbo);
+    ASSERT_GL_NO_ERROR();
+    ASSERT_GLENUM_EQ(GL_FRAMEBUFFER_COMPLETE, glCheckFramebufferStatus(GL_FRAMEBUFFER));
+
+    // Render
+    drawQuad(program, "position", 0.5f, 1.0f, true);
+    ASSERT_GL_NO_ERROR();
+
+    // Read back
+    GLuint pixels[4] = {0};
+    glReadPixels(0, 0, 1, 1, GL_RGBA_INTEGER, GL_UNSIGNED_INT, pixels);
+    ASSERT_GL_NO_ERROR();
+
+    // Verify
+    EXPECT_EQ(28u, pixels[0]);
+    EXPECT_EQ(32u, pixels[1]);
+    EXPECT_EQ(36u, pixels[2]);
+    EXPECT_EQ(40u, pixels[3]);
+}
+
 ANGLE_INSTANTIATE_TEST_ES2_AND_ES3(WebGLCompatibilityTest);
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(WebGL2CompatibilityTest);

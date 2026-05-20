@@ -57,7 +57,7 @@ BlockType GetBlockType(TQualifier qualifier)
 }
 
 template <class VarT>
-VarT *FindVariable(const ImmutableString &name, std::vector<VarT> *infoList)
+VarT *FindVariable(const std::string &name, std::vector<VarT> *infoList)
 {
     // TODO(zmo): optimize this function.
     for (size_t ii = 0; ii < infoList->size(); ++ii)
@@ -86,12 +86,14 @@ void MarkActive(ShaderVariable *variable)
     }
 }
 
-ShaderVariable *FindVariableInInterfaceBlock(const ImmutableString &name,
+ShaderVariable *FindVariableInInterfaceBlock(const std::string &name,
                                              const TInterfaceBlock *interfaceBlock,
-                                             std::vector<InterfaceBlock> *infoList)
+                                             std::vector<InterfaceBlock> *infoList,
+                                             ShShaderSpec shaderSpec)
 {
     ASSERT(interfaceBlock);
-    InterfaceBlock *namedBlock = FindVariable(interfaceBlock->name(), infoList);
+    std::string unmangledBlockName = UnmangleWebGLName(interfaceBlock->name().data(), shaderSpec);
+    InterfaceBlock *namedBlock     = FindVariable(unmangledBlockName, infoList);
     ASSERT(namedBlock);
 
     // Set static use on the parent interface block here
@@ -100,7 +102,7 @@ ShaderVariable *FindVariableInInterfaceBlock(const ImmutableString &name,
     return FindVariable(name, &namedBlock->fields);
 }
 
-ShaderVariable *FindShaderIOBlockVariable(const ImmutableString &blockName,
+ShaderVariable *FindShaderIOBlockVariable(const std::string &blockName,
                                           std::vector<ShaderVariable> *infoList)
 {
     for (size_t index = 0; index < infoList->size(); ++index)
@@ -130,7 +132,8 @@ class CollectVariablesTraverser : public TIntermTraverser
                               TSymbolTable *symbolTable,
                               GLenum shaderType,
                               const TExtensionBehavior &extensionBehavior,
-                              bool transformFloatUniformToFP16);
+                              bool transformFloatUniformToFP16,
+                              ShShaderSpec shaderSpec);
 
     bool visitGlobalQualifierDeclaration(Visit visit,
                                          TIntermGlobalQualifierDeclaration *node) override;
@@ -261,6 +264,7 @@ class CollectVariablesTraverser : public TIntermTraverser
 
     GLenum mShaderType;
     const TExtensionBehavior &mExtensionBehavior;
+    ShShaderSpec mShaderSpec;
 };
 
 CollectVariablesTraverser::CollectVariablesTraverser(
@@ -277,7 +281,8 @@ CollectVariablesTraverser::CollectVariablesTraverser(
     TSymbolTable *symbolTable,
     GLenum shaderType,
     const TExtensionBehavior &extensionBehavior,
-    const bool transformFloatUniformToFP16)
+    const bool transformFloatUniformToFP16,
+    ShShaderSpec shaderSpec)
     : TIntermTraverser(true, false, false, symbolTable),
       mAttribs(attribs),
       mOutputVariables(outputVariables),
@@ -334,7 +339,8 @@ CollectVariablesTraverser::CollectVariablesTraverser(
       mUserVariablePrefix(userVariablePrefix),
       mHashFunction(hashFunction),
       mShaderType(shaderType),
-      mExtensionBehavior(extensionBehavior)
+      mExtensionBehavior(extensionBehavior),
+      mShaderSpec(shaderSpec)
 {}
 
 std::string CollectVariablesTraverser::getMappedName(const TSymbol *symbol) const
@@ -429,32 +435,35 @@ void CollectVariablesTraverser::visitSymbol(TIntermSymbol *symbol)
     ShaderVariable *var = nullptr;
 
     const ImmutableString &symbolName = symbol->getName();
+    std::string unmangledSymbolName   = UnmangleWebGLName(symbolName.data(), mShaderSpec);
 
     // Check the qualifier from the variable, not from the symbol node. The node may have a
     // different qualifier if it's the result of a folded ternary node.
     TQualifier qualifier                  = symbol->variable().getType().getQualifier();
     const TInterfaceBlock *interfaceBlock = symbol->getType().getInterfaceBlock();
+    std::string unmangledBlockName =
+        interfaceBlock ? UnmangleWebGLName(interfaceBlock->name().data(), mShaderSpec) : "";
 
     if (IsVaryingIn(qualifier))
     {
         if (interfaceBlock)
         {
-            var = FindShaderIOBlockVariable(interfaceBlock->name(), mInputVaryings);
+            var = FindShaderIOBlockVariable(unmangledBlockName, mInputVaryings);
         }
         else
         {
-            var = FindVariable(symbolName, mInputVaryings);
+            var = FindVariable(unmangledSymbolName, mInputVaryings);
         }
     }
     else if (IsVaryingOut(qualifier))
     {
         if (interfaceBlock)
         {
-            var = FindShaderIOBlockVariable(interfaceBlock->name(), mOutputVaryings);
+            var = FindShaderIOBlockVariable(unmangledBlockName, mOutputVaryings);
         }
         else
         {
-            var = FindVariable(symbolName, mOutputVaryings);
+            var = FindVariable(unmangledSymbolName, mOutputVaryings);
         }
     }
     else if (symbol->getType().getBasicType() == EbtInterfaceBlock)
@@ -467,22 +476,23 @@ void CollectVariablesTraverser::visitSymbol(TIntermSymbol *symbol)
         {
             case EvqAttribute:
             case EvqVertexIn:
-                var = FindVariable(symbolName, mAttribs);
+                var = FindVariable(unmangledSymbolName, mAttribs);
                 break;
             case EvqFragmentOut:
             case EvqFragmentInOut:
-                var                  = FindVariable(symbolName, mOutputVariables);
+                var                  = FindVariable(unmangledSymbolName, mOutputVariables);
                 var->isFragmentInOut = qualifier == EvqFragmentInOut;
                 break;
             case EvqUniform:
             {
                 if (interfaceBlock)
                 {
-                    var = FindVariableInInterfaceBlock(symbolName, interfaceBlock, mUniformBlocks);
+                    var = FindVariableInInterfaceBlock(unmangledSymbolName, interfaceBlock,
+                                                       mUniformBlocks, mShaderSpec);
                 }
                 else
                 {
-                    var = FindVariable(symbolName, mUniforms);
+                    var = FindVariable(unmangledSymbolName, mUniforms);
                 }
 
                 // It's an internal error to reference an undefined user uniform
@@ -491,8 +501,8 @@ void CollectVariablesTraverser::visitSymbol(TIntermSymbol *symbol)
             break;
             case EvqBuffer:
             {
-                var =
-                    FindVariableInInterfaceBlock(symbolName, interfaceBlock, mShaderStorageBlocks);
+                var = FindVariableInInterfaceBlock(unmangledSymbolName, interfaceBlock,
+                                                   mShaderStorageBlocks, mShaderSpec);
             }
             break;
             case EvqFragCoord:
@@ -766,7 +776,8 @@ void CollectVariablesTraverser::setFieldOrVariableProperties(const TType &type,
         if (structure->symbolType() != SymbolType::Empty &&
             structure->symbolType() != SymbolType::AngleInternal)
         {
-            variableOut->structOrBlockName = structure->name().data();
+            variableOut->structOrBlockName =
+                UnmangleWebGLName(structure->name().data(), mShaderSpec);
         }
 
         const TFieldList &fields = structure->fields();
@@ -787,7 +798,8 @@ void CollectVariablesTraverser::setFieldOrVariableProperties(const TType &type,
         variableOut->type      = GL_NONE;
         if (interfaceBlock->symbolType() != SymbolType::Empty)
         {
-            variableOut->structOrBlockName = interfaceBlock->name().data();
+            variableOut->structOrBlockName =
+                UnmangleWebGLName(interfaceBlock->name().data(), mShaderSpec);
             variableOut->mappedStructOrBlockName =
                 isPerVertex
                     ? interfaceBlock->name().data()
@@ -844,7 +856,7 @@ void CollectVariablesTraverser::setFieldProperties(const TType &type,
 {
     ASSERT(variableOut);
     setFieldOrVariableProperties(type, staticUse, isShaderIOBlock, isPatch, isUniform, variableOut);
-    variableOut->name.assign(name.data(), name.length());
+    variableOut->name = UnmangleWebGLName(std::string(name.data(), name.length()), mShaderSpec);
     variableOut->mappedName =
         (symbolType == SymbolType::BuiltIn)
             ? name.data()
@@ -871,7 +883,8 @@ void CollectVariablesTraverser::setCommonVariableProperties(const TType &type,
     ASSERT(isNamed || isShaderIOBlock);
     if (isNamed)
     {
-        variableOut->name.assign(variable.name().data(), variable.name().length());
+        variableOut->name = UnmangleWebGLName(
+            std::string(variable.name().data(), variable.name().length()), mShaderSpec);
 
         // If the symbol is AngleInternal, this is an emulated uniform.  There are only a few of
         // them, and they are expected to be output as-is.
@@ -898,8 +911,9 @@ void CollectVariablesTraverser::setCommonVariableProperties(const TType &type,
         const TInterfaceBlock *interfaceBlock = type.getInterfaceBlock();
         ASSERT(interfaceBlock);
 
-        variableOut->structOrBlockName.assign(interfaceBlock->name().data(),
-                                              interfaceBlock->name().length());
+        variableOut->structOrBlockName = UnmangleWebGLName(
+            std::string(interfaceBlock->name().data(), interfaceBlock->name().length()),
+            mShaderSpec);
         variableOut->mappedStructOrBlockName =
             HashName(interfaceBlock->name(), mUserVariablePrefix, mHashFunction, nullptr).data();
         variableOut->isShaderIOBlock = true;
@@ -1026,7 +1040,7 @@ void CollectVariablesTraverser::recordInterfaceBlock(const char *instanceName,
     const TInterfaceBlock *blockType = interfaceBlockType.getInterfaceBlock();
     ASSERT(blockType);
 
-    interfaceBlock->name       = blockType->name().data();
+    interfaceBlock->name       = UnmangleWebGLName(blockType->name().data(), mShaderSpec);
     interfaceBlock->mappedName = getMappedName(blockType);
 
     const bool isGLInBuiltin = (instanceName != nullptr) && strncmp(instanceName, "gl_in", 5u) == 0;
@@ -1240,10 +1254,11 @@ bool CollectVariablesTraverser::visitDeclaration(Visit, TIntermDeclaration *node
 InterfaceBlock *CollectVariablesTraverser::findNamedInterfaceBlock(
     const ImmutableString &blockName) const
 {
-    InterfaceBlock *namedBlock = FindVariable(blockName, mUniformBlocks);
+    std::string unmangledName  = UnmangleWebGLName(blockName.data(), mShaderSpec);
+    InterfaceBlock *namedBlock = FindVariable(unmangledName, mUniformBlocks);
     if (!namedBlock)
     {
-        namedBlock = FindVariable(blockName, mShaderStorageBlocks);
+        namedBlock = FindVariable(unmangledName, mShaderStorageBlocks);
     }
     return namedBlock;
 }
@@ -1272,6 +1287,8 @@ bool CollectVariablesTraverser::visitBinary(Visit, TIntermBinary *binaryNode)
         const TType &interfaceNodeType        = blockNode->getType();
         const TInterfaceBlock *interfaceBlock = interfaceNodeType.getInterfaceBlock();
         const TQualifier qualifier            = interfaceNodeType.getQualifier();
+        std::string unmangledBlockName =
+            interfaceBlock ? UnmangleWebGLName(interfaceBlock->name().data(), mShaderSpec) : "";
 
         // If it's a shader I/O block, look in varyings
         ShaderVariable *ioBlockVar = nullptr;
@@ -1280,22 +1297,22 @@ bool CollectVariablesTraverser::visitBinary(Visit, TIntermBinary *binaryNode)
             TIntermSymbol *symbolNode = blockNode->getAsSymbolNode();
             ASSERT(symbolNode);
             recordBuiltInVaryingUsed(symbolNode->variable(), &mPerVertexInAdded, mInputVaryings);
-            ioBlockVar = FindShaderIOBlockVariable(interfaceBlock->name(), mInputVaryings);
+            ioBlockVar = FindShaderIOBlockVariable(unmangledBlockName, mInputVaryings);
         }
         else if (IsVaryingIn(qualifier))
         {
-            ioBlockVar = FindShaderIOBlockVariable(interfaceBlock->name(), mInputVaryings);
+            ioBlockVar = FindShaderIOBlockVariable(unmangledBlockName, mInputVaryings);
         }
         else if (qualifier == EvqPerVertexOut)
         {
             TIntermSymbol *symbolNode = blockNode->getAsSymbolNode();
             ASSERT(symbolNode);
             recordBuiltInVaryingUsed(symbolNode->variable(), &mPerVertexOutAdded, mOutputVaryings);
-            ioBlockVar = FindShaderIOBlockVariable(interfaceBlock->name(), mOutputVaryings);
+            ioBlockVar = FindShaderIOBlockVariable(unmangledBlockName, mOutputVaryings);
         }
         else if (IsVaryingOut(qualifier))
         {
-            ioBlockVar = FindShaderIOBlockVariable(interfaceBlock->name(), mOutputVaryings);
+            ioBlockVar = FindShaderIOBlockVariable(unmangledBlockName, mOutputVaryings);
         }
 
         if (ioBlockVar)
@@ -1349,12 +1366,13 @@ void CollectVariables(TIntermBlock *root,
                       TSymbolTable *symbolTable,
                       GLenum shaderType,
                       const TExtensionBehavior &extensionBehavior,
-                      const bool transformFloatUniformToFP16)
+                      const bool transformFloatUniformToFP16,
+                      ShShaderSpec shaderSpec)
 {
     CollectVariablesTraverser collect(
         attributes, outputVariables, uniforms, inputVaryings, outputVaryings, sharedVariables,
         uniformBlocks, shaderStorageBlocks, userVariablePrefix, hashFunction, symbolTable,
-        shaderType, extensionBehavior, transformFloatUniformToFP16);
+        shaderType, extensionBehavior, transformFloatUniformToFP16, shaderSpec);
     root->traverse(&collect);
 
     // Attributes are simply vertex shader inputs (and compute shader attributes),

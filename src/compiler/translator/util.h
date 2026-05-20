@@ -39,6 +39,7 @@ float NumericLexFloat32OutOfRangeToInfinity(const std::string &str, bool preserv
 // Return false if overflow happens.
 bool strtof_clamp(const std::string &str, float *value, bool preserveDenorms);
 
+std::string UnmangleWebGLName(const std::string &name, ShShaderSpec shaderSpec);
 GLenum GLVariableType(const TType &type);
 GLenum GLVariablePrecision(const TType &type);
 bool IsParam(TQualifier qualifier);
