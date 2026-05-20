@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d38902a6_066d1cc5",
+        "filename": "src/tests/gl_tests/BufferDataTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-05-20T13:31:59Z",
+      "side": 1,
+      "message": "Consider using `quadVertices.size() * sizeof(quadVertices[0])` since the `quadVertices` type is not clear from L1047.",
+      "range": {
+        "startLine": 1051,
+        "startChar": 34,
+        "endLine": 1051,
+        "endChar": 75
+      },
+      "revId": "f405980610dfef16a8ac078317534feb191437ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
