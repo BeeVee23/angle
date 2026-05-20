@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d373029d_e58b2b91",
+        "filename": "src/image_util/copyimage.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-20T18:10:09Z",
+      "side": 1,
+      "message": "Note: we use `static_cast` in ANGLE.\n\nTBH, it\u0027s probably not even worth landing this, it just ugliess the code. Just close the bug as won\u0027t fix.\n\ngo/angle-security-bugs",
+      "revId": "a91340b988886ca35c371d27e454b46e0b91478a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
