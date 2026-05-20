@@ -16,6 +16,24 @@
       "message": "I think the code can be a little simpler if we pass the options here and have the class remember `removeDepthInput` and `removeStencilInput`. Then you can remove `transformInputAttachmentType`, the call sites aren\u0027t much affected (other than using `removeDepthInput || removeStencilInput` as condition, and let the `transform*` functions handle both aspects automatically.",
       "revId": "24cb8880c937c6788f16995fa58627c2ac97a529",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c23455dc_a2b3d672",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 3349,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-05-20T00:52:45Z",
+      "side": 1,
+      "message": "Thank you for the suggestions. I made the code changes.",
+      "parentUuid": "b559700d_6691a918",
+      "revId": "24cb8880c937c6788f16995fa58627c2ac97a529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
