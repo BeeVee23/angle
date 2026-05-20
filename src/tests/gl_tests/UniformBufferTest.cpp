@@ -446,6 +446,33 @@ TEST_P(UniformBufferTest, UniformBufferManyUpdates)
     }
 }
 
+// Test that drawing while a uniform buffer is mapped generates GL_INVALID_OPERATION.
+TEST_P(UniformBufferTest, DrawWithMappedUniformBuffer)
+{
+    float floatData[4] = {0.5f, 0.75f, 0.25f, 1.0f};
+
+    glBindBuffer(GL_UNIFORM_BUFFER, mUniformBuffer);
+    glBufferData(GL_UNIFORM_BUFFER, sizeof(float) * 4, floatData, GL_STATIC_DRAW);
+
+    glBindBufferBase(GL_UNIFORM_BUFFER, 0, mUniformBuffer);
+    glUniformBlockBinding(mProgram, mUniformBufferIndex, 0);
+
+    // Map the buffer
+    glMapBufferRange(GL_UNIFORM_BUFFER, 0, sizeof(float) * 4, GL_MAP_WRITE_BIT);
+    ASSERT_GL_NO_ERROR();
+
+    // Draw with the mapped buffer. It should fail validation.
+    drawQuad(mProgram, essl3_shaders::PositionAttrib(), 0.5f);
+    EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+
+    // Unmap the buffer and try drawing again. It should succeed.
+    glUnmapBuffer(GL_UNIFORM_BUFFER);
+    ASSERT_GL_NO_ERROR();
+
+    drawQuad(mProgram, essl3_shaders::PositionAttrib(), 0.5f);
+    ASSERT_GL_NO_ERROR();
+}
+
 // Use a large number of buffer ranges (compared to the actual size of the UBO)
 TEST_P(UniformBufferTest, ManyUniformBufferRange)
 {
