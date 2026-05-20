@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2110cc2_279388c7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-20T19:33:00Z",
+      "side": 1,
+      "message": "Could you please link to the relevant section of the spec? I didn\u0027t notice such a requirement.\n\nI did find this in GLES 3.2:\n\n```\nAny GL command which attempts to read from, write to, or change the state of\na buffer object may generate an INVALID_OPERATION error if all or part of the\nbuffer object is mapped. However, only commands which explicitly describe this\nerror are required to do so.\n```\n\nI do see `BufferSubData` and `CopyBufferSubData` explicitly requiring that the buffer is not mapped. I didn\u0027t notice the draw calls making such a requirement. I\u0027d rather we don\u0027t add to draw-time validation for no reason. Please also see the other comment.",
+      "revId": "08be4c80ab4bf30090251a373fd9223458814402",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43c3a11c_78b84a69",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-20T19:33:00Z",
+      "side": 1,
+      "message": "This is a very hot path and these loops are expensive.\n\n1. The typical way of dealing with these is to cache the validity of the call and use that. Then on map/unmap, a message to the `Context` invalidates the cache and cause it to be re-evaluated. This way, if the app doesn\u0027t call map, it doesn\u0027t pay the cost of this validation over and over. For examples, see `PrivateStateCache`\n2. If per the other comment this is not actually required in GLES, I\u0027d rather it\u0027s either not done or restricted to Chrome. You can use the \"isHardened()\" check to add validation we normally don\u0027t want outside Chrome.",
+      "revId": "08be4c80ab4bf30090251a373fd9223458814402",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
