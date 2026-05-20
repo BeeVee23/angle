@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "786f7b95_9fce956d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2026-05-20T18:25:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "130cd328_708fb42a",
+      "revId": "8b6c3779306f08e400dc1d34e8907a64542ac17d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d758c518_7606a384",
@@ -83,6 +101,24 @@
       "writtenOn": "2026-05-20T15:45:27Z",
       "side": 1,
       "message": "We don\u0027t usually use lambdas like this, they make the code less readable. Instead, create `ContextVk::flushAndSubmitCommandsImpl()` that has this code, then call that.",
+      "revId": "8b6c3779306f08e400dc1d34e8907a64542ac17d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b04e479c_935fa2b7",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 7564,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2026-05-20T18:25:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d758c518_7606a384",
       "revId": "8b6c3779306f08e400dc1d34e8907a64542ac17d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
