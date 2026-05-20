@@ -92,6 +92,30 @@
       },
       "revId": "bb766142d4e63674b97e464a660645dc9f8f3cf3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75cc7548_79f99c58",
+        "filename": "build_overrides/wayland.gni",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 4825344
+      },
+      "writtenOn": "2026-05-20T22:03:54Z",
+      "side": 1,
+      "message": "Kept the variables, but moved the definitions from build_overrides/wayland.gni to gni/angle.gni (PS10). Reason: leaving wayland_protocols_gn_dir in build_overrides/wayland.gni broke the linux-angle-chromium-try job on PS7 — Chromium\u0027s own build_overrides/wayland.gni only defines wayland_gn_dir + wayland_dir, so when Chrome consumes ANGLE the variable was out of scope (Undefined identifier in string expansion ... \"wayland_protocols_gn_dir\" is not currently in scope).\n\ngni/angle.gni seems universally imported by every ANGLE BUILD.gn, so the abstraction is preserved without the cross-tree scope problem, I hope",
+      "parentUuid": "232a4323_c68328f7",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 55
+      },
+      "revId": "bb766142d4e63674b97e464a660645dc9f8f3cf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
