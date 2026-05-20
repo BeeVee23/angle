@@ -232,6 +232,35 @@ bool ValidateColorMaskForSharedExponentColorBuffer(const Context *context,
 
     return true;
 }
+
+bool ValidateTransformFeedbackBeginResumeBufferState(const Context *context,
+                                                     angle::EntryPoint entryPoint,
+                                                     TransformFeedback *transformFeedback)
+{
+    for (size_t i = 0; i < transformFeedback->getIndexedBufferCount(); i++)
+    {
+        const OffsetBindingPointer<Buffer> &buffer = transformFeedback->getIndexedBuffer(i);
+        if (buffer.get())
+        {
+            if (buffer->isMapped())
+            {
+                ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kBufferMapped);
+                return false;
+            }
+            if ((context->getLimitations().noDoubleBoundTransformFeedbackBuffers ||
+                 context->isWebGL() || context->isHardenedContext()) &&
+                buffer->isDoubleBoundForTransformFeedback())
+            {
+                ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION,
+                                       kTransformFeedbackBufferMultipleOutputs);
+                return false;
+            }
+        }
+    }
+
+    return true;
+}
+
 }  // anonymous namespace
 
 bool ValidateTexImageFormatCombination(const Context *context,
@@ -754,7 +783,8 @@ bool ValidateES3TexImageParametersBase(const Context *context,
     Buffer *pixelUnpackBuffer = context->getState().getTargetBuffer(BufferBinding::PixelUnpack);
     if (pixelUnpackBuffer != nullptr)
     {
-        if (pixelUnpackBuffer->hasWebGLXFBBindingConflict(context->isWebGL()))
+        if ((context->isWebGL() || context->isHardenedContext()) &&
+            pixelUnpackBuffer->hasTFBBindingConflict())
         {
             ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION,
                                    kPixelUnpackBufferBoundForTransformFeedback);
@@ -2904,25 +2934,10 @@ bool ValidateBeginTransformFeedback(const Context *context,
         return false;
     }
 
-    for (size_t i = 0; i < transformFeedback->getIndexedBufferCount(); i++)
+    if (!ValidateTransformFeedbackBeginResumeBufferState(context, entryPoint, transformFeedback))
     {
-        const OffsetBindingPointer<Buffer> &buffer = transformFeedback->getIndexedBuffer(i);
-        if (buffer.get())
-        {
-            if (buffer->isMapped())
-            {
-                ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kBufferMapped);
-                return false;
-            }
-            if ((context->getLimitations().noDoubleBoundTransformFeedbackBuffers ||
-                 context->getExtensions().webglCompatibilityANGLE) &&
-                buffer->isDoubleBoundForTransformFeedback())
-            {
-                ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION,
-                                       kTransformFeedbackBufferMultipleOutputs);
-                return false;
-            }
-        }
+        // Error already generated
+        return false;
     }
 
     const ProgramExecutable *programExecutable =
@@ -3244,8 +3259,8 @@ bool ValidateCopyBufferSubData(const Context *context,
         return false;
     }
 
-    if (readBuffer->hasWebGLXFBBindingConflict(context->isWebGL()) ||
-        writeBuffer->hasWebGLXFBBindingConflict(context->isWebGL()))
+    if ((context->isWebGL() || context->isHardenedContext()) &&
+        (readBuffer->hasTFBBindingConflict() || writeBuffer->hasTFBBindingConflict()))
     {
         ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kBufferBoundForTransformFeedback);
         return false;
@@ -4155,6 +4170,12 @@ bool ValidateResumeTransformFeedback(const Context *context, angle::EntryPoint e
     if (!transformFeedback->isPaused())
     {
         ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kTransformFeedbackNotPaused);
+        return false;
+    }
+
+    if (!ValidateTransformFeedbackBeginResumeBufferState(context, entryPoint, transformFeedback))
+    {
+        // Error already generated
         return false;
     }
 
