@@ -34,6 +34,24 @@
       "parentUuid": "1a0241dc_cfca9d93",
       "revId": "95ffb9018035595770a757210e9858b8129aa153",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bb4dd33_0851c0e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-05-20T17:46:59Z",
+      "side": 1,
+      "message": "crrev.com/c/7865095 is an ANGLE-\u003eChromium roll, Chromium-\u003eANGLE last synced tonight crrev.com/c/7862123, should be OK to land this, I think?",
+      "parentUuid": "c303ddee_9628c001",
+      "revId": "95ffb9018035595770a757210e9858b8129aa153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
