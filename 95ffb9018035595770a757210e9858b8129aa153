@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a0241dc_cfca9d93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-05-20T17:40:36Z",
+      "side": 1,
+      "message": "CL has been approved, pausing the roller and getting this in sync with ToT.",
+      "revId": "95ffb9018035595770a757210e9858b8129aa153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
