@@ -51,6 +51,24 @@
       "parentUuid": "123a9ded_8d73a475",
       "revId": "bb766142d4e63674b97e464a660645dc9f8f3cf3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1ea82c4_3d89e920",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4825344
+      },
+      "writtenOn": "2026-05-20T18:26:14Z",
+      "side": 1,
+      "message": "I believe my patchset8 is able to fix mac/ios compilation issue. Other issue is difficult/impossible to test end-to-end on my side, but I did make best guess to fix it at patchset8. Can you kick CQ again?",
+      "parentUuid": "7cc2e745_498a9170",
+      "revId": "bb766142d4e63674b97e464a660645dc9f8f3cf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
