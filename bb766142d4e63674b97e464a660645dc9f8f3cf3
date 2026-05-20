@@ -69,6 +69,29 @@
       "parentUuid": "7cc2e745_498a9170",
       "revId": "bb766142d4e63674b97e464a660645dc9f8f3cf3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "232a4323_c68328f7",
+        "filename": "build_overrides/wayland.gni",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-05-20T18:53:29Z",
+      "side": 1,
+      "message": "This seemed fine, could you keep the variables?",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 55
+      },
+      "revId": "bb766142d4e63674b97e464a660645dc9f8f3cf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
