@@ -723,6 +723,40 @@ ANGLE_INLINE const char *ValidateProgramDrawStates(const Context *context,
         }
     }
 
+    // Uniform buffer mapping validation
+    for (size_t uniformBlockIndex = 0; uniformBlockIndex < executable.getUniformBlocks().size();
+         uniformBlockIndex++)
+    {
+        GLuint blockBinding = executable.getUniformBlockBinding(uniformBlockIndex);
+        if (blockBinding < state.getOffsetBindingPointerUniformBuffers().size())
+        {
+            const OffsetBindingPointer<Buffer> &uniformBuffer =
+                state.getIndexedUniformBuffer(blockBinding);
+            if (uniformBuffer.get() && uniformBuffer->isMapped() &&
+                (uniformBuffer->getAccessFlags() & GL_MAP_PERSISTENT_BIT_EXT) == 0)
+            {
+                return kBufferMapped;
+            }
+        }
+    }
+
+    // Shader storage buffer mapping validation
+    for (size_t blockIndex = 0; blockIndex < executable.getShaderStorageBlocks().size();
+         blockIndex++)
+    {
+        GLuint blockBinding = executable.getShaderStorageBlockBinding(blockIndex);
+        if (blockBinding < state.getOffsetBindingPointerShaderStorageBuffers().size())
+        {
+            const OffsetBindingPointer<Buffer> &shaderStorageBuffer =
+                state.getIndexedShaderStorageBuffer(blockBinding);
+            if (shaderStorageBuffer.get() && shaderStorageBuffer->isMapped() &&
+                (shaderStorageBuffer->getAccessFlags() & GL_MAP_PERSISTENT_BIT_EXT) == 0)
+            {
+                return kBufferMapped;
+            }
+        }
+    }
+
     // ANGLE_shader_pixel_local_storage validation.
     if (extensions.shaderPixelLocalStorageANGLE)
     {
