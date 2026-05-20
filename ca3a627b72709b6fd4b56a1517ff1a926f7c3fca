@@ -16,6 +16,24 @@
       "message": "Please adapt the PoC to an end2end test in `TransformFeedbackTest.cpp`, where the test does transform feedback and verifies the query results. Given the wrong stride, I expect the test to fail in that verification.",
       "revId": "ca3a627b72709b6fd4b56a1517ff1a926f7c3fca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fc3512a_019fba32",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 4492,
+      "author": {
+        "id": 1357502
+      },
+      "writtenOn": "2026-05-20T17:59:23Z",
+      "side": 0,
+      "message": "So I dug through this quite a bit and we discussed offline, posting for posterity:\n* XFB is not allowed with multiview, so original claim from bug is not true\n* It is possible to get here with PGQ if driver doesn\u0027t have support for PGQ or pipeline stats query, but that\u0027s not reachable for chrome.\n* That path also doesn\u0027t work without XFB active, so for multiview case it\u0027s not reachable. \n* We do want to fix stride, because that\u0027s what it should be.\n* We can\u0027t really add test as there is nothing to test.\n\nI\u0027ve updated commit message as well.",
+      "parentUuid": "dab9aa83_d6cdf793",
+      "revId": "ca3a627b72709b6fd4b56a1517ff1a926f7c3fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
