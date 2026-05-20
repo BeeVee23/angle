@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "735dd1da_0b9cdf5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-05-20T16:57:44Z",
+      "side": 1,
+      "message": "Actually, what\u0027s our policy on AI Co-Authored CLs, @geofflang@chromium.org?",
+      "parentUuid": "11434871_afb21eac",
+      "revId": "d0ad6054dbec815ac49b00e430f8184d27b5a77f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d45a625_55cac1e0",
