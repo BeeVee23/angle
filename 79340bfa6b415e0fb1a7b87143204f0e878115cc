@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1708adc1_39b59f88",
+        "filename": "src/libANGLE/Framebuffer.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 2860,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-20T14:59:44Z",
+      "side": 1,
+      "message": "nit: Suggest using a helper function that returns `area.encloses()` and have `checkAllAttachmentsEnclosedBy` just do `if (!helper) return Continue`. Better than macro\n\nYou can set `*allEncloseOut \u003d false` at the top to avoid repeating it, and set it to true at the bottom.",
+      "range": {
+        "startLine": 2856,
+        "startChar": 0,
+        "endLine": 2860,
+        "endChar": 75
+      },
+      "revId": "79340bfa6b415e0fb1a7b87143204f0e878115cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
