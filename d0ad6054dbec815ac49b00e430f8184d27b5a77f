@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aceeebb_c600a3ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-05-20T16:42:29Z",
+      "side": 1,
+      "message": "I\u0027m a bit concerned with moving the defines out of the `if` in BUILD.gn, but let\u0027s try this and see if anything fails when rolled into Chromium.\n\n@solti@google.com FYI this will require a manual merge into Android due to .gitmodules change.",
+      "revId": "d0ad6054dbec815ac49b00e430f8184d27b5a77f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d45a625_55cac1e0",
