@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ca29a0e7_6f3cbba2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1003154
+      },
+      "writtenOn": "2026-05-20T21:32:56Z",
+      "side": 1,
+      "message": "As I read the spec, the underlying driver may or may not generate INVALID_OPERATION. Even if they don\u0027t generate an error, read or write will have undefined results. In such cases, shouldn\u0027t we \"always\" generate INVALID_OPERATION, so ANGLE behaves the same across platforms while still being spec-compliant?",
+      "parentUuid": "a2110cc2_279388c7",
+      "revId": "08be4c80ab4bf30090251a373fd9223458814402",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "43c3a11c_78b84a69",
         "filename": "src/libANGLE/validationES.cpp",
         "patchSetId": 5
