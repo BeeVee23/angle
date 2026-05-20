@@ -16,6 +16,24 @@
       "message": "Is this purely a clean up? If it\u0027s a fix, please add a regression test.",
       "revId": "7edf7b6935742f65b85be6e0c69c258c707e880a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e75c3560_224390bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-05-20T04:38:00Z",
+      "side": 1,
+      "message": "It\u0027s a cleanup but it probably fixes some bugs in the non-Metal backends.\nI\u0027m taking the liberty to land. Feel free to revert if the non-Metal backends need the tests too.",
+      "parentUuid": "ef3b8ac2_85a0edc6",
+      "revId": "7edf7b6935742f65b85be6e0c69c258c707e880a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

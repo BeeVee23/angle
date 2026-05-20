@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c695cba9_29db9e2e",
+        "filename": "src/libANGLE/renderer/d3d/d3d11/TextureStorage11.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-05-20T04:38:00Z",
+      "side": 0,
+      "message": "I think this could be reached before. I don\u0027t have the capability to engineer a test for this, though..",
+      "revId": "aa0d838ac95b44dbfdd91d1f0b1eb6d3cdf2752b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
