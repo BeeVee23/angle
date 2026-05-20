@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e019fb5_e9d6681f",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1157,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-20T14:24:30Z",
+      "side": 1,
+      "message": "Note: the CPU-GPU synchronization is implicitly done by vkQueueSubmit, the transfer barrier doesn\u0027t do that.\n\n```suggestion\n    // Don\u0027t ghost the image for updates outside an active render pass.  If the image\n    // is being updated mid-frame on the main thread, the CPU could get blocked doing\n    // the copy on the host.  This is conditional to a flag which can be set per app.\n```",
+      "range": {
+        "startLine": 1156,
+        "startChar": 0,
+        "endLine": 1157,
+        "endChar": 39
+      },
+      "revId": "2a50329ebb5ba24f247caf4b244829759edd58cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17b03553_7c118e7d",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-20T14:24:30Z",
+      "side": 1,
+      "message": "Thanks for the patch. This is one of those things that comes down to tradeoff. I can\u0027t tell offhand if this is universally better or not (it might be!). How about we add a feature flag like `avoid_image_ghose_outside_render_pass` and make this conditional to that, so it can be toggled easily? Some downstream users may end up doing per-app settings for the flag.",
+      "revId": "2a50329ebb5ba24f247caf4b244829759edd58cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
