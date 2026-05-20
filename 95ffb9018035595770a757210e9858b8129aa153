@@ -52,6 +52,24 @@
       "parentUuid": "c303ddee_9628c001",
       "revId": "95ffb9018035595770a757210e9858b8129aa153",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fa9d51f_6b43a21a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-05-20T17:47:38Z",
+      "side": 1,
+      "message": "Roller paused, in-progress roll automatically abandoned, and this CL has been rebased. Landing now.",
+      "parentUuid": "c303ddee_9628c001",
+      "revId": "95ffb9018035595770a757210e9858b8129aa153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
