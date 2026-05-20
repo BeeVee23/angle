@@ -50,6 +50,41 @@
       "message": "Thanks for the fix. I have a few comments, but let me talk this over with Geoff first. If we\u0027re starting to add a fault-injection system, I\u0027d rather think it through first.",
       "revId": "8b6c3779306f08e400dc1d34e8907a64542ac17d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "130cd328_708fb42a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-20T15:45:27Z",
+      "side": 1,
+      "message": "We\u0027re seeing a pattern of these, and we decided they aren\u0027t realistic bugs. I\u0027ve documented this in http://go/angle-security-bugs?tab\u003dt.0#heading\u003dh.196zxa6r9g61\n\nIf you\u0027d like to still apply a fix, please remove the ad-hoc fault injection system and threat this as purely a code clean up.",
+      "parentUuid": "3ce7adf5_60657ff3",
+      "revId": "8b6c3779306f08e400dc1d34e8907a64542ac17d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d758c518_7606a384",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 7564,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-20T15:45:27Z",
+      "side": 1,
+      "message": "We don\u0027t usually use lambdas like this, they make the code less readable. Instead, create `ContextVk::flushAndSubmitCommandsImpl()` that has this code, then call that.",
+      "revId": "8b6c3779306f08e400dc1d34e8907a64542ac17d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
