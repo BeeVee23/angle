@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74138c10_b0dd24e2",
+        "filename": "src/libANGLE/renderer/metal/mtl_buffer_pool.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-05-20T06:52:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "156a77ff_b6b07406",
+      "revId": "7b35e0435ee79296e8be3d202588e60e5fdf0bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40895dd8_7887b750",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4b69267_db21da62",
+        "filename": "src/libANGLE/renderer/metal/mtl_render_utils.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 1790,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-05-20T06:52:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40895dd8_7887b750",
+      "revId": "7b35e0435ee79296e8be3d202588e60e5fdf0bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b9efb30_10ed1a1a",
@@ -48,6 +84,24 @@
       "writtenOn": "2026-05-19T14:04:28Z",
       "side": 1,
       "message": "nit: This cast and the variable are likely not needed since the value is only used for the assert at L1800.",
+      "revId": "7b35e0435ee79296e8be3d202588e60e5fdf0bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "718d7a13_0a451797",
+        "filename": "src/libANGLE/renderer/metal/mtl_render_utils.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 1791,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-05-20T06:52:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b9efb30_10ed1a1a",
       "revId": "7b35e0435ee79296e8be3d202588e60e5fdf0bb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
