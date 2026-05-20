@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07052809_e15391a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-20T13:54:54Z",
+      "side": 1,
+      "message": "Thank you, looking good in general!",
+      "revId": "0afbbdeb4dd512d7c4fb324819b67e9dd8942516",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9fd22b7_d2c37d5b",
@@ -44,6 +61,40 @@
         "endLine": 3398,
         "endChar": 5
       },
+      "revId": "0afbbdeb4dd512d7c4fb324819b67e9dd8942516",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c26f2bd_1c4cb83f",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 3448,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-20T13:54:54Z",
+      "side": 1,
+      "message": "I realize you\u0027re porting what\u0027s already there, I didn\u0027t notice this before, but typically the way I\u0027ve handled this elsewhere is with a vector that\u0027s indexed by `id`. Because we have the ID bound in the header of SPIR-V, you can use an `std::vector\u003cbool\u003e` that\u0027s initialized in the constructor to have `bound` times `false` in it. Then you\u0027d set `mRemoveImageReadParam[id] \u003d true`. Look up would be O(1) then later. See for example `SpirvInactiveVaryingRemover::mIsInactiveById`.\n\n(effectively, this is just a hashmap where the hash function is identity)",
+      "revId": "0afbbdeb4dd512d7c4fb324819b67e9dd8942516",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "178217ce_ecf0c5dc",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 3537,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-20T13:54:54Z",
+      "side": 1,
+      "message": "nit: these are common constants, so another simplification here could be to pre-declare them in every shader and reserve an ID for them.",
       "revId": "0afbbdeb4dd512d7c4fb324819b67e9dd8942516",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
