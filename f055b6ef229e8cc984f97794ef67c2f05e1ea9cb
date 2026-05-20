@@ -22,6 +22,30 @@
       },
       "revId": "f055b6ef229e8cc984f97794ef67c2f05e1ea9cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36c4128a_772ad9ca",
+        "filename": "src/gpu_info_util/SystemInfo_x11.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-05-20T17:21:15Z",
+      "side": 1,
+      "message": "Ah, sorry, I didn\u0027t notice the `return true`.",
+      "parentUuid": "7e20349c_84929bb7",
+      "range": {
+        "startLine": 54,
+        "startChar": 8,
+        "endLine": 54,
+        "endChar": 21
+      },
+      "revId": "f055b6ef229e8cc984f97794ef67c2f05e1ea9cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
