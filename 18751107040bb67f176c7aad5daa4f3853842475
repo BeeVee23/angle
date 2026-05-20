@@ -83,6 +83,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "366eb160_ffcaa0c1",
+        "filename": "src/libANGLE/renderer/metal/gen_mtl_format_table.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-05-20T16:08:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "614b8a40_120366d0",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 97
+      },
+      "revId": "18751107040bb67f176c7aad5daa4f3853842475",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b003327_ba5d32ad",
