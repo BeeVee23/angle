@@ -33,6 +33,24 @@
       "message": "Oh, I didn\u0027t realize this didn\u0027t pass our CQ yet.\nPTAL at the failures.",
       "revId": "bb766142d4e63674b97e464a660645dc9f8f3cf3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cc2e745_498a9170",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4825344
+      },
+      "writtenOn": "2026-05-20T17:45:49Z",
+      "side": 1,
+      "message": "thanks for kicking commit-queue+1. I seem not to be able to kick this commit-queue as external-contributor. I will investigate the issue",
+      "parentUuid": "123a9ded_8d73a475",
+      "revId": "bb766142d4e63674b97e464a660645dc9f8f3cf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
