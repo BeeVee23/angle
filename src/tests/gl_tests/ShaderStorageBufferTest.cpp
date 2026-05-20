@@ -377,6 +377,51 @@ TEST_P(ShaderStorageBufferTest31, ShaderStorageBufferReadWrite)
     EXPECT_GL_NO_ERROR();
 }
 
+// Test that dispatching compute while a shader storage buffer is mapped generates
+// GL_INVALID_OPERATION.
+TEST_P(ShaderStorageBufferTest31, DispatchWithMappedShaderStorageBuffer)
+{
+    constexpr char kCS[] =
+        "#version 310 es\n"
+        "layout(local_size_x=1, local_size_y=1, local_size_z=1) in;\n"
+        "layout(std140, binding = 1) buffer blockName {\n"
+        "    uint data[2];\n"
+        "} instanceName;\n"
+        "void main()\n"
+        "{\n"
+        "    instanceName.data[0] = 3u;\n"
+        "    instanceName.data[1] = 4u;\n"
+        "}\n";
+
+    ANGLE_GL_COMPUTE_PROGRAM(program, kCS);
+    glUseProgram(program);
+
+    constexpr unsigned int kElementCount = 2;
+    constexpr unsigned int kArrayStride  = 16;
+
+    GLBuffer shaderStorageBuffer;
+    glBindBuffer(GL_SHADER_STORAGE_BUFFER, shaderStorageBuffer);
+    glBufferData(GL_SHADER_STORAGE_BUFFER, kElementCount * kArrayStride, nullptr, GL_STATIC_DRAW);
+
+    glBindBufferBase(GL_SHADER_STORAGE_BUFFER, 1, shaderStorageBuffer);
+    ASSERT_GL_NO_ERROR();
+
+    // Map the buffer
+    glMapBufferRange(GL_SHADER_STORAGE_BUFFER, 0, kElementCount * kArrayStride, GL_MAP_WRITE_BIT);
+    ASSERT_GL_NO_ERROR();
+
+    // Dispatch with the mapped buffer. It should fail validation.
+    glDispatchCompute(1, 1, 1);
+    EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+
+    // Unmap the buffer and try dispatching again. It should succeed.
+    glUnmapBuffer(GL_SHADER_STORAGE_BUFFER);
+    ASSERT_GL_NO_ERROR();
+
+    glDispatchCompute(1, 1, 1);
+    ASSERT_GL_NO_ERROR();
+}
+
 // Test shader storage buffer write followed by glTexSUbData and followed by shader storage write
 // again.
 TEST_P(ShaderStorageBufferTest31, ShaderStorageBufferReadWriteAndBufferSubData)
