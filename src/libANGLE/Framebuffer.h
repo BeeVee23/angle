@@ -10,6 +10,7 @@
 #ifndef LIBANGLE_FRAMEBUFFER_H_
 #define LIBANGLE_FRAMEBUFFER_H_
 
+#include <optional>
 #include <vector>
 
 #include "common/FastVector.h"
@@ -550,13 +551,15 @@ class Framebuffer final : public angle::ObserverInterface,
     // * scissor test partially overlaps the framebuffer
     // * any attachment is an arrayed texture, but the framebuffer attachment doesn't completely
     // cover it
-    bool partialClearNeedsInit(const Context *context,
-                               DrawBufferMask color,
-                               bool depth,
-                               bool stencil);
-    bool partialBufferClearNeedsInit(const Context *context,
-                                     GLenum bufferType,
-                                     DrawBufferMask drawBuffers);
+    // Returns std::nullopt in case of error.
+    std::optional<bool> partialClearNeedsInit(const Context *context,
+                                              DrawBufferMask color,
+                                              bool depth,
+                                              bool stencil);
+    // Returns std::nullopt in case of error.
+    std::optional<bool> partialBufferClearNeedsInit(const Context *context,
+                                                    GLenum bufferType,
+                                                    DrawBufferMask drawBuffers);
 
     FramebufferAttachment *getAttachmentFromSubjectIndex(angle::SubjectIndex index);
 

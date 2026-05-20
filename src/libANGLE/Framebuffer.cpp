@@ -1638,10 +1638,10 @@ angle::Result Framebuffer::invalidate(const Context *context,
     return mImpl->invalidate(context, count, attachments);
 }
 
-bool Framebuffer::partialClearNeedsInit(const Context *context,
-                                        DrawBufferMask color,
-                                        bool depth,
-                                        bool stencil)
+std::optional<bool> Framebuffer::partialClearNeedsInit(const Context *context,
+                                                       DrawBufferMask color,
+                                                       bool depth,
+                                                       bool stencil)
 {
     const auto &glState = context->getState();
 
@@ -1656,10 +1656,20 @@ bool Framebuffer::partialClearNeedsInit(const Context *context,
     }
 
     // Scissors can affect clearing.
-    // TODO(jmadill): Check for complete scissor overlap.
     if (glState.isScissorTestEnabled())
     {
-        return true;
+        const Rectangle &scissor = glState.getScissor();
+        bool allEnclosed         = false;
+        angle::Result result =
+            checkAllAttachmentsEnclosedBy(context, scissor, color, depth, stencil, &allEnclosed);
+        if (IsError(result))
+        {
+            return std::nullopt;
+        }
+        if (!allEnclosed)
+        {
+            return true;
+        }
     }
 
     // If colors masked, we must clear before we clear. Do a simple check.
@@ -2542,7 +2552,13 @@ angle::Result Framebuffer::ensureClearAttachmentsInitialized(const Context *cont
     // but are explicitly masked out here for clarity.
     const DrawBufferMask colorAttachmentsNeedingInit(mState.mResourceNeedsInit.bits() &
                                                      DrawBufferMask().set().bits());
-    if (partialClearNeedsInit(context, colorAttachmentsNeedingInit, depth, stencil))
+    std::optional<bool> needsInit =
+        partialClearNeedsInit(context, colorAttachmentsNeedingInit, depth, stencil);
+    if (!needsInit.has_value())
+    {
+        return angle::Result::Stop;
+    }
+    if (needsInit.value())
     {
         ANGLE_TRY(ensureDrawAttachmentsInitialized(context));
     }
@@ -2617,8 +2633,13 @@ angle::Result Framebuffer::ensureClearBufferAttachmentsInitialized(const Context
             break;
     }
 
-    if (partialBufferClearNeedsInit(context, buffer, clearColorAttachments) &&
-        (clearColorAttachments.any() || clearDepth || clearStencil))
+    std::optional<bool> needsInit =
+        partialBufferClearNeedsInit(context, buffer, clearColorAttachments);
+    if (!needsInit.has_value())
+    {
+        return angle::Result::Stop;
+    }
+    if (needsInit.value() && (clearColorAttachments.any() || clearDepth || clearStencil))
     {
         ANGLE_TRY(mImpl->ensureAttachmentsInitialized(context, clearColorAttachments, clearDepth,
                                                       clearStencil));
@@ -2947,9 +2968,9 @@ GLuint Framebuffer::getSupportedFoveationFeatures() const
     return mState.mFoveationState.getSupportedFoveationFeatures();
 }
 
-bool Framebuffer::partialBufferClearNeedsInit(const Context *context,
-                                              GLenum bufferType,
-                                              DrawBufferMask drawBuffers)
+std::optional<bool> Framebuffer::partialBufferClearNeedsInit(const Context *context,
+                                                             GLenum bufferType,
+                                                             DrawBufferMask drawBuffers)
 {
     if (!context->isRobustResourceInitEnabled() || mState.mResourceNeedsInit.none())
     {
@@ -2968,7 +2989,7 @@ bool Framebuffer::partialBufferClearNeedsInit(const Context *context,
             return partialClearNeedsInit(context, {}, true, true);
         default:
             UNREACHABLE();
-            return false;
+            return std::nullopt;
     }
 }
 
