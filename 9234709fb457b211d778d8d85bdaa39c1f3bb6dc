@@ -106,6 +106,24 @@
       "parentUuid": "3bf66149_67a1159a",
       "revId": "9234709fb457b211d778d8d85bdaa39c1f3bb6dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d5554d2_9f3d8377",
+        "filename": "src/tests/gl_tests/CopyTextureTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 3453,
+      "author": {
+        "id": 1369468
+      },
+      "writtenOn": "2026-05-20T17:38:38Z",
+      "side": 1,
+      "message": "Hi Yuxin, sorry I missed this comment. Feel free to make the change to suppress on Pixel 10 only. I\u0027m a little swamped with security bugs right now 😊",
+      "parentUuid": "dbf4c6f6_97141167",
+      "revId": "9234709fb457b211d778d8d85bdaa39c1f3bb6dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
