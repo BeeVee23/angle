@@ -124,6 +124,24 @@
       "parentUuid": "dbf4c6f6_97141167",
       "revId": "9234709fb457b211d778d8d85bdaa39c1f3bb6dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec7c40b7_93289ace",
+        "filename": "src/tests/gl_tests/CopyTextureTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 3453,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-05-20T20:57:44Z",
+      "side": 1,
+      "message": "No worries Antonio! The test was skipped on https://chromium-review.git.corp.google.com/c/angle/angle/+/7824258.",
+      "parentUuid": "7d5554d2_9f3d8377",
+      "revId": "9234709fb457b211d778d8d85bdaa39c1f3bb6dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
