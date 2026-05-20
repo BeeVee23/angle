@@ -387,7 +387,8 @@ FramebufferState::FramebufferState(const Caps &caps, FramebufferID id, rx::Uniqu
       mLabel(),
       mColorAttachments(caps.maxColorAttachments),
       mColorAttachmentsMask(0),
-      mDrawBufferStates(caps.maxDrawBuffers, GL_NONE),
+      // Note: mDrawBufferStates is indexed by color attachments, not just draw buffers.
+      mDrawBufferStates(std::max(caps.maxDrawBuffers, caps.maxColorAttachments), GL_NONE),
       mReadBufferState(GL_COLOR_ATTACHMENT0_EXT),
       mDrawBufferTypeMask(),
       mDefaultWidth(0),
