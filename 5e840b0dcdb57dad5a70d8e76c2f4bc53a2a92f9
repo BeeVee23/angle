@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "353ed2e8_bcdd2ccc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-05-20T12:59:07Z",
+      "side": 1,
+      "message": "In fact, the shader and the scheme is broken, things need rewriting.",
+      "revId": "5e840b0dcdb57dad5a70d8e76c2f4bc53a2a92f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
