@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b26a610c_a8e95fdc",
+        "filename": "src/libANGLE/validationES.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 974,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-05-21T17:01:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44a71b3a_76e9ca99",
+      "range": {
+        "startLine": 969,
+        "startChar": 0,
+        "endLine": 974,
+        "endChar": 6
+      },
+      "revId": "a281c44364db0d5a8a9f2f0a6b84602ce637a174",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd1c7a68_8f4fd2c5",
