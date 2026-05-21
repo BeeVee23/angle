@@ -16,6 +16,29 @@
       "message": "The ASAN failure could be a SwiftShader issue or Vk backend issue. Shahbaz, which one do you want to be mentioned in the suppression?",
       "revId": "a9c520e856e4204b59a5e4df7dfb0343635963d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca66e689_6835e07f",
+        "filename": "src/tests/gl_tests/BufferDataTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-21T18:34:35Z",
+      "side": 1,
+      "message": "```suggestion\n    glBufferData(GL_ARRAY_BUFFER, sizeof(quadVertices[0]) * quadVertices.size(),\n```",
+      "range": {
+        "startLine": 1051,
+        "startChar": 0,
+        "endLine": 1051,
+        "endChar": 84
+      },
+      "revId": "a9c520e856e4204b59a5e4df7dfb0343635963d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
