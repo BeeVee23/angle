@@ -1951,23 +1951,27 @@ bool Program::linkVaryings()
             {
                 return false;
             }
+
+            ASSERT(previousShader->clipDistanceSize < UINT8_MAX);
+            ASSERT(previousShader->cullDistanceSize < UINT8_MAX);
+            ASSERT(currentShader->clipDistanceSize < UINT8_MAX);
+            ASSERT(currentShader->cullDistanceSize < UINT8_MAX);
+
+            // Validate built-in varyings (gl_ClipDistance, gl_CullDistance) match between
+            // shader stages.
+            if (!LinkValidateBuiltInVaryings(
+                    outputVaryings, currentShader->inputVaryings, previousShaderType,
+                    currentShader->shaderType, previousShader->shaderVersion,
+                    currentShader->shaderVersion,
+                    static_cast<uint8_t>(previousShader->clipDistanceSize),
+                    static_cast<uint8_t>(previousShader->cullDistanceSize),
+                    static_cast<uint8_t>(currentShader->clipDistanceSize),
+                    static_cast<uint8_t>(currentShader->cullDistanceSize), mState.mInfoLog))
+            {
+                return false;
+            }
         }
         previousShaderType = currentShader->shaderType;
-    }
-
-    // TODO: http://anglebug.com/42262233 and http://anglebug.com/42262234
-    // Need to move logic of validating builtin varyings inside the for-loop above.
-    // This is because the built-in symbols `gl_ClipDistance` and `gl_CullDistance`
-    // can be redeclared in Geometry or Tessellation shaders as well.
-    const SharedCompiledShaderState &vertexShader   = mState.mAttachedShaders[ShaderType::Vertex];
-    const SharedCompiledShaderState &fragmentShader = mState.mAttachedShaders[ShaderType::Fragment];
-    if (vertexShader && fragmentShader &&
-        !LinkValidateBuiltInVaryings(vertexShader->outputVaryings, fragmentShader->inputVaryings,
-                                     vertexShader->shaderType, fragmentShader->shaderType,
-                                     vertexShader->shaderVersion, fragmentShader->shaderVersion,
-                                     mState.mInfoLog))
-    {
-        return false;
     }
 
     return true;
