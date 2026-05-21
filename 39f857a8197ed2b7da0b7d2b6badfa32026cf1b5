@@ -16,6 +16,24 @@
       "message": "ImageTestRGB565ES3.SourceAHBTarget2DDrawAndUploadByteData/ES3_OpenGLES\nImageTestRGB565ES3.SourceAHBTarget2DDrawAndUploadPacked565Data/ES3_OpenGLES\nare failing on Pixel 10 https://ci.chromium.org/ui/p/angle/builders/ci/angle-android-arm64-google-pixel10-rel/240/overview.\nI\u0027ll suppress.",
       "revId": "39f857a8197ed2b7da0b7d2b6badfa32026cf1b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "377039ad_227c27ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-05-21T18:12:46Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "9e7535af_d01c12a5",
+      "revId": "39f857a8197ed2b7da0b7d2b6badfa32026cf1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
