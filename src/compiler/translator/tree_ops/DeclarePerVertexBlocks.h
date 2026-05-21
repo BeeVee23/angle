@@ -22,6 +22,7 @@ class TVariable;
 [[nodiscard]] bool DeclarePerVertexBlocks(TCompiler *compiler,
                                           TIntermBlock *root,
                                           TSymbolTable *symbolTable,
+                                          bool makeClipCullDistanceArrays,
                                           const TVariable **inputPerVertexOut,
                                           const TVariable **outputPerVertexOut);
 }  // namespace sh
