@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31a6a16b_cade70e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-05-21T20:15:17Z",
+      "side": 1,
+      "message": "The MSL change LGTM. I\u0027ll let the discussion/fix on the test continue.",
+      "revId": "af5e93fa1ea923d2ad225496528dd2090d19c706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ffdaaa3_b680036b",
