@@ -453,6 +453,9 @@ class BlitFramebufferANGLETest : public ANGLETest<>
     GLuint mBGRAMultisampledFBO;
 };
 
+class BlitFramebufferANGLETestES3 : public BlitFramebufferANGLETest
+{};
+
 // Draw to user-created framebuffer, blit whole-buffer color to original framebuffer.
 TEST_P(BlitFramebufferANGLETest, BlitColorToDefault)
 {
@@ -485,7 +488,7 @@ TEST_P(BlitFramebufferANGLETest, BlitColorToDefault)
 // Blit color to/from default framebuffer with Flip-X/Flip-Y.
 TEST_P(BlitFramebufferANGLETest, BlitColorWithFlip)
 {
-    // OpenGL ES 3.0 / GL_NV_framebuffer_blit required for flip.
+    // OpenGL ES 3.0 or GL_NV_framebuffer_blit required for flip.
     ANGLE_SKIP_TEST_IF(getClientMajorVersion() < 3 &&
                        !IsGLExtensionEnabled("GL_NV_framebuffer_blit"));
 
@@ -604,10 +607,10 @@ TEST_P(BlitFramebufferANGLETest, BlitColorWithFlip)
 // Blit color to default framebuffer from another framebuffer with GL_MESA_framebuffer_flip_y.
 TEST_P(BlitFramebufferANGLETest, BlitColorWithMesaYFlipSrc)
 {
-    // OpenGL ES 3.0 / GL_NV_framebuffer_blit required for flip.
-    ANGLE_SKIP_TEST_IF(
-        (getClientMajorVersion() < 3 && !IsGLExtensionEnabled("GL_NV_framebuffer_blit")) ||
-        !IsGLExtensionEnabled("GL_MESA_framebuffer_flip_y"));
+    // OpenGL ES 3.0 or GL_NV_framebuffer_blit required for flip.
+    ANGLE_SKIP_TEST_IF(getClientMajorVersion() < 3 &&
+                       !IsGLExtensionEnabled("GL_NV_framebuffer_blit"));
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_MESA_framebuffer_flip_y"));
 
     glBindFramebuffer(GL_FRAMEBUFFER, mUserFBO);
 
@@ -655,10 +658,10 @@ TEST_P(BlitFramebufferANGLETest, BlitColorWithMesaYFlipSrc)
 // Blit color to y-flipped with GL_MESA_framebuffer_flip_y framebuffer from normal framebuffer.
 TEST_P(BlitFramebufferANGLETest, BlitColorWithMesaYFlipDst)
 {
-    // OpenGL ES 3.0 / GL_NV_framebuffer_blit required for flip.
-    ANGLE_SKIP_TEST_IF(
-        (getClientMajorVersion() < 3 && !IsGLExtensionEnabled("GL_NV_framebuffer_blit")) ||
-        !IsGLExtensionEnabled("GL_MESA_framebuffer_flip_y"));
+    // OpenGL ES 3.0 or GL_NV_framebuffer_blit required for flip.
+    ANGLE_SKIP_TEST_IF(getClientMajorVersion() < 3 &&
+                       !IsGLExtensionEnabled("GL_NV_framebuffer_blit"));
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_MESA_framebuffer_flip_y"));
 
     glBindFramebuffer(GL_FRAMEBUFFER, mOriginalFBO);
 
@@ -723,10 +726,10 @@ TEST_P(BlitFramebufferANGLETest, BlitColorWithMesaYFlipDst)
 // have different size.
 TEST_P(BlitFramebufferANGLETest, BlitColorWithMesaYFlipSrcDst)
 {
-    // OpenGL ES 3.0 / GL_NV_framebuffer_blit required for flip.
-    ANGLE_SKIP_TEST_IF(
-        (getClientMajorVersion() < 3 && !IsGLExtensionEnabled("GL_NV_framebuffer_blit")) ||
-        !IsGLExtensionEnabled("GL_MESA_framebuffer_flip_y"));
+    // OpenGL ES 3.0 or GL_NV_framebuffer_blit required for flip.
+    ANGLE_SKIP_TEST_IF(getClientMajorVersion() < 3 &&
+                       !IsGLExtensionEnabled("GL_NV_framebuffer_blit"));
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_MESA_framebuffer_flip_y"));
 
     // Create a custom framebuffer as the default one cannot be flipped.
     GLTexture tex0;
@@ -749,7 +752,7 @@ TEST_P(BlitFramebufferANGLETest, BlitColorWithMesaYFlipSrcDst)
 
     EXPECT_GL_NO_ERROR();
 
-    // Blit to default from y-flipped.
+    // Blit to fb1 from y-flipped fb0.
     glBindFramebuffer(GL_READ_FRAMEBUFFER_ANGLE, mUserFBO);
     glBindFramebuffer(GL_DRAW_FRAMEBUFFER_ANGLE, fb0);
 
@@ -800,17 +803,18 @@ TEST_P(BlitFramebufferANGLETest, BlitColorWithMesaYFlipSrcDst)
 }
 
 // Same as BlitColorWithMesaYFlip but uses an integer buffer format.
-TEST_P(BlitFramebufferANGLETest, BlitColorWithMesaYFlipInteger)
+// Integers need ES3, so test specific to ES3.
+TEST_P(BlitFramebufferANGLETestES3, BlitColorWithMesaYFlipInteger)
 {
-    // OpenGL ES 3.0 / GL_NV_framebuffer_blit required for flip.
-    ANGLE_SKIP_TEST_IF(
-        (getClientMajorVersion() < 3 || !IsGLExtensionEnabled("GL_NV_framebuffer_blit")) ||
-        !IsGLExtensionEnabled("GL_MESA_framebuffer_flip_y"));
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_MESA_framebuffer_flip_y"));
+
+    const int w = getWindowWidth();
+    const int h = getWindowHeight();
 
     GLTexture tex0;
     glBindTexture(GL_TEXTURE_2D, tex0);
-    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8I, getWindowWidth(), getWindowHeight(), 0,
-                 GL_RGBA_INTEGER, GL_BYTE, nullptr);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8I, w, h, 0, GL_RGBA_INTEGER, GL_BYTE, nullptr);
+    EXPECT_GL_NO_ERROR();
 
     GLFramebuffer fb0;
     glBindFramebuffer(GL_FRAMEBUFFER, fb0);
@@ -819,93 +823,115 @@ TEST_P(BlitFramebufferANGLETest, BlitColorWithMesaYFlipInteger)
 
     glFramebufferParameteriMESA(GL_FRAMEBUFFER, GL_FRAMEBUFFER_FLIP_Y_MESA, 1);
 
-    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
-
-    drawQuad(mCheckerProgram, essl1_shaders::PositionAttrib(), 0.8f);
-
-    EXPECT_GL_NO_ERROR();
+    // With flip-y enabled, window coordinates have their origin at the upper-left. Fill the bottom
+    // half (in flipped window coords) with green and the top half with red so the blit can be
+    // observed to reverse Y when copying into a non-flipped framebuffer.
+    {
+        GLint color[4]{0, 64, 0, 64};
+        glClearBufferiv(GL_COLOR, 0, color);
+    }
+    glEnable(GL_SCISSOR_TEST);
+    glScissor(0, 0, w, h / 2);
+    {
+        GLint color[4]{64, 0, 0, 64};
+        glClearBufferiv(GL_COLOR, 0, color);
+    }
+    glDisable(GL_SCISSOR_TEST);
 
     GLTexture tex1;
     glBindTexture(GL_TEXTURE_2D, tex1);
-    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8I, getWindowWidth(), getWindowHeight(), 0,
-                 GL_RGBA_INTEGER, GL_BYTE, nullptr);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8I, w, h, 0, GL_RGBA_INTEGER, GL_BYTE, nullptr);
 
     GLFramebuffer fb1;
     glBindFramebuffer(GL_FRAMEBUFFER, fb1);
     glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, tex1, 0);
+    {
+        GLint color[4]{0, 127, 127, 127};
+        glClearBufferiv(GL_COLOR, 0, color);
+    }
 
-    // Blit to default from y-flipped.
     glBindFramebuffer(GL_READ_FRAMEBUFFER_ANGLE, fb0);
     glBindFramebuffer(GL_DRAW_FRAMEBUFFER_ANGLE, fb1);
 
-    const int fb1_target_width  = getWindowHeight() / 3;
-    const int fb1_target_height = getWindowHeight() / 3;
+    const int blitWidth  = w / 3;
+    const int blitHeight = h / 3;
 
-    glClearColor(0.0f, 1.0f, 1.0f, 1.0f);
-    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
-
-    if (getClientMajorVersion() < 3)
-    {
-        glBlitFramebufferNV(0, 0, getWindowWidth(), getWindowHeight(), 0, 0, fb1_target_width,
-                            fb1_target_height, GL_COLOR_BUFFER_BIT, GL_NEAREST);
-    }
-    else
-    {
-        glBlitFramebuffer(0, 0, getWindowWidth(), getWindowHeight(), 0, 0, fb1_target_width,
-                          fb1_target_height, GL_COLOR_BUFFER_BIT, GL_NEAREST);
-    }
+    glBlitFramebuffer(0, 0, w, h, 0, 0, blitWidth, blitHeight, GL_COLOR_BUFFER_BIT, GL_NEAREST);
 
     EXPECT_GL_NO_ERROR();
 
     glBindFramebuffer(GL_FRAMEBUFFER, fb1);
 
-    // The colors outside the target must remain the same.
-    EXPECT_PIXEL_8I(getWindowWidth() - 1, getWindowHeight() - 1, 0, 127, 127, 127);
-    EXPECT_PIXEL_8I(getWindowWidth() - 1, 0, 0, 127, 127, 127);
-    EXPECT_PIXEL_8I(0, getWindowHeight() - 1, 0, 127, 127, 127);
-    EXPECT_PIXEL_8I(fb1_target_width, fb1_target_height, 0, 127, 127, 127);
+    // Outside the blit target keeps fb1's clear color.
+    EXPECT_PIXEL_8I(w - 1, h - 1, 0, 127, 127, 127);
+    EXPECT_PIXEL_8I(w - 1, 0, 0, 127, 127, 127);
+    EXPECT_PIXEL_8I(0, h - 1, 0, 127, 127, 127);
+    EXPECT_PIXEL_8I(blitWidth, blitHeight, 0, 127, 127, 127);
 
-    // While inside must change.
-    EXPECT_PIXEL_8I(fb1_target_width / 4, fb1_target_height / 4, 127, 0, 0, 127);
-    EXPECT_PIXEL_8I(fb1_target_width / 4, 3 * fb1_target_height / 4, 0, 127, 0, 127);
-    EXPECT_PIXEL_8I(3 * fb1_target_width / 4, fb1_target_height / 4, 0, 0, 127, 127);
-    EXPECT_PIXEL_8I(3 * fb1_target_width / 4, 3 * fb1_target_height / 4, 127, 127, 0, 127);
+    // Inside the blit target: fb0's flip-y reverses the two halves so fb1's bottom half (low y)
+    // contains red and the top half (high y) contains green.
+    EXPECT_PIXEL_8I(blitWidth / 2, blitHeight / 4, 64, 0, 0, 64);
+    EXPECT_PIXEL_8I(blitWidth / 2, 3 * blitHeight / 4, 0, 64, 0, 64);
+}
 
-    // Blit from y-flipped to default.
-    glBindFramebuffer(GL_READ_FRAMEBUFFER_ANGLE, fb1);
-    glBindFramebuffer(GL_DRAW_FRAMEBUFFER_ANGLE, fb0);
+// Same as BlitColorWithMesaYFlipInteger but without GL_MESA_framebuffer_flip_y. Establishes that
+// rendering / clearing / blitting an integer-format framebuffer behaves correctly on its own,
+// independent of the y-flip path.
+TEST_P(BlitFramebufferANGLETestES3, BlitColorWithInteger)
+{
+    const int w = getWindowWidth();
+    const int h = getWindowHeight();
 
-    glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
-    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
+    GLTexture tex0;
+    glBindTexture(GL_TEXTURE_2D, tex0);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8I, w, h, 0, GL_RGBA_INTEGER, GL_BYTE, nullptr);
+    EXPECT_GL_NO_ERROR();
 
-    // Set y-flip flag so that y-flipped frame buffer blit to the original fbo in reverse. This
-    // should result in flipping y back.
-    glFramebufferParameteriMESA(GL_DRAW_FRAMEBUFFER_ANGLE, GL_FRAMEBUFFER_FLIP_Y_MESA, 1);
+    GLFramebuffer fb0;
+    glBindFramebuffer(GL_FRAMEBUFFER, fb0);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, tex0, 0);
+    ASSERT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
 
-    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
-
-    if (getClientMajorVersion() < 3)
     {
-        glBlitFramebufferNV(0, 0, fb1_target_width, fb1_target_height, 0, 0, getWindowWidth(),
-                            getWindowHeight(), GL_COLOR_BUFFER_BIT, GL_NEAREST);
-    }
-    else
-    {
-        glBlitFramebuffer(0, 0, fb1_target_width, fb1_target_height, 0, 0, getWindowWidth(),
-                          getWindowHeight(), GL_COLOR_BUFFER_BIT, GL_NEAREST);
+        GLint color[4]{64, 64, 64, 64};
+        glClearBufferiv(GL_COLOR, 0, color);
     }
 
-    // And explicitly disable y-flip so that read does not implicitly use this flag.
-    glFramebufferParameteriMESA(GL_DRAW_FRAMEBUFFER_ANGLE, GL_FRAMEBUFFER_FLIP_Y_MESA, 0);
+    GLTexture tex1;
+    glBindTexture(GL_TEXTURE_2D, tex1);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8I, w, h, 0, GL_RGBA_INTEGER, GL_BYTE, nullptr);
+
+    GLFramebuffer fb1;
+    glBindFramebuffer(GL_FRAMEBUFFER, fb1);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, tex1, 0);
+    {
+        GLint color[4]{0, 127, 127, 127};
+        glClearBufferiv(GL_COLOR, 0, color);
+    }
+
+    glBindFramebuffer(GL_READ_FRAMEBUFFER_ANGLE, fb0);
+    glBindFramebuffer(GL_DRAW_FRAMEBUFFER_ANGLE, fb1);
+
+    const int blitWidth  = w / 3;
+    const int blitHeight = h / 3;
+
+    glBlitFramebuffer(0, 0, w, h, 0, 0, blitWidth, blitHeight, GL_COLOR_BUFFER_BIT, GL_NEAREST);
 
     EXPECT_GL_NO_ERROR();
 
-    glBindFramebuffer(GL_FRAMEBUFFER, fb0);
+    glBindFramebuffer(GL_FRAMEBUFFER, fb1);
 
-    EXPECT_PIXEL_8I(getWindowWidth() / 4, getWindowHeight() / 4, 0, 127, 0, 127);
-    EXPECT_PIXEL_8I(getWindowWidth() / 4, 3 * getWindowHeight() / 4, 127, 0, 0, 127);
-    EXPECT_PIXEL_8I(3 * getWindowWidth() / 4, getWindowHeight() / 4, 127, 127, 0, 127);
-    EXPECT_PIXEL_8I(3 * getWindowWidth() / 4, 3 * getWindowHeight() / 4, 0, 0, 127, 127);
+    // The colors outside the blit target must remain the clear color.
+    EXPECT_PIXEL_8I(w - 1, h - 1, 0, 127, 127, 127);
+    EXPECT_PIXEL_8I(w - 1, 0, 0, 127, 127, 127);
+    EXPECT_PIXEL_8I(0, h - 1, 0, 127, 127, 127);
+    EXPECT_PIXEL_8I(blitWidth, blitHeight, 0, 127, 127, 127);
+
+    // The colors inside the blit target is copied from fb0.
+    EXPECT_PIXEL_8I(blitWidth / 4, blitHeight / 4, 64, 64, 64, 64);
+    EXPECT_PIXEL_8I(blitWidth / 4, 3 * blitHeight / 4, 64, 64, 64, 64);
+    EXPECT_PIXEL_8I(3 * blitWidth / 4, blitHeight / 4, 64, 64, 64, 64);
+    EXPECT_PIXEL_8I(3 * blitWidth / 4, 3 * blitHeight / 4, 64, 64, 64, 64);
 }
 
 // Draw to system framebuffer, blit whole-buffer color to user-created framebuffer.
@@ -4466,6 +4492,18 @@ ANGLE_INSTANTIATE_TEST_ES2_AND(BlitFramebufferANGLETest,
                                    .disable(Feature::SupportsExtendedDynamicState2),
                                ES3_VULKAN().disable(Feature::SupportsExtendedDynamicState2),
                                ES2_METAL().disable(Feature::HasShaderStencilOutput));
+
+GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(BlitFramebufferANGLETestES3);
+ANGLE_INSTANTIATE_TEST_ES3_AND(BlitFramebufferANGLETestES3,
+                               ES3_VULKAN().enable(Feature::EmulatedPrerotation90),
+                               ES3_VULKAN().enable(Feature::EmulatedPrerotation180),
+                               ES3_VULKAN().enable(Feature::EmulatedPrerotation270),
+                               ES3_VULKAN()
+                                   .disable(Feature::SupportsExtendedDynamicState)
+                                   .disable(Feature::SupportsExtendedDynamicState2),
+                               ES3_VULKAN().disable(Feature::SupportsExtendedDynamicState2),
+                               ES3_METAL().disable(Feature::HasShaderStencilOutput),
+                               ES3_WEBGPU());
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(BlitFramebufferTest);
 ANGLE_INSTANTIATE_TEST_ES3_AND(BlitFramebufferTest,
