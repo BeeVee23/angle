@@ -23,12 +23,13 @@ GLuint CompileProgramInternal(const char *vsSource,
                               const char *tesSource,
                               const char *gsSource,
                               const char *fsSource,
-                              const std::function<void(GLuint)> &preLinkCallback)
+                              const std::function<void(GLuint)> &preLinkCallback,
+                              std::string *outInfoLog = nullptr)
 {
     GLuint program = glCreateProgram();
 
-    GLuint vs = CompileShader(GL_VERTEX_SHADER, vsSource);
-    GLuint fs = CompileShader(GL_FRAGMENT_SHADER, fsSource);
+    GLuint vs = CompileShader(GL_VERTEX_SHADER, vsSource, outInfoLog);
+    GLuint fs = CompileShader(GL_FRAGMENT_SHADER, fsSource, outInfoLog);
 
     if (vs == 0 || fs == 0)
     {
@@ -50,7 +51,7 @@ GLuint CompileProgramInternal(const char *vsSource,
 
     if (strlen(tcsSource) > 0)
     {
-        tcs = CompileShader(GL_TESS_CONTROL_SHADER_EXT, tcsSource);
+        tcs = CompileShader(GL_TESS_CONTROL_SHADER_EXT, tcsSource, outInfoLog);
         if (tcs == 0)
         {
             glDeleteShader(vs);
@@ -65,7 +66,7 @@ GLuint CompileProgramInternal(const char *vsSource,
 
     if (strlen(tesSource) > 0)
     {
-        tes = CompileShader(GL_TESS_EVALUATION_SHADER_EXT, tesSource);
+        tes = CompileShader(GL_TESS_EVALUATION_SHADER_EXT, tesSource, outInfoLog);
         if (tes == 0)
         {
             glDeleteShader(vs);
@@ -81,7 +82,7 @@ GLuint CompileProgramInternal(const char *vsSource,
 
     if (strlen(gsSource) > 0)
     {
-        gs = CompileShader(GL_GEOMETRY_SHADER_EXT, gsSource);
+        gs = CompileShader(GL_GEOMETRY_SHADER_EXT, gsSource, outInfoLog);
         if (gs == 0)
         {
             glDeleteShader(vs);
@@ -103,7 +104,7 @@ GLuint CompileProgramInternal(const char *vsSource,
 
     glLinkProgram(program);
 
-    return CheckLinkStatusAndReturnProgram(program, true);
+    return CheckLinkStatusAndReturnProgram(program, true, outInfoLog);
 }
 
 const void *gCallbackChainUserParam;
@@ -159,7 +160,7 @@ void GetPerfCounterValue(const CounterNameToIndexMap &counterIndexMap,
 }
 }  // namespace
 
-GLuint CompileShader(GLenum type, const char *source)
+GLuint CompileShader(GLenum type, const char *source, std::string *outInfoLog)
 {
     GLuint shader = glCreateShader(type);
 
@@ -181,14 +182,19 @@ GLuint CompileShader(GLenum type, const char *source)
         {
             std::vector<GLchar> infoLog(infoLogLength);
             glGetShaderInfoLog(shader, static_cast<GLsizei>(infoLog.size()), nullptr, &infoLog[0]);
-            std::cerr << "shader compilation failed: " << &infoLog[0];
+            if (outInfoLog != nullptr)
+            {
+                outInfoLog->assign(&infoLog[0]);
+            }
+            else
+            {
+                std::cerr << "shader compilation failed: " << &infoLog[0] << std::endl;
+            }
         }
-        else
+        else if (outInfoLog == nullptr)
         {
-            std::cerr << "shader compilation failed. <Empty log message>";
+            std::cerr << "shader compilation failed. <Empty log message>" << std::endl;
         }
-
-        std::cerr << std::endl;
 
         glDeleteShader(shader);
         shader = 0;
@@ -209,7 +215,9 @@ GLuint CompileShaderFromFile(GLenum type, const std::string &sourcePath)
     return CompileShader(type, source.c_str());
 }
 
-GLuint CheckLinkStatusAndReturnProgram(GLuint program, bool outputErrorMessages)
+GLuint CheckLinkStatusAndReturnProgram(GLuint program,
+                                       bool outputErrorMessages,
+                                       std::string *outInfoLog)
 {
     if (glGetError() != GL_NO_ERROR)
         return 0;
@@ -218,7 +226,7 @@ GLuint CheckLinkStatusAndReturnProgram(GLuint program, bool outputErrorMessages)
     glGetProgramiv(program, GL_LINK_STATUS, &linkStatus);
     if (linkStatus == 0)
     {
-        if (outputErrorMessages)
+        if (outputErrorMessages || outInfoLog != nullptr)
         {
             GLint infoLogLength;
             glGetProgramiv(program, GL_INFO_LOG_LENGTH, &infoLogLength);
@@ -230,10 +238,16 @@ GLuint CheckLinkStatusAndReturnProgram(GLuint program, bool outputErrorMessages)
                 std::vector<GLchar> infoLog(infoLogLength);
                 glGetProgramInfoLog(program, static_cast<GLsizei>(infoLog.size()), nullptr,
                                     &infoLog[0]);
-
-                std::cerr << "program link failed: " << &infoLog[0];
+                if (outInfoLog != nullptr)
+                {
+                    outInfoLog->assign(&infoLog[0]);
+                }
+                else
+                {
+                    std::cerr << "program link failed: " << &infoLog[0];
+                }
             }
-            else
+            else if (outInfoLog == nullptr)
             {
                 std::cerr << "program link failed. <Empty log message>";
             }
@@ -290,29 +304,35 @@ GLuint CompileProgramWithTransformFeedback(
     return CompileProgramInternal(vsSource, "", "", "", fsSource, preLink);
 }
 
-GLuint CompileProgram(const char *vsSource, const char *fsSource)
+GLuint CompileProgram(const char *vsSource, const char *fsSource, std::string *outInfoLog)
 {
-    return CompileProgramInternal(vsSource, "", "", "", fsSource, nullptr);
+    return CompileProgramInternal(vsSource, "", "", "", fsSource, nullptr, outInfoLog);
 }
 
 GLuint CompileProgram(const char *vsSource,
                       const char *fsSource,
-                      const std::function<void(GLuint)> &preLinkCallback)
+                      const std::function<void(GLuint)> &preLinkCallback,
+                      std::string *outInfoLog)
 {
-    return CompileProgramInternal(vsSource, "", "", "", fsSource, preLinkCallback);
+    return CompileProgramInternal(vsSource, "", "", "", fsSource, preLinkCallback, outInfoLog);
 }
 
-GLuint CompileProgramWithGS(const char *vsSource, const char *gsSource, const char *fsSource)
+GLuint CompileProgramWithGS(const char *vsSource,
+                            const char *gsSource,
+                            const char *fsSource,
+                            std::string *outInfoLog)
 {
-    return CompileProgramInternal(vsSource, "", "", gsSource, fsSource, nullptr);
+    return CompileProgramInternal(vsSource, "", "", gsSource, fsSource, nullptr, outInfoLog);
 }
 
 GLuint CompileProgramWithTESS(const char *vsSource,
                               const char *tcsSource,
                               const char *tesSource,
-                              const char *fsSource)
+                              const char *fsSource,
+                              std::string *outInfoLog)
 {
-    return CompileProgramInternal(vsSource, tcsSource, tesSource, "", fsSource, nullptr);
+    return CompileProgramInternal(vsSource, tcsSource, tesSource, "", fsSource, nullptr,
+                                  outInfoLog);
 }
 
 GLuint CompileProgramFromFiles(const std::string &vsPath, const std::string &fsPath)
