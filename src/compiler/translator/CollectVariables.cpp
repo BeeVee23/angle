@@ -137,6 +137,7 @@ class CollectVariablesTraverser : public TIntermTraverser
     void visitSymbol(TIntermSymbol *symbol) override;
     bool visitDeclaration(Visit, TIntermDeclaration *node) override;
     bool visitBinary(Visit visit, TIntermBinary *binaryNode) override;
+    void filterGLPerVertexFields(std::vector<ShaderVariable> *varyings);
 
   private:
     std::string getMappedName(const TSymbol *symbol) const;
@@ -233,6 +234,12 @@ class CollectVariablesTraverser : public TIntermTraverser
     bool mPerVertexInAdded;
     bool mPerVertexOutAdded;
 
+    // Track gl_PerVertex field access separately from varying collection
+    bool mGLPerVertexPositionFieldAccessed;
+    bool mGLPerVertexPointSizeFieldAccessed;
+    bool mGLPerVertexClipDistanceFieldAccessed;
+    bool mGLPerVertexCullDistanceFieldAccessed;
+
     // Geometry Shader builtins
     bool mPrimitiveIDInAdded;
     bool mInvocationIDAdded;
@@ -320,6 +327,10 @@ CollectVariablesTraverser::CollectVariablesTraverser(
       mSampleMaskInAdded(false),
       mPerVertexInAdded(false),
       mPerVertexOutAdded(false),
+      mGLPerVertexPositionFieldAccessed(false),
+      mGLPerVertexPointSizeFieldAccessed(false),
+      mGLPerVertexClipDistanceFieldAccessed(false),
+      mGLPerVertexCullDistanceFieldAccessed(false),
       mPrimitiveIDInAdded(false),
       mInvocationIDAdded(false),
       mPrimitiveIDAdded(false),
@@ -1327,10 +1338,78 @@ bool CollectVariablesTraverser::visitBinary(Visit, TIntermBinary *binaryNode)
             ASSERT(interfaceIndexingNode);
             interfaceIndexingNode->getRight()->traverse(this);
         }
+
+        // Track which specific gl_PerVertex fields are accessed.
+        if (interfaceBlock && interfaceBlock->name() == "gl_PerVertex")
+        {
+            // The right operand of EOpIndexDirectInterfaceBlock is the field index constant.
+            TIntermConstantUnion *constantUnion = binaryNode->getRight()->getAsConstantUnion();
+            unsigned int fieldIndex  = static_cast<unsigned int>(constantUnion->getIConst(0));
+            const TFieldList &fields = interfaceBlock->fields();
+            if (fieldIndex < fields.size())
+            {
+                const ImmutableString &fieldName = fields[fieldIndex]->name();
+                if (fieldName == "gl_Position")
+                {
+                    mGLPerVertexPositionFieldAccessed = true;
+                }
+                else if (fieldName == "gl_PointSize")
+                {
+                    mGLPerVertexPointSizeFieldAccessed = true;
+                }
+                else if (fieldName == "gl_ClipDistance")
+                {
+                    mGLPerVertexClipDistanceFieldAccessed = true;
+                }
+                else if (fieldName == "gl_CullDistance")
+                {
+                    mGLPerVertexCullDistanceFieldAccessed = true;
+                }
+            }
+        }
+
         return false;
     }
 
     return true;
+}
+
+void CollectVariablesTraverser::filterGLPerVertexFields(std::vector<ShaderVariable> *varyings)
+{
+    for (ShaderVariable &varying : *varyings)
+    {
+        if (varying.structOrBlockName == "gl_PerVertex" && !varying.fields.empty())
+        {
+            std::vector<ShaderVariable> filteredFields;
+            for (const ShaderVariable &field : varying.fields)
+            {
+                // Check if the specific field is used.
+                bool isUsed = false;
+                if (field.name == "gl_Position")
+                {
+                    isUsed = mGLPerVertexPositionFieldAccessed;
+                }
+                else if (field.name == "gl_PointSize")
+                {
+                    isUsed = mGLPerVertexPointSizeFieldAccessed;
+                }
+                else if (field.name == "gl_ClipDistance")
+                {
+                    isUsed = mGLPerVertexClipDistanceFieldAccessed;
+                }
+                else if (field.name == "gl_CullDistance")
+                {
+                    isUsed = mGLPerVertexCullDistanceFieldAccessed;
+                }
+
+                if (isUsed)
+                {
+                    filteredFields.push_back(field);
+                }
+            }
+            varying.fields = std::move(filteredFields);
+        }
+    }
 }
 
 }  // anonymous namespace
@@ -1356,6 +1435,10 @@ void CollectVariables(TIntermBlock *root,
         uniformBlocks, shaderStorageBlocks, userVariablePrefix, hashFunction, symbolTable,
         shaderType, extensionBehavior, transformFloatUniformToFP16);
     root->traverse(&collect);
+
+    // Post-process to filter gl_PerVertex fields based on actual usage
+    collect.filterGLPerVertexFields(inputVaryings);
+    collect.filterGLPerVertexFields(outputVaryings);
 
     // Attributes are simply vertex shader inputs (and compute shader attributes),
     // and are exclusive with input varyings.

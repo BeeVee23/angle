@@ -248,7 +248,9 @@ int MangledHashG(const char *key, const int *T)
 int MangledPerfectHash(const char *key)
 {
     if (strlen(key) > 40)
+    {
         return 0;
+    }
 
     return (MangledHashG(key, mangledkT1) + MangledHashG(key, mangledkT2)) % 3101;
 }
@@ -294,7 +296,9 @@ int UnmangledHashG(const char *key, const int *T)
 int UnmangledPerfectHash(const char *key)
 {
     if (strlen(key) > 32)
+    {
         return 0;
+    }
 
     return (UnmangledHashG(key, unmangledkT1) + UnmangledHashG(key, unmangledkT2)) % 331;
 }

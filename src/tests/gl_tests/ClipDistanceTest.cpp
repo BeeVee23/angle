@@ -7,12 +7,21 @@
 // GL_APPLE_clip_distance / GL_EXT_clip_cull_distance / GL_ANGLE_clip_cull_distance extensions.
 //
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#    pragma allow_unsafe_buffers
+#endif
+
 #include "test_utils/ANGLETest.h"
 #include "test_utils/gl_raii.h"
 #include "util/EGLWindow.h"
 #include "util/test_utils.h"
 
 using namespace angle;
+
+#define EXPECT_INFO_LOG_HAS(log, substr)                             \
+    EXPECT_NE((log).find(substr), std::string::npos)                 \
+        << "expected info log to contain: " << (substr) << std::endl \
+        << "actual info log: " << (log)
 
 class ClipDistanceAPPLETest : public ANGLETest<>
 {
@@ -579,7 +588,7 @@ void main()
         {
             for (int x = getWindowWidth() / 2; x < getWindowWidth(); ++x)
             {
-                const int currentPosition = y * getWindowHeight() + x;
+                const int currentPosition = y * getWindowWidth() + x;
 
                 if (x < getWindowWidth() * 3 / 2 - y - 1 && x < getWindowWidth() * 3 / 4 - 1)
                 {
@@ -631,7 +640,7 @@ void main()
     {
         for (int x = getWindowWidth() / 2; x < getWindowWidth(); ++x)
         {
-            const int currentPosition = y * getWindowHeight() + x;
+            const int currentPosition = y * getWindowWidth() + x;
 
             if (x < getWindowWidth() * 3 / 2 - y - 1)
             {
@@ -725,7 +734,7 @@ void main()
     {
         for (int x = getWindowWidth() / 2; x < getWindowWidth(); ++x)
         {
-            const int currentPosition = y * getWindowHeight() + x;
+            const int currentPosition = y * getWindowWidth() + x;
 
             if (x < getWindowWidth() * 3 / 2 - y - 1 && x < getWindowWidth() * 3 / 4 - 1)
             {
@@ -764,6 +773,14 @@ class ClipCullDistanceTest : public ANGLETest<ClipCullDistanceTestParams>
     const bool mCullDistanceSupportRequired;
     const std::string kExtensionName;
 
+    // Expected messages for program linking errors in negative tests
+    static constexpr const char *kArraySizeMismatchMsg =
+        "array must have the same size as in the previous shader stage";
+    static constexpr const char *kIndexOutOfRangeMsg = "array index out of range";
+    static constexpr const char *kUnsizedMsg =
+        "array must be sized by the shader either redeclaring it with a size or indexing it only "
+        "with constant integral expressions";
+
     ClipCullDistanceTest()
         : mCullDistanceSupportRequired(::testing::get<1>(GetParam())),
           kExtensionName(::testing::get<1>(GetParam()) ? "GL_EXT_clip_cull_distance"
@@ -777,6 +794,23 @@ class ClipCullDistanceTest : public ANGLETest<ClipCullDistanceTestParams>
         setConfigAlphaBits(8);
         setConfigDepthBits(24);
         setExtensionsEnabled(false);
+    }
+
+    void GetAndCheckMaxClipAndCullDistances(GLint &maxClipDistances, GLint &maxCullDistances)
+    {
+        ASSERT_TRUE(EnsureGLExtensionEnabled(kExtensionName));
+        glGetIntegerv(GL_MAX_CLIP_DISTANCES_EXT, &maxClipDistances);
+        ASSERT_GT(maxClipDistances, 0);
+
+        glGetIntegerv(GL_MAX_CULL_DISTANCES_EXT, &maxCullDistances);
+        if (mCullDistanceSupportRequired)
+        {
+            ASSERT_GT(maxCullDistances, 0);
+        }
+        else
+        {
+            ASSERT_GE(maxCullDistances, 0);
+        }
     }
 };
 
@@ -902,10 +936,205 @@ void main()
 
     for (auto vs : {kVSClip, kVSCull})
     {
-        GLProgram prg;
-        prg.makeRaster(vs.c_str(), essl1_shaders::fs::Red());
-        EXPECT_FALSE(prg.valid());
+        std::string infoLog;
+        GLuint program = CompileProgram(vs.c_str(), essl3_shaders::fs::Red(), &infoLog);
+        EXPECT_EQ(program, 0u);
+        EXPECT_INFO_LOG_HAS(infoLog, kUnsizedMsg);
+        if (program != 0)
+        {
+            glDeleteProgram(program);
+        }
     }
+}
+
+// Check that gl_ClipDistance and gl_CullDistance sizes cannot be undefined in Tessellation shaders.
+TEST_P(ClipCullDistanceTest, UndefinedArraySizeWithTessellationShader)
+{
+    ANGLE_SKIP_TEST_IF(!EnsureGLExtensionEnabled(kExtensionName) ||
+                       !EnsureGLExtensionEnabled("GL_EXT_tessellation_shader"));
+
+    // Simple (valid) vertex shader that sets every clip/cull distance
+    std::stringstream vertexSource;
+    auto buildVS = [this, &vertexSource](std::string name, int size) {
+        vertexSource.str(std::string());
+        vertexSource.clear();
+        vertexSource << "#version 310 es\n"
+                     << "#extension " << kExtensionName << " : require\n"
+                     << "#extension GL_EXT_tessellation_shader : require\n"
+                     << "void main()\n"
+                     << "{\n"
+                     << "    gl_Position = vec4(0.0, 0.0, 0.0, 1.0);\n";
+        for (int i = 0; i < size; ++i)
+        {
+            vertexSource << "    " << name << "[" << i << "] = 1.0;\n";
+        }
+        vertexSource << "}";
+    };
+
+    // clang-format off
+    std::stringstream tessControlSource;
+    auto buildTCS = [this, &tessControlSource](std::string name, std::string maxDistances) {
+        tessControlSource.str(std::string());
+        tessControlSource.clear();
+        tessControlSource << "#version 310 es\n"
+                          << "#extension " << kExtensionName << " : require\n"
+                          << "#extension GL_EXT_tessellation_shader : require\n"
+                          << "layout (vertices = 3) out;\n"
+                          << "void main()\n"
+                          << "{\n"
+                          << "    for (int i = 0; i < " << maxDistances << "; ++i)\n"
+                          << "    {\n"
+                          << "        gl_out[gl_InvocationID]." << name << "[i] = gl_in[gl_InvocationID]." << name << "[i];\n"
+                          << "    }\n"
+                          << "    gl_out[gl_InvocationID].gl_Position = vec4(0.0, 0.0, 0.0, 1.0);\n"
+                          << "    if (gl_InvocationID == 0)\n"
+                          << "    {\n"
+                          << "        gl_TessLevelOuter[0] = 2.0;\n"
+                          << "        gl_TessLevelOuter[1] = 2.0;\n"
+                          << "        gl_TessLevelOuter[2] = 2.0;\n"
+                          << "        gl_TessLevelInner[0] = 2.0;\n"
+                          << "    }\n"
+                          << "}\n";
+    };
+    // clang-format on
+
+    std::stringstream tessEvalSource;
+    auto buildTES = [this, &tessEvalSource](std::string name, std::string maxDistances) {
+        tessEvalSource.str(std::string());
+        tessEvalSource.clear();
+        tessEvalSource << "#version 310 es\n"
+                       << "#extension " << kExtensionName << " : require\n"
+                       << "#extension GL_EXT_tessellation_shader : require\n"
+                       << "layout(triangles, equal_spacing, ccw) in;\n"
+                       << "void main()\n"
+                       << "{\n"
+                       << "    gl_Position = vec4(0.0, 0.0, 0.0, 1.0);\n"
+                       << "    for (int i = 0; i < " << maxDistances << "; ++i)\n"
+                       << "    {\n"
+                       << "        " << name << "[i] = gl_in[0]." << name << "[i];\n"
+                       << "    }\n"
+                       << "}\n";
+    };
+
+    // If expectedMsg != nullptr, the program link is expected to fail with a matching info log.
+    // Otherwise, the program is expected to link successfully.
+    auto checkProgram = [=, &vertexSource, &tessControlSource, &tessEvalSource](
+                            std::string name, std::string maxDistances, int sizeVertex,
+                            const char *expectedMsg) {
+        SCOPED_TRACE(::testing::Message() << "name=" << name << " maxDistances=" << maxDistances
+                                          << " sizeVertex=" << sizeVertex);
+        buildVS(name, sizeVertex);
+        buildTCS(name, maxDistances);
+        buildTES(name, maxDistances);
+        std::string infoLog;
+        GLuint program = CompileProgramWithTESS(
+            vertexSource.str().c_str(), tessControlSource.str().c_str(),
+            tessEvalSource.str().c_str(), essl31_shaders::fs::Red(), &infoLog);
+        if (expectedMsg == nullptr)
+        {
+            EXPECT_NE(program, 0u);
+        }
+        else
+        {
+            EXPECT_EQ(program, 0u);
+            EXPECT_INFO_LOG_HAS(infoLog, expectedMsg);
+        }
+        if (program != 0)
+        {
+            glDeleteProgram(program);
+        }
+    };
+
+    GLint maxClipDistances = 0;
+    GLint maxCullDistances = 0;
+    ASSERT_NO_FATAL_FAILURE(GetAndCheckMaxClipAndCullDistances(maxClipDistances, maxCullDistances));
+
+    checkProgram("gl_ClipDistance", "gl_MaxClipDistances", maxClipDistances, kUnsizedMsg);
+    checkProgram("gl_CullDistance", "gl_MaxCullDistances", maxCullDistances, kUnsizedMsg);
+}
+
+// Check that gl_ClipDistance and gl_CullDistance sizes cannot be undefined in geometry shaders
+TEST_P(ClipCullDistanceTest, UndefinedArraySizeWithGeometryShader)
+{
+    ANGLE_SKIP_TEST_IF(!EnsureGLExtensionEnabled(kExtensionName) ||
+                       !EnsureGLExtensionEnabled("GL_EXT_geometry_shader"));
+
+    // Simple (valid) vertex shader that sets every clip/cull distance
+    std::stringstream vertexSource;
+    auto buildVS = [this, &vertexSource](std::string name, int size) {
+        vertexSource.str(std::string());
+        vertexSource.clear();
+        vertexSource << "#version 310 es\n"
+                     << "#extension " << kExtensionName << " : require\n"
+                     << "#extension GL_EXT_geometry_shader : require\n"
+                     << "void main()\n"
+                     << "{\n"
+                     << "    gl_Position = vec4(0.0, 0.0, 0.0, 1.0);\n";
+        for (int i = 0; i < size; ++i)
+        {
+            vertexSource << "    " << name << "[" << i << "] = 1.0;\n";
+        }
+        vertexSource << "}";
+    };
+
+    std::stringstream geometrySource;
+    auto buildGS = [this, &geometrySource](std::string name, std::string maxDistances) {
+        geometrySource.str(std::string());
+        geometrySource.clear();
+        geometrySource << "#version 310 es\n"
+                       << "#extension " << kExtensionName << " : require\n"
+                       << "#extension GL_EXT_geometry_shader : require\n"
+                       << "layout (triangles) in;\n"
+                       << "layout (triangle_strip, max_vertices = 3) out;\n"
+                       << "void main()\n"
+                       << "{\n"
+                       << "    for (int i = 0; i < 3; ++i)\n"
+                       << "    {\n"
+                       << "        gl_Position = gl_in[i].gl_Position;\n"
+                       << "        for (int j = 0; j < " << maxDistances << "; ++j)\n"
+                       << "        {\n"
+                       << "            " << name << "[j] = gl_in[i]." << name << "[j];\n"
+                       << "        }\n"
+                       << "        EmitVertex();\n"
+                       << "    }\n"
+                       << "    EndPrimitive();\n"
+                       << "}\n";
+    };
+
+    // If expectedMsg != nullptr, the program link is expected to fail with a matching info log.
+    // Otherwise, the program is expected to link successfully.
+    auto checkProgram = [=, &vertexSource, &geometrySource](
+                            std::string name, std::string maxDistances, int sizeVertex,
+                            const char *expectedMsg) {
+        SCOPED_TRACE(::testing::Message() << "name=" << name << " maxDistances=" << maxDistances
+                                          << " sizeVertex=" << sizeVertex);
+        buildVS(name, sizeVertex);
+        buildGS(name, maxDistances);
+        std::string infoLog;
+        GLuint program =
+            CompileProgramWithGS(vertexSource.str().c_str(), geometrySource.str().c_str(),
+                                 essl31_shaders::fs::Red(), &infoLog);
+        if (expectedMsg == nullptr)
+        {
+            EXPECT_NE(program, 0u);
+        }
+        else
+        {
+            EXPECT_EQ(program, 0u);
+            EXPECT_INFO_LOG_HAS(infoLog, expectedMsg);
+        }
+        if (program != 0)
+        {
+            glDeleteProgram(program);
+        }
+    };
+
+    GLint maxClipDistances = 0;
+    GLint maxCullDistances = 0;
+    ASSERT_NO_FATAL_FAILURE(GetAndCheckMaxClipAndCullDistances(maxClipDistances, maxCullDistances));
+
+    checkProgram("gl_ClipDistance", "gl_MaxClipDistances", maxClipDistances, kUnsizedMsg);
+    checkProgram("gl_CullDistance", "gl_MaxCullDistances", maxCullDistances, kUnsizedMsg);
 }
 
 // Check that shaders with invalid or missing storage qualifiers are rejected
@@ -941,30 +1170,38 @@ TEST_P(ClipCullDistanceTest, StorageQualifiers)
                        << "}";
     };
 
-    auto checkProgram = [=, &vertexSource, &fragmentSource](std::string name,
-                                                            std::string qualifierVertex,
-                                                            std::string qualifierFragment) {
-        GLProgram program;
+    // If expectedMsg != nullptr, the program link is expected to fail with a matching info log.
+    // Otherwise, the program is expected to link successfully.
+    auto checkProgram = [=, &vertexSource, &fragmentSource](
+                            std::string name, std::string qualifierVertex,
+                            std::string qualifierFragment, const char *expectedMsg) {
+        SCOPED_TRACE(::testing::Message() << "name=" << name << " vs=\"" << qualifierVertex
+                                          << "\" fs=\"" << qualifierFragment << "\"");
         vs(name, qualifierVertex);
         fs(name, qualifierFragment);
-        program.makeRaster(vertexSource.str().c_str(), fragmentSource.str().c_str());
-        return program.valid();
+        std::string infoLog;
+        GLuint program =
+            CompileProgram(vertexSource.str().c_str(), fragmentSource.str().c_str(), &infoLog);
+        if (expectedMsg == nullptr)
+        {
+            EXPECT_NE(program, 0u);
+        }
+        else
+        {
+            EXPECT_EQ(program, 0u);
+            EXPECT_INFO_LOG_HAS(infoLog, expectedMsg);
+        }
+        if (program != 0)
+        {
+            glDeleteProgram(program);
+        }
     };
 
     GLint maxClipDistances = 0;
-    glGetIntegerv(GL_MAX_CLIP_DISTANCES_EXT, &maxClipDistances);
-    ASSERT_GT(maxClipDistances, 0);
-
     GLint maxCullDistances = 0;
-    glGetIntegerv(GL_MAX_CULL_DISTANCES_EXT, &maxCullDistances);
-    if (mCullDistanceSupportRequired)
-    {
-        ASSERT_GT(maxCullDistances, 0);
-    }
-    else
-    {
-        ASSERT_GE(maxCullDistances, 0);
-    }
+    ASSERT_NO_FATAL_FAILURE(GetAndCheckMaxClipAndCullDistances(maxClipDistances, maxCullDistances));
+
+    constexpr const char *kStorageQualifierMsg = "invalid or missing storage qualifier";
 
     std::pair<std::string, int> entries[2] = {{"gl_ClipDistance", maxClipDistances},
                                               {"gl_CullDistance", maxCullDistances}};
@@ -973,16 +1210,16 @@ TEST_P(ClipCullDistanceTest, StorageQualifiers)
         if (entry.second == 0)
             continue;
 
-        EXPECT_TRUE(checkProgram(entry.first, "out", "in"));
+        checkProgram(entry.first, "out", "in", nullptr);
 
-        EXPECT_FALSE(checkProgram(entry.first, "", ""));
-        EXPECT_FALSE(checkProgram(entry.first, "", "in"));
-        EXPECT_FALSE(checkProgram(entry.first, "", "out"));
-        EXPECT_FALSE(checkProgram(entry.first, "in", ""));
-        EXPECT_FALSE(checkProgram(entry.first, "in", "in"));
-        EXPECT_FALSE(checkProgram(entry.first, "in", "out"));
-        EXPECT_FALSE(checkProgram(entry.first, "out", ""));
-        EXPECT_FALSE(checkProgram(entry.first, "out", "out"));
+        checkProgram(entry.first, "", "", kStorageQualifierMsg);
+        checkProgram(entry.first, "", "in", kStorageQualifierMsg);
+        checkProgram(entry.first, "", "out", kStorageQualifierMsg);
+        checkProgram(entry.first, "in", "", kStorageQualifierMsg);
+        checkProgram(entry.first, "in", "in", kStorageQualifierMsg);
+        checkProgram(entry.first, "in", "out", kStorageQualifierMsg);
+        checkProgram(entry.first, "out", "", kStorageQualifierMsg);
+        checkProgram(entry.first, "out", "out", kStorageQualifierMsg);
     }
 }
 
@@ -1028,31 +1265,40 @@ void main()
                                  << R"(] = gl_Position.w;
 })";
 
-        for (auto stream : {&vsImplicit, &vsRedeclared, &vsRedeclaredInvalidIndex})
+        struct Case
         {
-            GLProgram prg;
-            prg.makeRaster(stream->str().c_str(), essl1_shaders::fs::Red());
-            EXPECT_FALSE(prg.valid());
+            std::stringstream *src;
+            const char *expectedMsg;
+        };
+        const Case cases[] = {
+            {&vsImplicit, kIndexOutOfRangeMsg},
+            {&vsRedeclared, "redeclaration of"},
+            {&vsRedeclaredInvalidIndex, kIndexOutOfRangeMsg},
+        };
+        for (const Case &c : cases)
+        {
+            SCOPED_TRACE(::testing::Message() << "name=" << name);
+            std::string infoLog;
+            GLuint program =
+                CompileProgram(c.src->str().c_str(), essl1_shaders::fs::Red(), &infoLog);
+            EXPECT_EQ(program, 0u);
+            EXPECT_INFO_LOG_HAS(infoLog, c.expectedMsg);
+            if (program != 0)
+            {
+                glDeleteProgram(program);
+            }
         }
     };
 
     GLint maxClipDistances = 0;
-    glGetIntegerv(GL_MAX_CLIP_DISTANCES_EXT, &maxClipDistances);
-    ASSERT_GT(maxClipDistances, 0);
-
     GLint maxCullDistances = 0;
-    glGetIntegerv(GL_MAX_CULL_DISTANCES_EXT, &maxCullDistances);
-    if (mCullDistanceSupportRequired)
-    {
-        ASSERT_GT(maxCullDistances, 0);
-    }
-    else
-    {
-        ASSERT_GE(maxCullDistances, 0);
-    }
+    ASSERT_NO_FATAL_FAILURE(GetAndCheckMaxClipAndCullDistances(maxClipDistances, maxCullDistances));
 
     test("gl_ClipDistance", maxClipDistances);
-    test("gl_CullDistance", maxCullDistances);
+    if (maxCullDistances > 0)
+    {
+        test("gl_CullDistance", maxCullDistances);
+    }
 }
 
 // Check that shader validation enforces matching array sizes between shader stages
@@ -1108,30 +1354,37 @@ TEST_P(ClipCullDistanceTest, SizeCheck)
         fragmentSource << "}\n";
     };
 
-    auto checkProgram = [=, &vertexSource, &fragmentSource](std::string name, bool declareVertex,
-                                                            int sizeVertex, bool declareFragment,
-                                                            int sizeFragment) {
-        GLProgram program;
+    // If expectedMsg != nullptr, the program link is expected to fail with a matching info log.
+    // Otherwise, the program is expected to link successfully.
+    auto checkProgram = [=, &vertexSource, &fragmentSource](
+                            std::string name, bool declareVertex, int sizeVertex,
+                            bool declareFragment, int sizeFragment, const char *expectedMsg) {
+        SCOPED_TRACE(::testing::Message() << "name=" << name << " declareVertex=" << declareVertex
+                                          << " sizeVertex=" << sizeVertex << " declareFragment="
+                                          << declareFragment << " sizeFragment=" << sizeFragment);
         vs(name, declareVertex, sizeVertex);
         fs(name, declareFragment, sizeFragment);
-        program.makeRaster(vertexSource.str().c_str(), fragmentSource.str().c_str());
-        return program.valid();
+        std::string infoLog;
+        GLuint program =
+            CompileProgram(vertexSource.str().c_str(), fragmentSource.str().c_str(), &infoLog);
+        if (expectedMsg == nullptr)
+        {
+            EXPECT_NE(program, 0u);
+        }
+        else
+        {
+            EXPECT_EQ(program, 0u);
+            EXPECT_INFO_LOG_HAS(infoLog, expectedMsg);
+        }
+        if (program != 0)
+        {
+            glDeleteProgram(program);
+        }
     };
 
     GLint maxClipDistances = 0;
-    glGetIntegerv(GL_MAX_CLIP_DISTANCES_EXT, &maxClipDistances);
-    ASSERT_GT(maxClipDistances, 0);
-
     GLint maxCullDistances = 0;
-    glGetIntegerv(GL_MAX_CULL_DISTANCES_EXT, &maxCullDistances);
-    if (mCullDistanceSupportRequired)
-    {
-        ASSERT_GT(maxCullDistances, 0);
-    }
-    else
-    {
-        ASSERT_GE(maxCullDistances, 0);
-    }
+    ASSERT_NO_FATAL_FAILURE(GetAndCheckMaxClipAndCullDistances(maxClipDistances, maxCullDistances));
 
     std::pair<std::string, int> entries[2] = {{"gl_ClipDistance", maxClipDistances},
                                               {"gl_CullDistance", maxCullDistances}};
@@ -1139,56 +1392,973 @@ TEST_P(ClipCullDistanceTest, SizeCheck)
     {
         const std::string name = entry.first;
         const int maxSize      = entry.second;
+        if (maxSize == 0)
+        {
+            continue;
+        }
 
         // Any VS array size is valid when the value is not accessed in the fragment shader
         for (int i = 1; i <= maxSize; i++)
         {
-            EXPECT_TRUE(checkProgram(name, false, i, false, 0));
-            EXPECT_TRUE(checkProgram(name, true, i, false, 0));
+            checkProgram(name, false, i, false, 0, nullptr);
+            checkProgram(name, true, i, false, 0, nullptr);
         }
 
         // Any FS array size is invalid when the value is not written in the vertex shader
         for (int i = 1; i <= maxSize; i++)
         {
-            EXPECT_FALSE(checkProgram(name, false, 0, false, i));
-            EXPECT_FALSE(checkProgram(name, false, 0, true, i));
+            checkProgram(name, false, 0, false, i, kArraySizeMismatchMsg);
+            checkProgram(name, false, 0, true, i, kArraySizeMismatchMsg);
         }
 
         // Matching sizes are valid both for redeclared and implicitly sized arrays
         for (int i = 1; i <= maxSize; i++)
         {
-            EXPECT_TRUE(checkProgram(name, false, i, false, i));
-            EXPECT_TRUE(checkProgram(name, false, i, true, i));
-            EXPECT_TRUE(checkProgram(name, true, i, false, i));
-            EXPECT_TRUE(checkProgram(name, true, i, true, i));
+            checkProgram(name, false, i, false, i, nullptr);
+            checkProgram(name, false, i, true, i, nullptr);
+            checkProgram(name, true, i, false, i, nullptr);
+            checkProgram(name, true, i, true, i, nullptr);
         }
 
         // Non-matching sizes are invalid both for redeclared and implicitly sized arrays
         for (int i = 2; i <= maxSize; i++)
         {
-            EXPECT_FALSE(checkProgram(name, false, i - 1, false, i));
-            EXPECT_FALSE(checkProgram(name, false, i - 1, true, i));
-            EXPECT_FALSE(checkProgram(name, true, i - 1, false, i));
-            EXPECT_FALSE(checkProgram(name, true, i - 1, true, i));
+            checkProgram(name, false, i - 1, false, i, kArraySizeMismatchMsg);
+            checkProgram(name, false, i - 1, true, i, kArraySizeMismatchMsg);
+            checkProgram(name, true, i - 1, false, i, kArraySizeMismatchMsg);
+            checkProgram(name, true, i - 1, true, i, kArraySizeMismatchMsg);
 
-            EXPECT_FALSE(checkProgram(name, false, i, false, i - 1));
-            EXPECT_FALSE(checkProgram(name, false, i, true, i - 1));
-            EXPECT_FALSE(checkProgram(name, true, i, false, i - 1));
-            EXPECT_FALSE(checkProgram(name, true, i, true, i - 1));
+            checkProgram(name, false, i, false, i - 1, kArraySizeMismatchMsg);
+            checkProgram(name, false, i, true, i - 1, kArraySizeMismatchMsg);
+            checkProgram(name, true, i, false, i - 1, kArraySizeMismatchMsg);
+            checkProgram(name, true, i, true, i - 1, kArraySizeMismatchMsg);
         }
 
-        // Out-of-range sizes are invalid
         {
-            EXPECT_FALSE(checkProgram(name, false, 0, false, maxSize + 1));
-            EXPECT_FALSE(checkProgram(name, false, maxSize + 1, false, 0));
-            EXPECT_FALSE(checkProgram(name, false, maxSize + 1, false, maxSize + 1));
-            EXPECT_FALSE(checkProgram(name, false, 0, true, maxSize + 1));
-            EXPECT_FALSE(checkProgram(name, false, maxSize + 1, true, maxSize + 1));
-            EXPECT_FALSE(checkProgram(name, true, maxSize + 1, false, 0));
-            EXPECT_FALSE(checkProgram(name, true, maxSize + 1, false, maxSize + 1));
-            EXPECT_FALSE(checkProgram(name, true, maxSize + 1, true, maxSize + 1));
+            checkProgram(name, false, 0, false, maxSize + 1, kIndexOutOfRangeMsg);
+            checkProgram(name, false, maxSize + 1, false, 0, kIndexOutOfRangeMsg);
+            checkProgram(name, false, maxSize + 1, false, maxSize + 1, kIndexOutOfRangeMsg);
+            checkProgram(name, false, 0, true, maxSize + 1, kIndexOutOfRangeMsg);
+            checkProgram(name, false, maxSize + 1, true, maxSize + 1, kIndexOutOfRangeMsg);
+            checkProgram(name, true, maxSize + 1, false, 0, kIndexOutOfRangeMsg);
+            checkProgram(name, true, maxSize + 1, false, maxSize + 1, kIndexOutOfRangeMsg);
+            checkProgram(name, true, maxSize + 1, true, maxSize + 1, kIndexOutOfRangeMsg);
         }
     }
+}
+
+// Check that shader validation enforces matching array sizes between shader stages with
+// tessellation shaders
+TEST_P(ClipCullDistanceTest, SizeCheckWithTessellationShader)
+{
+    ANGLE_SKIP_TEST_IF(!EnsureGLExtensionEnabled(kExtensionName) ||
+                       !EnsureGLExtensionEnabled("GL_EXT_tessellation_shader"));
+
+    // Simple vertex shader that sets every clip/cull distance
+    std::stringstream vertexSource;
+    auto buildVS = [this, &vertexSource](std::string name, int size) {
+        vertexSource.str(std::string());
+        vertexSource.clear();
+        vertexSource << "#version 310 es\n"
+                     << "#extension " << kExtensionName << " : require\n"
+                     << "#extension GL_EXT_tessellation_shader : require\n"
+                     << "void main()\n"
+                     << "{\n"
+                     << "    gl_Position = vec4(0.0, 0.0, 0.0, 1.0);\n";
+        for (int i = 0; i < size; ++i)
+        {
+            vertexSource << "    " << name << "[" << i << "] = 1.0;\n";
+        }
+        vertexSource << "}";
+    };
+
+    std::stringstream tessControlSource;
+    auto buildTCS = [this, &tessControlSource](std::string name, bool declare, int size) {
+        tessControlSource.str(std::string());
+        tessControlSource.clear();
+        tessControlSource << "#version 310 es\n"
+                          << "#extension " << kExtensionName << " : require\n"
+                          << "#extension GL_EXT_tessellation_shader : require\n"
+                          << "layout (vertices = 3) out;\n";
+        if (declare)
+        {
+            tessControlSource << "in gl_PerVertex\n"
+                              << "{\n"
+                              << "    highp vec4 gl_Position;\n"
+                              << "    highp float " << name << "[" << size << "];\n"
+                              << "} gl_in[];\n"
+                              << "out gl_PerVertex\n"
+                              << "{\n"
+                              << "    highp vec4 gl_Position;\n"
+                              << "    highp float " << name << "[" << size << "];\n"
+                              << "} gl_out[];\n";
+        }
+        tessControlSource << "void main()\n"
+                          << "{\n";
+        // clang-format off
+        for (int i = 0; i < size; ++i)
+        {
+            tessControlSource << "    gl_out[gl_InvocationID]." << name << "[" << i << "] = gl_in[gl_InvocationID]." << name << "[" << i << "];\n";
+        }
+        // clang-format on
+        tessControlSource << "    gl_out[gl_InvocationID].gl_Position = vec4(0.0, 0.0, 0.0, 1.0);\n"
+                          << "    if (gl_InvocationID == 0)\n"
+                          << "    {\n"
+                          << "        gl_TessLevelOuter[0] = 2.0;\n"
+                          << "        gl_TessLevelOuter[1] = 2.0;\n"
+                          << "        gl_TessLevelOuter[2] = 2.0;\n"
+                          << "        gl_TessLevelInner[0] = 2.0;\n"
+                          << "    }\n"
+                          << "}\n";
+    };
+
+    std::stringstream tessEvalSource;
+    auto buildTES = [this, &tessEvalSource](std::string name, bool declare, int size) {
+        tessEvalSource.str(std::string());
+        tessEvalSource.clear();
+        tessEvalSource << "#version 310 es\n"
+                       << "#extension " << kExtensionName << " : require\n"
+                       << "#extension GL_EXT_tessellation_shader : require\n"
+                       << "layout(triangles, equal_spacing, ccw) in;\n";
+        if (declare)
+        {
+            tessEvalSource << "in gl_PerVertex\n"
+                           << "{\n"
+                           << "    highp vec4 gl_Position;\n"
+                           << "    highp float " << name << "[" << size << "];\n"
+                           << "} gl_in[];\n"
+                           << "out gl_PerVertex\n"
+                           << "{\n"
+                           << "    highp vec4 gl_Position;\n"
+                           << "    highp float " << name << "[" << size << "];\n"
+                           << "};\n";
+        }
+        tessEvalSource << "void main()\n"
+                       << "{\n"
+                       << "    gl_Position = vec4(0.0, 0.0, 0.0, 1.0);\n";
+        // clang-format off
+        for (int i = 0; i < size; ++i)
+        {
+            tessEvalSource << "    " << name << "[" << i << "] = gl_in[0]." << name << "[" << i << "];\n";
+        }
+        // clang-format on
+        tessEvalSource << "}\n";
+    };
+
+    // If expectedMsg != nullptr, the program link is expected to fail with a matching info log.
+    // Otherwise, the program is expected to link successfully.
+    auto checkProgram = [=, &vertexSource, &tessControlSource, &tessEvalSource](
+                            std::string name, int sizeVertex, bool declareControl, int sizeControl,
+                            bool declareEval, int sizeEval, const char *expectedMsg) {
+        SCOPED_TRACE(::testing::Message()
+                     << "name=" << name << " sizeVertex=" << sizeVertex
+                     << " declareControl=" << declareControl << " sizeControl=" << sizeControl
+                     << " declareEval=" << declareEval << " sizeEval=" << sizeEval);
+        buildVS(name, sizeVertex);
+        buildTCS(name, declareControl, sizeControl);
+        buildTES(name, declareEval, sizeEval);
+        std::string infoLog;
+        GLuint program = CompileProgramWithTESS(
+            vertexSource.str().c_str(), tessControlSource.str().c_str(),
+            tessEvalSource.str().c_str(), essl31_shaders::fs::Red(), &infoLog);
+        if (expectedMsg == nullptr)
+        {
+            EXPECT_NE(program, 0u);
+        }
+        else
+        {
+            EXPECT_EQ(program, 0u);
+            EXPECT_INFO_LOG_HAS(infoLog, expectedMsg);
+        }
+        if (program != 0)
+        {
+            glDeleteProgram(program);
+        }
+    };
+
+    GLint maxClipDistances = 0;
+    GLint maxCullDistances = 0;
+    ASSERT_NO_FATAL_FAILURE(GetAndCheckMaxClipAndCullDistances(maxClipDistances, maxCullDistances));
+
+    std::pair<std::string, int> entries[2] = {{"gl_ClipDistance", maxClipDistances},
+                                              {"gl_CullDistance", maxCullDistances}};
+    for (auto entry : entries)
+    {
+        const std::string name = entry.first;
+        const int maxSize      = entry.second;
+        if (maxSize == 0)
+        {
+            continue;
+        }
+
+        // The array size can be explicitly or implicitly declared, in both the TCS and TES stages.
+        // Iterate through all combinations (00, 01, 10, and 11).
+        for (int i = 0; i < 4; ++i)
+        {
+            bool declareTCS = i / 2;
+            bool declareTES = i % 2;
+
+            // Valid - matching sizes with implicit & explicit declaration
+            for (int j = 1; j <= maxSize; j++)
+            {
+                checkProgram(name, j, declareTCS, j, declareTES, j, nullptr);
+            }
+
+            // Invalid - non-matching sizes with implicit & explicit declaration
+            for (int j = 2; j <= maxSize; ++j)
+            {
+                checkProgram(name, j - 1, declareTCS, j, declareTES, j, kArraySizeMismatchMsg);
+                checkProgram(name, j, declareTCS, j - 1, declareTES, j, kArraySizeMismatchMsg);
+                checkProgram(name, j, declareTCS, j, declareTES, j - 1, kArraySizeMismatchMsg);
+            }
+
+            // Invalid - out-of-range array sizes
+            {
+                checkProgram(name, 1, declareTCS, maxSize + 1, declareTES, 1, kIndexOutOfRangeMsg);
+                checkProgram(name, 1, declareTCS, 1, declareTES, maxSize + 1, kIndexOutOfRangeMsg);
+                checkProgram(name, 1, declareTCS, maxSize + 1, declareTES, maxSize + 1,
+                             kIndexOutOfRangeMsg);
+                checkProgram(name, maxSize + 1, declareTCS, maxSize + 1, declareTES, maxSize + 1,
+                             kIndexOutOfRangeMsg);
+            }
+        }
+    }
+}
+
+// Check that shader validation enforces matching array sizes between shader stages with geometry
+// shader
+TEST_P(ClipCullDistanceTest, SizeCheckWithGeometryShader)
+{
+    ANGLE_SKIP_TEST_IF(!EnsureGLExtensionEnabled(kExtensionName) ||
+                       !EnsureGLExtensionEnabled("GL_EXT_geometry_shader"));
+
+    std::stringstream vertexSource;
+    auto buildVS = [this, &vertexSource](std::string name, int size) {
+        vertexSource.str(std::string());
+        vertexSource.clear();
+        vertexSource << "#version 310 es\n"
+                     << "#extension " << kExtensionName << " : require\n"
+                     << "#extension GL_EXT_geometry_shader : require\n"
+                     << "void main()\n"
+                     << "{\n"
+                     << "    gl_Position = vec4(0.0, 0.0, 0.0, 1.0);\n";
+        for (int i = 0; i < size; ++i)
+        {
+            vertexSource << "    " << name << "[" << i << "] = 1.0;\n";
+        }
+        vertexSource << "}";
+    };
+
+    std::stringstream geometrySource;
+    auto buildGS = [this, &geometrySource](std::string name, bool declare, int size) {
+        geometrySource.str(std::string());
+        geometrySource.clear();
+        geometrySource << "#version 310 es\n"
+                       << "#extension " << kExtensionName << " : require\n"
+                       << "#extension GL_EXT_geometry_shader : require\n"
+                       << "layout (triangles) in;\n"
+                       << "layout (triangle_strip, max_vertices = 3) out;\n";
+        if (declare)
+        {
+            geometrySource << "in gl_PerVertex {\n"
+                           << "    highp vec4 gl_Position;\n"
+                           << "    highp float " << name << "[" << size << "];\n"
+                           << "} gl_in[];\n"
+                           << "out gl_PerVertex {\n"
+                           << "    highp vec4 gl_Position;\n"
+                           << "    highp float " << name << "[" << size << "];\n"
+                           << "};\n";
+        }
+        geometrySource << "void main()\n"
+                       << "{\n"
+                       << "    for (int i = 0; i < 3; ++i)\n"
+                       << "    {\n"
+                       << "        gl_Position = gl_in[i].gl_Position;\n";
+        // clang-format off
+        for (int j = 0; j < size; ++j)
+        {
+            geometrySource << "        " << name << "[" << j << "] = gl_in[i]." << name << "[" << j << "];\n";
+        }
+        // clang-format on
+        geometrySource << "        EmitVertex();\n"
+                       << "    }\n"
+                       << "    EndPrimitive();\n"
+                       << "}\n";
+    };
+
+    // If expectedMsg != nullptr, the program link is expected to fail with a matching info log.
+    // Otherwise, the program is expected to link successfully.
+    auto checkProgram = [=, &vertexSource, &geometrySource](std::string name, int sizeVertex,
+                                                            bool declareGeometry, int sizeGeometry,
+                                                            const char *expectedMsg) {
+        SCOPED_TRACE(::testing::Message()
+                     << "name=" << name << " sizeVertex=" << sizeVertex
+                     << " declareGeometry=" << declareGeometry << " sizeGeometry=" << sizeGeometry);
+        buildVS(name, sizeVertex);
+        buildGS(name, declareGeometry, sizeGeometry);
+        std::string infoLog;
+        GLuint program =
+            CompileProgramWithGS(vertexSource.str().c_str(), geometrySource.str().c_str(),
+                                 essl31_shaders::fs::Red(), &infoLog);
+        if (expectedMsg == nullptr)
+        {
+            EXPECT_NE(program, 0u);
+        }
+        else
+        {
+            EXPECT_EQ(program, 0u);
+            EXPECT_INFO_LOG_HAS(infoLog, expectedMsg);
+        }
+        if (program != 0)
+        {
+            glDeleteProgram(program);
+        }
+    };
+
+    GLint maxClipDistances = 0;
+    GLint maxCullDistances = 0;
+    ASSERT_NO_FATAL_FAILURE(GetAndCheckMaxClipAndCullDistances(maxClipDistances, maxCullDistances));
+
+    std::pair<std::string, int> entries[2] = {{"gl_ClipDistance", maxClipDistances},
+                                              {"gl_CullDistance", maxCullDistances}};
+    for (auto entry : entries)
+    {
+        const std::string name = entry.first;
+        const int maxSize      = entry.second;
+        if (maxSize == 0)
+        {
+            continue;
+        }
+
+        // Valid - matching sizes with implicit & explicit declaration
+        for (int j = 1; j <= maxSize; j++)
+        {
+            checkProgram(name, j, true, j, nullptr);
+            checkProgram(name, j, false, j, nullptr);
+        }
+
+        // Invalid - non-matching sizes with implicit & explicit declaration
+        for (int j = 2; j <= maxSize; ++j)
+        {
+            checkProgram(name, j - 1, true, j, kArraySizeMismatchMsg);
+            checkProgram(name, j, true, j - 1, kArraySizeMismatchMsg);
+            checkProgram(name, j - 1, false, j, kArraySizeMismatchMsg);
+            checkProgram(name, j, false, j - 1, kArraySizeMismatchMsg);
+        }
+
+        // Invalid - out-of-range array sizes
+        {
+            checkProgram(name, 1, true, maxSize + 1, kIndexOutOfRangeMsg);
+            checkProgram(name, 1, false, maxSize + 1, kIndexOutOfRangeMsg);
+        }
+    }
+}
+
+// Test per-vertex I/O with tessellation shader - various combinations of gl_PerVertex members
+TEST_P(ClipCullDistanceTest, PerVertexIOWithTessellationShader)
+{
+    ANGLE_SKIP_TEST_IF(!EnsureGLExtensionEnabled(kExtensionName) ||
+                       !EnsureGLExtensionEnabled("GL_EXT_tessellation_shader"));
+    // PointSize support is optional
+    const bool kTessPointSizeSupported = IsGLExtensionEnabled("GL_EXT_tessellation_point_size");
+
+    std::stringstream vertexSource;
+    auto buildVS = [this, &vertexSource](bool writePosition, bool writePointSize, bool writeClip,
+                                         bool writeCull) {
+        vertexSource.str(std::string());
+        vertexSource.clear();
+        vertexSource << "#version 310 es\n"
+                     << "#extension " << kExtensionName << " : require\n"
+                     << "#extension GL_EXT_tessellation_shader : require\n";
+        if (writePointSize)
+        {
+            vertexSource << "#extension GL_EXT_tessellation_point_size : require\n";
+        }
+
+        // Build gl_PerVertex output block
+        vertexSource << "out gl_PerVertex {\n";
+        if (writePosition)
+        {
+            vertexSource << "    highp vec4 gl_Position;\n";
+        }
+        if (writePointSize)
+        {
+            vertexSource << "    highp float gl_PointSize;\n";
+        }
+        if (writeClip)
+        {
+            vertexSource << "    highp float gl_ClipDistance[1];\n";
+        }
+        if (writeCull)
+        {
+            vertexSource << "    highp float gl_CullDistance[1];\n";
+        }
+        vertexSource << "};\n";
+
+        // Pass through position if VS doesn't write gl_Position
+        if (!writePosition)
+        {
+            vertexSource << "out highp vec2 v_position;\n";
+        }
+
+        vertexSource << "in vec2 a_position;\n"
+                     << "void main()\n"
+                     << "{\n";
+        if (writePosition)
+        {
+            vertexSource << "    gl_Position = vec4(a_position, 0.0, 1.0);\n";
+        }
+        else
+        {
+            vertexSource << "    v_position = a_position;\n";
+        }
+
+        if (writePointSize)
+        {
+            vertexSource << "    gl_PointSize = 1.0;\n";
+        }
+        if (writeClip)
+        {
+            vertexSource << "    gl_ClipDistance[0] = 1.0;\n";
+        }
+        if (writeCull)
+        {
+            vertexSource << "    gl_CullDistance[0] = 1.0;\n";
+        }
+        vertexSource << "}\n";
+    };
+
+    std::stringstream tessControlSource;
+    auto buildTCS = [this, &tessControlSource](bool writePosition, bool writePointSize,
+                                               bool writeClip, bool writeCull) {
+        tessControlSource.str(std::string());
+        tessControlSource.clear();
+        tessControlSource << "#version 310 es\n"
+                          << "#extension " << kExtensionName << " : require\n"
+                          << "#extension GL_EXT_tessellation_shader : require\n";
+        if (writePointSize)
+        {
+            tessControlSource << "#extension GL_EXT_tessellation_point_size : require\n";
+        }
+        tessControlSource << "layout(vertices = 3) out;\n";
+
+        // Build gl_in block
+        tessControlSource << "in gl_PerVertex {\n";
+        if (writePosition)
+        {
+            tessControlSource << "    highp vec4 gl_Position;\n";
+        }
+        if (writePointSize)
+        {
+            tessControlSource << "    highp float gl_PointSize;\n";
+        }
+        if (writeClip)
+        {
+            tessControlSource << "    highp float gl_ClipDistance[1];\n";
+        }
+        if (writeCull)
+        {
+            tessControlSource << "    highp float gl_CullDistance[1];\n";
+        }
+        tessControlSource << "} gl_in[];\n";
+
+        // Build gl_out block
+        tessControlSource << "out gl_PerVertex {\n";
+        if (writePosition)
+        {
+            tessControlSource << "    highp vec4 gl_Position;\n";
+        }
+        if (writePointSize)
+        {
+            tessControlSource << "    highp float gl_PointSize;\n";
+        }
+        if (writeClip)
+        {
+            tessControlSource << "    highp float gl_ClipDistance[1];\n";
+        }
+        if (writeCull)
+        {
+            tessControlSource << "    highp float gl_CullDistance[1];\n";
+        }
+        tessControlSource << "} gl_out[];\n";
+
+        // Add v_position input if VS didn't write gl_Position
+        if (!writePosition)
+        {
+            tessControlSource << "in highp vec2 v_position[];\n";
+        }
+
+        tessControlSource << "void main()\n"
+                          << "{\n";
+        if (writePosition)
+        {
+            tessControlSource << "    gl_out[gl_InvocationID].gl_Position = "
+                                 "gl_in[gl_InvocationID].gl_Position;\n";
+        }
+        else
+        {
+            tessControlSource << "    gl_out[gl_InvocationID].gl_Position = "
+                                 "vec4(v_position[gl_InvocationID], 0.0, 1.0);\n";
+        }
+
+        if (writePointSize)
+        {
+            tessControlSource << "    gl_out[gl_InvocationID].gl_PointSize = "
+                                 "gl_in[gl_InvocationID].gl_PointSize;\n";
+        }
+        if (writeClip)
+        {
+            tessControlSource << "    gl_out[gl_InvocationID].gl_ClipDistance[0] = "
+                                 "gl_in[gl_InvocationID].gl_ClipDistance[0];\n";
+        }
+        if (writeCull)
+        {
+            tessControlSource << "    gl_out[gl_InvocationID].gl_CullDistance[0] = "
+                                 "gl_in[gl_InvocationID].gl_CullDistance[0];\n";
+        }
+        tessControlSource << "    if (gl_InvocationID == 0)\n"
+                          << "    {\n"
+                          << "        gl_TessLevelOuter[0] = 1.0;\n"
+                          << "        gl_TessLevelOuter[1] = 1.0;\n"
+                          << "        gl_TessLevelOuter[2] = 1.0;\n"
+                          << "        gl_TessLevelInner[0] = 1.0;\n"
+                          << "    }\n"
+                          << "}\n";
+    };
+
+    std::stringstream tessEvalSource;
+    auto buildTES = [this, &tessEvalSource](bool writePosition, bool writePointSize, bool writeClip,
+                                            bool writeCull) {
+        tessEvalSource.str(std::string());
+        tessEvalSource.clear();
+        tessEvalSource << "#version 310 es\n"
+                       << "#extension " << kExtensionName << " : require\n"
+                       << "#extension GL_EXT_tessellation_shader : require\n";
+        if (writePointSize)
+        {
+            tessEvalSource << "#extension GL_EXT_tessellation_point_size : require\n";
+        }
+        tessEvalSource << "layout(triangles, equal_spacing, ccw) in;\n";
+
+        // Build gl_in block
+        tessEvalSource << "in gl_PerVertex {\n";
+        if (writePosition)
+        {
+            tessEvalSource << "    highp vec4 gl_Position;\n";
+        }
+        if (writePointSize)
+        {
+            tessEvalSource << "    highp float gl_PointSize;\n";
+        }
+        if (writeClip)
+        {
+            tessEvalSource << "    highp float gl_ClipDistance[1];\n";
+        }
+        if (writeCull)
+        {
+            tessEvalSource << "    highp float gl_CullDistance[1];\n";
+        }
+        tessEvalSource << "} gl_in[];\n";
+
+        // Build gl_PerVertex output block
+        tessEvalSource << "out gl_PerVertex {\n";
+        if (writePosition)
+        {
+            tessEvalSource << "    highp vec4 gl_Position;\n";
+        }
+        if (writePointSize)
+        {
+            tessEvalSource << "    highp float gl_PointSize;\n";
+        }
+        if (writeClip)
+        {
+            tessEvalSource << "    highp float gl_ClipDistance[1];\n";
+        }
+        if (writeCull)
+        {
+            tessEvalSource << "    highp float gl_CullDistance[1];\n";
+        }
+        tessEvalSource << "};\n";
+
+        tessEvalSource << "void main()\n"
+                       << "{\n"
+                       << "    // Simple position interpolation across the patch\n"
+                       << "    vec3 b = gl_TessCoord;\n"
+                       << "    gl_Position =\n"
+                       << "        b.x * gl_in[0].gl_Position\n"
+                       << "        + b.y * gl_in[1].gl_Position\n"
+                       << "        + b.z * gl_in[2].gl_Position;\n";
+        if (writePointSize)
+        {
+            tessEvalSource << "    gl_PointSize = gl_in[0].gl_PointSize;\n";
+        }
+        if (writeClip)
+        {
+            tessEvalSource << "    gl_ClipDistance[0] = gl_in[0].gl_ClipDistance[0];\n";
+        }
+        if (writeCull)
+        {
+            tessEvalSource << "    gl_CullDistance[0] = gl_in[0].gl_CullDistance[0];\n";
+        }
+        tessEvalSource << "}\n";
+    };
+
+    auto checkProgram = [=, this, &vertexSource, &tessControlSource, &tessEvalSource](
+                            bool writePosition, bool writePointSize, bool writeClip,
+                            bool writeCull) {
+        // GL_EXT_tessellation_point_size required for gl_PointSize in TCS/TES
+        if (writePointSize && !kTessPointSizeSupported)
+        {
+            return;
+        }
+        buildVS(writePosition, writePointSize, writeClip, writeCull);
+        buildTCS(writePosition, writePointSize, writeClip, writeCull);
+        buildTES(writePosition, writePointSize, writeClip, writeCull);
+        GLProgram program;
+        program.makeRaster(vertexSource.str().c_str(), tessControlSource.str().c_str(),
+                           tessEvalSource.str().c_str(), essl31_shaders::fs::Red());
+        EXPECT_TRUE(program.valid())
+            << "Failed for writePosition=" << writePosition << ", writePointSize=" << writePointSize
+            << ", writeClip=" << writeClip << ", writeCull=" << writeCull;
+
+        // Do a draw to ensure that position & distance values are set correctly
+        glUseProgram(program);
+        glPatchParameteriEXT(GL_PATCH_VERTICES, 3);
+        EXPECT_GL_NO_ERROR();
+
+        if (writeClip)
+        {
+            glEnable(GL_CLIP_DISTANCE0_EXT);
+        }
+        else
+        {
+            glDisable(GL_CLIP_DISTANCE0_EXT);
+        }
+
+        glClearColor(0, 0, 1, 1);
+        glClear(GL_COLOR_BUFFER_BIT);
+
+        drawPatches(program, "a_position", 0, 1.0, false);
+        EXPECT_GL_NO_ERROR();
+        EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);
+    };
+
+    // Subtest 1: All members
+    checkProgram(true, true, true, true);
+    // Subtest 2: Without gl_PointSize
+    checkProgram(true, false, true, true);
+    // Subtest 3: Without gl_PointSize and gl_ClipDistance
+    checkProgram(true, false, false, true);
+    // Subtest 4: Without gl_PointSize and gl_CullDistance
+    checkProgram(true, false, true, false);
+    // Subtest 5: Without gl_Position and gl_ClipDistance (uses v_position passthrough)
+    checkProgram(false, true, false, true);
+    // Subtest 6: Without gl_Position and gl_CullDistance (uses v_position passthrough)
+    checkProgram(false, true, true, false);
+}
+
+// Test per-vertex I/O with geometry shader - various combinations of gl_PerVertex members
+TEST_P(ClipCullDistanceTest, PerVertexIOWithGeometryShader)
+{
+    ANGLE_SKIP_TEST_IF(!EnsureGLExtensionEnabled(kExtensionName) ||
+                       !EnsureGLExtensionEnabled("GL_EXT_geometry_shader"));
+    // PointSize support is optional
+    const bool kGeomPointSizeSupported = IsGLExtensionEnabled("GL_EXT_geometry_point_size");
+
+    std::stringstream vertexSource;
+    auto buildVS = [this, &vertexSource](bool writePosition, bool writePointSize, bool writeClip,
+                                         bool writeCull) {
+        vertexSource.str(std::string());
+        vertexSource.clear();
+        vertexSource << "#version 310 es\n"
+                     << "#extension " << kExtensionName << " : require\n"
+                     << "#extension GL_EXT_geometry_shader : require\n";
+        if (writePointSize)
+        {
+            vertexSource << "#extension GL_EXT_geometry_point_size : require\n";
+        }
+
+        // Build gl_PerVertex output block
+        vertexSource << "out gl_PerVertex {\n";
+        if (writePosition)
+        {
+            vertexSource << "    highp vec4 gl_Position;\n";
+        }
+        if (writePointSize)
+        {
+            vertexSource << "    highp float gl_PointSize;\n";
+        }
+        if (writeClip)
+        {
+            vertexSource << "    highp float gl_ClipDistance[1];\n";
+        }
+        if (writeCull)
+        {
+            vertexSource << "    highp float gl_CullDistance[1];\n";
+        }
+        vertexSource << "};\n";
+
+        // Pass through position if VS doesn't write gl_Position
+        if (!writePosition)
+        {
+            vertexSource << "out highp vec2 v_position;\n";
+        }
+
+        vertexSource << "in vec2 a_position;\n"
+                     << "void main()\n"
+                     << "{\n";
+        if (writePosition)
+        {
+            vertexSource << "    gl_Position = vec4(a_position, 0.0, 1.0);\n";
+        }
+        else
+        {
+            vertexSource << "    v_position = a_position;\n";
+        }
+
+        if (writePointSize)
+        {
+            vertexSource << "    gl_PointSize = 1.0;\n";
+        }
+        if (writeClip)
+        {
+            vertexSource << "    gl_ClipDistance[0] = 1.0;\n";
+        }
+        if (writeCull)
+        {
+            vertexSource << "    gl_CullDistance[0] = 1.0;\n";
+        }
+        vertexSource << "}\n";
+    };
+
+    std::stringstream geometrySource;
+    auto buildGS = [this, &geometrySource](bool writePosition, bool writePointSize, bool writeClip,
+                                           bool writeCull) {
+        geometrySource.str(std::string());
+        geometrySource.clear();
+        geometrySource << "#version 310 es\n"
+                       << "#extension " << kExtensionName << " : require\n"
+                       << "#extension GL_EXT_geometry_shader : require\n";
+        if (writePointSize)
+        {
+            geometrySource << "#extension GL_EXT_geometry_point_size : require\n";
+        }
+        geometrySource << "layout(triangles) in;\n"
+                       << "layout(triangle_strip, max_vertices = 3) out;\n";
+
+        // Build gl_PerVertex input block
+        geometrySource << "in gl_PerVertex {\n";
+        if (writePosition)
+        {
+            geometrySource << "    highp vec4 gl_Position;\n";
+        }
+        if (writePointSize)
+        {
+            geometrySource << "    highp float gl_PointSize;\n";
+        }
+        if (writeClip)
+        {
+            geometrySource << "    highp float gl_ClipDistance[1];\n";
+        }
+        if (writeCull)
+        {
+            geometrySource << "    highp float gl_CullDistance[1];\n";
+        }
+        geometrySource << "} gl_in[];\n";
+
+        // Build gl_PerVertex output block
+        geometrySource << "out gl_PerVertex {\n";
+        if (writePosition)
+        {
+            geometrySource << "    highp vec4 gl_Position;\n";
+        }
+        if (writePointSize)
+        {
+            geometrySource << "    highp float gl_PointSize;\n";
+        }
+        if (writeClip)
+        {
+            geometrySource << "    highp float gl_ClipDistance[1];\n";
+        }
+        if (writeCull)
+        {
+            geometrySource << "    highp float gl_CullDistance[1];\n";
+        }
+        geometrySource << "};\n";
+
+        // Add v_position input if VS didn't write gl_Position
+        if (!writePosition)
+        {
+            geometrySource << "in highp vec2 v_position[];\n";
+        }
+
+        geometrySource << "void main()\n"
+                       << "{\n"
+                       << "    for (int i = 0; i < 3; i++)\n"
+                       << "    {\n";
+        if (writePosition)
+        {
+            geometrySource << "        gl_Position = gl_in[i].gl_Position;\n";
+        }
+        else
+        {
+            geometrySource << "        gl_Position = vec4(v_position[i], 0.0, 1.0);\n";
+        }
+
+        if (writePointSize)
+        {
+            geometrySource << "        gl_PointSize = gl_in[i].gl_PointSize;\n";
+        }
+        if (writeClip)
+        {
+            geometrySource << "        gl_ClipDistance[0] = gl_in[i].gl_ClipDistance[0];\n";
+        }
+        if (writeCull)
+        {
+            geometrySource << "        gl_CullDistance[0] = gl_in[i].gl_CullDistance[0];\n";
+        }
+        geometrySource << "        EmitVertex();\n"
+                       << "    }\n"
+                       << "    EndPrimitive();\n"
+                       << "}\n";
+    };
+
+    auto checkProgram = [=, this, &vertexSource, &geometrySource](bool writePosition,
+                                                                  bool writePointSize,
+                                                                  bool writeClip, bool writeCull) {
+        // GL_EXT_geometry_point_size required for gl_PointSize in GS
+        if (writePointSize && !kGeomPointSizeSupported)
+        {
+            return;
+        }
+        buildVS(writePosition, writePointSize, writeClip, writeCull);
+        buildGS(writePosition, writePointSize, writeClip, writeCull);
+        GLProgram program;
+        program.makeRaster(vertexSource.str().c_str(), geometrySource.str().c_str(),
+                           essl31_shaders::fs::Red());
+        EXPECT_TRUE(program.valid())
+            << "Failed for writePosition=" << writePosition << ", writePointSize=" << writePointSize
+            << ", writeClip=" << writeClip << ", writeCull=" << writeCull;
+
+        // Do a draw to ensure that position & distance values are set correctly
+        glUseProgram(program);
+
+        if (writeClip)
+        {
+            glEnable(GL_CLIP_DISTANCE0_EXT);
+        }
+        else
+        {
+            glDisable(GL_CLIP_DISTANCE0_EXT);
+        }
+
+        glClearColor(0, 0, 1, 1);
+        glClear(GL_COLOR_BUFFER_BIT);
+
+        drawQuad(program, "a_position", 0);
+        EXPECT_GL_NO_ERROR();
+        EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);
+    };
+
+    // Subtest 1: All members
+    checkProgram(true, true, true, true);
+    // Subtest 2: Without gl_PointSize
+    checkProgram(true, false, true, true);
+    // Subtest 3: Without gl_PointSize and gl_ClipDistance
+    checkProgram(true, false, false, true);
+    // Subtest 4: Without gl_PointSize and gl_CullDistance
+    checkProgram(true, false, true, false);
+    // Subtest 5: Without gl_Position and gl_ClipDistance (uses v_position passthrough)
+    checkProgram(false, true, false, true);
+    // Subtest 6: Without gl_Position and gl_CullDistance (uses v_position passthrough)
+    checkProgram(false, true, true, false);
+}
+
+// Write to gl_ClipDistance and gl_CullDistance using a VS+GS pipeline that never writes or
+// declares gl_Position.
+TEST_P(ClipCullDistanceTest, NoPositionWithGeometryShader)
+{
+    ANGLE_SKIP_TEST_IF(!EnsureGLExtensionEnabled(kExtensionName) ||
+                       !EnsureGLExtensionEnabled("GL_EXT_geometry_shader"));
+
+    constexpr float kClipValue = 0.25f;
+    constexpr float kCullValue = 0.75f;
+
+    std::stringstream vs;
+    vs << "#version 310 es\n"
+       << "#extension " << kExtensionName << " : require\n"
+       << "#extension GL_EXT_geometry_shader : require\n"
+       << "out gl_PerVertex {\n"
+       << "    highp float gl_ClipDistance[1];\n"
+       << "    highp float gl_CullDistance[1];\n"
+       << "};\n"
+       << "void main()\n"
+       << "{\n"
+       << "    gl_ClipDistance[0] = " << kClipValue << ";\n"
+       << "    gl_CullDistance[0] = " << kCullValue << ";\n"
+       << "}\n";
+
+    std::stringstream gs;
+    gs << "#version 310 es\n"
+       << "#extension " << kExtensionName << " : require\n"
+       << "#extension GL_EXT_geometry_shader : require\n"
+       << "layout(triangles) in;\n"
+       << "layout(triangle_strip, max_vertices = 3) out;\n"
+       << "in gl_PerVertex {\n"
+       << "    highp float gl_ClipDistance[1];\n"
+       << "    highp float gl_CullDistance[1];\n"
+       << "} gl_in[];\n"
+       << "out gl_PerVertex {\n"
+       << "    highp float gl_ClipDistance[1];\n"
+       << "    highp float gl_CullDistance[1];\n"
+       << "};\n"
+       << "layout(std430, binding = 0) buffer Out {\n"
+       << "    float clipVals[3];\n"
+       << "    float cullVals[3];\n"
+       << "} outBuf;\n"
+       << "void main()\n"
+       << "{\n"
+       << "    for (int i = 0; i < 3; i++)\n"
+       << "    {\n"
+       << "        gl_ClipDistance[0] = gl_in[i].gl_ClipDistance[0];\n"
+       << "        gl_CullDistance[0] = gl_in[i].gl_CullDistance[0];\n"
+       << "        outBuf.clipVals[i] = gl_in[i].gl_ClipDistance[0];\n"
+       << "        outBuf.cullVals[i] = gl_in[i].gl_CullDistance[0];\n"
+       << "        EmitVertex();\n"
+       << "    }\n"
+       << "    EndPrimitive();\n"
+       << "}\n";
+
+    GLProgram program;
+    program.makeRaster(vs.str().c_str(), gs.str().c_str(), essl31_shaders::fs::Red());
+    ASSERT_TRUE(program.valid());
+
+    // Bypass rendering with GL_RASTERIZER_DISCARD and capture the written clip/cull distances
+    // with an SSBO.
+    constexpr GLsizeiptr kSize = 6 * sizeof(float);
+    const std::array<float, 6> zeros{};
+    GLBuffer ssbo;
+    glBindBuffer(GL_SHADER_STORAGE_BUFFER, ssbo);
+    glBufferData(GL_SHADER_STORAGE_BUFFER, kSize, zeros.data(), GL_DYNAMIC_DRAW);
+    glBindBufferBase(GL_SHADER_STORAGE_BUFFER, 0, ssbo);
+
+    glUseProgram(program);
+    glEnable(GL_RASTERIZER_DISCARD);
+    glDrawArrays(GL_TRIANGLES, 0, 3);
+    glDisable(GL_RASTERIZER_DISCARD);
+    glMemoryBarrier(GL_BUFFER_UPDATE_BARRIER_BIT);
+    EXPECT_GL_NO_ERROR();
+
+    // Read the clip/cull values from the SSBO
+    const float *mappedClipCullData = static_cast<const float *>(
+        glMapBufferRange(GL_SHADER_STORAGE_BUFFER, 0, kSize, GL_MAP_READ_BIT));
+    ASSERT_NE(mappedClipCullData, nullptr);
+    for (int i = 0; i < 3; ++i)
+    {
+        EXPECT_FLOAT_EQ(mappedClipCullData[i], kClipValue) << "clipVals[" << i << "]";
+        EXPECT_FLOAT_EQ(mappedClipCullData[i + 3], kCullValue) << "cullVals[" << i << "]";
+    }
+    glUnmapBuffer(GL_SHADER_STORAGE_BUFFER);
 }
 
 // Check that the sum of clip and cull distance array sizes is valid
@@ -1259,19 +2429,8 @@ TEST_P(ClipCullDistanceTest, SizeCheckCombined)
     };
 
     GLint maxClipDistances = 0;
-    glGetIntegerv(GL_MAX_CLIP_DISTANCES_EXT, &maxClipDistances);
-    ASSERT_GT(maxClipDistances, 0);
-
     GLint maxCullDistances = 0;
-    glGetIntegerv(GL_MAX_CULL_DISTANCES_EXT, &maxCullDistances);
-    if (mCullDistanceSupportRequired)
-    {
-        ASSERT_GT(maxCullDistances, 0);
-    }
-    else
-    {
-        ASSERT_GE(maxCullDistances, 0);
-    }
+    ASSERT_NO_FATAL_FAILURE(GetAndCheckMaxClipAndCullDistances(maxClipDistances, maxCullDistances));
 
     GLint maxCombinedClipAndCullDistances = 0;
     glGetIntegerv(GL_MAX_COMBINED_CLIP_AND_CULL_DISTANCES_EXT, &maxCombinedClipAndCullDistances);
@@ -1352,19 +2511,8 @@ TEST_P(ClipCullDistanceTest, Unused)
     };
 
     GLint maxClipDistances = 0;
-    glGetIntegerv(GL_MAX_CLIP_DISTANCES_EXT, &maxClipDistances);
-    ASSERT_GT(maxClipDistances, 0);
-
     GLint maxCullDistances = 0;
-    glGetIntegerv(GL_MAX_CULL_DISTANCES_EXT, &maxCullDistances);
-    if (mCullDistanceSupportRequired)
-    {
-        ASSERT_GT(maxCullDistances, 0);
-    }
-    else
-    {
-        ASSERT_GE(maxCullDistances, 0);
-    }
+    ASSERT_NO_FATAL_FAILURE(GetAndCheckMaxClipAndCullDistances(maxClipDistances, maxCullDistances));
 
     std::pair<std::string, int> entries[2] = {{"gl_ClipDistance", maxClipDistances},
                                               {"gl_CullDistance", maxCullDistances}};
@@ -1413,10 +2561,14 @@ void main()
   float r = gl_ClipDistance[1] + 0.5;
 })";
 
-    GLProgram prg;
-    prg.makeRaster(essl3_shaders::vs::Simple(), kFS.c_str());
-
-    EXPECT_FALSE(prg.valid());
+    std::string infoLog;
+    GLuint program = CompileProgram(essl3_shaders::vs::Simple(), kFS.c_str(), &infoLog);
+    EXPECT_EQ(program, 0u);
+    EXPECT_INFO_LOG_HAS(infoLog, kArraySizeMismatchMsg);
+    if (program != 0)
+    {
+        glDeleteProgram(program);
+    }
 }
 
 // Test that bad index to gl_ClipDistance does not cause a translator crash
@@ -1451,9 +2603,18 @@ TEST_P(ClipCullDistanceTest, UnsizedArrayLength)
                      << "#extension " << kExtensionName << " : require\n"
                      << "void main() { " << name << ".length(); }";
 
-        GLProgram program;
-        program.makeRaster(vertexSource.str().c_str(), essl3_shaders::fs::Red());
-        EXPECT_FALSE(program.valid()) << name;
+        std::string infoLog;
+        GLuint program =
+            CompileProgram(vertexSource.str().c_str(), essl3_shaders::fs::Red(), &infoLog);
+        EXPECT_EQ(program, 0u);
+        std::stringstream expectedInfoLog;
+        expectedInfoLog << "The length() method cannot be called on " << name
+                        << " that is not runtime sized and also has not yet been explicitly sized";
+        EXPECT_INFO_LOG_HAS(infoLog, expectedInfoLog.str());
+        if (program != 0)
+        {
+            glDeleteProgram(program);
+        }
     }
 }
 
@@ -1508,19 +2669,8 @@ void main()
     };
 
     GLint maxClipDistances = 0;
-    glGetIntegerv(GL_MAX_CLIP_DISTANCES_EXT, &maxClipDistances);
-    ASSERT_GT(maxClipDistances, 0);
-
     GLint maxCullDistances = 0;
-    glGetIntegerv(GL_MAX_CULL_DISTANCES_EXT, &maxCullDistances);
-    if (mCullDistanceSupportRequired)
-    {
-        ASSERT_GT(maxCullDistances, 0);
-    }
-    else
-    {
-        ASSERT_GE(maxCullDistances, 0);
-    }
+    ASSERT_NO_FATAL_FAILURE(GetAndCheckMaxClipAndCullDistances(maxClipDistances, maxCullDistances));
 
     std::pair<std::string, int> entries[2] = {{"gl_ClipDistance", maxClipDistances},
                                               {"gl_CullDistance", maxCullDistances}};
@@ -1610,9 +2760,188 @@ void main()
     gl_ClipDistance[0] = dot(gl_Position, u_plane);
 })";
 
-    ANGLE_GL_PROGRAM(programRed, kVS.c_str(), essl3_shaders::fs::Red());
+    std::string kVSWithOutputReference = R"(#version 300 es
+#extension )" + kExtensionName +
+                                         R"( : require
+
+uniform vec4 u_plane;
+in vec2 a_position;
+
+void WriteClipDistance(out highp float distance)
+{
+    distance = dot(gl_Position, u_plane);
+}
+
+void main()
+{
+    gl_Position = vec4(a_position, 0.0, 1.0);
+    WriteClipDistance(gl_ClipDistance[0]);
+})";
+
+    for (auto vs : {kVS, kVSWithOutputReference})
+    {
+        ANGLE_GL_PROGRAM(programRed, vs.c_str(), essl3_shaders::fs::Red());
+        glUseProgram(programRed);
+        ASSERT_GL_NO_ERROR();
+
+        glEnable(GL_CLIP_DISTANCE0_EXT);
+
+        // Clear to blue
+        glClearColor(0, 0, 1, 1);
+        glClear(GL_COLOR_BUFFER_BIT);
+
+        // Draw full screen quad with color red
+        glUniform4f(glGetUniformLocation(programRed, "u_plane"), 1, 0, 0, 0.5);
+        EXPECT_GL_NO_ERROR();
+        drawQuad(programRed, "a_position", 0);
+        EXPECT_GL_NO_ERROR();
+
+        // All pixels on the left of the plane x = -0.5 must be blue
+        GLuint x      = 0;
+        GLuint y      = 0;
+        GLuint width  = getWindowWidth() / 4 - 1;
+        GLuint height = getWindowHeight();
+        EXPECT_PIXEL_RECT_EQ(x, y, width, height, GLColor::blue);
+
+        // All pixels on the right of the plane x = -0.5 must be red
+        x      = getWindowWidth() / 4 + 2;
+        y      = 0;
+        width  = getWindowWidth() - x;
+        height = getWindowHeight();
+        EXPECT_PIXEL_RECT_EQ(x, y, width, height, GLColor::red);
+
+        // Clear to green
+        glClearColor(0, 1, 0, 1);
+        glClear(GL_COLOR_BUFFER_BIT);
+
+        // Draw full screen quad with color red
+        glUniform4f(glGetUniformLocation(programRed, "u_plane"), -1, 0, 0, -0.5);
+        EXPECT_GL_NO_ERROR();
+        drawQuad(programRed, "a_position", 0);
+        EXPECT_GL_NO_ERROR();
+
+        // All pixels on the left of the plane x = -0.5 must be red
+        x      = 0;
+        y      = 0;
+        width  = getWindowWidth() / 4 - 1;
+        height = getWindowHeight();
+        EXPECT_PIXEL_RECT_EQ(x, y, width, height, GLColor::red);
+
+        // All pixels on the right of the plane x = -0.5 must be green
+        x      = getWindowWidth() / 4 + 2;
+        y      = 0;
+        width  = getWindowWidth() - x;
+        height = getWindowHeight();
+        EXPECT_PIXEL_RECT_EQ(x, y, width, height, GLColor::green);
+
+        // Disable GL_CLIP_DISTANCE
+        glDisable(GL_CLIP_DISTANCE0_EXT);
+        drawQuad(programRed, "a_position", 0);
+
+        // All pixels must be red
+        x      = 0;
+        y      = 0;
+        width  = getWindowWidth();
+        height = getWindowHeight();
+        EXPECT_PIXEL_RECT_EQ(x, y, width, height, GLColor::red);
+    }
+}
+
+// Write to one gl_ClipDistance element, passing the value through tessellation stages
+TEST_P(ClipCullDistanceTest, OneClipDistanceWithTessellationShader)
+{
+    ANGLE_SKIP_TEST_IF(!EnsureGLExtensionEnabled(kExtensionName) ||
+                       !EnsureGLExtensionEnabled("GL_EXT_tessellation_shader"));
+
+    std::string kVS = R"(#version 310 es
+#extension )" + kExtensionName +
+                      R"( : require
+#extension GL_EXT_tessellation_shader : require
+
+uniform vec4 u_plane;
+
+in vec2 a_position;
+
+void main()
+{
+    gl_Position = vec4(a_position, 0.0, 1.0);
+    gl_ClipDistance[0] = dot(gl_Position, u_plane);
+})";
+
+    std::string kTCS = R"(#version 310 es
+#extension )" + kExtensionName +
+                       R"( : require
+#extension GL_EXT_tessellation_shader : require
+
+layout (vertices = 3) out;
+
+in gl_PerVertex
+{
+    highp vec4 gl_Position;
+    highp float gl_ClipDistance[1];
+} gl_in[];
+
+out gl_PerVertex
+{
+    highp vec4 gl_Position;
+    highp float gl_ClipDistance[1];
+} gl_out[];
+
+// Simple tessellation controlled by invocation 0, passthrough all per-vertex values
+void main()
+{
+    gl_out[gl_InvocationID].gl_Position = gl_in[gl_InvocationID].gl_Position;
+    gl_out[gl_InvocationID].gl_ClipDistance[0] = gl_in[gl_InvocationID].gl_ClipDistance[0];
+
+    if (gl_InvocationID == 0)
+    {
+        gl_TessLevelOuter[0] = 2.0;
+        gl_TessLevelOuter[1] = 2.0;
+        gl_TessLevelOuter[2] = 2.0;
+        gl_TessLevelInner[0] = 2.0;
+    }
+})";
+
+    std::string kTES = R"(#version 310 es
+#extension )" + kExtensionName +
+                       R"( : require
+#extension GL_EXT_tessellation_shader : require
+
+layout(triangles, equal_spacing, ccw) in;
+
+in gl_PerVertex
+{
+    highp vec4 gl_Position;
+    highp float gl_ClipDistance[1];
+} gl_in[];
+
+out gl_PerVertex
+{
+    highp vec4 gl_Position;
+    highp float gl_ClipDistance[1];
+};
+
+void main()
+{
+    // Simple interpolation across the patch
+    vec3 b = gl_TessCoord;
+
+    gl_Position =
+        b.x * gl_in[0].gl_Position
+        + b.y * gl_in[1].gl_Position
+        + b.z * gl_in[2].gl_Position;
+
+    gl_ClipDistance[0] =
+        b.x * gl_in[0].gl_ClipDistance[0]
+        + b.y * gl_in[1].gl_ClipDistance[0]
+        + b.z * gl_in[2].gl_ClipDistance[0];
+})";
+
+    ANGLE_GL_PROGRAM_WITH_TESS(programRed, kVS.c_str(), kTCS.c_str(), kTES.c_str(),
+                               essl31_shaders::fs::Red());
     glUseProgram(programRed);
-    ASSERT_GL_NO_ERROR();
+    glPatchParameteriEXT(GL_PATCH_VERTICES, 3);
+    EXPECT_GL_NO_ERROR();
 
     glEnable(GL_CLIP_DISTANCE0_EXT);
 
@@ -1620,10 +2949,10 @@ void main()
     glClearColor(0, 0, 1, 1);
     glClear(GL_COLOR_BUFFER_BIT);
 
-    // Draw full screen quad with color red
+    // Draw full screen quad with color red, using clipping plane x > -0.5
     glUniform4f(glGetUniformLocation(programRed, "u_plane"), 1, 0, 0, 0.5);
     EXPECT_GL_NO_ERROR();
-    drawQuad(programRed, "a_position", 0);
+    drawPatches(programRed, "a_position", 0, 1.0, false);
     EXPECT_GL_NO_ERROR();
 
     // All pixels on the left of the plane x = -0.5 must be blue
@@ -1644,10 +2973,10 @@ void main()
     glClearColor(0, 1, 0, 1);
     glClear(GL_COLOR_BUFFER_BIT);
 
-    // Draw full screen quad with color red
+    // Draw full screen quad with color red, using clipping plane x < -0.5
     glUniform4f(glGetUniformLocation(programRed, "u_plane"), -1, 0, 0, -0.5);
     EXPECT_GL_NO_ERROR();
-    drawQuad(programRed, "a_position", 0);
+    drawPatches(programRed, "a_position", 0, 1.0, false);
     EXPECT_GL_NO_ERROR();
 
     // All pixels on the left of the plane x = -0.5 must be red
@@ -1666,7 +2995,7 @@ void main()
 
     // Disable GL_CLIP_DISTANCE
     glDisable(GL_CLIP_DISTANCE0_EXT);
-    drawQuad(programRed, "a_position", 0);
+    drawPatches(programRed, "a_position", 0, 1.0, false);
 
     // All pixels must be red
     x      = 0;
@@ -1919,7 +3248,7 @@ void main()
         {
             for (int x = getWindowWidth() / 2; x < getWindowWidth(); ++x)
             {
-                const int currentPosition = y * getWindowHeight() + x;
+                const int currentPosition = y * getWindowWidth() + x;
 
                 if (x < getWindowWidth() * 3 / 2 - y - 1 && x < getWindowWidth() * 3 / 4 - 1)
                 {
@@ -1971,7 +3300,7 @@ void main()
     {
         for (int x = getWindowWidth() / 2; x < getWindowWidth(); ++x)
         {
-            const int currentPosition = y * getWindowHeight() + x;
+            const int currentPosition = y * getWindowWidth() + x;
 
             if (x < getWindowWidth() * 3 / 2 - y - 1)
             {
@@ -2066,7 +3395,7 @@ void main()
     {
         for (int x = getWindowWidth() / 2; x < getWindowWidth(); ++x)
         {
-            const int currentPosition = y * getWindowHeight() + x;
+            const int currentPosition = y * getWindowWidth() + x;
 
             if (x < getWindowWidth() * 3 / 2 - y - 1 && x < getWindowWidth() * 3 / 4 - 1)
             {
@@ -2146,7 +3475,7 @@ void main()
     {
         for (int y = 0; y < getWindowHeight(); y++)
         {
-            const int currentPosition = y * getWindowHeight() + x;
+            const int currentPosition = y * getWindowWidth() + x;
 
             if (x >= getWindowWidth() / 4 && x < getWindowWidth() * 3 / 4 &&
                 y >= getWindowHeight() / 4 && y < getWindowHeight() * 3 / 4)
@@ -2181,8 +3510,192 @@ void main()
     gl_CullDistance[0] = dot(gl_Position, u_plane);
 })";
 
+    std::string kVSWithOutputReference = R"(#version 300 es
+#extension )" + kExtensionName +
+                                         R"( : require
+
+uniform vec4 u_plane;
+in vec2 a_position;
+
+void WriteCullDistance(out highp float distance)
+{
+    distance = dot(gl_Position, u_plane);
+}
+
+void main()
+{
+    gl_Position = vec4(a_position, 0.0, 1.0);
+    WriteCullDistance(gl_CullDistance[0]);
+})";
+
+    for (auto vs : {kVS, kVSWithOutputReference})
+    {
+        GLProgram programRed;
+        programRed.makeRaster(vs.c_str(), essl3_shaders::fs::Red());
+        if (!mCullDistanceSupportRequired)
+        {
+            GLint maxCullDistances;
+            glGetIntegerv(GL_MAX_CULL_DISTANCES_EXT, &maxCullDistances);
+            if (maxCullDistances == 0)
+            {
+                ASSERT_FALSE(programRed.valid());
+                continue;
+            }
+        }
+        glUseProgram(programRed);
+        ASSERT_GL_NO_ERROR();
+
+        // Clear to blue
+        glClearColor(0, 0, 1, 1);
+        glClear(GL_COLOR_BUFFER_BIT);
+
+        // Draw full screen quad with color red
+        glUniform4f(glGetUniformLocation(programRed, "u_plane"), 1, 0, 0, 0.5);
+        EXPECT_GL_NO_ERROR();
+        drawQuad(programRed, "a_position", 0);
+        EXPECT_GL_NO_ERROR();
+
+        {
+            // All pixels must be red
+            GLuint x      = 0;
+            GLuint y      = 0;
+            GLuint width  = getWindowWidth();
+            GLuint height = getWindowHeight();
+            EXPECT_PIXEL_RECT_EQ(x, y, width, height, GLColor::red);
+        }
+
+        // Clear to green
+        glClearColor(0, 1, 0, 1);
+        glClear(GL_COLOR_BUFFER_BIT);
+
+        // Draw full screen red, culled by the plane y >= -x. Add a small epsilon to the cull plane
+        // so that points near y >= -x will have a negative cull distance
+        glUniform4f(glGetUniformLocation(programRed, "u_plane"), 1, 1, 0, -0.001);
+        EXPECT_GL_NO_ERROR();
+        drawQuad(programRed, "a_position", 0);
+        EXPECT_GL_NO_ERROR();
+
+        std::vector<GLColor> actualColors(getWindowWidth() * getWindowHeight());
+        glReadPixels(0, 0, getWindowWidth(), getWindowHeight(), GL_RGBA, GL_UNSIGNED_BYTE,
+                     actualColors.data());
+        for (int x = 0; x < getWindowWidth(); ++x)
+        {
+            for (int y = 0; y < getWindowHeight(); ++y)
+            {
+                const int currentPosition = y * getWindowWidth() + x;
+
+                // Convert [0, windowWidth - 1] image coordinates to [-1.0, 1.0] cartesian
+                // coordinates
+                const float cartesianX = (x - getWindowWidth() / 2 + 0.5) / (getWindowWidth() / 2);
+                const float cartesianY =
+                    (y - getWindowHeight() / 2 + 0.5) / (getWindowHeight() / 2);
+
+                // All pixels above the plane y >= -x should be red
+                if (cartesianY >= -1.0 * cartesianX)
+                {
+                    EXPECT_EQ(GLColor::red, actualColors[currentPosition]);
+                }
+                else
+                {
+                    EXPECT_EQ(GLColor::green, actualColors[currentPosition]);
+                }
+            }
+        }
+    }
+}
+
+// Write to one gl_CullDistance element, passing the value through tessellation stages
+TEST_P(ClipCullDistanceTest, OneCullDistanceWithTessellationShader)
+{
+    ANGLE_SKIP_TEST_IF(!EnsureGLExtensionEnabled(kExtensionName) ||
+                       !EnsureGLExtensionEnabled("GL_EXT_tessellation_shader"));
+
+    std::string kVS = R"(#version 310 es
+#extension )" + kExtensionName +
+                      R"( : require
+#extension GL_EXT_tessellation_shader : require
+
+uniform vec4 u_plane;
+
+in vec2 a_position;
+
+void main()
+{
+    gl_Position = vec4(a_position, 0.0, 1.0);
+    gl_CullDistance[0] = dot(gl_Position, u_plane);
+})";
+
+    std::string kTCS = R"(#version 310 es
+#extension )" + kExtensionName +
+                       R"( : require
+#extension GL_EXT_tessellation_shader : require
+
+layout (vertices = 3) out;
+
+in gl_PerVertex
+{
+    highp vec4 gl_Position;
+    highp float gl_CullDistance[1];
+} gl_in[];
+
+out gl_PerVertex
+{
+    highp vec4 gl_Position;
+    highp float gl_CullDistance[1];
+} gl_out[];
+
+// Simple tessellation controlled by invocation 0, passthrough all per-vertex values
+void main()
+{
+    gl_out[gl_InvocationID].gl_Position = gl_in[gl_InvocationID].gl_Position;
+    gl_out[gl_InvocationID].gl_CullDistance[0] = gl_in[gl_InvocationID].gl_CullDistance[0];
+
+    if (gl_InvocationID == 0)
+    {
+        gl_TessLevelOuter[0] = 2.0;
+        gl_TessLevelOuter[1] = 2.0;
+        gl_TessLevelOuter[2] = 2.0;
+        gl_TessLevelInner[0] = 2.0;
+    }
+})";
+
+    std::string kTES = R"(#version 310 es
+#extension )" + kExtensionName +
+                       R"( : require
+#extension GL_EXT_tessellation_shader : require
+
+layout(triangles, equal_spacing, ccw) in;
+
+in gl_PerVertex
+{
+    highp vec4 gl_Position;
+    highp float gl_CullDistance[1];
+} gl_in[];
+
+out gl_PerVertex
+{
+    highp vec4 gl_Position;
+    highp float gl_CullDistance[1];
+};
+
+void main()
+{
+    // Simple interpolation across the patch
+    vec3 b = gl_TessCoord;
+
+    gl_Position =
+        b.x * gl_in[0].gl_Position
+        + b.y * gl_in[1].gl_Position
+        + b.z * gl_in[2].gl_Position;
+
+    gl_CullDistance[0] =
+        b.x * gl_in[0].gl_CullDistance[0]
+        + b.y * gl_in[1].gl_CullDistance[0]
+        + b.z * gl_in[2].gl_CullDistance[0];
+})";
+
     GLProgram programRed;
-    programRed.makeRaster(kVS.c_str(), essl3_shaders::fs::Red());
+    programRed.makeRaster(kVS.c_str(), kTCS.c_str(), kTES.c_str(), essl31_shaders::fs::Red());
     if (!mCullDistanceSupportRequired)
     {
         GLint maxCullDistances;
@@ -2194,16 +3707,17 @@ void main()
         }
     }
     glUseProgram(programRed);
-    ASSERT_GL_NO_ERROR();
+    glPatchParameteriEXT(GL_PATCH_VERTICES, 3);
+    EXPECT_GL_NO_ERROR();
 
     // Clear to blue
     glClearColor(0, 0, 1, 1);
     glClear(GL_COLOR_BUFFER_BIT);
 
-    // Draw full screen quad with color red
+    // Draw full screen quad with color red (no triangles should be culled).
     glUniform4f(glGetUniformLocation(programRed, "u_plane"), 1, 0, 0, 0.5);
     EXPECT_GL_NO_ERROR();
-    drawQuad(programRed, "a_position", 0);
+    drawPatches(programRed, "a_position", 0, 1.0, false);
     EXPECT_GL_NO_ERROR();
 
     {
@@ -2219,10 +3733,11 @@ void main()
     glClearColor(0, 1, 0, 1);
     glClear(GL_COLOR_BUFFER_BIT);
 
-    // Draw full screen quad with color red
-    glUniform4f(glGetUniformLocation(programRed, "u_plane"), 1, 1, 0, 0);
+    // Draw full screen red, culled by the plane y >= -x. Add a small epsilon to the cull plane
+    // so that the bottom-left triangle will have negative cull distance on all vertices
+    glUniform4f(glGetUniformLocation(programRed, "u_plane"), 1, 1, 0, -0.001);
     EXPECT_GL_NO_ERROR();
-    drawQuad(programRed, "a_position", 0);
+    drawPatches(programRed, "a_position", 0, 1.0, false);
     EXPECT_GL_NO_ERROR();
 
     // All pixels on the plane y >= -x must be red
@@ -2233,9 +3748,14 @@ void main()
     {
         for (int y = 0; y < getWindowHeight(); ++y)
         {
-            const int currentPosition = y * getWindowHeight() + x;
+            const int currentPosition = y * getWindowWidth() + x;
 
-            if ((x + y) >= 0)
+            // Convert [0, windowWidth - 1] image coordinates to [-1.0, 1.0] cartesian coordinates
+            const float cartesianX = (x - getWindowWidth() / 2 + 0.5) / (getWindowWidth() / 2);
+            const float cartesianY = (y - getWindowHeight() / 2 + 0.5) / (getWindowHeight() / 2);
+
+            // All pixels above the plane y >= -x should be red
+            if (cartesianY >= -1.0 * cartesianX)
             {
                 EXPECT_EQ(GLColor::red, actualColors[currentPosition]);
             }
@@ -2313,7 +3833,7 @@ void main()
     {
         for (int y = 0; y < getWindowHeight(); y++)
         {
-            const int currentPosition = y * getWindowHeight() + x;
+            const int currentPosition = y * getWindowWidth() + x;
 
             if (x >= getWindowWidth() / 4 && x < getWindowWidth() * 3 / 4 &&
                 y >= getWindowHeight() / 4 && y < getWindowHeight() * 3 / 4)
@@ -2400,7 +3920,7 @@ void main()
     {
         for (int y = 0; y < getWindowHeight(); y++)
         {
-            const int currentPosition = y * getWindowHeight() + x;
+            const int currentPosition = y * getWindowWidth() + x;
 
             if (x >= getWindowWidth() / 4 && x < getWindowWidth() * 3 / 4 &&
                 y >= getWindowHeight() / 4 && y < getWindowHeight() * 3 / 4)
@@ -2508,7 +4028,7 @@ void main()
         {
             // The drawing method of Swiftshader and Native graphic card is different. So the
             // compare function doesn't check the value on the line.
-            const int currentPosition = y * getWindowHeight() + x;
+            const int currentPosition = y * getWindowWidth() + x;
 
             if (checkLeftPlaneFunc(x, y) > 0 && checkRightPlaneFunc(x, y) > 0)
             {
@@ -2608,7 +4128,7 @@ void main()
     {
         for (int y = 0; y < getWindowHeight(); ++y)
         {
-            const int currentPosition = y * getWindowHeight() + x;
+            const int currentPosition = y * getWindowWidth() + x;
 
             if (y > x || y >= -x + getWindowHeight() - 1)
             {
@@ -2622,8 +4142,9 @@ void main()
     }
 }
 
-// Verify that EXT_clip_cull_distance works with EXT_geometry_shader
-TEST_P(ClipCullDistanceTest, ClipDistanceInteractWithGeometryShader)
+// Write to 4 clip distances, using a simple geometry shader to verify interaction with
+// GL_EXT_geometry_shader
+TEST_P(ClipCullDistanceTest, FourClipDistancesWithGeometryShader)
 {
     ANGLE_SKIP_TEST_IF(!EnsureGLExtensionEnabled(kExtensionName) ||
                        !EnsureGLExtensionEnabled("GL_EXT_geometry_shader"));
@@ -2634,16 +4155,15 @@ TEST_P(ClipCullDistanceTest, ClipDistanceInteractWithGeometryShader)
 #extension GL_EXT_geometry_shader : require
 
 in vec2 a_position;
-uniform vec4 u_plane[4];
 
 void main()
 {
     gl_Position = vec4(a_position, 0.0, 1.0);
 
-    gl_ClipDistance[0] = dot(gl_Position, u_plane[0]);
-    gl_ClipDistance[1] = dot(gl_Position, u_plane[1]);
-    gl_ClipDistance[2] = dot(gl_Position, u_plane[2]);
-    gl_ClipDistance[3] = dot(gl_Position, u_plane[3]);
+    gl_ClipDistance[0] = 1.0;
+    gl_ClipDistance[1] = 1.0;
+    gl_ClipDistance[2] = 1.0;
+    gl_ClipDistance[3] = 1.0;
 })";
 
     std::string kGS = R"(#version 310 es
@@ -2656,26 +4176,23 @@ layout (triangle_strip, max_vertices = 3) out;
 
 in gl_PerVertex {
     highp vec4 gl_Position;
-    highp float gl_ClipDistance[];
+    highp float gl_ClipDistance[4];
 } gl_in[];
 
 out gl_PerVertex {
     highp vec4 gl_Position;
-    highp float gl_ClipDistance[];
+    highp float gl_ClipDistance[4];
 };
 
 uniform vec4 u_plane[4];
 
 void GetNewPosition(int i)
 {
-    gl_Position = 2.0f * gl_in[i].gl_Position;
+    gl_Position = vec4(2.0 * gl_in[i].gl_Position.xyz, 1.0);
 
     for (int index = 0 ; index < 4 ; index++)
     {
-        if (gl_in[i].gl_ClipDistance[index] < 0.0f)
-        {
-            gl_ClipDistance[index] = dot(gl_Position, u_plane[index]);
-        }
+        gl_ClipDistance[index] = dot(gl_Position, u_plane[index]);
     }
     EmitVertex();
 }
@@ -2760,7 +4277,7 @@ void main()
         {
             // The drawing method of Swiftshader and Native graphic card is different. So the
             // compare function doesn't check the value on the line.
-            const int currentPosition = y * getWindowHeight() + x;
+            const int currentPosition = y * getWindowWidth() + x;
 
             if (checkLeftPlaneFunc(x, y) > 0 && checkRightPlaneFunc(x, y) > 0)
             {
@@ -2774,8 +4291,9 @@ void main()
     }
 }
 
-// Verify that EXT_clip_cull_distance works with EXT_geometry_shader
-TEST_P(ClipCullDistanceTest, CullDistanceInteractWithGeometryShader)
+// Write to 4 cull distances, using a simple geometry shader to verify interaction with
+// GL_EXT_geometry_shader
+TEST_P(ClipCullDistanceTest, FourCullDistancesWithGeometryShader)
 {
     ANGLE_SKIP_TEST_IF(!EnsureGLExtensionEnabled(kExtensionName) ||
                        !EnsureGLExtensionEnabled("GL_EXT_geometry_shader"));
@@ -2786,16 +4304,15 @@ TEST_P(ClipCullDistanceTest, CullDistanceInteractWithGeometryShader)
 #extension GL_EXT_geometry_shader : require
 
 in vec2 a_position;
-uniform vec4 u_plane[4];
 
 void main()
 {
     gl_Position = vec4(a_position, 0.0, 1.0);
 
-    gl_CullDistance[0] = dot(gl_Position, u_plane[0]);
-    gl_CullDistance[1] = dot(gl_Position, u_plane[1]);
-    gl_CullDistance[2] = dot(gl_Position, u_plane[2]);
-    gl_CullDistance[3] = dot(gl_Position, u_plane[3]);
+    gl_CullDistance[0] = 1.0;
+    gl_CullDistance[1] = 1.0;
+    gl_CullDistance[2] = 1.0;
+    gl_CullDistance[3] = 1.0;
 })";
 
     std::string kGS = R"(#version 310 es
@@ -2808,26 +4325,23 @@ layout (triangle_strip, max_vertices = 3) out;
 
 in gl_PerVertex {
     highp vec4 gl_Position;
-    highp float gl_CullDistance[];
+    highp float gl_CullDistance[4];
 } gl_in[];
 
 out gl_PerVertex {
     highp vec4 gl_Position;
-    highp float gl_CullDistance[];
+    highp float gl_CullDistance[4];
 };
 
 uniform vec4 u_plane[4];
 
 void GetNewPosition(int i)
 {
-    gl_Position = 2.0f * gl_in[i].gl_Position;
+    gl_Position = vec4(2.0 * gl_in[i].gl_Position.xyz, 1.0);
 
     for (int index = 0 ; index < 4 ; index++)
     {
-        if (gl_in[i].gl_CullDistance[index] < 0.0f)
-        {
-            gl_CullDistance[index] = dot(gl_Position, u_plane[index]);
-        }
+        gl_CullDistance[index] = dot(gl_Position, u_plane[index]);
     }
     EmitVertex();
 }
@@ -2842,7 +4356,7 @@ void main()
 })";
 
     GLProgram programRed;
-    programRed.makeRaster(kVS.c_str(), kGS.c_str(), essl3_shaders::fs::Red());
+    programRed.makeRaster(kVS.c_str(), kGS.c_str(), essl31_shaders::fs::Red());
     if (!mCullDistanceSupportRequired)
     {
         GLint maxCullDistances;
@@ -2894,7 +4408,7 @@ void main()
     glDrawArrays(GL_TRIANGLES, 0, kNumVertices);
     EXPECT_GL_NO_ERROR();
 
-    // Only pixels in the triangle must be red
+    // Only the bottom triangle must be culled
     std::vector<GLColor> actualColors(getWindowWidth() * getWindowHeight());
     glReadPixels(0, 0, getWindowWidth(), getWindowHeight(), GL_RGBA, GL_UNSIGNED_BYTE,
                  actualColors.data());
@@ -2902,7 +4416,7 @@ void main()
     {
         for (int y = 0; y < getWindowHeight(); ++y)
         {
-            const int currentPosition = y * getWindowHeight() + x;
+            const int currentPosition = y * getWindowWidth() + x;
 
             if (y > x || y >= -x + getWindowHeight() - 1)
             {
