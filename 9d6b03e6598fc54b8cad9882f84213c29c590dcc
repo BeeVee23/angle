@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8b5aaa6_312611ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-05-21T18:20:02Z",
+      "side": 1,
+      "message": "@lehoangquyen@google.com, I changed the suppression attribution to the correct bug.\nDo you still think this warrants a revert instead of a suppression?",
+      "revId": "9d6b03e6598fc54b8cad9882f84213c29c590dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
