@@ -6363,6 +6363,10 @@ void main() { col = vec4(0, 1, 0, 1); })";
         setConfigGreenBits(8);
         setConfigBlueBits(8);
         setConfigAlphaBits(8);
+        if (!IsMac() && !IsIOS())
+        {
+            setRobustAccess(true);  // The tests read OOB.
+        }
     }
 };
 
@@ -6370,6 +6374,8 @@ void main() { col = vec4(0, 1, 0, 1); })";
 // is resized. See crbug.com/502812366.
 TEST_P(VertexAttributeResizeDefaultTest, ResizeAndSwitch)
 {
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_KHR_robust_buffer_access_behavior"));
+
     // Program 1: Uses attribute 0 for vertex coords and draws red.
     ANGLE_GL_PROGRAM(prog1, kVS1, kFS1);
 
@@ -6430,6 +6436,8 @@ TEST_P(VertexAttributeResizeDefaultTest, ResizeAndSwitch)
 // switching VAOs happen. See crbug.com/502812366.
 TEST_P(VertexAttributeResizeDefaultTest, ResizeAndSwitchWithNoDefaultAttribsActive)
 {
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_KHR_robust_buffer_access_behavior"));
+
     // Program 1: Uses attribute 0 for vertex coords and draws red.
     ANGLE_GL_PROGRAM(prog1, kVS1, kFS1);
 
