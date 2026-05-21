@@ -16,6 +16,24 @@
       "message": "Geoff what do you think of this? There are ASSERTs in the right places that the color index used to index `mDrawBufferStates` is within its size (i.e. `\u003c\u003d maxDrawBuffers`). The report points to `Framebuffer.cpp:2121`, how can one tell if the color index coming from there is within `maxDrawBuffers`? Maybe some validation is stopping this from being a bug?",
       "revId": "4555f8f9aee21c8bc062595f1a0d128eb7c8d860",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ce99fe1_daee94f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-05-21T15:55:01Z",
+      "side": 1,
+      "message": "I think we always assume that the draw buffer count \u003d\u003d attachment count, I\u0027m not sure what it would mean for them to be different.\n\nHow about doing that in Context::initCaps?",
+      "parentUuid": "d2bc3e52_a5561708",
+      "revId": "4555f8f9aee21c8bc062595f1a0d128eb7c8d860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
