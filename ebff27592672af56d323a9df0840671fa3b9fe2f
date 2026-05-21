@@ -16,6 +16,24 @@
       "message": "I made some fix(PS9+PS10) to address issue found at CQ. Can someone help kick CQ again?",
       "revId": "ebff27592672af56d323a9df0840671fa3b9fe2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34e7bbb4_5aca1dd5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-05-21T12:44:51Z",
+      "side": 1,
+      "message": "Could you also please address the presubmit failures from:\nhttps://ci.chromium.org/ui/p/angle/builders/try/presubmit/69767/overview\nhttps://logs.chromium.org/logs/angle/buildbucket/cr-buildbucket/8681259067334509505/+/u/presubmit/stdout\n\nPlease make sure you pass `git cl presubmit` before uploading.",
+      "parentUuid": "25031e03_ee627fec",
+      "revId": "ebff27592672af56d323a9df0840671fa3b9fe2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

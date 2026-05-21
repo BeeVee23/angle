@@ -116,6 +116,30 @@
       },
       "revId": "bb766142d4e63674b97e464a660645dc9f8f3cf3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01bea93b_5f557cdf",
+        "filename": "build_overrides/wayland.gni",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-05-21T12:44:51Z",
+      "side": 1,
+      "message": "Ah, I didn\u0027t realize that https://source.chromium.org/chromium/chromium/src/+/main:build_overrides/wayland.gni doesn\u0027t define these.\nAnother option would have been to add them there, but angle.gni is also fine.",
+      "parentUuid": "75cc7548_79f99c58",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 55
+      },
+      "revId": "bb766142d4e63674b97e464a660645dc9f8f3cf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
