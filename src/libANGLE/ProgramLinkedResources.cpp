@@ -955,6 +955,80 @@ bool ValidateInterfaceBlocks(GLuint maxInterfaceBlocks,
 
     return true;
 }
+
+bool ValidateClipCullDistanceSizes(const std::vector<sh::ShaderVariable> &varyings,
+                                   const uint32_t outputClipDistanceSize,
+                                   const uint32_t outputCullDistanceSize,
+                                   const uint32_t inputClipDistanceSize,
+                                   const uint32_t inputCullDistanceSize,
+                                   InfoLog &infoLog)
+{
+    for (const sh::ShaderVariable &varying : varyings)
+    {
+        if (!varying.isBuiltIn())
+        {
+            continue;
+        }
+        if (varying.name.compare("gl_ClipDistance") == 0)
+        {
+            if (inputClipDistanceSize != outputClipDistanceSize)
+            {
+                infoLog << "The gl_ClipDistance built-in array must have the same size as in "
+                        << "the previous shader stage. "
+                        << "Output size " << outputClipDistanceSize << ", input size "
+                        << inputClipDistanceSize << ".";
+                return false;
+            }
+        }
+        else if (varying.name.compare("gl_CullDistance") == 0)
+        {
+            if (inputCullDistanceSize != outputCullDistanceSize)
+            {
+                infoLog << "The gl_CullDistance built-in array must have the same size as in "
+                        << "the previous shader stage. "
+                        << "Output size " << outputCullDistanceSize << ", input size "
+                        << inputCullDistanceSize << ".";
+
+                return false;
+            }
+        }
+        else if (varying.isShaderIOBlock && varying.structOrBlockName == "gl_PerVertex")
+        {
+            // This is the gl_PerVertex block.
+            // Check its fields for gl_ClipDistance/gl_CullDistance
+            for (const auto &field : varying.fields)
+            {
+                if (field.name == "gl_ClipDistance")
+                {
+                    // Check if there's a mismatch
+                    if (inputClipDistanceSize != outputClipDistanceSize)
+                    {
+                        infoLog
+                            << "The gl_ClipDistance built-in array must have the same size as in "
+                            << "the previous shader stage. "
+                            << "Output size " << outputClipDistanceSize << ", input size "
+                            << inputClipDistanceSize << ".";
+                        return false;
+                    }
+                }
+                else if (field.name == "gl_CullDistance")
+                {
+                    if (inputCullDistanceSize != outputCullDistanceSize)
+                    {
+                        infoLog
+                            << "The gl_CullDistance built-in array must have the same size as in "
+                            << "the previous shader stage. "
+                            << "Output size " << outputCullDistanceSize << ", input size "
+                            << inputCullDistanceSize << ".";
+                        return false;
+                    }
+                }
+            }
+        }
+    }
+
+    return true;
+}
 }  // anonymous namespace
 
 // UsedUniform implementation
@@ -2205,6 +2279,10 @@ bool LinkValidateBuiltInVaryings(const std::vector<sh::ShaderVariable> &outputVa
                                  ShaderType inputShaderType,
                                  int outputShaderVersion,
                                  int inputShaderVersion,
+                                 const uint8_t outputClipDistanceSize,
+                                 const uint8_t outputCullDistanceSize,
+                                 const uint8_t inputClipDistanceSize,
+                                 const uint8_t inputCullDistanceSize,
                                  InfoLog &infoLog)
 {
     ASSERT(outputShaderVersion == inputShaderVersion);
@@ -2217,56 +2295,24 @@ bool LinkValidateBuiltInVaryings(const std::vector<sh::ShaderVariable> &outputVa
                                                     outputShaderVersion, infoLog);
     }
 
-    uint32_t sizeClipDistance = 0;
-    uint32_t sizeCullDistance = 0;
-
-    for (const sh::ShaderVariable &varying : outputVaryings)
+    // Only validate clip/cull distance sizes if the input shader actually uses them.
+    // If the input shader doesn't use these built-ins, there's no interface matching requirement.
+    if (inputClipDistanceSize > 0 || inputCullDistanceSize > 0)
     {
-        if (!varying.isBuiltIn())
+        // Validate the clipcull distance sizes for the outputVaryings match across the input and
+        // out shader stages
+        bool result = ValidateClipCullDistanceSizes(outputVaryings, outputClipDistanceSize,
+                                                    outputCullDistanceSize, inputClipDistanceSize,
+                                                    inputCullDistanceSize, infoLog);
+        if (result)
         {
-            continue;
+            // Validate the clipcull distance sizes for the inputVaryings match across the input and
+            // out shader stages
+            result = ValidateClipCullDistanceSizes(inputVaryings, outputClipDistanceSize,
+                                                   outputCullDistanceSize, inputClipDistanceSize,
+                                                   inputCullDistanceSize, infoLog);
         }
-        if (varying.name.compare("gl_ClipDistance") == 0)
-        {
-            sizeClipDistance = varying.getOutermostArraySize();
-        }
-        else if (varying.name.compare("gl_CullDistance") == 0)
-        {
-            sizeCullDistance = varying.getOutermostArraySize();
-        }
-    }
-
-    for (const sh::ShaderVariable &varying : inputVaryings)
-    {
-        if (!varying.isBuiltIn())
-        {
-            continue;
-        }
-        if (varying.name.compare("gl_ClipDistance") == 0)
-        {
-            if (sizeClipDistance != varying.getOutermostArraySize())
-            {
-                infoLog
-                    << "If a fragment shader statically uses the gl_ClipDistance built-in array, "
-                       "the array must have the same size as in the previous shader stage. "
-                    << "Output size " << sizeClipDistance << ", input size "
-                    << varying.getOutermostArraySize() << ".";
-                return false;
-            }
-        }
-        else if (varying.name.compare("gl_CullDistance") == 0)
-        {
-            if (sizeCullDistance != varying.getOutermostArraySize())
-            {
-                infoLog
-                    << "If a fragment shader statically uses the gl_ClipDistance built-in array, "
-                       "the array must have the same size as in the previous shader stage. "
-                    << "Output size " << sizeCullDistance << ", input size "
-                    << varying.getOutermostArraySize() << ".";
-
-                return false;
-            }
-        }
+        return result;
     }
     return true;
 }
