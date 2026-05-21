@@ -16,6 +16,24 @@
       "message": "Please don\u0027t reinvent `angle::Result` 😊 This should return `angle::Result`, and the bool return value would be a `bool *needsInitOut`.",
       "revId": "59eacf8a82f43d9517d3e48e56d58fa22bfaad81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85ffb908_27ab0da4",
+        "filename": "src/libANGLE/Framebuffer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 4655997
+      },
+      "writtenOn": "2026-05-21T07:48:18Z",
+      "side": 1,
+      "message": "Done. There are a lot of return branches in this function anw. Hence it might be a bit error prone. That\u0027s the reason I chose std::optional.",
+      "parentUuid": "3989c08b_1414cf1a",
+      "revId": "59eacf8a82f43d9517d3e48e56d58fa22bfaad81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
