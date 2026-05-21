@@ -33,6 +33,23 @@
       "message": "CQ+2 doesn\u0027t seem to be doing anything. Does ANGLE require us to click \"Submit\" and bypass CQ?",
       "revId": "66963b378374255c262f0f76df255ac09e490c72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bb5259c_3e4a24a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-05-21T23:22:55Z",
+      "side": 1,
+      "message": "Unfortunately, ANGLE doesn\u0027t have a branch CQ. Submitting manually.",
+      "revId": "66963b378374255c262f0f76df255ac09e490c72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
