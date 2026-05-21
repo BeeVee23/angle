@@ -16,9 +16,16 @@
 #include "util/util_export.h"
 #include "util/util_gl.h"
 
-ANGLE_UTIL_EXPORT GLuint CheckLinkStatusAndReturnProgram(GLuint program, bool outputErrorMessages);
+// Some compile/link helpers below accept an optional outInfoLog. When outInfoLog is non-null
+// and a shader fails to compile or the program fails to link, the error log is written to
+// *outInfoLog. When null, errors are printed to std::cerr.
+ANGLE_UTIL_EXPORT GLuint CheckLinkStatusAndReturnProgram(GLuint program,
+                                                         bool outputErrorMessages,
+                                                         std::string *outInfoLog = nullptr);
 ANGLE_UTIL_EXPORT GLuint GetProgramShader(GLuint program, GLint requestedType);
-ANGLE_UTIL_EXPORT GLuint CompileShader(GLenum type, const char *source);
+ANGLE_UTIL_EXPORT GLuint CompileShader(GLenum type,
+                                       const char *source,
+                                       std::string *outInfoLog = nullptr);
 ANGLE_UTIL_EXPORT GLuint CompileShaderFromFile(GLenum type, const std::string &sourcePath);
 
 ANGLE_UTIL_EXPORT GLuint
@@ -27,19 +34,24 @@ CompileProgramWithTransformFeedback(const char *vsSource,
                                     const std::vector<std::string> &transformFeedbackVaryings,
                                     GLenum bufferMode);
 
-ANGLE_UTIL_EXPORT GLuint CompileProgram(const char *vsSource, const char *fsSource);
+ANGLE_UTIL_EXPORT GLuint CompileProgram(const char *vsSource,
+                                        const char *fsSource,
+                                        std::string *outInfoLog = nullptr);
 
 ANGLE_UTIL_EXPORT GLuint CompileProgram(const char *vsSource,
                                         const char *fsSource,
-                                        const std::function<void(GLuint)> &preLinkCallback);
+                                        const std::function<void(GLuint)> &preLinkCallback,
+                                        std::string *outInfoLog = nullptr);
 
 ANGLE_UTIL_EXPORT GLuint CompileProgramWithGS(const char *vsSource,
                                               const char *gsSource,
-                                              const char *fsSource);
+                                              const char *fsSource,
+                                              std::string *outInfoLog = nullptr);
 ANGLE_UTIL_EXPORT GLuint CompileProgramWithTESS(const char *vsSource,
                                                 const char *tcsSource,
                                                 const char *tesSource,
-                                                const char *fsSource);
+                                                const char *fsSource,
+                                                std::string *outInfoLog = nullptr);
 ANGLE_UTIL_EXPORT GLuint CompileProgramFromFiles(const std::string &vsPath,
                                                  const std::string &fsPath);
 ANGLE_UTIL_EXPORT GLuint CompileComputeProgram(const char *csSource,
