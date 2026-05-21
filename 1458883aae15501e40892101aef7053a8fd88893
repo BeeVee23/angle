@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f8eff9d_82e2b8d3",
+        "filename": "src/libANGLE/Framebuffer.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 2899,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-21T18:49:39Z",
+      "side": 1,
+      "message": "Tiny refactor, up to you if you prefer the shorter code, or the more regular code. In the color loop above, you can also directly use `allEnclosedOut` and early return based on that.\n\n```suggestion\n    *allEnclosedOut \u003d true;\n\n    if (depth)\n    {\n        ANGLE_TRY(checkAttachmentEnclosed(mState.mDepthAttachment, allEnclosedOut));\n    }\n\n    if (stencil \u0026\u0026 *allEnclosedOut)\n    {\n        ANGLE_TRY(checkAttachmentEnclosed(mState.mStencilAttachment, allEnclosedOut));\n    }\n\n    return angle::Result::Continue;\n```",
+      "range": {
+        "startLine": 2878,
+        "startChar": 0,
+        "endLine": 2899,
+        "endChar": 35
+      },
+      "revId": "1458883aae15501e40892101aef7053a8fd88893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

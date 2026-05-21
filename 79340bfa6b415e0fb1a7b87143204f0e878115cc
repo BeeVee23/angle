@@ -46,6 +46,30 @@
       },
       "revId": "79340bfa6b415e0fb1a7b87143204f0e878115cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "452f43b3_7857fdfb",
+        "filename": "src/libANGLE/Framebuffer.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 2860,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-21T18:49:39Z",
+      "side": 1,
+      "message": "Yes I agree it\u0027s inconvenient. Maybe something better could be envisioned in the future, but in the meantime I\u0027d rather not add ad-hoc variants 😊\n\nSide nit: we tend to avoid lambdas in ANGLE, please use a named helper function.",
+      "parentUuid": "16e7055b_4e460c6b",
+      "range": {
+        "startLine": 2856,
+        "startChar": 0,
+        "endLine": 2860,
+        "endChar": 75
+      },
+      "revId": "79340bfa6b415e0fb1a7b87143204f0e878115cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
