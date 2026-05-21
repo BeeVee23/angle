@@ -16,6 +16,23 @@
       "message": "Kai: please review. Thanks.",
       "revId": "66963b378374255c262f0f76df255ac09e490c72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5532d48_f43c7454",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1172235
+      },
+      "writtenOn": "2026-05-21T23:06:48Z",
+      "side": 1,
+      "message": "CQ+2 doesn\u0027t seem to be doing anything. Does ANGLE require us to click \"Submit\" and bypass CQ?",
+      "revId": "66963b378374255c262f0f76df255ac09e490c72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
