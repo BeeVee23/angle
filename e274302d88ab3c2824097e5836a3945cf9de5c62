@@ -16,6 +16,23 @@
       "message": "Kai: please review. Thanks.",
       "revId": "e274302d88ab3c2824097e5836a3945cf9de5c62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e707b97c_58588a44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-05-21T23:21:53Z",
+      "side": 1,
+      "message": "There\u0027s no branch CQ for ANGLE. Landing manually.",
+      "revId": "e274302d88ab3c2824097e5836a3945cf9de5c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
