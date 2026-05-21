@@ -1167,7 +1167,8 @@ bool TranslatorSPIRV::translateImpl(TIntermBlock *root,
     // generation treat them mostly like usual I/O blocks.
     const TVariable *inputPerVertex  = nullptr;
     const TVariable *outputPerVertex = nullptr;
-    if (!DeclarePerVertexBlocks(this, root, &getSymbolTable(), &inputPerVertex, &outputPerVertex))
+    if (!DeclarePerVertexBlocks(this, root, &getSymbolTable(), true, &inputPerVertex,
+                                &outputPerVertex))
     {
         return false;
     }
