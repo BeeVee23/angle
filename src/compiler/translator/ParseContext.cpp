@@ -6383,7 +6383,7 @@ TIntermDeclaration *TParseContext::addInterfaceBlock(
 
     const bool isGLPerVertex = blockName == "gl_PerVertex";
     // gl_PerVertex is allowed to be redefined and therefore not reserved
-    if (!isGLPerVertex)
+    if (!isGLPerVertex || mShaderType == GL_COMPUTE_SHADER)
     {
         checkIsNotReserved(nameLine, blockName);
     }
@@ -6430,7 +6430,9 @@ TIntermDeclaration *TParseContext::addInterfaceBlock(
             if (!isExtensionEnabled(TExtension::OES_shader_io_blocks) &&
                 !isExtensionEnabled(TExtension::EXT_shader_io_blocks) &&
                 !isExtensionEnabled(TExtension::OES_geometry_shader) &&
-                !isExtensionEnabled(TExtension::EXT_geometry_shader) && mShaderVersion < 320)
+                !isExtensionEnabled(TExtension::EXT_geometry_shader) &&
+                !isExtensionEnabled(TExtension::OES_tessellation_shader) &&
+                !isExtensionEnabled(TExtension::EXT_tessellation_shader) && mShaderVersion < 320)
             {
                 error(typeQualifier.line,
                       "invalid qualifier: shader IO blocks need shader io block extension",
@@ -6645,11 +6647,19 @@ TIntermDeclaration *TParseContext::addInterfaceBlock(
             case EvqNoPerspectiveSample:
             case EvqGeometryIn:
             case EvqGeometryOut:
+            case EvqTessControlIn:
+            case EvqTessControlOut:
+            case EvqTessEvaluationIn:
+            case EvqTessEvaluationOut:
                 if (!IsShaderIoBlock(typeQualifier.qualifier) &&
                     typeQualifier.qualifier != EvqPatchIn &&
                     typeQualifier.qualifier != EvqPatchOut &&
                     typeQualifier.qualifier != EvqGeometryIn &&
-                    typeQualifier.qualifier != EvqGeometryOut)
+                    typeQualifier.qualifier != EvqGeometryOut &&
+                    typeQualifier.qualifier != EvqTessControlIn &&
+                    typeQualifier.qualifier != EvqTessControlOut &&
+                    typeQualifier.qualifier != EvqTessEvaluationIn &&
+                    typeQualifier.qualifier != EvqTessEvaluationOut)
                 {
                     error(field->line(), "invalid qualifier on interface block member",
                           getQualifierString(qualifier));
@@ -6738,11 +6748,50 @@ TIntermDeclaration *TParseContext::addInterfaceBlock(
             }
             if (field->name() == "gl_ClipDistance")
             {
+
+                ASSERT(typeQualifier.qualifier == EvqPerVertexIn ||
+                       typeQualifier.qualifier == EvqPerVertexOut ||
+                       typeQualifier.qualifier == EvqVertexOut ||
+                       typeQualifier.qualifier == EvqGeometryIn ||
+                       typeQualifier.qualifier == EvqGeometryOut ||
+                       typeQualifier.qualifier == EvqTessControlIn ||
+                       typeQualifier.qualifier == EvqTessControlOut ||
+                       typeQualifier.qualifier == EvqTessEvaluationIn ||
+                       typeQualifier.qualifier == EvqTessEvaluationOut);
                 fieldType->setQualifier(EvqClipDistance);
+                if (static_cast<int>(field->type()->getOutermostArraySize()) >
+                    mResources.MaxClipDistances)
+                {
+                    error(field->line(),
+                          "array index out of range, redeclaration of gl_ClipDistance with size > "
+                          "gl_MaxClipDistances",
+                          field->name());
+                }
+                MarkClipCullRedeclaredSize(field->line(), field->type()->getOutermostArraySize(),
+                                           &mClipDistanceInfo);
             }
             if (field->name() == "gl_CullDistance")
             {
+                ASSERT(typeQualifier.qualifier == EvqPerVertexIn ||
+                       typeQualifier.qualifier == EvqPerVertexOut ||
+                       typeQualifier.qualifier == EvqVertexOut ||
+                       typeQualifier.qualifier == EvqGeometryIn ||
+                       typeQualifier.qualifier == EvqGeometryOut ||
+                       typeQualifier.qualifier == EvqTessControlIn ||
+                       typeQualifier.qualifier == EvqTessControlOut ||
+                       typeQualifier.qualifier == EvqTessEvaluationIn ||
+                       typeQualifier.qualifier == EvqTessEvaluationOut);
                 fieldType->setQualifier(EvqCullDistance);
+                if (static_cast<int>(field->type()->getOutermostArraySize()) >
+                    mResources.MaxCullDistances)
+                {
+                    error(field->line(),
+                          "array index out of range, redeclaration of gl_CullDistance with size > "
+                          "gl_MaxCullDistances",
+                          field->name());
+                }
+                MarkClipCullRedeclaredSize(field->line(), field->type()->getOutermostArraySize(),
+                                           &mCullDistanceInfo);
             }
         }
     }
@@ -6855,8 +6904,6 @@ TIntermDeclaration *TParseContext::addInterfaceBlock(
             // set parent pointer of the field variable
             fieldType->setInterfaceBlockField(interfaceBlock, memberIndex);
 
-            fieldType->setQualifier(typeQualifier.qualifier);
-
             SymbolType symbolType = SymbolType::UserDefined;
             if (field->name() == "gl_Position" || field->name() == "gl_PointSize" ||
                 field->name() == "gl_ClipDistance" || field->name() == "gl_CullDistance")
@@ -6870,6 +6917,10 @@ TIntermDeclaration *TParseContext::addInterfaceBlock(
                           field->name());
                 }
                 symbolType = SymbolType::BuiltIn;
+            }
+            else
+            {
+                fieldType->setQualifier(typeQualifier.qualifier);
             }
             TVariable *fieldVariable =
                 new TVariable(&symbolTable, field->name(), fieldType, symbolType);
