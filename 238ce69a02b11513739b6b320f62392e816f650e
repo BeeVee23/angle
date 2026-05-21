@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9c17d48_c4129ad8",
+        "filename": "src/compiler/translator/spirv/BuildSPIRV.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 1045,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-05-21T21:49:31Z",
+      "side": 1,
+      "message": "Got it, done!",
+      "parentUuid": "315032bb_2ae1cb6c",
+      "revId": "238ce69a02b11513739b6b320f62392e816f650e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29a3259b_4b6d2c1c",
