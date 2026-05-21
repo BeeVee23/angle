@@ -1227,7 +1227,7 @@ deps = {
   },
 
   'third_party/vulkan-deps': {
-    'url': Var('chromium_git') + '/vulkan-deps@df04fe18c28e00b40d6b0c49abc53acdaa0d5feb',
+    'url': Var('chromium_git') + '/vulkan-deps@063a19b094bfed02219b0022df076ce76a7e7596',
     'condition': 'not build_with_chromium',
   },
 
@@ -1252,7 +1252,7 @@ deps = {
   },
 
   'third_party/spirv-tools/src': {
-    'url': '{chromium_git}/external/github.com/KhronosGroup/SPIRV-Tools@18b08af19b08515d5a1749adbdb05bc4369a57ed',
+    'url': '{chromium_git}/external/github.com/KhronosGroup/SPIRV-Tools@83876d92207829cc16f1c93d7354ee376d9c8241',
     'condition': 'not build_with_chromium',
   },
 
