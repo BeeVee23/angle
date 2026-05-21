@@ -106,6 +106,23 @@
       "parentUuid": "a7337642_ddf01d2b",
       "revId": "a1d8610fd2b4de7607d4e805b38bbedcd2f06ac3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae978f09_50148853",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-05-21T18:13:15Z",
+      "side": 1,
+      "message": "You were right, ClearTestES3.ClearMaxAttachments/ES3_Metal passed in https://ci.chromium.org/ui/p/chromium/builders/try/ios-angle-try-intel/221/overview in crrev.com/c/7867762 - the revert of crrev.com/c/7837383.\n\nI\u0027m not sure though that we should proceed with the revert instead of just skipping the tests on iOS.",
+      "revId": "a1d8610fd2b4de7607d4e805b38bbedcd2f06ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
