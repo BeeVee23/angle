@@ -707,11 +707,51 @@ bool ProgramPipeline::linkVaryings()
     {
         return true;
     }
+
+    const std::vector<sh::ShaderVariable> &outputVaryings =
+        vertexExecutable->getLinkedOutputVaryings(ShaderType::Vertex);
+    const std::vector<sh::ShaderVariable> &inputVaryings =
+        fragmentExecutable->getLinkedInputVaryings(ShaderType::Fragment);
+    uint8_t outputClipDistanceSize = 0;
+    uint8_t outputCullDistanceSize = 0;
+    uint8_t inputClipDistanceSize  = 0;
+    uint8_t inputCullDistanceSize  = 0;
+    for (const sh::ShaderVariable &varying : outputVaryings)
+    {
+        if (!varying.isBuiltIn())
+        {
+            continue;
+        }
+        if (varying.name.compare("gl_ClipDistance") == 0)
+        {
+            outputClipDistanceSize = varying.getOutermostArraySize();
+        }
+        else if (varying.name.compare("gl_CullDistance") == 0)
+        {
+            outputCullDistanceSize = varying.getOutermostArraySize();
+        }
+    }
+    for (const sh::ShaderVariable &varying : inputVaryings)
+    {
+        if (!varying.isBuiltIn())
+        {
+            continue;
+        }
+        if (varying.name.compare("gl_ClipDistance") == 0)
+        {
+            inputClipDistanceSize = varying.getOutermostArraySize();
+        }
+        else if (varying.name.compare("gl_CullDistance") == 0)
+        {
+            inputCullDistanceSize = varying.getOutermostArraySize();
+        }
+    }
+
     return LinkValidateBuiltInVaryings(
-        vertexExecutable->getLinkedOutputVaryings(ShaderType::Vertex),
-        fragmentExecutable->getLinkedInputVaryings(ShaderType::Fragment), ShaderType::Vertex,
-        ShaderType::Fragment, vertexExecutable->getLinkedShaderVersion(ShaderType::Vertex),
-        fragmentExecutable->getLinkedShaderVersion(ShaderType::Fragment), mState.mInfoLog);
+        outputVaryings, inputVaryings, ShaderType::Vertex, ShaderType::Fragment,
+        vertexExecutable->getLinkedShaderVersion(ShaderType::Vertex),
+        fragmentExecutable->getLinkedShaderVersion(ShaderType::Fragment), outputClipDistanceSize,
+        outputCullDistanceSize, inputClipDistanceSize, inputCullDistanceSize, mState.mInfoLog);
 }
 
 void ProgramPipeline::validate(const Context *context)
