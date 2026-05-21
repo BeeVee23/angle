@@ -88,6 +88,24 @@
       "parentUuid": "d994f83d_0699291c",
       "revId": "a1d8610fd2b4de7607d4e805b38bbedcd2f06ac3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85990418_516fc4a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-05-21T16:22:08Z",
+      "side": 1,
+      "message": "Wait, compressed texture failures come from a different CL, crrev.com/c/7803793.\nThis one or crrev.com/c/7837383 only affect:\nClearTestES3.ClearMaxAttachments/ES3_Metal\nClearTestES3.ClearMaxAttachmentsAfterDraw/ES3_Metal\nClearTestES3.ClearStencilAfterDraw/ES3_Metal",
+      "parentUuid": "a7337642_ddf01d2b",
+      "revId": "a1d8610fd2b4de7607d4e805b38bbedcd2f06ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
