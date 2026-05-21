@@ -51,6 +51,24 @@
       "parentUuid": "29a3259b_4b6d2c1c",
       "revId": "238ce69a02b11513739b6b320f62392e816f650e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dfde7c6_f47f3efe",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 3391,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-21T17:34:25Z",
+      "side": 1,
+      "message": "Ack. There are alternatives, but two vectors is just fine",
+      "parentUuid": "ea5e46fa_0e85060c",
+      "revId": "238ce69a02b11513739b6b320f62392e816f650e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
