@@ -16,6 +16,24 @@
       "message": "This seems to be causing crashes on iOS in:\nClearTestES3.ClearMaxAttachments/ES3_Metal\nClearTestES3.ClearMaxAttachmentsAfterDraw/ES3_Metal\nClearTestES3.ClearStencilAfterDraw/ES3_Metal\nper https://ci.chromium.org/ui/p/chromium/builders/ci/ios-angle-intel/131248/overview.\n\nI\u0027ll suppress.",
       "revId": "a1d8610fd2b4de7607d4e805b38bbedcd2f06ac3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26821ac0_366c216e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2026-05-21T15:51:56Z",
+      "side": 1,
+      "message": "Those failures look suspicious. I think we should not suppress them.",
+      "parentUuid": "5c67acf9_aa0d22bb",
+      "revId": "a1d8610fd2b4de7607d4e805b38bbedcd2f06ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
