@@ -16,6 +16,23 @@
       "message": "@lehoangquyen@google.com feel free to CQ if you think the suppression in crrev.com/c/7867761 is not enough.\n\nClearTestES3.ClearMaxAttachments/ES3_Metal\nClearTestES3.ClearMaxAttachmentsAfterDraw/ES3_Metal\nClearTestES3.ClearStencilAfterDraw/ES3_Metal\npassed in https://ci.chromium.org/ui/p/chromium/builders/try/ios-angle-try-intel/221/overview.",
       "revId": "410e5a1c95fb266fcfb36b2b9c8c907eccfaebde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "942effca_cf348c18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4655997
+      },
+      "writtenOn": "2026-05-21T18:25:37Z",
+      "side": 1,
+      "message": "The being reverted CL causes some ClearTest to return null encoder [here](https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/metal/ContextMtl.mm;drc\u003d3a644a3bda5c62358d9af9bc0705e049d3017375;l\u003d1941) on an iOS simulator.\n\nI don\u0027t think the call sites expect this function to return a null ptr yet. It\u0027s better to change it to return `angle::Result` if we expect this function to fail.\nAdditionally, there might be some incorrect render target\u0027s bytes computations on Simulators?\n\nI think we should proceed to revert this.",
+      "revId": "410e5a1c95fb266fcfb36b2b9c8c907eccfaebde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
