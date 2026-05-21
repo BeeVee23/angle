@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d4f76ee_486444ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-05-21T18:15:51Z",
+      "side": 1,
+      "message": "This causes crashes on iOS in:\nClearTestES3.ClearMaxAttachments/ES3_Metal\nClearTestES3.ClearMaxAttachmentsAfterDraw/ES3_Metal\nClearTestES3.ClearStencilAfterDraw/ES3_Metal\nper https://ci.chromium.org/ui/p/chromium/builders/ci/ios-angle-intel/131248/overview.\n\nI\u0027ve tested the revert of this crrev.com/c/7867762 in https://ci.chromium.org/ui/p/chromium/builders/try/ios-angle-try-intel/221/overview and these 3 tests passed.\n\nI am not sure we should proceed with the revert though, and not simply suppress. I prepared crrev.com/c/7867761 for the suppression.",
+      "revId": "4b72b39a1d78fde78d78dc4c17da90fe392207e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
