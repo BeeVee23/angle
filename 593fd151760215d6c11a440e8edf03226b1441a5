@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c81eb16_1337e4e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-21T18:39:37Z",
+      "side": 1,
+      "message": "I don\u0027t see a suppression for the test in the trace expectations:\n\n```\n$ git grep IncompleteStrideForLastVertex\nsrc/tests/gl_tests/InstancingTest.cpp:TEST_P(InstancingTestES3, IncompleteStrideForLastVertex)\n```\n\nI\u0027m not sure what the issue really is, maybe the retracer doesn\u0027t enable robustness and that\u0027s why the compiled shader during capture and replay are different (according to bot logs). Anyway, not your bug, you can suppress the test in `capture_replay_expectations.txt`.",
+      "parentUuid": "42e7f0ec_ea5e209a",
+      "revId": "593fd151760215d6c11a440e8edf03226b1441a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7359d3c8_f2721333",
