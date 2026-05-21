@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "315032bb_2ae1cb6c",
+        "filename": "src/compiler/translator/spirv/BuildSPIRV.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 1045,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-21T04:08:18Z",
+      "side": 1,
+      "message": "We don\u0027t use default constructors in ANGLE as much as possible. It\u0027s a tiny amount of duplication, but I suggest directly calling `WriteConstantNull` here for these two. Lots of what `getNullVectorConstantHelper` is predetermined already here, like you can use `kIdVec4` and `kIdIVec4` directly instead of looking them up, etc.",
+      "revId": "238ce69a02b11513739b6b320f62392e816f650e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29a3259b_4b6d2c1c",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 3391,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-21T04:08:18Z",
+      "side": 1,
+      "message": "These two can now be a single array since they don\u0027t overlap",
+      "revId": "238ce69a02b11513739b6b320f62392e816f650e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
