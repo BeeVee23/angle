@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c46b3338_2f0547da",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-21T04:11:04Z",
+      "side": 1,
+      "message": "Maybe, maybe not. I wouldn\u0027t be surprised if some apps aren\u0027t reported broken after this because they did the undefined thing and it happened to work everywhere anyway.\n\nIf we do the validation, it\u0027d certainly have to be the cached way so it\u0027s not so costly. Even then, I\u0027d still only do it for hardened contexts.",
+      "parentUuid": "ca29a0e7_6f3cbba2",
+      "revId": "08be4c80ab4bf30090251a373fd9223458814402",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "43c3a11c_78b84a69",
         "filename": "src/libANGLE/validationES.cpp",
         "patchSetId": 5
