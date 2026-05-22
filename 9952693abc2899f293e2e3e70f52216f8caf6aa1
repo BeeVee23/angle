@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1b0b931_ec407e41",
+        "filename": "src/tests/gl_tests/DrawElementsTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-22T14:42:22Z",
+      "side": 1,
+      "message": "nit: I suggest a dedicated test to check these stuff, instead of piggy backing on a random test. I see `ProvokingVertexTest.ANGLEProvokingVertex` does the same thing on D3D11, how about adding a dedicated `ProvokingVertexTest.EnsureANGLEProvokingVertex` that ensures ext is exposed on different backends?\n\nI feel like I\u0027ve seen tests like this before, where a bunch of exts are ensured to exist under D3D or something. I don\u0027t know where it is though.",
+      "range": {
+        "startLine": 861,
+        "startChar": 0,
+        "endLine": 864,
+        "endChar": 5
+      },
+      "revId": "9952693abc2899f293e2e3e70f52216f8caf6aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f379735_3a24ee16",
+        "filename": "src/tests/gl_tests/DrawElementsTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-22T14:42:22Z",
+      "side": 1,
+      "message": "(Not a strong request)\n\nTypically the way we do this is to have a test suite with params, and instantiate it with a combination of a bunch of bools, lists etc. Then the test calls a helper with those parameters. See for example how `ANGLE_INSTANTIATE_TEST_COMBINE_4` is used on `MaskedScissoredClearTest`.\n\nIt\u0027s a little more code, but the upside is you don\u0027t need the nested `for`s, the subcases all run separately (so no need for the `#if 0` debug code below or the `SCOPED_TRACE`) and they can run in parallel (faster test run).",
+      "revId": "9952693abc2899f293e2e3e70f52216f8caf6aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34ebe6d5_7d522362",
+        "filename": "src/tests/gl_tests/DrawElementsTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-22T14:42:22Z",
+      "side": 1,
+      "message": "Given all the `\u0026\u0026 !usePrimitiveRestart` cases, my suggestion is to either:\n\n1. If you take my suggestion above to use `ANGLE_INSTANTIATE_TEST_COMBINE_*`, define an enum class with 17 values, one where `usePrimitiveRestart` is false, the other 16 where it\u0027s true + the combination of `drawStrip`, `addOffset`, `useClientSideArrays` and `useProvokingVertexFirst` booleans.\n\n2. If you keep the test as an uber-test, you can remove the `for (usePrimitiveRestart...)` and have two nested loops under `useFlag`, one with 4 nested loops where `usePrimitiveRestart` is false, and one with 8 where it\u0027s true.\n\n(my preference is the first choice)",
+      "revId": "9952693abc2899f293e2e3e70f52216f8caf6aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
