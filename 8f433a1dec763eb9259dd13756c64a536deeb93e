@@ -34,6 +34,69 @@
       "parentUuid": "77539320_d1264ff4",
       "revId": "8f433a1dec763eb9259dd13756c64a536deeb93e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6624bb9d_a86dd9d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-05-22T16:35:46Z",
+      "side": 1,
+      "message": "Looks like we no longer need:\nthird_party/wayland-protocols/LICENSE-gtk\nthird_party/wayland-protocols/LICENSE-kde\nsince we no longer checkout these dependencies.\n\nIf you can find other files which are added unnecessarily and skip them, it would be nice.",
+      "revId": "8f433a1dec763eb9259dd13756c64a536deeb93e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "466e7c2c_224e5d69",
+        "filename": "DEPS",
+        "patchSetId": 14
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-05-22T16:35:46Z",
+      "side": 1,
+      "message": "Chrome is now at 9bdfbc77e3355405ceefbe59420abed953a5657e, which includes some BUILD.gn changes and no longer uses 0001-Do-not-claim-getrandom.patch\nCould you please update and delete that file, so that our next sync with Chromium goes smoothly?",
+      "range": {
+        "startLine": 125,
+        "startChar": 24,
+        "endLine": 125,
+        "endChar": 64
+      },
+      "revId": "8f433a1dec763eb9259dd13756c64a536deeb93e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75e65c15_28b6d4cb",
+        "filename": "DEPS",
+        "patchSetId": 14
+      },
+      "lineNbr": 1307,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-05-22T16:35:46Z",
+      "side": 1,
+      "message": "similarly, Chromium is at efbc060534be948b63e1f395d69b583eebba3235 with some BUILD.gn changes",
+      "range": {
+        "startLine": 1307,
+        "startChar": 114,
+        "endLine": 1307,
+        "endChar": 154
+      },
+      "revId": "8f433a1dec763eb9259dd13756c64a536deeb93e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
