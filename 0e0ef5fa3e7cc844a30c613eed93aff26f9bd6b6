@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3df946b1_b8558e05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-22T14:20:51Z",
+      "side": 1,
+      "message": "LGTM, we can fiddle with the feature if this turned out not to be universally good. FYI @Sen.Cao@arm.com",
+      "revId": "0e0ef5fa3e7cc844a30c613eed93aff26f9bd6b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
