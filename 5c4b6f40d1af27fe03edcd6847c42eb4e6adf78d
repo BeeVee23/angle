@@ -142,6 +142,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c319dcdd_8d6c31d3",
+        "filename": "src/compiler/translator/tree_ops/InitializeVariables.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1359667
+      },
+      "writtenOn": "2026-05-22T19:31:34Z",
+      "side": 1,
+      "message": "These should be initialized in `Compiler::initializeOutputVariables`. And the inputs would be initialized with the previous shader stage respective outputs",
+      "parentUuid": "6a6fa1e6_accfad68",
+      "revId": "5c4b6f40d1af27fe03edcd6847c42eb4e6adf78d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "346b7957_3f0a9be6",
         "filename": "src/libANGLE/ProgramLinkedResources.cpp",
         "patchSetId": 6
