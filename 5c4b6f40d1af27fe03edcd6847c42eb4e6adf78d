@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de63c2c9_48bb0eb5",
+        "filename": "src/compiler/translator/CollectVariables.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1410,
+      "author": {
+        "id": 1359667
+      },
+      "writtenOn": "2026-05-22T05:06:52Z",
+      "side": 1,
+      "message": "Added a test `NoPositionWithGeometryShader`",
+      "parentUuid": "c71cf12f_28103252",
+      "revId": "5c4b6f40d1af27fe03edcd6847c42eb4e6adf78d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "43de7526_70df8f63",
         "filename": "src/compiler/translator/ExtensionBehavior.h",
         "patchSetId": 6
@@ -48,6 +66,24 @@
       "writtenOn": "2026-05-04T15:00:47Z",
       "side": 1,
       "message": "How about splitting the point_size extension support in its own CL so the changes are easier to review?",
+      "revId": "5c4b6f40d1af27fe03edcd6847c42eb4e6adf78d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63caf004_678b6cef",
+        "filename": "src/compiler/translator/ExtensionBehavior.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1359667
+      },
+      "writtenOn": "2026-05-22T05:06:52Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/angle/angle/+/7869830",
+      "parentUuid": "43de7526_70df8f63",
       "revId": "5c4b6f40d1af27fe03edcd6847c42eb4e6adf78d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -65,6 +101,24 @@
       "writtenOn": "2026-05-04T15:00:47Z",
       "side": 1,
       "message": "I think you can split some stuff from this change, like fixes and validation. E.g. you can land validation first, where even though clip/cull doesn\u0027t work with GS/TS, we can still test that it fails validation when it should.",
+      "revId": "5c4b6f40d1af27fe03edcd6847c42eb4e6adf78d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d450715f_72b85c49",
+        "filename": "src/compiler/translator/ParseContext.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 6329,
+      "author": {
+        "id": 1359667
+      },
+      "writtenOn": "2026-05-22T05:06:52Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/angle/angle/+/7869831",
+      "parentUuid": "a8268544_c9d820d9",
       "revId": "5c4b6f40d1af27fe03edcd6847c42eb4e6adf78d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

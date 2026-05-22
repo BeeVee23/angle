@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2ebeb9b_1ab2833a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359667
+      },
+      "writtenOn": "2026-05-22T05:06:52Z",
+      "side": 1,
+      "message": "Added tests:\n1. `SizeCheckWith*`\n2. `SizeCheckWithTess*`\n3. `SizeCheckWithGeometry*`\n4. `PerVertexIOWith*`\n5. `PerVertexIOWith*`\n6. `PerVertexIOWith*`\n7. `PerVertexIOWithTess*`",
+      "parentUuid": "b1843927_4b494de2",
+      "revId": "83e313b99a7a261cc5b23b340883d285c3594e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5deaef96_9ed5cb28",
@@ -504,6 +522,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afb75e04_10830bc5",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6722,
+      "author": {
+        "id": 1359667
+      },
+      "writtenOn": "2026-05-22T05:06:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b5422d0_07d44bc6",
+      "revId": "83e313b99a7a261cc5b23b340883d285c3594e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8848119b_91187e61",
@@ -517,6 +553,24 @@
       "writtenOn": "2026-03-25T14:56:09Z",
       "side": 1,
       "message": "This is where my comment in `builtin_variables.cpp` becomes problematic. Since clip/cull distance is not enabled, then this should really be `1`",
+      "revId": "83e313b99a7a261cc5b23b340883d285c3594e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "419c9f27_38b44641",
+        "filename": "src/tests/compiler_tests/CollectVariables_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1066,
+      "author": {
+        "id": 1359667
+      },
+      "writtenOn": "2026-05-22T05:06:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8848119b_91187e61",
       "revId": "83e313b99a7a261cc5b23b340883d285c3594e2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
