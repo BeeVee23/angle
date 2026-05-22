@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2777d946_81009355",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-05-22T16:38:11Z",
+      "side": 1,
+      "message": "Yes, we have some flakiness plaguing that bot anglebug.com/514941924.",
+      "parentUuid": "2d982afd_302d130f",
+      "revId": "8f433a1dec763eb9259dd13756c64a536deeb93e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "466e7c2c_224e5d69",
