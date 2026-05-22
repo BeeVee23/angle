@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a966a35b_257367f2",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1157,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2026-05-22T01:17:14Z",
+      "side": 1,
+      "message": "Ack. Done",
+      "parentUuid": "6e019fb5_e9d6681f",
+      "range": {
+        "startLine": 1156,
+        "startChar": 0,
+        "endLine": 1157,
+        "endChar": 39
+      },
+      "revId": "2a50329ebb5ba24f247caf4b244829759edd58cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17b03553_7c118e7d",
@@ -37,6 +61,24 @@
       "writtenOn": "2026-05-20T14:24:30Z",
       "side": 1,
       "message": "Thanks for the patch. This is one of those things that comes down to tradeoff. I can\u0027t tell offhand if this is universally better or not (it might be!). How about we add a feature flag like `avoid_image_ghose_outside_render_pass` and make this conditional to that, so it can be toggled easily? Some downstream users may end up doing per-app settings for the flag.",
+      "revId": "2a50329ebb5ba24f247caf4b244829759edd58cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06c8940a_8d5c804e",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2026-05-22T01:17:14Z",
+      "side": 1,
+      "message": "Understood. A new feature flag is added and enabled by default. Please take a look at the new patchset. Thanks.",
+      "parentUuid": "17b03553_7c118e7d",
       "revId": "2a50329ebb5ba24f247caf4b244829759edd58cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
