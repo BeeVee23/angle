@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbe9b0f8_15584686",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-05-22T21:58:09Z",
+      "side": 1,
+      "message": "Suggestion (nit): Let\u0027s make it one if-statement?",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 299,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "58be4211_6c2cc142",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+              "range": {
+                "startLine": 293,
+                "startChar": 0,
+                "endLine": 294,
+                "endChar": 0
+              },
+              "replacement": "    if (contextVk-\u003egetExtensions().robustnessAny() \u0026\u0026 dstBufferVertexCount \u003c dstBufferSize)\n"
+            },
+            {
+              "path": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+              "range": {
+                "startLine": 295,
+                "startChar": 0,
+                "endLine": 299,
+                "endChar": 0
+              },
+              "replacement": "        memset(dst, 0, dstBufferSize - dstBufferVertexCount * dstStride);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "315ef597590883da8339654e6807aa57f0cc0f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "833de5d8_e7298451",
+        "filename": "src/tests/gl_tests/DrawBaseVertexBaseInstanceTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1948,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-05-22T21:58:09Z",
+      "side": 1,
+      "message": "Remove",
+      "range": {
+        "startLine": 1945,
+        "startChar": 0,
+        "endLine": 1948,
+        "endChar": 19
+      },
+      "revId": "315ef597590883da8339654e6807aa57f0cc0f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
