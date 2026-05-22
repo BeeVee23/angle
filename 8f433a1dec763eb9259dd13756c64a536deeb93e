@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77539320_d1264ff4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4825344
+      },
+      "writtenOn": "2026-05-22T16:01:04Z",
+      "side": 1,
+      "message": "Thank you for all your patience, as this CL is focusing on linux-wayland only, latest CQ dry-run exposed some windows platform test failure, which was quite unexpected. I am double-checking why windows is affected, whether CQ test might be flakey, and also reconsider Yuly\u0027s comment https://chromium-review.googlesource.com/c/angle/angle/+/7844989/comments/5aceeebb_c600a3ca",
+      "revId": "8f433a1dec763eb9259dd13756c64a536deeb93e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
