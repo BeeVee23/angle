@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8584df93_cec0f45c",
+        "filename": "src/tests/gl_tests/DrawElementsTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-05-22T18:12:05Z",
+      "side": 1,
+      "message": "Those exist for compressed texture extensions in cases where extension support can be asserted (like BC formats on D3D).\n\nIn case of the provoking vertex extension, its support should be asserted on D3D11, Metal, and desktop GL.",
+      "parentUuid": "e1b0b931_ec407e41",
+      "range": {
+        "startLine": 861,
+        "startChar": 0,
+        "endLine": 864,
+        "endChar": 5
+      },
+      "revId": "9952693abc2899f293e2e3e70f52216f8caf6aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f379735_3a24ee16",
         "filename": "src/tests/gl_tests/DrawElementsTest.cpp",
         "patchSetId": 5
