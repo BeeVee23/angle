@@ -70,6 +70,30 @@
       },
       "revId": "79340bfa6b415e0fb1a7b87143204f0e878115cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f1361e9_144d8f63",
+        "filename": "src/libANGLE/Framebuffer.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 2860,
+      "author": {
+        "id": 4655997
+      },
+      "writtenOn": "2026-05-22T05:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "452f43b3_7857fdfb",
+      "range": {
+        "startLine": 2856,
+        "startChar": 0,
+        "endLine": 2860,
+        "endChar": 75
+      },
+      "revId": "79340bfa6b415e0fb1a7b87143204f0e878115cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
