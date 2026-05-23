@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe7610d2_fab76324",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-05-23T01:18:29Z",
+      "side": 1,
+      "message": "Geoff, Chris, Alexey: this restriction became necessary because of a security issue. Please review. Thanks.",
+      "revId": "7abb6dd9a4d82517a6770ba9e29ca748cbf94322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
