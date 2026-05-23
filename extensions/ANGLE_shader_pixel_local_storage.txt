@@ -472,6 +472,12 @@ Additions to the OpenGL ES Specification, Version 3.0.6
         e.g., DiscardFramebufferEXT, InvalidateFramebuffer,
         InvalidateSubFramebuffer, etc.
 
+      * Commands that redefine textures or renderbuffers, since they
+        might be attached to the current framebuffer while pixel local
+        storage is active.
+
+        e.g., glRenderbufferStorage*, glTexStorage*, glTexImage*
+
       * BeginTransformFeedback
       * StartTilingQCOM
 
