@@ -80,6 +80,14 @@ PLS_DISABLE_WILDCARDS = [
     "glFramebufferTexture*",
     "glReadnPixels*",
     "glReadPixels*",
+    # Resizing the storage of an attached renderbuffer/texture changes the
+    # rendering area without going through any of the attachment-binding entry
+    # points above, breaking the "PLS extents == rendering area" invariant
+    # checked only at glBeginPixelLocalStorageANGLE. End PLS implicitly so the
+    # next Begin re-validates the dimensions.
+    "glRenderbufferStorage*",
+    "glTexStorage*",
+    "glTexImage*",
 ]
 
 # These are the entry points which purely set state in the current context with
