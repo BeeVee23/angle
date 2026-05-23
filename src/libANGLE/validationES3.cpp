@@ -562,9 +562,8 @@ bool ValidateES3TexImageParametersBase(const Context *context,
         return false;
     }
 
-    if (context->getState().isTextureBoundToActivePLS(texture->id()))
+    if (!ValidateActivePLSConflict(context, entryPoint, texture->id()))
     {
-        ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kActivePLSBackingTexture);
         return false;
     }
 
@@ -1419,6 +1418,11 @@ bool ValidateES3TexStorageParametersTexObject(const Context *context,
     if (texture->getImmutableFormat())
     {
         ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kTextureIsImmutable);
+        return false;
+    }
+
+    if (!ValidateActivePLSConflict(context, entryPoint, texture->id()))
+    {
         return false;
     }
 
