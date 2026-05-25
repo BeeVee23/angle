@@ -16,6 +16,24 @@
       "message": "Are you sure? I don\u0027t get the same intention looking at the tests, maybe this was just a test bug to be fixed?",
       "revId": "66b208b51987fa1fda3f584589171199cd01d7fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c31ccb7_e7a3ac1a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1146978
+      },
+      "writtenOn": "2026-05-25T15:58:30Z",
+      "side": 1,
+      "message": "Right, I didn\u0027t mean to read out of bounds. Is it bufferData size\u003d16 but instance draw being 2000? If so I think I used 16 for an instanced draw of 1200.",
+      "parentUuid": "0f19a272_1b833d9d",
+      "revId": "66b208b51987fa1fda3f584589171199cd01d7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
