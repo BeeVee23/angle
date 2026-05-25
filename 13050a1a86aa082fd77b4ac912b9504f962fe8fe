@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22fda511_29684970",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-05-25T13:28:59Z",
+      "side": 1,
+      "message": "The purpose of implicit PLS end is to prevent framebuffer modifications that have side effects and are difficult to track over IPC when PLS is active.\n\nThis specific case, i.e., modifying a non-PLS attachment when PLS is active, would be much better handled by disallowing attachment modifications.\n\nFor example, validation already disallows `texImage` and `texSubImage` calls on textures used as PLS attachments. The fix should add a similar validation to textures and renderbuffers used as regular attachments when PLS is active.\n\n---\n\nBesides, as any CL fixing that bug would change the observable behavior, it should include tests, regardless of SwS crashes.",
+      "revId": "13050a1a86aa082fd77b4ac912b9504f962fe8fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
