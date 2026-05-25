@@ -34,6 +34,24 @@
       "parentUuid": "0f19a272_1b833d9d",
       "revId": "66b208b51987fa1fda3f584589171199cd01d7fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e442d92_a3fa9ad9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-25T20:15:04Z",
+      "side": 1,
+      "message": "Yeah that makes sense. Buffer size is 16 floats, so it fits 4 attributes (vec4 each). With a divisor of 300, the instance count should have been 1200.",
+      "parentUuid": "4c31ccb7_e7a3ac1a",
+      "revId": "66b208b51987fa1fda3f584589171199cd01d7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
