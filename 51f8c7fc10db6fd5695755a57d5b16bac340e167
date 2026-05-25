@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68879c6c_d70a8584",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146978
+      },
+      "writtenOn": "2026-05-25T20:15:24Z",
+      "side": 1,
+      "message": "Thanks. I don\u0027t have CQ+2 permission though so I\u0027ll need some to submit.",
+      "revId": "51f8c7fc10db6fd5695755a57d5b16bac340e167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
