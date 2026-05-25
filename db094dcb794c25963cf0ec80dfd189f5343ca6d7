@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fe18cd3_e83e8473",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-25T20:12:16Z",
+      "side": 1,
+      "message": "LGTM, though this is a seriously hypothetical issue. Not sure it warrants a merge back.",
+      "revId": "db094dcb794c25963cf0ec80dfd189f5343ca6d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
