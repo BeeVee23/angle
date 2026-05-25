@@ -2237,6 +2237,22 @@ gl::FramebufferStatus FramebufferVk::checkStatus(const gl::Context *context) con
             gl::err::kFramebufferIncompleteUnsupportedSeparateDepthStencilBuffers);
     }
 
+    // Vulkan does not allow for overlapping framebuffer attachments without setting
+    // VK_ATTACHMENT_DESCRIPTION_MAY_ALIAS_BIT in VkAttachmentDescription. Even if this is
+    // implemented, GL doesn't set different viewports per attachment so draws would overlap.
+    // Disallow this by not supporting this framebuffer configuration. If WebGL compatibility (or
+    // hardened context) is enabled, this has already been checked at a higher level.
+    if (!context->isWebGL() && !context->isHardenedContext())
+    {
+        if (!mState.colorAttachmentsAreUniqueImages())
+        {
+            return gl::FramebufferStatus::Incomplete(
+                GL_FRAMEBUFFER_UNSUPPORTED,
+                gl::err::kFramebufferIncompleteUnsupportedNonUniqueAttachments);
+        }
+    }
+    ASSERT(mState.colorAttachmentsAreUniqueImages());
+
     return gl::FramebufferStatus::Complete();
 }
 
