@@ -52,6 +52,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62ff10df_694f29c8",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-25T17:40:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbe9b0f8_15584686",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 299,
+        "endChar": 5
+      },
+      "revId": "315ef597590883da8339654e6807aa57f0cc0f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "833de5d8_e7298451",
@@ -65,6 +89,30 @@
       "writtenOn": "2026-05-22T21:58:09Z",
       "side": 1,
       "message": "Remove",
+      "range": {
+        "startLine": 1945,
+        "startChar": 0,
+        "endLine": 1948,
+        "endChar": 19
+      },
+      "revId": "315ef597590883da8339654e6807aa57f0cc0f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53bf8713_ab40c6cb",
+        "filename": "src/tests/gl_tests/DrawBaseVertexBaseInstanceTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1948,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-25T17:40:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "833de5d8_e7298451",
       "range": {
         "startLine": 1945,
         "startChar": 0,
