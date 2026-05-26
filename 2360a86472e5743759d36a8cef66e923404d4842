@@ -88,6 +88,24 @@
       "parentUuid": "a1cf0d9c_ce7b4809",
       "revId": "2360a86472e5743759d36a8cef66e923404d4842",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a24be78_ed2190f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438462
+      },
+      "writtenOn": "2026-05-26T20:36:17Z",
+      "side": 1,
+      "message": "My understanding is it comes up because we seem to build Angle differently. I *think* if Angle made that \\wd4715 instead of just removing \\we4715 it would work, but I couldn\u0027t understand the differences in the build to feel fully confident.",
+      "parentUuid": "d8690239_eb2cb9dc",
+      "revId": "2360a86472e5743759d36a8cef66e923404d4842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
