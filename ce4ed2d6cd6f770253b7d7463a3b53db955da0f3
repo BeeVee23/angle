@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c96199ee_7047b933",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-26T18:56:09Z",
+      "side": 1,
+      "message": "Proooobably fine, but this is also now running under `context-\u003eisBufferAccessValidationEnabled()`, not just webgl|hardened.\n\nCommenting in case that wasn\u0027t intentional",
+      "revId": "ce4ed2d6cd6f770253b7d7463a3b53db955da0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
