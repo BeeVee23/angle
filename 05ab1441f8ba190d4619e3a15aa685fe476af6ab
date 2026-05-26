@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3b111228_b1f06677",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1560837
+      },
+      "writtenOn": "2026-05-26T19:41:49Z",
+      "side": 1,
+      "message": "The format we get is VK_FORMAT_R8G8B8A8_UNORM which is renderable, maybe there\u0027s another piece where the format isn\u0027t getting synchronized or is misinterpreted as R8G8B8 which is why it\u0027s not being treated as renderable, I\u0027m still investigating.\n\nWith the linked change we\u0027re now hitting the added assert so the test is failing there. Since this fix doesn\u0027t seem to address the root issue I\u0027ll abandon it, I\u0027m still working on https://chromium-review.git.corp.google.com/c/angle/angle/+/7789817 so I\u0027ll make more changes to that once I identify where the format mismatch (or whatever is making it unrenderable) is coming from.",
+      "parentUuid": "d4e44ef7_14043f85",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 58
+      },
+      "revId": "05ab1441f8ba190d4619e3a15aa685fe476af6ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09fed0b6_0e10c77a",
         "filename": "src/tests/gl_tests/ImageTest.cpp",
         "patchSetId": 4
