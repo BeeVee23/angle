@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a304980_ff85c862",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-05-26T15:47:22Z",
+      "side": 1,
+      "message": "Shabi, could you please make a similar change in Dawn?\nThis seems to be breaking ANGLE-\u003eDawn roll dawn-review.googlesource.com/c/dawn/+/308696",
+      "revId": "2360a86472e5743759d36a8cef66e923404d4842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
