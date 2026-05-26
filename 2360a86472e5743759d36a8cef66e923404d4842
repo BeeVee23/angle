@@ -16,6 +16,24 @@
       "message": "Shabi, could you please make a similar change in Dawn?\nThis seems to be breaking ANGLE-\u003eDawn roll dawn-review.googlesource.com/c/dawn/+/308696",
       "revId": "2360a86472e5743759d36a8cef66e923404d4842",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f0302c4_a65e66e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-26T17:19:41Z",
+      "side": 1,
+      "message": "@alanbaker@google.com was talking about this with me 10 days ago, Alan, didn\u0027t you disable the warning (I mean, I guess not, but why not)?",
+      "parentUuid": "1a304980_ff85c862",
+      "revId": "2360a86472e5743759d36a8cef66e923404d4842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
