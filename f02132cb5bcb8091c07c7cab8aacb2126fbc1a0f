@@ -16,6 +16,24 @@
       "message": "nit: Need comment above `TEST_P`. Unfortunately presubmit is not always able to detect that it\u0027s missing\n\n```suggestion\n// TODO\nTEST_P(Texture2DArrayTestES3, ReformatStagedBufferUpdatesLayerCountOOB_3D)\n```",
       "revId": "f02132cb5bcb8091c07c7cab8aacb2126fbc1a0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ee17549_edbbf8a7",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 9330,
+      "author": {
+        "id": 1369468
+      },
+      "writtenOn": "2026-05-26T14:38:37Z",
+      "side": 1,
+      "message": "I was so confused because I had actually cleaned this up and added a comment. Turns out I forgot to stage that change.",
+      "parentUuid": "ee686633_781ea3c5",
+      "revId": "f02132cb5bcb8091c07c7cab8aacb2126fbc1a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
