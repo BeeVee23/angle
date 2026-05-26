@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fca38389_058a3197",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-26T01:49:33Z",
+      "side": 1,
+      "message": "```suggestion\nBug: chromium:511736918\n```",
+      "revId": "e9ab3dfc2f6369f393581f6430bbcf06aaee4280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
