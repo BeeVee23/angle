@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8966da90_4b940db2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3600181
+      },
+      "writtenOn": "2026-05-26T15:57:55Z",
+      "side": 1,
+      "message": "Thanks for your guidance, this patch is now ready for review!",
+      "parentUuid": "5d572318_2c23a13d",
+      "revId": "41a1121b8e1200b032b542afdc2aa74f84ca75aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24180e73_66635ba3",
@@ -31,6 +49,30 @@
       "writtenOn": "2026-05-25T19:00:52Z",
       "side": 1,
       "message": "I don\u0027t truly understand what\u0027s going on here :/",
+      "range": {
+        "startLine": 9458,
+        "startChar": 0,
+        "endLine": 9465,
+        "endChar": 48
+      },
+      "revId": "41a1121b8e1200b032b542afdc2aa74f84ca75aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5923960_2fdbc2d7",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 9465,
+      "author": {
+        "id": 3600181
+      },
+      "writtenOn": "2026-05-26T15:57:55Z",
+      "side": 1,
+      "message": "I have understood something.",
+      "parentUuid": "24180e73_66635ba3",
       "range": {
         "startLine": 9458,
         "startChar": 0,
