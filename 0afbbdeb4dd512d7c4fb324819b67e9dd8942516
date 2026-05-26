@@ -139,6 +139,24 @@
       "message": "nit: these are common constants, so another simplification here could be to pre-declare them in every shader and reserve an ID for them.",
       "revId": "0afbbdeb4dd512d7c4fb324819b67e9dd8942516",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45962c64_ec5a153c",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 3537,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-05-26T17:53:41Z",
+      "side": 1,
+      "message": "Thanks, the change is implemented in patchset 11.",
+      "parentUuid": "178217ce_ecf0c5dc",
+      "revId": "0afbbdeb4dd512d7c4fb324819b67e9dd8942516",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
