@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b7723bd9_49e6c999",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-26T17:21:02Z",
+      "side": 1,
+      "message": "Super nit: Every ANGLE change is an ANGLE change 😊\n\n```suggestion\nReject Internal textures in chromium copy\n```",
+      "revId": "bb1fc25e2786073554a4fbc7156052acaa01b497",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7b7206f1_131405c0",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
