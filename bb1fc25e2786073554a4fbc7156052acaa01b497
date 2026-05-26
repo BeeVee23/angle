@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b7206f1_131405c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3600181
+      },
+      "writtenOn": "2026-05-26T17:18:43Z",
+      "side": 1,
+      "message": "Adding Vasiliy because I had shown him this change synchronously.",
+      "revId": "bb1fc25e2786073554a4fbc7156052acaa01b497",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
