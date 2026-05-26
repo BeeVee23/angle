@@ -70,6 +70,24 @@
       "parentUuid": "d4df52ed_a8c1413c",
       "revId": "2360a86472e5743759d36a8cef66e923404d4842",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8690239_eb2cb9dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1111944
+      },
+      "writtenOn": "2026-05-26T20:30:59Z",
+      "side": 1,
+      "message": "For what it\u0027s worth, Dawn is already explicitly disabling the warning in question. (https://source.chromium.org/chromium/chromium/src/+/main:third_party/dawn/src/dawn/common/BUILD.gn;l\u003d268?q\u003d%2Fwd4715\u0026ss\u003dchromium) So I\u0027m not clear on why it\u0027s coming up as an error here. I\u0027ll keep looking, though.",
+      "parentUuid": "a1cf0d9c_ce7b4809",
+      "revId": "2360a86472e5743759d36a8cef66e923404d4842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
