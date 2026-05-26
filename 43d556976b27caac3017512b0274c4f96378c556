@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "895d05b9_0f012447",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-05-26T17:16:26Z",
+      "side": 1,
+      "message": "CI builds are green and perf dashboard data is being ingested, so continuing with this.",
+      "revId": "43d556976b27caac3017512b0274c4f96378c556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
