@@ -16,6 +16,23 @@
       "message": "Please take a look!",
       "revId": "cb30b0db3c8683905f618d4b74de886a040aa929",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f34c7de_d7eaa49d",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 9460,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-26T16:34:40Z",
+      "side": 1,
+      "message": "```suggestion\n        // Known ok format for src texture.\n```",
+      "revId": "cb30b0db3c8683905f618d4b74de886a040aa929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
