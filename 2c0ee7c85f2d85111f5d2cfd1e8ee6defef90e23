@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc462d54_94a036bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-05-26T22:19:39Z",
+      "side": 1,
+      "message": "LGTM. EVen though the whole `vkGetAndroidHardwareBufferPropertiesANDROID` probably could fold into `CheckFormatSupport()` function to avoid redundancy.",
+      "revId": "2c0ee7c85f2d85111f5d2cfd1e8ee6defef90e23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
