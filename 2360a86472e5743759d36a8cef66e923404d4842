@@ -34,6 +34,24 @@
       "parentUuid": "1a304980_ff85c862",
       "revId": "2360a86472e5743759d36a8cef66e923404d4842",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4df52ed_a8c1413c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438462
+      },
+      "writtenOn": "2026-05-26T17:55:33Z",
+      "side": 1,
+      "message": "I couldn\u0027t figure where we\u0027d go about doing that. Angle doesn\u0027t actually disable it, it just removes making it an error. I would have thought we use the same buildtools and have -Wall and -Werror, but I never figured why the environments were different and then lost track due to other things failing on my rotation.",
+      "parentUuid": "8f0302c4_a65e66e1",
+      "revId": "2360a86472e5743759d36a8cef66e923404d4842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
