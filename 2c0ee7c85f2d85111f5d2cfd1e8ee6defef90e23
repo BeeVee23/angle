@@ -16,6 +16,24 @@
       "message": "LGTM. EVen though the whole `vkGetAndroidHardwareBufferPropertiesANDROID` probably could fold into `CheckFormatSupport()` function to avoid redundancy.",
       "revId": "2c0ee7c85f2d85111f5d2cfd1e8ee6defef90e23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "016e25e9_c543a4f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-05-26T22:30:44Z",
+      "side": 1,
+      "message": "I mean this piece of code gets called from `HardwareBufferImageSiblingVkAndroid::ValidateHardwareBuffer()` and `HardwareBufferImageSiblingVkAndroid::initImpl()` and they are all identical. If you fold this into one function, this bug would have been avoided.",
+      "parentUuid": "cc462d54_94a036bd",
+      "revId": "2c0ee7c85f2d85111f5d2cfd1e8ee6defef90e23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
