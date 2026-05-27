@@ -2758,8 +2758,8 @@ angle::Result FramebufferVk::syncState(const gl::Context *context,
 
     if (shouldUpdateColorMaskAndBlend)
     {
-        contextVk->updateColorMasks();
-        contextVk->updateBlendFuncsAndEquations();
+        contextVk->updateColorMasks(this);
+        contextVk->updateBlendFuncsAndEquations(this);
     }
 
     if (shouldUpdateLayerCount)

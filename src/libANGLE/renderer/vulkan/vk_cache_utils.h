@@ -1062,16 +1062,16 @@ class GraphicsPipelineDesc final
     void setStencilBackWriteMask(uint8_t mask);
     void updateDepthTestEnabled(GraphicsPipelineTransitionBits *transition,
                                 const gl::DepthStencilState &depthStencilState,
-                                const gl::Framebuffer *drawFramebuffer);
+                                const FramebufferVk *drawFramebuffer);
     void updateDepthFunc(GraphicsPipelineTransitionBits *transition,
                          const gl::DepthStencilState &depthStencilState);
     void updateDepthClampEnabled(GraphicsPipelineTransitionBits *transition, bool enabled);
     void updateDepthWriteEnabled(GraphicsPipelineTransitionBits *transition,
                                  const gl::DepthStencilState &depthStencilState,
-                                 const gl::Framebuffer *drawFramebuffer);
+                                 const FramebufferVk *drawFramebuffer);
     void updateStencilTestEnabled(GraphicsPipelineTransitionBits *transition,
                                   const gl::DepthStencilState &depthStencilState,
-                                  const gl::Framebuffer *drawFramebuffer);
+                                  const FramebufferVk *drawFramebuffer);
     void updateStencilFrontFuncs(GraphicsPipelineTransitionBits *transition,
                                  const gl::DepthStencilState &depthStencilState);
     void updateStencilBackFuncs(GraphicsPipelineTransitionBits *transition,
