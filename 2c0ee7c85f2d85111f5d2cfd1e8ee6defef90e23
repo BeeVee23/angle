@@ -34,6 +34,24 @@
       "parentUuid": "cc462d54_94a036bd",
       "revId": "2c0ee7c85f2d85111f5d2cfd1e8ee6defef90e23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da978cab_b5325951",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1560837
+      },
+      "writtenOn": "2026-05-27T00:03:48Z",
+      "side": 1,
+      "message": "It looks like the structs are used in initImpl so consolidating wouldn\u0027t prevent much redundancy without more refactoring than I\u0027m comfortable making on this change.",
+      "parentUuid": "016e25e9_c543a4f7",
+      "revId": "2c0ee7c85f2d85111f5d2cfd1e8ee6defef90e23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
