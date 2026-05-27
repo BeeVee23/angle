@@ -10026,6 +10026,87 @@ TEST_P(VulkanPerformanceCounterTest_TileMemory,
     EXPECT_PIXEL_RECT_EQ(0, 0, kWidth, kHeight, GLColor::green);
 }
 
+// Regression test: deleting a depth renderbuffer that is the (stale) cached
+// depth-stencil render target of the currently-bound *but unsynced* draw
+// framebuffer must not lead to a use-after-free in submitCommands() /
+// flushCommandsAndEndRenderPass() via FramebufferVk::getImageWithTileMemory().
+TEST_P(VulkanPerformanceCounterTest_TileMemory, DeleteDepthRenderbufferOfUnsyncedDrawFBOThenFinish)
+{
+    ANGLE_SKIP_TEST_IF(!isFeatureEnabled(Feature::SimulateTileMemoryForTesting) &&
+                       !isFeatureEnabled(Feature::SupportsTileMemoryHeap));
+
+    setupPrograms();
+
+    constexpr GLsizei kW = 64, kH = 64;
+
+    // FBO_A with depth renderbuffer R1 (raw GLuint so we can delete it while
+    // attached).
+    GLTexture colA;
+    glBindTexture(GL_TEXTURE_2D, colA);
+    glTexStorage2D(GL_TEXTURE_2D, 1, GL_RGBA8, kW, kH);
+    GLuint r1 = 0;
+    glGenRenderbuffers(1, &r1);
+    glBindRenderbuffer(GL_RENDERBUFFER, r1);
+    glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT16, kW, kH);
+    GLFramebuffer fboA;
+    glBindFramebuffer(GL_FRAMEBUFFER, fboA);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, colA, 0);
+    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, r1);
+    ASSERT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
+    glViewport(0, 0, kW, kH);
+
+    // Step 1: start a render pass on FBO_A with R1 -> populates
+    // FBO_A.mRenderTargetCache.depthStencil and sets mImageWithTileMemory = R1.
+    glEnable(GL_DEPTH_TEST);
+    glDepthFunc(GL_ALWAYS);
+    glDepthMask(GL_TRUE);
+    glClearDepthf(1.0f);
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    drawQuad(drawRed, essl1_shaders::PositionAttrib(), 0.0f);
+
+    // Step 2: invalidate depth so R1 is content-undefined when RP_A ends.
+    GLenum depthAtt = GL_DEPTH_ATTACHMENT;
+    glInvalidateFramebuffer(GL_FRAMEBUFFER, 1, &depthAtt);
+
+    // FBO_B with depth renderbuffer R2.
+    GLTexture colB;
+    glBindTexture(GL_TEXTURE_2D, colB);
+    glTexStorage2D(GL_TEXTURE_2D, 1, GL_RGBA8, kW, kH);
+    GLRenderbuffer r2;
+    glBindRenderbuffer(GL_RENDERBUFFER, r2);  // also unbinds r1
+    glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT16, kW, kH);
+    GLFramebuffer fboB;
+    glBindFramebuffer(GL_FRAMEBUFFER, fboB);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, colB, 0);
+    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, r2);
+    ASSERT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
+
+    // Step 3: draw on FBO_B -> closes RP_A, opens RP_B,
+    // overwrites mImageWithTileMemory = R2.image. R1 is now untracked.
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    drawQuad(drawRed, essl1_shaders::PositionAttrib(), 0.0f);
+
+    // Step 4: rebind FBO_A as the *draw* framebuffer. Front-end state only:
+    // FramebufferVk for FBO_A is NOT synced; its mRenderTargetCache.depthStencil
+    // still points at R1's RenderTargetVk. RP_B remains open in the backend.
+    glBindFramebuffer(GL_DRAW_FRAMEBUFFER, fboA);
+
+    // Step 5: delete R1. Auto-detached from FBO_A (sets dirty bit only).
+    // RenderbufferVk and its embedded RenderTargetVk are freed.
+    // FBO_A.mRenderTargetCache.depthStencil now dangles.
+    // removeImageWithTileMemory(R1) is a no-op because mImageWithTileMemory == R2.
+    glDeleteRenderbuffers(1, &r1);
+
+    // Step 6: glFinish() -> ContextVk::finishImpl -> flushAndSubmitCommands ->
+    // submitCommands(): mImageWithTileMemory (=R2) != nullptr ->
+    // getDrawFramebuffer() (=FBO_A, unsynced) -> getImageWithTileMemory()
+    // dereferences the dangling mRenderTargetCache.depthStencil.
+    // Under ASAN this is a heap-use-after-free.
+    glFinish();
+
+    EXPECT_GL_NO_ERROR();
+}
+
 class VulkanPerformanceCounterTest_ClipDistance : public VulkanPerformanceCounterTest
 {};
 

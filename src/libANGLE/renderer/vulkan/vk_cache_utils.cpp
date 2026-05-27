@@ -4640,7 +4640,7 @@ void GraphicsPipelineDesc::setStencilBackOps(VkStencilOp failOp,
 
 void GraphicsPipelineDesc::updateDepthTestEnabled(GraphicsPipelineTransitionBits *transition,
                                                   const gl::DepthStencilState &depthStencilState,
-                                                  const gl::Framebuffer *drawFramebuffer)
+                                                  const FramebufferVk *drawFramebuffer)
 {
     // Only enable the depth test if the draw framebuffer has a depth buffer.  It's possible that
     // we're emulating a stencil-only buffer with a depth-stencil buffer
@@ -4664,7 +4664,7 @@ void GraphicsPipelineDesc::updateDepthClampEnabled(GraphicsPipelineTransitionBit
 
 void GraphicsPipelineDesc::updateDepthWriteEnabled(GraphicsPipelineTransitionBits *transition,
                                                    const gl::DepthStencilState &depthStencilState,
-                                                   const gl::Framebuffer *drawFramebuffer)
+                                                   const FramebufferVk *drawFramebuffer)
 {
     // Don't write to depth buffers that should not exist
     const bool depthWriteEnabled =
@@ -4678,7 +4678,7 @@ void GraphicsPipelineDesc::updateDepthWriteEnabled(GraphicsPipelineTransitionBit
 
 void GraphicsPipelineDesc::updateStencilTestEnabled(GraphicsPipelineTransitionBits *transition,
                                                     const gl::DepthStencilState &depthStencilState,
-                                                    const gl::Framebuffer *drawFramebuffer)
+                                                    const FramebufferVk *drawFramebuffer)
 {
     // Only enable the stencil test if the draw framebuffer has a stencil buffer.  It's possible
     // that we're emulating a depth-only buffer with a depth-stencil buffer

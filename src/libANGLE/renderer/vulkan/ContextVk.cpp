@@ -834,6 +834,7 @@ ContextVk::ContextVk(const gl::State &state, gl::ErrorSet *errorSet, vk::Rendere
       mCommandState(renderer,
                     vk::ConvertProtectionBoolToType(state.hasProtectedContent()),
                     mInitialContextPriority),
+      mCurrentDrawFramebuffer(nullptr),
       mOutsideRenderPassCommands(nullptr),
       mRenderPassCommands(nullptr),
       mQueryEventType(GraphicsEventCmdBuf::NotInQueryCmd),
@@ -1296,11 +1297,6 @@ VertexArrayVk *ContextVk::getVertexArray() const
     return vk::GetImpl(mState.getVertexArray());
 }
 
-FramebufferVk *ContextVk::getDrawFramebuffer() const
-{
-    return vk::GetImpl(mState.getDrawFramebuffer());
-}
-
 angle::Result ContextVk::getIncompleteTexture(const gl::Context *context,
                                               gl::TextureType type,
                                               gl::SamplerFormat format,
@@ -1465,8 +1461,7 @@ angle::Result ContextVk::flushImpl(const gl::Context *context)
     //    call eglSwapBuffers(), and glFlush() is expected to ensure that work is submitted.
     // 2. the framebuffer attachment has FRONT_BUFFER usage. Attachments being rendered to with such
     //    usage flags are expected to behave similar to a single-buffered window
-    FramebufferVk *drawFramebufferVk = getDrawFramebuffer();
-    ASSERT(drawFramebufferVk == vk::GetImpl(mState.getDrawFramebuffer()));
+    FramebufferVk *drawFramebufferVk  = vk::GetImpl(mState.getDrawFramebuffer());
     const bool isSingleBufferedWindow = isSingleBufferedWindowCurrent();
     const bool frontBufferRenderingEnabled =
         isSingleBufferedWindow || drawFramebufferVk->hasFrontBufferUsage();
@@ -2332,8 +2327,7 @@ angle::Result ContextVk::switchOutReadOnlyDepthStencilMode(
     UpdateDepthFeedbackLoopReason depthReason,
     UpdateDepthFeedbackLoopReason stencilReason)
 {
-    FramebufferVk *drawFramebufferVk = getDrawFramebuffer();
-    if (!hasActiveRenderPass() || drawFramebufferVk->getDepthStencilRenderTarget() == nullptr)
+    if (!hasActiveRenderPass() || mCurrentDrawFramebuffer->getDepthStencilRenderTarget() == nullptr)
     {
         return angle::Result::Continue;
     }
@@ -2342,7 +2336,7 @@ angle::Result ContextVk::switchOutReadOnlyDepthStencilMode(
     const gl::DepthStencilState &dsState = mState.getDepthStencilState();
     vk::ResourceAccess depthAccess          = GetDepthAccess(dsState, executable, depthReason);
     vk::ResourceAccess stencilAccess        = GetStencilAccess(
-        dsState, mState.getDrawFramebuffer()->getStencilBitCount(), executable, stencilReason);
+        dsState, mCurrentDrawFramebuffer->getStencilBitCount(), executable, stencilReason);
 
     if ((HasResourceWriteAccess(depthAccess) &&
          mDepthStencilAttachmentFlags[vk::RenderPassUsage::DepthReadOnlyAttachment]) ||
@@ -2405,23 +2399,22 @@ angle::Result ContextVk::handleDirtyAnySamplePassedQueryEnd(DirtyBits::Iterator 
 angle::Result ContextVk::handleDirtyGraphicsRenderPass(DirtyBits::Iterator *dirtyBitsIterator,
                                                        DirtyBits dirtyBitMask)
 {
-    FramebufferVk *drawFramebufferVk = getDrawFramebuffer();
-
-    gl::Rectangle renderArea = drawFramebufferVk->getRenderArea(this);
+    gl::Rectangle renderArea = mCurrentDrawFramebuffer->getRenderArea(this);
     // Check to see if we can reactivate the current renderPass, if all arguments that we use to
     // start the render pass is the same. We don't need to check clear values since mid render pass
     // clear are handled differently.
     bool reactivateStartedRenderPass =
-        hasStartedRenderPassWithQueueSerial(drawFramebufferVk->getLastRenderPassQueueSerial()) &&
+        hasStartedRenderPassWithQueueSerial(
+            mCurrentDrawFramebuffer->getLastRenderPassQueueSerial()) &&
         mAllowRenderPassToReactivate && renderArea == mRenderPassCommands->getRenderArea();
     if (reactivateStartedRenderPass)
     {
         INFO() << "Reactivate already started render pass on draw.";
         mRenderPassCommandBuffer = &mRenderPassCommands->getCommandBuffer();
-        ASSERT(!drawFramebufferVk->hasDeferredClears());
+        ASSERT(!mCurrentDrawFramebuffer->hasDeferredClears());
         ASSERT(hasActiveRenderPass());
 
-        vk::RenderPassDesc framebufferRenderPassDesc = drawFramebufferVk->getRenderPassDesc();
+        vk::RenderPassDesc framebufferRenderPassDesc = mCurrentDrawFramebuffer->getRenderPassDesc();
         if (getFeatures().preferDynamicRendering.enabled)
         {
             // With dynamic rendering, drawFramebufferVk's render pass desc does not track
@@ -2449,7 +2442,7 @@ angle::Result ContextVk::handleDirtyGraphicsRenderPass(DirtyBits::Iterator *dirt
     // If we are using vulkan secondary command buffer, we must push constants for every renderPass.
     // Or, from vulkan spec: When multiview is enabled, ... push constants must be set before they
     // are used.
-    if (useVulkanSecondaryCommandBuffer() || drawFramebufferVk->getState().isMultiview())
+    if (useVulkanSecondaryCommandBuffer() || mCurrentDrawFramebuffer->getState().isMultiview())
     {
         mGraphicsDriverUniforms.setAllDirtyBits();
         dirtyBitsIterator->setLaterBit(DIRTY_BIT_DRIVER_UNIFORMS);
@@ -2481,8 +2474,7 @@ angle::Result ContextVk::handleDirtyGraphicsRenderPass(DirtyBits::Iterator *dirt
 angle::Result ContextVk::handleDirtyGraphicsColorAccess(DirtyBits::Iterator *dirtyBitsIterator,
                                                         DirtyBits dirtyBitMask)
 {
-    FramebufferVk *drawFramebufferVk             = getDrawFramebuffer();
-    const gl::FramebufferState &framebufferState = drawFramebufferVk->getState();
+    const gl::FramebufferState &framebufferState = mCurrentDrawFramebuffer->getState();
 
     const gl::ProgramExecutable *executable = mState.getProgramExecutable();
     ASSERT(executable);
@@ -2494,7 +2486,7 @@ angle::Result ContextVk::handleDirtyGraphicsColorAccess(DirtyBits::Iterator *dir
         if (framebufferState.getEnabledDrawBuffers().test(colorIndexGL))
         {
             vk::ResourceAccess colorAccess = GetColorAccess(
-                mState, framebufferState, drawFramebufferVk->getEmulatedAlphaAttachmentMask(),
+                mState, framebufferState, mCurrentDrawFramebuffer->getEmulatedAlphaAttachmentMask(),
                 executable, colorIndexGL);
             mRenderPassCommands->onColorAccess(colorIndexVk, colorAccess);
         }
@@ -2508,8 +2500,7 @@ angle::Result ContextVk::handleDirtyGraphicsDepthStencilAccess(
     DirtyBits::Iterator *dirtyBitsIterator,
     DirtyBits dirtyBitMask)
 {
-    const FramebufferVk &drawFramebufferVk = *getDrawFramebuffer();
-    if (drawFramebufferVk.getDepthStencilRenderTarget() == nullptr)
+    if (mCurrentDrawFramebuffer->getDepthStencilRenderTarget() == nullptr)
     {
         return angle::Result::Continue;
     }
@@ -2520,7 +2511,7 @@ angle::Result ContextVk::handleDirtyGraphicsDepthStencilAccess(
     vk::ResourceAccess depthAccess =
         GetDepthAccess(dsState, executable, UpdateDepthFeedbackLoopReason::Draw);
     vk::ResourceAccess stencilAccess =
-        GetStencilAccess(dsState, mState.getDrawFramebuffer()->getStencilBitCount(), executable,
+        GetStencilAccess(dsState, mCurrentDrawFramebuffer->getStencilBitCount(), executable,
                          UpdateDepthFeedbackLoopReason::Draw);
     mRenderPassCommands->onDepthAccess(depthAccess);
     mRenderPassCommands->onStencilAccess(stencilAccess);
@@ -2917,7 +2908,7 @@ angle::Result ContextVk::handleDirtyShaderResourcesImpl(CommandBufferHelperT *co
     mDeferredMemoryBarriers              = 0;
 
     return executableVk->updateShaderResourcesDescInfo(
-        this, commandBufferHelper, vk::GetImpl(mState.getDrawFramebuffer()),
+        this, commandBufferHelper, mCurrentDrawFramebuffer,
         mState.getOffsetBindingPointerShaderStorageBuffers(),
         mState.getOffsetBindingPointerAtomicCounterBuffers(), limits, mEmptyBuffer, memoryBarriers,
         mActiveImages, mState.getImageUnits(), getCurrentFrameCount(),
@@ -3221,11 +3212,10 @@ angle::Result ContextVk::handleDirtyGraphicsDynamicStencilWriteMask(
     DirtyBits dirtyBitMask)
 {
     const gl::DepthStencilState &depthStencilState = mState.getDepthStencilState();
-    const gl::Framebuffer *drawFramebuffer         = mState.getDrawFramebuffer();
     uint32_t frontWritemask                        = 0;
     uint32_t backWritemask                         = 0;
     // Don't write to stencil buffers that should not exist
-    if (drawFramebuffer->hasStencil())
+    if (mCurrentDrawFramebuffer->hasStencil())
     {
         frontWritemask = depthStencilState.stencilWritemask;
         backWritemask  = depthStencilState.stencilBackWritemask;
@@ -3274,11 +3264,10 @@ angle::Result ContextVk::handleDirtyGraphicsDynamicDepthTestEnable(
     DirtyBits dirtyBitMask)
 {
     const gl::DepthStencilState &depthStencilState = mState.getDepthStencilState();
-    gl::Framebuffer *drawFramebuffer              = mState.getDrawFramebuffer();
 
     // Only enable the depth test if the draw framebuffer has a depth buffer.
     mRenderPassCommandBuffer->setDepthTestEnable(depthStencilState.depthTest &&
-                                                 drawFramebuffer->hasDepth());
+                                                 mCurrentDrawFramebuffer->hasDepth());
     return angle::Result::Continue;
 }
 
@@ -3287,11 +3276,10 @@ angle::Result ContextVk::handleDirtyGraphicsDynamicDepthWriteEnable(
     DirtyBits dirtyBitMask)
 {
     const gl::DepthStencilState &depthStencilState = mState.getDepthStencilState();
-    gl::Framebuffer *drawFramebuffer              = mState.getDrawFramebuffer();
 
     // Only enable the depth write if the draw framebuffer has a depth buffer.
-    const bool depthWriteEnabled =
-        drawFramebuffer->hasDepth() && depthStencilState.depthTest && depthStencilState.depthMask;
+    const bool depthWriteEnabled = mCurrentDrawFramebuffer->hasDepth() &&
+                                   depthStencilState.depthTest && depthStencilState.depthMask;
     mRenderPassCommandBuffer->setDepthWriteEnable(depthWriteEnabled);
     return angle::Result::Continue;
 }
@@ -3310,11 +3298,10 @@ angle::Result ContextVk::handleDirtyGraphicsDynamicStencilTestEnable(
     DirtyBits dirtyBitMask)
 {
     const gl::DepthStencilState &depthStencilState = mState.getDepthStencilState();
-    gl::Framebuffer *drawFramebuffer              = mState.getDrawFramebuffer();
 
     // Only enable the stencil test if the draw framebuffer has a stencil buffer.
     mRenderPassCommandBuffer->setStencilTestEnable(depthStencilState.stencilTest &&
-                                                   drawFramebuffer->hasStencil());
+                                                   mCurrentDrawFramebuffer->hasStencil());
     return angle::Result::Continue;
 }
 
@@ -3395,8 +3382,7 @@ angle::Result ContextVk::handleDirtyGraphicsDynamicFragmentShadingRate(
 
     // If FETCH_PER_SAMPLE_ARM is enabled, the fragment shading rate is set to 1x1.  Similarly, if
     // foveation is enabled, the fragment shading rate should be set to 1x1
-    FramebufferVk *drawFramebufferVk = vk::GetImpl(mState.getDrawFramebuffer());
-    const bool isFoveationEnabled    = drawFramebufferVk->isFoveationEnabled();
+    const bool isFoveationEnabled = mCurrentDrawFramebuffer->isFoveationEnabled();
 
     if (getState().getFetchPerSample() || isFoveationEnabled)
     {
@@ -3801,8 +3787,8 @@ angle::Result ContextVk::submitCommands(const vk::Semaphore *signalSemaphore,
         // could get recreated. We have to do this detection logic before fallback since fallback
         // will clear mImageWithTileMemory pointer.
         const vk::ImageHelper *drawFBOImageWithTileMemory =
-            mState.getDrawFramebuffer() != nullptr ? getDrawFramebuffer()->getImageWithTileMemory()
-                                                   : nullptr;
+            mCurrentDrawFramebuffer != nullptr ? mCurrentDrawFramebuffer->getImageWithTileMemory()
+                                               : nullptr;
         const bool drawFBOImageFallbackFromTileMemory =
             drawFBOImageWithTileMemory && drawFBOImageWithTileMemory == mImageWithTileMemory;
 
@@ -3810,7 +3796,7 @@ angle::Result ContextVk::submitCommands(const vk::Semaphore *signalSemaphore,
 
         if (drawFBOImageFallbackFromTileMemory)
         {
-            getDrawFramebuffer()->onTileMemoryFallback(this);
+            mCurrentDrawFramebuffer->onTileMemoryFallback(this);
         }
     }
 
@@ -4410,8 +4396,8 @@ angle::Result ContextVk::optimizeRenderPassForPresent(
 
     // EGL1.5 spec: The contents of ancillary buffers are always undefined after calling
     // eglSwapBuffers
-    FramebufferVk *drawFramebufferVk         = getDrawFramebuffer();
-    RenderTargetVk *depthStencilRenderTarget = drawFramebufferVk->getDepthStencilRenderTarget();
+    RenderTargetVk *depthStencilRenderTarget =
+        mCurrentDrawFramebuffer->getDepthStencilRenderTarget();
     if (depthStencilRenderTarget != nullptr)
     {
         // Change depth/stencil attachment storeOp to DONT_CARE
@@ -4419,7 +4405,7 @@ angle::Result ContextVk::optimizeRenderPassForPresent(
         mRenderPassCommands->invalidateRenderPassDepthAttachment(
             dsState, mRenderPassCommands->getRenderArea());
         mRenderPassCommands->invalidateRenderPassStencilAttachment(
-            dsState, mState.getDrawFramebuffer()->getStencilBitCount(),
+            dsState, mCurrentDrawFramebuffer->getStencilBitCount(),
             mRenderPassCommands->getRenderArea());
     }
 
@@ -4662,8 +4648,7 @@ angle::Result ContextVk::handleNoopMultiDrawEvent()
     //
     // This call is made in case all draw calls of multi-draw are no-op'd, so deferred clears can be
     // handled.
-    FramebufferVk *framebufferVk = vk::GetImpl(mState.getDrawFramebuffer());
-    framebufferVk->restageDeferredClearsAfterNoopDraw(this);
+    mCurrentDrawFramebuffer->restageDeferredClearsAfterNoopDraw(this);
 
     return handleNoopDrawEvent();
 }
@@ -4734,16 +4719,15 @@ SurfaceRotation ContextVk::getSurfaceRotationImpl(const gl::Framebuffer *framebu
     return surfaceRotation;
 }
 
-void ContextVk::updateColorMasks()
+void ContextVk::updateColorMasks(const FramebufferVk *framebufferVk)
 {
     const gl::BlendStateExt &blendStateExt = mState.getBlendStateExt();
 
     mClearColorMasks = blendStateExt.getColorMaskBits();
 
-    FramebufferVk *framebufferVk = vk::GetImpl(mState.getDrawFramebuffer());
     mGraphicsPipelineDesc->updateColorWriteMasks(&mGraphicsPipelineTransition, mClearColorMasks,
                                                  framebufferVk->getEmulatedAlphaAttachmentMask(),
-                                                 framebufferVk->getState().getEnabledDrawBuffers());
+                                                 framebufferVk->getDrawBufferMask());
 
     // This function may be called outside of ContextVk::syncState, and so invalidates the graphics
     // pipeline.
@@ -4761,7 +4745,7 @@ void ContextVk::updateMissingAttachments()
     }
 
     // Handle missing color outputs
-    const gl::DrawBufferMask framebufferMask    = mState.getDrawFramebuffer()->getDrawBufferMask();
+    const gl::DrawBufferMask framebufferMask    = mCurrentDrawFramebuffer->getDrawBufferMask();
     const gl::DrawBufferMask shaderOutMask      = executable->getActiveOutputVariablesMask();
     const gl::DrawBufferMask missingOutputsMask = ~shaderOutMask & framebufferMask;
 
@@ -4777,12 +4761,11 @@ void ContextVk::updateMissingAttachments()
     }
 }
 
-void ContextVk::updateBlendFuncsAndEquations()
+void ContextVk::updateBlendFuncsAndEquations(const FramebufferVk *framebufferVk)
 {
     const gl::BlendStateExt &blendStateExt = mState.getBlendStateExt();
 
-    FramebufferVk *framebufferVk              = vk::GetImpl(mState.getDrawFramebuffer());
-    mCachedDrawFramebufferColorAttachmentMask = framebufferVk->getState().getEnabledDrawBuffers();
+    mCachedDrawFramebufferColorAttachmentMask = framebufferVk->getDrawBufferMask();
 
     mGraphicsPipelineDesc->updateBlendFuncs(&mGraphicsPipelineTransition, blendStateExt,
                                             mCachedDrawFramebufferColorAttachmentMask);
@@ -4976,8 +4959,7 @@ void ContextVk::updateDepthRange(float nearPlane, float farPlane)
 
 void ContextVk::updateScissor(const gl::State &glState)
 {
-    FramebufferVk *framebufferVk = vk::GetImpl(glState.getDrawFramebuffer());
-    gl::Rectangle renderArea     = framebufferVk->getNonRotatedCompleteRenderArea();
+    gl::Rectangle renderArea = mCurrentDrawFramebuffer->getNonRotatedCompleteRenderArea();
 
     // Clip the render area to the viewport.
     gl::Rectangle viewportClippedRenderArea;
@@ -5016,7 +4998,6 @@ void ContextVk::updateDepthStencil(const gl::State &glState)
 void ContextVk::updateDepthTestEnabled(const gl::State &glState)
 {
     const gl::DepthStencilState &depthStencilState = glState.getDepthStencilState();
-    gl::Framebuffer *drawFramebuffer              = glState.getDrawFramebuffer();
 
     if (mRenderer->getFeatures().useDepthTestEnableDynamicState.enabled)
     {
@@ -5025,14 +5006,13 @@ void ContextVk::updateDepthTestEnabled(const gl::State &glState)
     else
     {
         mGraphicsPipelineDesc->updateDepthTestEnabled(&mGraphicsPipelineTransition,
-                                                      depthStencilState, drawFramebuffer);
+                                                      depthStencilState, mCurrentDrawFramebuffer);
     }
 }
 
 void ContextVk::updateDepthWriteEnabled(const gl::State &glState)
 {
     const gl::DepthStencilState &depthStencilState = glState.getDepthStencilState();
-    gl::Framebuffer *drawFramebuffer              = glState.getDrawFramebuffer();
 
     if (mRenderer->getFeatures().useDepthWriteEnableDynamicState.enabled)
     {
@@ -5041,7 +5021,7 @@ void ContextVk::updateDepthWriteEnabled(const gl::State &glState)
     else
     {
         mGraphicsPipelineDesc->updateDepthWriteEnabled(&mGraphicsPipelineTransition,
-                                                       depthStencilState, drawFramebuffer);
+                                                       depthStencilState, mCurrentDrawFramebuffer);
     }
 }
 
@@ -5061,7 +5041,6 @@ void ContextVk::updateDepthFunc(const gl::State &glState)
 void ContextVk::updateStencilTestEnabled(const gl::State &glState)
 {
     const gl::DepthStencilState &depthStencilState = glState.getDepthStencilState();
-    gl::Framebuffer *drawFramebuffer              = glState.getDrawFramebuffer();
 
     if (mRenderer->getFeatures().useStencilTestEnableDynamicState.enabled)
     {
@@ -5070,7 +5049,7 @@ void ContextVk::updateStencilTestEnabled(const gl::State &glState)
     else
     {
         mGraphicsPipelineDesc->updateStencilTestEnabled(&mGraphicsPipelineTransition,
-                                                        depthStencilState, drawFramebuffer);
+                                                        depthStencilState, mCurrentDrawFramebuffer);
     }
 }
 
@@ -5182,8 +5161,7 @@ void ContextVk::updateDither()
 {
     if (getFeatures().supportsLegacyDithering.enabled)
     {
-        FramebufferVk *framebufferVk = vk::GetImpl(mState.getDrawFramebuffer());
-        if (framebufferVk->updateLegacyDither(this))
+        if (mCurrentDrawFramebuffer->updateLegacyDither(this))
         {
             // Can't reactivate: same framebuffer but the render pass desc has changed.
             mAllowRenderPassToReactivate = false;
@@ -5196,9 +5174,9 @@ void ContextVk::updateDither()
         {
             const vk::FramebufferFetchMode framebufferFetchMode =
                 vk::GetProgramFramebufferFetchMode(mState.getProgramExecutable());
-            mGraphicsPipelineDesc->updateRenderPassDesc(&mGraphicsPipelineTransition, getFeatures(),
-                                                        framebufferVk->getRenderPassDesc(),
-                                                        framebufferFetchMode);
+            mGraphicsPipelineDesc->updateRenderPassDesc(
+                &mGraphicsPipelineTransition, getFeatures(),
+                mCurrentDrawFramebuffer->getRenderPassDesc(), framebufferFetchMode);
             invalidateCurrentGraphicsPipeline();
         }
     }
@@ -5207,8 +5185,6 @@ void ContextVk::updateDither()
     {
         return;
     }
-
-    FramebufferVk *framebufferVk = vk::GetImpl(mState.getDrawFramebuffer());
 
     // Dithering in OpenGL is vaguely defined, to the extent that no dithering is also a valid
     // dithering algorithm.  Dithering is enabled by default, but emulating it has a non-negligible
@@ -5227,7 +5203,7 @@ void ContextVk::updateDither()
     if (mState.isDitherEnabled())
     {
         const gl::DrawBufferMask attachmentMask =
-            framebufferVk->getState().getColorAttachmentsMask();
+            mCurrentDrawFramebuffer->getState().getColorAttachmentsMask();
 
         for (size_t colorIndex : attachmentMask)
         {
@@ -5240,7 +5216,8 @@ void ContextVk::updateDither()
                 continue;
             }
 
-            RenderTargetVk *attachment = framebufferVk->getColorDrawRenderTarget(colorIndex);
+            RenderTargetVk *attachment =
+                mCurrentDrawFramebuffer->getColorDrawRenderTarget(colorIndex);
 
             const angle::FormatID format = attachment->getImageActualFormatID();
 
@@ -5344,7 +5321,7 @@ angle::Result ContextVk::invalidateProgramExecutableHelper(const gl::Context *co
             ASSERT(!FramebufferFetchModeHasDepthStencil(framebufferFetchMode));
             if (mIsInColorFramebufferFetchMode != hasColorFramebufferFetch)
             {
-                ASSERT(getDrawFramebuffer()->getRenderPassDesc().hasColorFramebufferFetch() ==
+                ASSERT(mCurrentDrawFramebuffer->getRenderPassDesc().hasColorFramebufferFetch() ==
                        mIsInColorFramebufferFetchMode);
 
                 ANGLE_TRY(switchToColorFramebufferFetchMode(hasColorFramebufferFetch));
@@ -5411,7 +5388,6 @@ angle::Result ContextVk::syncState(const gl::Context *context,
         invalidateCurrentGraphicsPipeline();
     }
 
-    FramebufferVk *drawFramebufferVk = getDrawFramebuffer();
     VertexArrayVk *vertexArrayVk     = getVertexArray();
 
     for (auto iter = dirtyBits.begin(), endIter = dirtyBits.end(); iter != endIter; ++iter)
@@ -5425,9 +5401,8 @@ angle::Result ContextVk::syncState(const gl::Context *context,
                 break;
             case gl::state::DIRTY_BIT_VIEWPORT:
             {
-                FramebufferVk *framebufferVk = vk::GetImpl(glState.getDrawFramebuffer());
-                updateViewport(framebufferVk, glState.getViewport(), glState.getNearPlane(),
-                               glState.getFarPlane());
+                updateViewport(mCurrentDrawFramebuffer, glState.getViewport(),
+                               glState.getNearPlane(), glState.getFarPlane());
                 // Update the scissor, which will be constrained to the viewport
                 updateScissor(glState);
                 break;
@@ -5447,19 +5422,20 @@ angle::Result ContextVk::syncState(const gl::Context *context,
             case gl::state::DIRTY_BIT_BLEND_FUNCS:
                 mGraphicsPipelineDesc->updateBlendFuncs(
                     &mGraphicsPipelineTransition, glState.getBlendStateExt(),
-                    drawFramebufferVk->getState().getColorAttachmentsMask());
+                    mCurrentDrawFramebuffer->getColorAttachmentsMask());
                 break;
             case gl::state::DIRTY_BIT_BLEND_EQUATIONS:
                 mGraphicsPipelineDesc->updateBlendEquations(
                     &mGraphicsPipelineTransition, glState.getBlendStateExt(),
-                    drawFramebufferVk->getState().getColorAttachmentsMask());
+                    mCurrentDrawFramebuffer->getColorAttachmentsMask());
                 updateAdvancedBlendEquations(programExecutable);
                 break;
             case gl::state::DIRTY_BIT_COLOR_MASK:
-                updateColorMasks();
+                updateColorMasks(mCurrentDrawFramebuffer);
                 break;
             case gl::state::DIRTY_BIT_SAMPLE_ALPHA_TO_COVERAGE_ENABLED:
-                updateAlphaToCoverageWithRasterizationSamples(drawFramebufferVk->getSamples());
+                updateAlphaToCoverageWithRasterizationSamples(
+                    mCurrentDrawFramebuffer->getSamples());
                 updateStencilWriteWorkaround();
 
                 static_assert(gl::state::DIRTY_BIT_PROGRAM_EXECUTABLE >
@@ -5468,16 +5444,16 @@ angle::Result ContextVk::syncState(const gl::Context *context,
                 iter.setLaterBit(gl::state::DIRTY_BIT_PROGRAM_EXECUTABLE);
                 break;
             case gl::state::DIRTY_BIT_SAMPLE_COVERAGE_ENABLED:
-                updateSampleMaskWithRasterizationSamples(drawFramebufferVk->getSamples());
+                updateSampleMaskWithRasterizationSamples(mCurrentDrawFramebuffer->getSamples());
                 break;
             case gl::state::DIRTY_BIT_SAMPLE_COVERAGE:
-                updateSampleMaskWithRasterizationSamples(drawFramebufferVk->getSamples());
+                updateSampleMaskWithRasterizationSamples(mCurrentDrawFramebuffer->getSamples());
                 break;
             case gl::state::DIRTY_BIT_SAMPLE_MASK_ENABLED:
-                updateSampleMaskWithRasterizationSamples(drawFramebufferVk->getSamples());
+                updateSampleMaskWithRasterizationSamples(mCurrentDrawFramebuffer->getSamples());
                 break;
             case gl::state::DIRTY_BIT_SAMPLE_MASK:
-                updateSampleMaskWithRasterizationSamples(drawFramebufferVk->getSamples());
+                updateSampleMaskWithRasterizationSamples(mCurrentDrawFramebuffer->getSamples());
                 break;
             case gl::state::DIRTY_BIT_DEPTH_TEST_ENABLED:
                 updateDepthTestEnabled(glState);
@@ -5643,6 +5619,9 @@ angle::Result ContextVk::syncState(const gl::Context *context,
                 break;
             case gl::state::DIRTY_BIT_DRAW_FRAMEBUFFER_BINDING:
             {
+                ASSERT(!mState.getDrawFramebuffer()->hasAnyDirtyBit());
+                mCurrentDrawFramebuffer = vk::GetImpl(mState.getDrawFramebuffer());
+
                 // FramebufferVk::syncState signals that we should start a new command buffer.
                 // But changing the binding can skip FramebufferVk::syncState if the Framebuffer
                 // has no dirty bits. Thus we need to explicitly clear the current command
@@ -5653,8 +5632,9 @@ angle::Result ContextVk::syncState(const gl::Context *context,
                 //
                 // The render pass is not closed if binding is changed to the same framebuffer as
                 // before.
-                if (hasActiveRenderPass() && hasStartedRenderPassWithQueueSerial(
-                                                 drawFramebufferVk->getLastRenderPassQueueSerial()))
+                if (hasActiveRenderPass() &&
+                    hasStartedRenderPassWithQueueSerial(
+                        mCurrentDrawFramebuffer->getLastRenderPassQueueSerial()))
                 {
                     break;
                 }
@@ -5686,7 +5666,8 @@ angle::Result ContextVk::syncState(const gl::Context *context,
                      allowExceptionForSubmitAtBoundary);
 
                 // If we are using tile memory, don't enable this optimization to prevent fallback.
-                if ((shouldSubmitAtFBOBoundary || mState.getDrawFramebuffer()->isDefault()) &&
+                if ((shouldSubmitAtFBOBoundary ||
+                     mCurrentDrawFramebuffer->getState().isDefault()) &&
                     mRenderPassCommands->started() && mImageWithTileMemory == nullptr)
                 {
                     // This will behave as if user called glFlush, but the actual flush will be
@@ -5697,11 +5678,11 @@ angle::Result ContextVk::syncState(const gl::Context *context,
                 mDepthStencilAttachmentFlags.reset();
                 updateFlipViewportDrawFramebuffer(glState);
                 updateSurfaceRotationDrawFramebuffer(glState, context->getCurrentDrawSurface());
-                updateViewport(drawFramebufferVk, glState.getViewport(), glState.getNearPlane(),
-                               glState.getFarPlane());
-                updateColorMasks();
+                updateViewport(mCurrentDrawFramebuffer, glState.getViewport(),
+                               glState.getNearPlane(), glState.getFarPlane());
+                updateColorMasks(mCurrentDrawFramebuffer);
                 updateMissingAttachments();
-                updateRasterizationSamples(drawFramebufferVk->getSamples());
+                updateRasterizationSamples(mCurrentDrawFramebuffer->getSamples());
                 updateRasterizerDiscardEnabled(
                     mState.isQueryActive(gl::QueryType::PrimitivesGenerated));
 
@@ -5713,7 +5694,7 @@ angle::Result ContextVk::syncState(const gl::Context *context,
                 // Clear the blend funcs/equations for color attachment indices that no longer
                 // exist.
                 gl::DrawBufferMask newColorAttachmentMask =
-                    drawFramebufferVk->getState().getColorAttachmentsMask();
+                    mCurrentDrawFramebuffer->getColorAttachmentsMask();
                 mGraphicsPipelineDesc->resetBlendFuncsAndEquations(
                     &mGraphicsPipelineTransition, glState.getBlendStateExt(),
                     mCachedDrawFramebufferColorAttachmentMask, newColorAttachmentMask);
@@ -5722,29 +5703,30 @@ angle::Result ContextVk::syncState(const gl::Context *context,
                 if (!getFeatures().preferDynamicRendering.enabled)
                 {
                     // The framebuffer may not be in sync with usage of framebuffer fetch programs.
-                    drawFramebufferVk->switchToColorFramebufferFetchMode(
+                    mCurrentDrawFramebuffer->switchToColorFramebufferFetchMode(
                         this, mIsInColorFramebufferFetchMode);
                 }
 
-                onDrawFramebufferRenderPassDescChange(drawFramebufferVk, nullptr);
+                onDrawFramebufferRenderPassDescChange(mCurrentDrawFramebuffer, nullptr);
 
                 // Update render area in the driver uniforms. Note that these are only used for
                 // surfaces, which always result in DIRTY_BIT_DRAW_FRAMEBUFFER_BINDING being set
                 // from angle::SubjectMessage::SurfaceChanged. For FBOs we leave them stale since
                 // this dirty bit may not get set for attachment dimension change.
-                if (mState.getDrawFramebuffer()->isDefault() && programExecutable != nullptr &&
-                    programExecutable->hasFragCoord())
+                if (mCurrentDrawFramebuffer->getState().isDefault() &&
+                    programExecutable != nullptr && programExecutable->hasFragCoord())
                 {
                     if (mGraphicsDriverUniforms.updateRenderArea(
-                            drawFramebufferVk->getState().getDimensions().width,
-                            drawFramebufferVk->getState().getDimensions().height))
+                            mCurrentDrawFramebuffer->getState().getDimensions().width,
+                            mCurrentDrawFramebuffer->getState().getDimensions().height))
                     {
                         mGraphicsDirtyBits.set(DIRTY_BIT_DRIVER_UNIFORMS);
                     }
                 }
                 if (mGraphicsDriverUniforms.updateflipXY(
                         mCurrentRotationDrawFramebuffer, isViewportFlipEnabledForDrawFBO(),
-                        drawFramebufferVk->getSamples(), drawFramebufferVk->getLayerCount() > 1))
+                        mCurrentDrawFramebuffer->getSamples(),
+                        mCurrentDrawFramebuffer->getLayerCount() > 1))
                 {
                     mGraphicsDirtyBits.set(DIRTY_BIT_DRIVER_UNIFORMS);
                 }
@@ -5805,12 +5787,12 @@ angle::Result ContextVk::syncState(const gl::Context *context,
                     }
                     mSampleShadingEnabled = programEnablesSampleShading;
 
-                    if (mState.getDrawFramebuffer()->isDefault() &&
+                    if (mCurrentDrawFramebuffer->getState().isDefault() &&
                         programExecutable->hasFragCoord())
                     {
                         if (mGraphicsDriverUniforms.updateRenderArea(
-                                drawFramebufferVk->getState().getDimensions().width,
-                                drawFramebufferVk->getState().getDimensions().height))
+                                mCurrentDrawFramebuffer->getState().getDimensions().width,
+                                mCurrentDrawFramebuffer->getState().getDimensions().height))
                         {
                             mGraphicsDirtyBits.set(DIRTY_BIT_DRIVER_UNIFORMS);
                         }
@@ -5907,7 +5889,7 @@ angle::Result ContextVk::syncState(const gl::Context *context,
                     glState.isMultisamplingEnabled() && glState.isSampleAlphaToOneEnabled());
                 break;
             case gl::state::DIRTY_BIT_SAMPLE_SHADING:
-                updateSampleShadingWithRasterizationSamples(drawFramebufferVk->getSamples());
+                updateSampleShadingWithRasterizationSamples(mCurrentDrawFramebuffer->getSamples());
                 break;
             case gl::state::DIRTY_BIT_COVERAGE_MODULATION:
                 break;
@@ -5930,9 +5912,8 @@ angle::Result ContextVk::syncState(const gl::Context *context,
                     switch (extendedDirtyBit)
                     {
                         case gl::state::EXTENDED_DIRTY_BIT_CLIP_CONTROL:
-                            updateViewport(vk::GetImpl(glState.getDrawFramebuffer()),
-                                           glState.getViewport(), glState.getNearPlane(),
-                                           glState.getFarPlane());
+                            updateViewport(mCurrentDrawFramebuffer, glState.getViewport(),
+                                           glState.getNearPlane(), glState.getFarPlane());
                             // Since we are flipping the y coordinate, update front face state
                             updateFrontFace();
                             updateScissor(glState);
@@ -6448,7 +6429,7 @@ angle::Result ContextVk::onFramebufferChange(FramebufferVk *framebufferVk, gl::C
 {
     // This is called from FramebufferVk::syncState.  Skip these updates if the framebuffer being
     // synced is the read framebuffer (which is not equal the draw framebuffer).
-    if (framebufferVk != vk::GetImpl(mState.getDrawFramebuffer()))
+    if (framebufferVk != mCurrentDrawFramebuffer)
     {
         return angle::Result::Continue;
     }
@@ -6946,11 +6927,11 @@ angle::Result ContextVk::handleDirtyGraphicsDriverUniforms(DirtyBits::Iterator *
     const vk::PipelineLayout &pipelineLayout = executableVk->getPipelineLayout();
 
     // renderArea must have been up to date for surface drawables
-    ASSERT(!mState.getDrawFramebuffer()->isDefault() ||
+    ASSERT(!mCurrentDrawFramebuffer->isDefault() ||
            !mState.getProgramExecutable()->hasFragCoord() ||
-           (getDrawFramebuffer()->getState().getDimensions().width ==
+           (mCurrentDrawFramebuffer->getState().getDimensions().width ==
             (mGraphicsDriverUniforms.getRenderArea() & 0xffff)) &&
-               (getDrawFramebuffer()->getState().getDimensions().height ==
+               (mCurrentDrawFramebuffer->getState().getDimensions().height ==
                 ((mGraphicsDriverUniforms.getRenderArea() >> 16) & 0xffff)));
 
     // Update push constant driver uniforms.
@@ -7372,7 +7353,7 @@ angle::Result ContextVk::updateActiveTextures(const gl::Context *context, gl::Co
         if (!isIncompleteTexture && texture->isDepthOrStencil())
         {
             const bool isStencilTexture = IsStencilSamplerBinding(*executable, textureUnit);
-            ANGLE_TRY(switchToReadOnlyDepthStencilMode(texture, command, getDrawFramebuffer(),
+            ANGLE_TRY(switchToReadOnlyDepthStencilMode(texture, command, mCurrentDrawFramebuffer,
                                                        isStencilTexture));
         }
 
@@ -7869,11 +7850,10 @@ angle::Result ContextVk::startRenderPass(gl::Rectangle renderArea,
                                          vk::RenderPassCommandBuffer **commandBufferOut,
                                          bool *renderPassDescChangedOut)
 {
-    FramebufferVk *drawFramebufferVk = getDrawFramebuffer();
-    ASSERT(drawFramebufferVk == vk::GetImpl(mState.getDrawFramebuffer()));
+    ASSERT(mCurrentDrawFramebuffer == vk::GetImpl(mState.getDrawFramebuffer()));
 
-    ANGLE_TRY(drawFramebufferVk->startNewRenderPass(this, renderArea, &mRenderPassCommandBuffer,
-                                                    renderPassDescChangedOut));
+    ANGLE_TRY(mCurrentDrawFramebuffer->startNewRenderPass(
+        this, renderArea, &mRenderPassCommandBuffer, renderPassDescChangedOut));
 
     // For dynamic rendering, the FramebufferVk's render pass desc does not track whether
     // framebuffer fetch is in use.  In that case, ContextVk updates the command buffer's (and
@@ -7931,8 +7911,7 @@ uint32_t ContextVk::getCurrentSubpassIndex() const
 
 uint32_t ContextVk::getCurrentViewCount() const
 {
-    FramebufferVk *drawFBO = vk::GetImpl(mState.getDrawFramebuffer());
-    return drawFBO->getRenderPassDesc().viewCount();
+    return mCurrentDrawFramebuffer->getRenderPassDesc().viewCount();
 }
 
 angle::Result ContextVk::flushCommandsAndEndRenderPassWithoutSubmit(RenderPassClosureReason reason)
@@ -8035,9 +8014,8 @@ angle::Result ContextVk::flushCommandsAndEndRenderPass(RenderPassClosureReason r
     // here. Next addImageWithTileMemory will just overwrite the pointer with new pointer.
     if (mImageWithTileMemory && mImageWithTileMemory->isVkImageContentDefined())
     {
-        FramebufferVk *drawFramebufferVk = getDrawFramebuffer();
         const vk::ImageHelper *nextImageWithTileMemory =
-            drawFramebufferVk->getImageWithTileMemory();
+            mCurrentDrawFramebuffer->getImageWithTileMemory();
         if (nextImageWithTileMemory && nextImageWithTileMemory != mImageWithTileMemory)
         {
             ASSERT(nextImageWithTileMemory->useTileMemory());
@@ -8530,8 +8508,7 @@ angle::Result ContextVk::switchToReadOnlyDepthStencilMode(gl::Texture *texture,
     //
     // If there are any writes, the render pass needs to break, so that one using the read-only
     // layouts can start.
-    FramebufferVk *drawFramebufferVk = getDrawFramebuffer();
-    if (!texture->isBoundToFramebuffer(drawFramebufferVk->getState().getFramebufferSerial()))
+    if (!texture->isBoundToFramebuffer(mCurrentDrawFramebuffer->getState().getFramebufferSerial()))
     {
         return angle::Result::Continue;
     }
@@ -8539,7 +8516,7 @@ angle::Result ContextVk::switchToReadOnlyDepthStencilMode(gl::Texture *texture,
     // Switch to read-only depth or stencil feedback loop if not already
     if (isStencilTexture)
     {
-        if (mState.isStencilWriteEnabled(mState.getDrawFramebuffer()->getStencilBitCount()))
+        if (mState.isStencilWriteEnabled(mCurrentDrawFramebuffer->getStencilBitCount()))
         {
             // This looks like a feedback loop, but we don't issue a warning because the application
             // may have correctly used BASE and MAX levels to avoid it.  ANGLE doesn't track that.
@@ -8937,10 +8914,10 @@ angle::Result ContextVk::switchToColorFramebufferFetchMode(bool hasColorFramebuf
 
     // If there's a draw buffer bound, switch it to framebuffer fetch mode.  Every other framebuffer
     // will switch when bound.
-    if (mState.getDrawFramebuffer() != nullptr)
+    if (mCurrentDrawFramebuffer != nullptr)
     {
-        getDrawFramebuffer()->switchToColorFramebufferFetchMode(this,
-                                                                mIsInColorFramebufferFetchMode);
+        mCurrentDrawFramebuffer->switchToColorFramebufferFetchMode(this,
+                                                                   mIsInColorFramebufferFetchMode);
     }
 
     // Clear the render pass cache; all render passes will be incompatible from now on with the
