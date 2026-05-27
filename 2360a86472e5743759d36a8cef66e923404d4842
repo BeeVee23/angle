@@ -106,6 +106,24 @@
       "parentUuid": "d8690239_eb2cb9dc",
       "revId": "2360a86472e5743759d36a8cef66e923404d4842",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e348eb1_0ffa086f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-05-27T19:05:16Z",
+      "side": 1,
+      "message": "I have compared build flags from https://logs.chromium.org/logs/dawn/buildbucket/cr-buildbucket/8681834497496385585/+/u/compile__with_patch_/raw_io.output_text_failure_summary_ and my local build, and Dawn builder is using `/WX`, while ANGLE does not.\n \nI still see:\n```\nC:\\src\\angle\\src\\libANGLE\\renderer\\vulkan\\SecondaryCommandBuffer.cpp(194) : warning C4715: \u0027rx::vk::priv::`anonymous namespace\u0027::GetCommandString\u0027: not all control paths return a value\n```\nWhen building locally, but on Dawn this causes `error C2220: the following warning is treated as an error`\n\nThe reason this doesn\u0027t fail on ANGLE MSVC bots is that we use `treat_warnings_as_errors \u003d false` GN arg.\nI couldn\u0027t find any ANGLE specific build files in Dawn repo, so it seems like Dawn just uses ANGLE build files as is.\n\nWhile I could add this GN arg to Dawn bots, I am not sure they want it, so maybe \\wd4715 is a better option?\nIn this case, it makes sense to me to remove the `treat_warnings_as_errors \u003d false` from ANGLE bots as well, so that we catch these errors before reaching Dawn.",
+      "parentUuid": "4a24be78_ed2190f0",
+      "revId": "2360a86472e5743759d36a8cef66e923404d4842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
