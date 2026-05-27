@@ -142,6 +142,24 @@
       "parentUuid": "1e348eb1_0ffa086f",
       "revId": "2360a86472e5743759d36a8cef66e923404d4842",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3fc0142_9afc95d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1111944
+      },
+      "writtenOn": "2026-05-27T21:31:01Z",
+      "side": 1,
+      "message": "Verified locally that /wd works. Uploaded a CL to fix it: https://crrev.com/c/7880404",
+      "parentUuid": "b75ce055_f4f4ae16",
+      "revId": "2360a86472e5743759d36a8cef66e923404d4842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
