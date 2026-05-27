@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4642e2a_2d651306",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113941
+      },
+      "writtenOn": "2026-05-27T12:58:42Z",
+      "side": 1,
+      "message": "Geoff, does this make sense? You can see the use case for it [here](https://chromium-review.googlesource.com/c/chromium/src/+/7870935) (note: I haven\u0027t yet been able to test that this all works end-to-end, but looking for any early feedback in case this fundamentally doesn\u0027t make sense)",
+      "revId": "982fed150f76a1ccf7a4bb7bf38f477882ce80a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
