@@ -290,7 +290,7 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     bool isRotatedAspectRatioForReadFBO() const;
     SurfaceRotation getRotationDrawFramebuffer() const;
     SurfaceRotation getRotationReadFramebuffer() const;
-    SurfaceRotation getSurfaceRotationImpl(const gl::Framebuffer *framebuffer,
+    SurfaceRotation getSurfaceRotationImpl(const FramebufferVk *framebuffer,
                                            const egl::Surface *surface);
 
     // View port (x, y, w, h) will be determined by a combination of -
@@ -1368,7 +1368,7 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     void initIndexTypeMap();
 
     VertexArrayVk *getVertexArray() const;
-    FramebufferVk *getDrawFramebuffer() const;
+    FramebufferVk *getDrawFramebuffer() const { return mCurrentDrawFramebuffer; }
 
     // Read-after-write hazards are generally handled with |glMemoryBarrier| when the source of
     // write is storage output.  When the write is outside render pass, the natural placement of the
@@ -1609,6 +1609,7 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     // vulkan primary command buffer
     vk::CommandsState mCommandState;
 
+    FramebufferVk *mCurrentDrawFramebuffer;
     vk::OutsideRenderPassCommandBufferHelper *mOutsideRenderPassCommands;
     vk::RenderPassCommandBufferHelper *mRenderPassCommands;
 
