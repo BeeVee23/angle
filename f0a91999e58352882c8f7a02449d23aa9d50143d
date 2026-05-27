@@ -34,6 +34,23 @@
       "parentUuid": "6474e7c9_d98e6f11",
       "revId": "f0a91999e58352882c8f7a02449d23aa9d50143d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "987ceb70_2d9413c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-05-27T20:18:34Z",
+      "side": 1,
+      "message": "I think this breaks presubmit.\n\nAfter syncing, I am now getting the following presubmit error when trying to upload a CL:\n\n```\nexport_targets.py failed, this may just be due to your local checkout: Importing graph\n  (\u0027/usr/local/google/home/bsheedy/.cache/vpython-root.406581/store/python_venv-bnkigd850k109rblko2q5n0ack/contents/bin/python3\u0027, \u0027third_party/depot_tools/gn.py\u0027, \u0027desc\u0027, \u0027--format\u003djson\u0027, \u0027/tmp/tmp94vlvyon\u0027, \u0027*\u0027)\n\nProcessing graph\n  shared_library //:libEGL\n  static_library //:angle_common\n  ...\nTraceback (most recent call last):\n  File \"/usr/local/google/code/angle/scripts/export_targets.py\", line 356, in \u003cmodule\u003e\n    libraries \u003d gather_libraries(ROOTS, descs)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/google/code/angle/scripts/export_targets.py\", line 351, in gather_libraries\n    dag_traverse(roots, fn)\n  File \"/usr/local/google/code/angle/scripts/export_targets.py\", line 110, in dag_traverse\n    recurse(x)\n  File \"/usr/local/google/code/angle/scripts/export_targets.py\", line 103, in recurse\n    recurse(x)\n  File \"/usr/local/google/code/angle/scripts/export_targets.py\", line 103, in recurse\n    recurse(x)\n  File \"/usr/local/google/code/angle/scripts/export_targets.py\", line 103, in recurse\n    recurse(x)\n  [Previous line repeated 3 more times]\n  File \"/usr/local/google/code/angle/scripts/export_targets.py\", line 95, in recurse\n    t \u003d pre_recurse_func(key)\n        ^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/google/code/angle/scripts/export_targets.py\", line 345, in fn\n    assert has_all_includes(target_name, descs), target_name\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/google/code/angle/scripts/export_targets.py\", line 311, in has_all_includes\n    text \u003d cur_file.read_bytes()\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/google/home/bsheedy/.cache/vpython-root.406581/store/cpython+l5fnajrvijf7cvdkjqmbicg3i8/contents/lib/python3.11/pathlib.py\", line 1050, in read_bytes\n    with self.open(mode\u003d\u0027rb\u0027) as f:\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/google/home/bsheedy/.cache/vpython-root.406581/store/cpython+l5fnajrvijf7cvdkjqmbicg3i8/contents/lib/python3.11/pathlib.py\", line 1044, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: \u0027third_party/wayland/src/src/timespec-util.h\u0027\n```",
+      "revId": "f0a91999e58352882c8f7a02449d23aa9d50143d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
