@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03e54a13_f5825798",
+        "filename": "include/platform/vk_features.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 2236,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-05-27T00:16:10Z",
+      "side": 1,
+      "message": "typo? - `ghost`",
+      "range": {
+        "startLine": 2236,
+        "startChar": 33,
+        "endLine": 2236,
+        "endChar": 38
+      },
+      "revId": "1253ecec63a49488c28e0db28abe1bfb6a2f698d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
