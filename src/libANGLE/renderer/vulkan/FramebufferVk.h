@@ -161,6 +161,12 @@ class FramebufferVk : public FramebufferImpl
     }
 
     bool isFoveationEnabled() { return mFoveationState.isFoveated(); }
+    bool hasDepth() const { return mState.hasDepth(); }
+    bool hasStencil() const { return mState.hasStencil(); }
+    GLuint getStencilBitCount() const { return mState.getStencilBitCount(); }
+    bool isDefault() const { return mState.isDefault(); }
+    gl::DrawBufferMask getDrawBufferMask() const { return mState.getEnabledDrawBuffers(); }
+    gl::DrawBufferMask getColorAttachmentsMask() const { return mState.getColorAttachmentsMask(); }
 
     const vk::ImageHelper *getImageWithTileMemory() const;
     void onTileMemoryFallback(ContextVk *contextVk)

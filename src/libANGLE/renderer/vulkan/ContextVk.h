@@ -475,8 +475,8 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
                                        gl::TextureType type,
                                        gl::SamplerFormat format,
                                        gl::Texture **textureOut);
-    void updateColorMasks();
-    void updateBlendFuncsAndEquations();
+    void updateColorMasks(const FramebufferVk *framebufferVk);
+    void updateBlendFuncsAndEquations(const FramebufferVk *framebufferVk);
 
     void handleError(VkResult errorCode,
                      const char *file,
@@ -1368,7 +1368,7 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     void initIndexTypeMap();
 
     VertexArrayVk *getVertexArray() const;
-    FramebufferVk *getDrawFramebuffer() const;
+    FramebufferVk *getDrawFramebuffer() const { return mCurrentDrawFramebuffer; }
 
     // Read-after-write hazards are generally handled with |glMemoryBarrier| when the source of
     // write is storage output.  When the write is outside render pass, the natural placement of the
@@ -1609,6 +1609,7 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     // vulkan primary command buffer
     vk::CommandsState mCommandState;
 
+    FramebufferVk *mCurrentDrawFramebuffer;
     vk::OutsideRenderPassCommandBufferHelper *mOutsideRenderPassCommands;
     vk::RenderPassCommandBufferHelper *mRenderPassCommands;
 
