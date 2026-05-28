@@ -497,7 +497,6 @@ angle::Result HardwareBufferImageSiblingVkAndroid::initImpl(DisplayVk *displayVk
                     bufferFormatProperties.formatFeatures);
 
             vkFormat = &renderer->getFormat(externalFormatID);
-            mFormat  = gl::Format(vkFormat->getIntendedGLFormat());
         }
         else
         {
