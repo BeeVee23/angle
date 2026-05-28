@@ -1111,6 +1111,17 @@ void MultithreadingTestES3::mainThreadDraw(bool useDraw)
     mExitThread = true;
     textureThread.join();
 
+    if (mSecondThreadSyncObj != nullptr)
+    {
+        glDeleteSync(mSecondThreadSyncObj);
+        mSecondThreadSyncObj = nullptr;
+    }
+    if (mMainThreadSyncObj != nullptr)
+    {
+        glDeleteSync(mMainThreadSyncObj);
+        mMainThreadSyncObj = nullptr;
+    }
+
     // Re-make current the test window's context for teardown.
     EXPECT_EGL_TRUE(eglMakeCurrent(dpy, surface, surface, ctx));
     EXPECT_EGL_SUCCESS();
