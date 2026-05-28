@@ -51,6 +51,24 @@
       "parentUuid": "5130a52b_f9cb8ce3",
       "revId": "6175e9311d02a4ab10d33f6d29c65c9af4aecbd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70622a50_7b2acedc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-05-28T22:34:18Z",
+      "side": 1,
+      "message": "What are the pixelFormat, externalFormatID, vkFormat, vkFormat-\u003egetIntendedGLFormat(), and mFormat on your platform, before this CL and after this CL?",
+      "parentUuid": "bee17aff_8a8bf668",
+      "revId": "6175e9311d02a4ab10d33f6d29c65c9af4aecbd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
