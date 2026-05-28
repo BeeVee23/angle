@@ -7058,8 +7058,18 @@ angle::Result ContextVk::initBufferAllocation(vk::BufferHelper *bufferHelper,
                                                            alignment, bufferUsageType, pool);
     if (ANGLE_LIKELY(result == VK_SUCCESS))
     {
+        // TODO: Make into one BufferHelper function to handle robust/non-zero cases?
+        // (Maybe allocationSize is no longer needed and bufferHelper would use its own size
+        // internally?)
+        if (isRobustResourceInitEnabled())
+        {
+            ANGLE_TRY(bufferHelper->initializeRobustMemory(
+                this, GetDefaultBufferUsageFlags(mRenderer), bufferHelper->getSize()));
+        }
         if (mRenderer->getFeatures().allocateNonZeroMemory.enabled)
         {
+            // TODO: Use bufferHelper size instead? Since it may have additional overhead in
+            // addition to the requested size.
             ANGLE_TRY(bufferHelper->initializeNonZeroMemory(
                 this, GetDefaultBufferUsageFlags(mRenderer), allocationSize));
         }
@@ -7108,8 +7118,14 @@ angle::Result ContextVk::initBufferAllocation(vk::BufferHelper *bufferHelper,
     ANGLE_VK_CHECK(this, result == VK_SUCCESS, result);
 
     // Initialize with non-zero value if needed.
+    if (isRobustResourceInitEnabled())
+    {
+        ANGLE_TRY(bufferHelper->initializeRobustMemory(this, GetDefaultBufferUsageFlags(mRenderer),
+                                                       bufferHelper->getSize()));
+    }
     if (mRenderer->getFeatures().allocateNonZeroMemory.enabled)
     {
+        // TODO: Use bufferHelper size instead?
         ANGLE_TRY(bufferHelper->initializeNonZeroMemory(this, GetDefaultBufferUsageFlags(mRenderer),
                                                         allocationSize));
     }

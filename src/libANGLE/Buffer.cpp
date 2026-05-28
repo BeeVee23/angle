@@ -233,6 +233,7 @@ angle::Result Buffer::bufferDataImpl(Context *context,
     // If we are using robust resource init, make sure the buffer starts cleared.
     // Note: the Context is checked for nullptr because of some testing code.
     // TODO(jmadill): Investigate lazier clearing.
+    // TODO: Move the robustness clear part from here into the backends? (Follow-up?)
     if (context && context->isRobustResourceInitEnabled() && !data && size > 0)
     {
         const angle::MemoryBuffer *scratchBuffer = nullptr;
