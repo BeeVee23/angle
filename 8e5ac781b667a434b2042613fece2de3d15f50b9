@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "787078d4_05ab4300",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4825344
+      },
+      "writtenOn": "2026-05-28T15:40:41Z",
+      "side": 1,
+      "message": "I\u0027m rolling Dawn from 735cb7acafd01 to f4f0b9871ebdf to pick up a Wayland fix (Dawn b/512509740). Two things needed updates in build_overrides/dawn.gni for the new Dawn third_party structure:\n\n- dawn_dxc_dir: dxc → directx-shader-compiler/src\n- dawn_dxc_gn_dir: new variable for Windows DXC GN targets\n- dawn_dxheaders_dir: dxheaders → directx-headers/src\n- dawn_glfw_dir: glfw → glfw3/src\n\n\nAll CQ bots pass except angle-cq-mac-x64-rel, Wanted your eyes on whether these are known/pre-existing on this bot.\n\nI don\u0027t have an Intel Mac with an AMD GPU to reproduce locally.",
+      "revId": "8e5ac781b667a434b2042613fece2de3d15f50b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
