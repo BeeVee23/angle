@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "985344b0_96c6a7ec",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 8091,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-05-28T15:08:46Z",
+      "side": 1,
+      "message": "This is always unreachable. PLS cannot be used with MS textures.",
+      "revId": "e89ae082bf1d6f808e34353aebe83688114a1070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1530e7ad_51f77e98",
         "filename": "src/libANGLE/validationES.h",
         "patchSetId": 4
@@ -37,6 +54,24 @@
       "writtenOn": "2026-05-28T01:45:05Z",
       "side": 1,
       "message": "this one seems to have been missing validation for the case where it was bound to PLS (not to the FB)? so, must be missing a test",
+      "revId": "e89ae082bf1d6f808e34353aebe83688114a1070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23968af8_899ae047",
+        "filename": "src/libANGLE/validationES3.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1435,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-05-28T15:08:46Z",
+      "side": 1,
+      "message": "Only immutable textures can be used as PLS planes, so any `texStorage` call on such textures would fail on the condition above.",
+      "parentUuid": "12b2be1b_8839ae09",
       "revId": "e89ae082bf1d6f808e34353aebe83688114a1070",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
