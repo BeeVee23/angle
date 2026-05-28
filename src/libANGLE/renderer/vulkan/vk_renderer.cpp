@@ -5774,6 +5774,7 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     ANGLE_FEATURE_CONDITION(&mFeatures, avoidInvisibleWindowSwapchainRecreate,
                             (isNvidia && nativeWindowSystem == angle::NativeWindowSystem::X11));
 
+    // TODO: Testing
     ANGLE_FEATURE_CONDITION(&mFeatures, padBuffersToMaxVertexAttribStride, isAMD || isSamsung);
     mMaxVertexAttribStride =
         mFeatures.padBuffersToMaxVertexAttribStride.enabled
