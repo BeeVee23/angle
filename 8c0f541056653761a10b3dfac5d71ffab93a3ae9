@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d3b3829_0d425aa2",
+        "filename": "src/libANGLE/renderer/vulkan/vk_api_perf_counters.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-28T13:56:50Z",
+      "side": 1,
+      "message": "FYI I disabled this, because MSVC was being annoying. You can remove this hack now.",
+      "revId": "8c0f541056653761a10b3dfac5d71ffab93a3ae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
