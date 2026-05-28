@@ -89,7 +89,7 @@ function generate_Android_bp_file() {
             # "angle_ir = true"
         )
 
-        if [[ "$1" == "--enableApiTrace" ]]; then
+        if [[ "$ENABLE_API_TRACE" == "true" ]]; then
             gn_args=(
                 "${gn_args[@]}"
                 "angle_enable_trace = true"
@@ -135,8 +135,75 @@ function generate_angle_commit_file() {
         angle_commit.h
 }
 
-if [[ "$1" == "--genAndroidBp" ]];then
-    generate_Android_bp_file "$2"
+function print_help() {
+    echo "Usage: roll_aosp.sh [options]"
+    echo ""
+    echo "Generate Android.bp for compiling current ANGLE code in Android repo"
+    echo ""
+    echo "Options:"
+    echo "  -h, --help              Show this help message and exit"
+    echo "  --genAndroidBp          Only test Android.bp generation without rolling deps. This should only be done in upstream chromium ANGLE checkout for testing purposes"
+    echo "  --enableApiTrace        Enable API tracing in the generated Android.bp"
+    echo "  --cleanGitSubmodules    Clean up git submodules at the end (default to true when inside Android repo)"
+    echo "  --noCleanGitSubmodules  Do not clean up git submodules at the end"
+    echo ""
+    echo "It is allowed to pass multiple options to the script, for example:"
+    echo "  roll_aosp.sh --enableApiTrace --cleanGitSubmodules"
+}
+
+# Check if we are inside an Android repo
+is_in_android_repo() {
+    if [[ -n "$ANDROID_BUILD_TOP" && -d "$ANDROID_BUILD_TOP/.repo" ]]; then
+        return 0
+    fi
+    if [[ -d "../../.repo" ]]; then
+        return 0
+    fi
+    return 1
+}
+
+CLEAN_GIT_SUBMODULES=false
+if is_in_android_repo; then
+    CLEAN_GIT_SUBMODULES=true
+fi
+
+GEN_ANDROID_BP=false
+ENABLE_API_TRACE=false
+
+if [[ $# -eq 1 && ( "$1" == "-h" || "$1" == "--help" ) ]]; then
+    print_help
+    exit 0
+fi
+
+for arg in "$@"; do
+    case "$arg" in
+        --cleanGitSubmodules)
+            CLEAN_GIT_SUBMODULES=true
+            ;;
+        --noCleanGitSubmodules)
+            CLEAN_GIT_SUBMODULES=false
+            ;;
+        --genAndroidBp)
+            GEN_ANDROID_BP=true
+            ;;
+        --enableApiTrace)
+            ENABLE_API_TRACE=true
+            ;;
+        -h|--help)
+            print_help
+            ;;
+        *)
+            echo "Error: Unknown option '$arg'"
+            echo ""
+            print_help
+            exit 1
+            ;;
+    esac
+done
+
+
+if [[ "$GEN_ANDROID_BP" == "true" ]]; then
+    generate_Android_bp_file
     exit 0
 fi
 
@@ -275,3 +342,20 @@ done
 
 # Done with depot_tools
 rm -rf $DEPOT_TOOLS_DIR
+
+# Clean git submodules
+# This should only be performed when roll_aosp.sh is ran in
+# android_repo/external/angle.
+if [[ "$CLEAN_GIT_SUBMODULES" == "true" ]]; then
+    # delete submodules
+    # first save the submodules dir to a list
+    files=$(git ls-files -s | awk '/^160000/ { print $4; }')
+    for f in $files
+    do
+        # remove the submodules from git:
+        git rm -f --cached $f
+        # remove the submodules from disk:
+        echo "remove $f from disk"
+        rm -rf $f
+    done
+fi
