@@ -135,6 +135,13 @@ function generate_angle_commit_file() {
         angle_commit.h
 }
 
+CLEAN_GIT_SUBMODULES=false
+for arg in "$@"; do
+    if [[ "$arg" == "--cleanGitSubModules" ]]; then
+        CLEAN_GIT_SUBMODULES=true
+    fi
+done
+
 if [[ "$1" == "--genAndroidBp" ]];then
     generate_Android_bp_file "$2"
     exit 0
@@ -275,3 +282,20 @@ done
 
 # Done with depot_tools
 rm -rf $DEPOT_TOOLS_DIR
+
+# If --cleanGitSubModules argument is passed, clean the submodules.
+# This should only be performed when manually run the roll_aosp.sh in
+# android_checkout/external/angle.
+if [[ "$CLEAN_GIT_SUBMODULES" == "true" ]]; then
+    # delete submodules
+    # first save the submodules dir to a list
+    files=$(git ls-files -s | awk '/^160000/ { print $4; }')
+    for f in $files
+    do
+        # remove the submodules from git:
+        git rm -f --cached $f
+        # remove the submodules from disk:
+        echo "remove $f from disk"
+        rm -rf $f
+    done
+fi
