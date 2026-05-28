@@ -33,6 +33,24 @@
       "message": "I triggered these for you\nhttps://ci.chromium.org/ui/p/angle/builders/try/angle-try-android-arm64-google-pixel6-exp-rel/6/overview\nhttps://ci.chromium.org/ui/p/angle/builders/try/angle-try-android-arm64-samsung-s24-rel/38/overview",
       "revId": "6175e9311d02a4ab10d33f6d29c65c9af4aecbd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bee17aff_8a8bf668",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1560837
+      },
+      "writtenOn": "2026-05-28T21:41:03Z",
+      "side": 1,
+      "message": "Unfortunately android.hardware.camera2.cts.PerformanceTest#testSingleCapture fails on Intel devices without this line.",
+      "parentUuid": "5130a52b_f9cb8ce3",
+      "revId": "6175e9311d02a4ab10d33f6d29c65c9af4aecbd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
