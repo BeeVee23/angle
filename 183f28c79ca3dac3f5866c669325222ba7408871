@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a8cd30f_6cc57e02",
+        "filename": "scripts/roll_aosp.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-05-28T23:55:47Z",
+      "side": 1,
+      "message": "Thanks both for the suggestions. I refactored how we parse the arguments and add a helper message print if the script is ran with `roll_aosp.sh -h`. The existing script run behavior remains unchanged, e.g. `roll_aosp.sh --genAndroidBp --enableApiTrace` will be processed the same way as before. Please take a look.",
+      "parentUuid": "e18e982c_41593cc9",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 4
+      },
+      "revId": "183f28c79ca3dac3f5866c669325222ba7408871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cee2549f_7a64396f",
@@ -61,6 +85,30 @@
       "writtenOn": "2026-05-28T21:10:11Z",
       "side": 1,
       "message": "Can we add this check to the script itself, so we can make `cleanGitSubModules \u003d true` the default and make this a bit easier for people to use?",
+      "range": {
+        "startLine": 287,
+        "startChar": 0,
+        "endLine": 288,
+        "endChar": 34
+      },
+      "revId": "183f28c79ca3dac3f5866c669325222ba7408871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0098b1d8_b663f7a2",
+        "filename": "scripts/roll_aosp.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-05-28T23:55:47Z",
+      "side": 1,
+      "message": "I made the change to default `$CLEAN_GIT_SUBMODULES` to true when the script is ran inside Android repo.",
+      "parentUuid": "cee2549f_7a64396f",
       "range": {
         "startLine": 287,
         "startChar": 0,
