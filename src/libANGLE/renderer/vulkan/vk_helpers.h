@@ -1011,9 +1011,9 @@ class BufferHelper : public ReadWriteResource
         mDescriptorSetCacheManager.addKey(sharedCacheKey);
     }
 
-    angle::Result initializeNonZeroMemory(ErrorContext *context,
-                                          VkBufferUsageFlags usage,
-                                          VkDeviceSize size);
+    angle::Result initializeRobustMemory(ErrorContext *context, VkBufferUsageFlags usage);
+
+    angle::Result initializeNonZeroMemory(ErrorContext *context, VkBufferUsageFlags usage);
 
     // Buffer's user size and allocation size may be different due to alignment requirement. In
     // normal usage we just use the actual allocation size and it is good enough. But when
@@ -1071,6 +1071,10 @@ class BufferHelper : public ReadWriteResource
     const Buffer &getBufferForVertexArrayImpl(ContextVk *contextVk,
                                               VkDeviceSize actualDataSize,
                                               VkDeviceSize *offsetOut);
+
+    angle::Result initializeMemoryWithValueImpl(ErrorContext *context,
+                                                VkBufferUsageFlags usage,
+                                                const int *value);
 
     // Suballocation object.
     BufferSuballocation mSuballocation;
