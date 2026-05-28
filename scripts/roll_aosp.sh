@@ -89,7 +89,7 @@ function generate_Android_bp_file() {
             # "angle_ir = true"
         )
 
-        if [[ "$1" == "--enableApiTrace" ]]; then
+        if [[ "$ENABLE_API_TRACE" == "true" ]]; then
             gn_args=(
                 "${gn_args[@]}"
                 "angle_enable_trace = true"
@@ -135,8 +135,56 @@ function generate_angle_commit_file() {
         angle_commit.h
 }
 
-if [[ "$1" == "--genAndroidBp" ]];then
-    generate_Android_bp_file "$2"
+function print_help() {
+    echo "Usage: roll_aosp.sh [options]"
+    echo ""
+    echo "Generate Android.bp for compiling current ANGLE code in Android repo"
+    echo ""
+    echo "Options:"
+    echo "  -h, --help              Show this help message and exit"
+    echo "  --genAndroidBp          Only test Android.bp generation without rolling deps. This should only be done in upstream chromium ANGLE checkout for testing purposes"
+    echo "  --enableApiTrace        Enable API tracing in the generated Android.bp"
+    echo "  --cleanGitSubModules    Clean up git submodules at the end. This should only be done in Android external/angle checkout."
+    echo ""
+    echo "It is allowed to pass multiple options to the script, for example:"
+    echo "  roll_aosp.sh --enableApiTrace --cleanGitSubModules"
+}
+
+CLEAN_GIT_SUBMODULES=false
+GEN_ANDROID_BP=false
+ENABLE_API_TRACE=false
+
+if [[ $# -eq 1 && ( "$1" == "-h" || "$1" == "--help" ) ]]; then
+    print_help
+    exit 0
+fi
+
+for arg in "$@"; do
+    case "$arg" in
+        --cleanGitSubModules)
+            CLEAN_GIT_SUBMODULES=true
+            ;;
+        --genAndroidBp)
+            GEN_ANDROID_BP=true
+            ;;
+        --enableApiTrace)
+            ENABLE_API_TRACE=true
+            ;;
+        -h|--help)
+            print_help
+            ;;
+        *)
+            echo "Error: Unknown option '$arg'"
+            echo ""
+            print_help
+            exit 1
+            ;;
+    esac
+done
+
+
+if [[ "$GEN_ANDROID_BP" == "true" ]]; then
+    generate_Android_bp_file
     exit 0
 fi
 
@@ -275,3 +323,20 @@ done
 
 # Done with depot_tools
 rm -rf $DEPOT_TOOLS_DIR
+
+# If --cleanGitSubModules argument is passed, clean the submodules.
+# This should only be performed when manually run the roll_aosp.sh in
+# android_checkout/external/angle.
+if [[ "$CLEAN_GIT_SUBMODULES" == "true" ]]; then
+    # delete submodules
+    # first save the submodules dir to a list
+    files=$(git ls-files -s | awk '/^160000/ { print $4; }')
+    for f in $files
+    do
+        # remove the submodules from git:
+        git rm -f --cached $f
+        # remove the submodules from disk:
+        echo "remove $f from disk"
+        rm -rf $f
+    done
+fi
