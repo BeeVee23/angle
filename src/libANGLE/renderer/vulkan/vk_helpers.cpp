@@ -4872,9 +4872,26 @@ void BufferHelper::initializeBarrierTracker(ErrorContext *context)
     mCurrentReadStages       = 0;
 }
 
+angle::Result BufferHelper::initializeRobustMemory(ErrorContext *context,
+                                                   VkBufferUsageFlags usage,
+                                                   VkDeviceSize size)
+{
+    const int initValue = 0;
+    return initializeMemoryWithValueImpl(context, usage, size, &initValue);
+}
+
 angle::Result BufferHelper::initializeNonZeroMemory(ErrorContext *context,
                                                     VkBufferUsageFlags usage,
                                                     VkDeviceSize size)
+{
+    const int initValue = 55;
+    return initializeMemoryWithValueImpl(context, usage, size, &initValue);
+}
+
+angle::Result BufferHelper::initializeMemoryWithValueImpl(ErrorContext *context,
+                                                          VkBufferUsageFlags usage,
+                                                          VkDeviceSize size,
+                                                          const int *value)
 {
     Renderer *renderer = context->getRenderer();
 
@@ -4886,7 +4903,9 @@ angle::Result BufferHelper::initializeNonZeroMemory(ErrorContext *context,
         ASSERT((usage & VK_BUFFER_USAGE_TRANSFER_DST_BIT) != 0);
         // Staging buffer memory is non-zero-initialized in 'init'.
         StagingBuffer stagingBuffer;
-        ANGLE_TRY(stagingBuffer.init(context, size, StagingUsage::Both));
+        // TODO: init() includes setting the staging buffer to a non-zero value, which should be
+        // updated to use the `value` here.
+        ANGLE_TRY(stagingBuffer.init(context, size, StagingUsage::Both, value));
 
         // Queue a DMA copy.
         VkBufferCopy copyRegion = {};
@@ -4919,9 +4938,8 @@ angle::Result BufferHelper::initializeNonZeroMemory(ErrorContext *context,
     {
         // Can map the memory.
         // Pick an arbitrary value to initialize non-zero memory for sanitization.
-        constexpr int kNonZeroInitValue = 55;
         uint8_t *mapPointer             = mSuballocation.getMappedMemory();
-        memset(mapPointer, kNonZeroInitValue, static_cast<size_t>(getSize()));
+        memset(mapPointer, *value, static_cast<size_t>(getSize()));
         if (!isCoherent())
         {
             mSuballocation.flush(renderer);
@@ -6210,7 +6228,10 @@ angle::Result ImageHelper::initializeNonZeroMemory(ErrorContext *context,
         // If format is compressed, set its contents through buffer copies.
 
         // The staging buffer memory is non-zero-initialized in 'init'.
-        ANGLE_TRY(stagingBuffer.init(context, size, StagingUsage::Write));
+        // Pick an arbitrary value to initialize non-zero memory for sanitization.
+        // Note that 0x3F3F3F3F as float is about 0.75.
+        constexpr int initValue = 0x3F;
+        ANGLE_TRY(stagingBuffer.init(context, size, StagingUsage::Write, &initValue));
 
         for (LevelIndex level(0); level < LevelIndex(mLevelCount); ++level)
         {
