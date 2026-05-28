@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6ae9641_4626a6a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-28T01:41:34Z",
+      "side": 1,
+      "message": "I don\u0027t have the expertise to properly review this, but +1 since this is just for test code.\n\nFWIW, I think it\u0027s best if we didn\u0027t do this and used SDL (and possibly replace the existing X11 and win32 impls too), assuming that\u0027s easy to integrate as a third_party.",
+      "revId": "a54e63c06c51e52ecbb6a3f3f8468c72528b78fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
