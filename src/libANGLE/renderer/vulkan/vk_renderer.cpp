@@ -7442,6 +7442,15 @@ bool Renderer::haveSameFormatFeatureBits(angle::FormatID formatID1, angle::Forma
            hasImageFormatFeatureBits(formatID2, fmt1OptimalFeatureBits);
 }
 
+angle::FormatID Renderer::getOrAllocExternalFormatID(uint64_t externalFormat,
+                                                     VkFormat colorAttachmentFormat,
+                                                     VkFormatFeatureFlags formatFeatures)
+{
+    angle::FormatID externalFormatID = mExternalFormatTable.getOrAllocExternalFormatID(
+        this, externalFormat, colorAttachmentFormat, formatFeatures, &mFormatTable);
+    return externalFormatID;
+}
+
 void Renderer::cleanupGarbage(bool *anyGarbageCleanedOut)
 {
     bool anyCleaned = false;

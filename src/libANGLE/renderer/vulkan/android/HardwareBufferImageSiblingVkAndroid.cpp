@@ -490,11 +490,10 @@ angle::Result HardwareBufferImageSiblingVkAndroid::initImpl(DisplayVk *displayVk
     {
         if ((usage & VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT) != 0)
         {
-            angle::FormatID externalFormatID =
-                renderer->getExternalFormatTable()->getOrAllocExternalFormatID(
-                    bufferFormatProperties.externalFormat,
-                    bufferFormatResolveProperties.colorAttachmentFormat,
-                    bufferFormatProperties.formatFeatures);
+            angle::FormatID externalFormatID = renderer->getOrAllocExternalFormatID(
+                bufferFormatProperties.externalFormat,
+                bufferFormatResolveProperties.colorAttachmentFormat,
+                bufferFormatProperties.formatFeatures);
 
             vkFormat = &renderer->getFormat(externalFormatID);
             mFormat  = gl::Format(vkFormat->getIntendedGLFormat());

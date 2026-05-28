@@ -390,7 +390,7 @@ void DeriveRenderingInfo(Renderer *renderer,
         if (isYUVExternalFormat)
         {
             const vk::ExternalYuvFormatInfo &externalFormatInfo =
-                renderer->getExternalFormatTable()->getExternalFormatInfo(attachmentFormatID);
+                renderer->getExternalFormatInfo(attachmentFormatID);
             infoOut->externalFormat.externalFormat = externalFormatInfo.externalFormat;
             attachmentFormat = renderer->nullColorAttachmentWithExternalFormatResolve()
                                    ? VK_FORMAT_UNDEFINED
@@ -7671,7 +7671,7 @@ angle::Result RenderPassCache::MakeRenderPass(vk::ErrorContext *context,
             // For rendering to YUV, chain on the external format info to the resolve
             // attachment
             const vk::ExternalYuvFormatInfo &externalFormatInfo =
-                renderer->getExternalFormatTable()->getExternalFormatInfo(attachmentFormatID);
+                renderer->getExternalFormatInfo(attachmentFormatID);
             externalFormat.externalFormat        = externalFormatInfo.externalFormat;
             VkAttachmentDescription2 &attachment = attachmentDescs[attachmentCount.get()];
             attachment.pNext                     = &externalFormat;
@@ -7704,7 +7704,7 @@ angle::Result RenderPassCache::MakeRenderPass(vk::ErrorContext *context,
         if (isYUVExternalFormat)
         {
             const vk::ExternalYuvFormatInfo &externalFormatInfo =
-                renderer->getExternalFormatTable()->getExternalFormatInfo(attachmentFormatID);
+                renderer->getExternalFormatInfo(attachmentFormatID);
             attachmentDescs[attachmentCount.get()].format =
                 externalFormatInfo.colorAttachmentFormat;
         }
@@ -7826,7 +7826,7 @@ angle::Result RenderPassCache::MakeRenderPass(vk::ErrorContext *context,
         if (isYUVExternalFormat)
         {
             const vk::ExternalYuvFormatInfo &externalFormatInfo =
-                renderer->getExternalFormatTable()->getExternalFormatInfo(attachmentFormatID);
+                renderer->getExternalFormatInfo(attachmentFormatID);
             externalFormat.externalFormat        = externalFormatInfo.externalFormat;
             VkAttachmentDescription2 &attachment = attachmentDescs[attachmentCount.get()];
             attachment.pNext                     = &externalFormat;

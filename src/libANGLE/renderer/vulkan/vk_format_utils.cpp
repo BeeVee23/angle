@@ -335,9 +335,26 @@ void FormatTable::initialize(Renderer *renderer, gl::TextureCapsMap *outTextureC
     }
 }
 
-angle::FormatID ExternalFormatTable::getOrAllocExternalFormatID(uint64_t externalFormat,
+void FormatTable::initExternalFormatWithColorAttachmentFormat(Renderer *renderer,
+                                                              angle::FormatID externalFormatID,
+                                                              VkFormat colorAttachmentVkFormat)
+{
+    ASSERT(externalFormatID >= angle::FormatID::EXTERNAL0 &&
+           externalFormatID <= angle::FormatID::EXTERNAL7);
+
+    angle::FormatID colorAttachmentFormatID = GetFormatIDFromVkFormat(colorAttachmentVkFormat);
+    const Format &colorAttachmentFormat     = renderer->getFormat(colorAttachmentFormatID);
+
+    Format &format = mFormatData[static_cast<size_t>(externalFormatID)];
+    // format.mActualRenderableImageFormatID = colorAttachmentFormatID;
+    format.mIntendedGLFormat = colorAttachmentFormat.mIntendedGLFormat;
+}
+
+angle::FormatID ExternalFormatTable::getOrAllocExternalFormatID(Renderer *renderer,
+                                                                uint64_t externalFormat,
                                                                 VkFormat colorAttachmentFormat,
-                                                                VkFormatFeatureFlags formatFeatures)
+                                                                VkFormatFeatureFlags formatFeatures,
+                                                                FormatTable *formatTable)
 {
     std::unique_lock<angle::SimpleMutex> lock(mExternalYuvFormatMutex);
     for (size_t index = 0; index < mExternalYuvFormats.size(); index++)
@@ -358,8 +375,13 @@ angle::FormatID ExternalFormatTable::getOrAllocExternalFormatID(uint64_t externa
     }
 
     mExternalYuvFormats.push_back({externalFormat, colorAttachmentFormat, formatFeatures});
-    return angle::FormatID(ToUnderlying(angle::FormatID::EXTERNAL0) + mExternalYuvFormats.size() -
-                           1);
+    angle::FormatID externalFormatID =
+        angle::FormatID(ToUnderlying(angle::FormatID::EXTERNAL0) + mExternalYuvFormats.size() - 1);
+
+    formatTable->initExternalFormatWithColorAttachmentFormat(renderer, externalFormatID,
+                                                             colorAttachmentFormat);
+
+    return externalFormatID;
 }
 
 const ExternalYuvFormatInfo &ExternalFormatTable::getExternalFormatInfo(

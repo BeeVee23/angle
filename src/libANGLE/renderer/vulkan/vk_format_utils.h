@@ -201,6 +201,10 @@ class FormatTable final : angle::NonCopyable
     // Also initializes the TextureCapsMap and the compressedTextureCaps in the Caps instance.
     void initialize(Renderer *renderer, gl::TextureCapsMap *outTextureCapsMap);
 
+    void initExternalFormatWithColorAttachmentFormat(Renderer *renderer,
+                                                     angle::FormatID externalFormat,
+                                                     VkFormat colorAttachmentFormat);
+
     ANGLE_INLINE const Format &operator[](GLenum internalFormat) const
     {
         angle::FormatID formatID = angle::Format::InternalFormatToID(internalFormat);
@@ -235,9 +239,11 @@ class ExternalFormatTable final : angle::NonCopyable
   public:
     // Convert externalFormat to one of angle::FormatID::EXTERNALn so that we can pass around in
     // ANGLE
-    angle::FormatID getOrAllocExternalFormatID(uint64_t externalFormat,
+    angle::FormatID getOrAllocExternalFormatID(Renderer *renderer,
+                                               uint64_t externalFormat,
                                                VkFormat colorAttachmentFormat,
-                                               VkFormatFeatureFlags formatFeatures);
+                                               VkFormatFeatureFlags formatFeatures,
+                                               FormatTable *formatTable);
     const ExternalYuvFormatInfo &getExternalFormatInfo(angle::FormatID format) const;
 
   private:

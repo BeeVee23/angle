@@ -6928,8 +6928,7 @@ angle::Result ImageHelper::initRgbDrawImageForYuvResolve(ErrorContext *context,
 {
     // Find the RGB format corresponding to the YUV format
     const vk::ExternalYuvFormatInfo &externalFormatInfo =
-        context->getRenderer()->getExternalFormatTable()->getExternalFormatInfo(
-            resolveImage.getActualFormatID());
+        context->getRenderer()->getExternalFormatInfo(resolveImage.getActualFormatID());
     const angle::FormatID formatID =
         vk::GetFormatIDFromVkFormat(externalFormatInfo.colorAttachmentFormat);
 

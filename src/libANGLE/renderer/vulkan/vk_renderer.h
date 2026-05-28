@@ -682,7 +682,13 @@ class Renderer : angle::NonCopyable
 #endif
     }
 
-    vk::ExternalFormatTable *getExternalFormatTable() { return &mExternalFormatTable; }
+    const ExternalYuvFormatInfo &getExternalFormatInfo(angle::FormatID format) const
+    {
+        return mExternalFormatTable.getExternalFormatInfo(format);
+    }
+    angle::FormatID getOrAllocExternalFormatID(uint64_t externalFormat,
+                                               VkFormat colorAttachmentFormat,
+                                               VkFormatFeatureFlags formatFeatures);
 
     std::ostringstream &getPipelineCacheGraphStream() { return mPipelineCacheGraph; }
     bool isPipelineCacheGraphDumpEnabled() const { return mDumpPipelineCacheGraph; }
