@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1530e7ad_51f77e98",
+        "filename": "src/libANGLE/validationES.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1220,
+      "author": {
+        "id": 1172235
+      },
+      "writtenOn": "2026-05-28T01:45:05Z",
+      "side": 1,
+      "message": "Bit confusing name. Maybe `ValidateNoActivePLSConflict`?",
+      "range": {
+        "startLine": 1220,
+        "startChar": 5,
+        "endLine": 1220,
+        "endChar": 30
+      },
+      "revId": "e89ae082bf1d6f808e34353aebe83688114a1070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12b2be1b_8839ae09",
+        "filename": "src/libANGLE/validationES3.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1435,
+      "author": {
+        "id": 1172235
+      },
+      "writtenOn": "2026-05-28T01:45:05Z",
+      "side": 1,
+      "message": "this one seems to have been missing validation for the case where it was bound to PLS (not to the FB)? so, must be missing a test",
+      "revId": "e89ae082bf1d6f808e34353aebe83688114a1070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdc3483a_2be802ce",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 4863,
+      "author": {
+        "id": 1172235
+      },
+      "writtenOn": "2026-05-28T01:45:05Z",
+      "side": 1,
+      "message": "maybe test:\n- textures/renderbuffers that are not bound to anything (or, I guess, to a non-current FBO??) should succeed even if PLS is active\n- I assume there are at least _some_ tests for the object being bound to PLS but there seems to be a case missing noted above",
+      "revId": "e89ae082bf1d6f808e34353aebe83688114a1070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
