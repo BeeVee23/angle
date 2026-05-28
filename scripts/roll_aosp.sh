@@ -135,6 +135,13 @@ function generate_angle_commit_file() {
         angle_commit.h
 }
 
+# throw an error if ANGLE_UPSTREAM_HASH is not set (b/348044346)
+if [[ -z "${ANGLE_UPSTREAM_HASH}" ]]; then
+    echo "ANGLE_UPSTREAM_HASH environment variable is not set. Please run \"export ANGLE_UPSTREAM_HASH {git_hash}\" before running roll_aosp.sh."
+    echo "{git_hash} should be the git hash of the most recent ANGLE commit in upstream that current repo has already rolled in."
+    exit 1
+fi
+
 CLEAN_GIT_SUBMODULES=false
 for arg in "$@"; do
     if [[ "$arg" == "--cleanGitSubModules" ]]; then
