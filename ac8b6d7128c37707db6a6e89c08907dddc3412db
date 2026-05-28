@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bd537dd_daa67eed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-05-28T17:29:46Z",
+      "side": 1,
+      "message": "PTAL Pixel 6 Android 14 and Galaxy S24 failures\nhttps://ci.chromium.org/ui/p/angle/builders/ci/angle-android-arm64-google-pixel6-exp-rel/283/overview\nhttps://ci.chromium.org/ui/p/angle/builders/ci/angle-android-arm64-samsung-s24-rel/303/overview",
+      "revId": "ac8b6d7128c37707db6a6e89c08907dddc3412db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
