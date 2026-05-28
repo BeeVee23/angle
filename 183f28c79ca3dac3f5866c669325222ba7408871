@@ -22,6 +22,53 @@
       },
       "revId": "183f28c79ca3dac3f5866c669325222ba7408871",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e18e982c_41593cc9",
+        "filename": "scripts/roll_aosp.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2026-05-28T21:10:11Z",
+      "side": 1,
+      "message": "I think Amirali\u0027s comment is pointing out that it\u0027s time to use better argument parsing to handle these, while also adding a useful help command to explain it all. Jetski should be able to get this cleaned up pretty easily.\n\nSomething like the following (taken from one of my personal scripts) gives the general idea of how it would look.\n\n```\n# Parse command-line arguments\nwhile [[ $# -gt 0 ]]; do\n    case $1 in\n        -h|--help)\n            echo \"Usage: $0 [-s \u003cserial\u003e] \u003cdestination_directory\u003e\"\n            echo \"Options:\"\n            echo \"  -h, --help       Show this help message and exit\"\n            echo \"  -s, --serial     Specify adb device serial\"\n            exit 0\n            ;;\n        -s|--serial)\n            SERIAL\u003d\"$2\"\n            shift 2\n            ;;\n        *)\n            # If it doesn\u0027t match a flag, assume it\u0027s the destination directory\n            if [ -z \"$DEST_DIR\" ]; then\n                DEST_DIR\u003d\"$1\"\n                shift\n            else\n                echo \"Error: Unknown argument \u0027$1\u0027\"\n                echo \"Usage: $0 [-s \u003cserial\u003e] \u003cdestination_directory\u003e\"\n                exit 1\n            fi\n            ;;\n    esac\ndone\n```",
+      "parentUuid": "b06fc980_1bb6cab1",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 4
+      },
+      "revId": "183f28c79ca3dac3f5866c669325222ba7408871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cee2549f_7a64396f",
+        "filename": "scripts/roll_aosp.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2026-05-28T21:10:11Z",
+      "side": 1,
+      "message": "Can we add this check to the script itself, so we can make `cleanGitSubModules \u003d true` the default and make this a bit easier for people to use?",
+      "range": {
+        "startLine": 287,
+        "startChar": 0,
+        "endLine": 288,
+        "endChar": 34
+      },
+      "revId": "183f28c79ca3dac3f5866c669325222ba7408871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
