@@ -16,6 +16,23 @@
       "message": "@ballway@google.com  Could you test this to see your bug is still fixed with this?",
       "revId": "6175e9311d02a4ab10d33f6d29c65c9af4aecbd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb329885_deb842bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-05-28T18:52:43Z",
+      "side": 1,
+      "message": "I triggered these for you\nhttps://ci.chromium.org/ui/p/angle/builders/try/angle-try-android-arm64-google-pixel6-exp-rel/6/overview\nhttps://ci.chromium.org/ui/p/angle/builders/try/angle-try-android-arm64-samsung-s24-rel/38/overview",
+      "revId": "6175e9311d02a4ab10d33f6d29c65c9af4aecbd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
