@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "45d90645_97bb6d10",
+        "filename": "src/libANGLE/renderer/vulkan/find_unwrapped_vk_calls.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2026-05-28T14:59:08Z",
+      "side": 1,
+      "message": "Thanks. Need to check.",
+      "parentUuid": "b1f83a06_4bc9b07e",
+      "revId": "346396b1fef73dc6f822d506c34044521c588b28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9d177968_34720d3f",
         "filename": "src/libANGLE/renderer/vulkan/find_unwrapped_vk_calls.py",
         "patchSetId": 20
@@ -31,6 +49,24 @@
       "writtenOn": "2026-05-28T13:56:50Z",
       "side": 1,
       "message": "Given the complexities of this, you might want to add some unit tests somewhere",
+      "revId": "346396b1fef73dc6f822d506c34044521c588b28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bbbcffc_041e15bd",
+        "filename": "src/libANGLE/renderer/vulkan/find_unwrapped_vk_calls.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2026-05-28T14:59:08Z",
+      "side": 1,
+      "message": "I will think something.",
+      "parentUuid": "9d177968_34720d3f",
       "revId": "346396b1fef73dc6f822d506c34044521c588b28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
