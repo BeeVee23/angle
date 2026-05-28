@@ -10026,6 +10026,143 @@ TEST_P(VulkanPerformanceCounterTest_TileMemory,
     EXPECT_PIXEL_RECT_EQ(0, 0, kWidth, kHeight, GLColor::green);
 }
 
+// Regression test: deleting a depth renderbuffer that is the (stale) cached
+// depth-stencil render target of the currently-bound but unsynced draw
+// framebuffer must not lead to a use-after-free.
+TEST_P(VulkanPerformanceCounterTest_TileMemory, DeleteDepthRenderbufferOfUnsyncedDrawFBOThenFinish)
+{
+    ANGLE_SKIP_TEST_IF(!isFeatureEnabled(Feature::SimulateTileMemoryForTesting) &&
+                       !isFeatureEnabled(Feature::SupportsTileMemoryHeap));
+
+    setupPrograms();
+
+    constexpr GLsizei kWidth  = 64;
+    constexpr GLsizei kHeight = 64;
+
+    // fboA with depth renderbuffer depthA.
+    GLTexture colA;
+    glBindTexture(GL_TEXTURE_2D, colA);
+    glTexStorage2D(GL_TEXTURE_2D, 1, GL_RGBA8, kWidth, kHeight);
+    GLRenderbuffer depthA;
+    glBindRenderbuffer(GL_RENDERBUFFER, depthA);
+    glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT16, kWidth, kHeight);
+    GLFramebuffer fboA;
+    glBindFramebuffer(GL_FRAMEBUFFER, fboA);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, colA, 0);
+    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, depthA);
+    ASSERT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
+    glViewport(0, 0, kWidth, kHeight);
+
+    // Step 1: start a render pass on fboA with depthA -> populates
+    glEnable(GL_DEPTH_TEST);
+    glDepthFunc(GL_ALWAYS);
+    glDepthMask(GL_TRUE);
+    glClearDepthf(1.0f);
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    drawQuad(drawRed, essl1_shaders::PositionAttrib(), 0.0f);
+
+    // Step 2: invalidate depth so depthA is content-undefined when RP_A ends.
+    GLenum depthAtt = GL_DEPTH_ATTACHMENT;
+    glInvalidateFramebuffer(GL_FRAMEBUFFER, 1, &depthAtt);
+
+    // fboB with depth renderbuffer depthB.
+    GLTexture colB;
+    glBindTexture(GL_TEXTURE_2D, colB);
+    glTexStorage2D(GL_TEXTURE_2D, 1, GL_RGBA8, kWidth, kHeight);
+    GLRenderbuffer depthB;
+    glBindRenderbuffer(GL_RENDERBUFFER, depthB);  // also unbinds depthA
+    glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT16, kWidth, kHeight);
+    GLFramebuffer fboB;
+    glBindFramebuffer(GL_FRAMEBUFFER, fboB);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, colB, 0);
+    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, depthB);
+    ASSERT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
+
+    // Step 3: draw on fboB -> closes RP_A, opens RP_B,
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    drawQuad(drawRed, essl1_shaders::PositionAttrib(), 0.0f);
+
+    // Step 4: rebind fboA as the *draw* framebuffer. Front-end state only:
+    // FramebufferVk for fboA is NOT synced; its mRenderTargetCache.depthStencil
+    // still points at depthA's RenderTargetVk. RenderPass B remains open in the backend.
+    glBindFramebuffer(GL_DRAW_FRAMEBUFFER, fboA);
+
+    // Step 5: delete depthA. This auto-detached from fboA.
+    depthA.reset();
+
+    // Step 6: glFinish(), which triggers submission. It should not access deleted render targets.
+    glFinish();
+
+    EXPECT_GL_NO_ERROR();
+}
+
+// Regression test: deleting a color renderbuffer of the currently-bound but unsynced draw
+// framebuffer must not lead to a use-after-free.
+TEST_P(VulkanPerformanceCounterTest_TileMemory, DeleteColorRenderbufferOfUnsyncedDrawFBOThenFinish)
+{
+    ANGLE_SKIP_TEST_IF(!isFeatureEnabled(Feature::SimulateTileMemoryForTesting) &&
+                       !isFeatureEnabled(Feature::SupportsTileMemoryHeap));
+
+    setupPrograms();
+
+    constexpr GLsizei kWidth  = 64;
+    constexpr GLsizei kHeight = 64;
+
+    // fboA with depth renderbuffer depthA
+    GLTexture colA;
+    glBindTexture(GL_TEXTURE_2D, colA);
+    glTexStorage2D(GL_TEXTURE_2D, 1, GL_RGBA8, kWidth, kHeight);
+    GLRenderbuffer depthA;
+    glBindRenderbuffer(GL_RENDERBUFFER, depthA);
+    glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT16, kWidth, kHeight);
+    GLFramebuffer fboA;
+    glBindFramebuffer(GL_FRAMEBUFFER, fboA);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, colA, 0);
+    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, depthA);
+    ASSERT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
+    glViewport(0, 0, kWidth, kHeight);
+
+    // Step 1: start a render pass on fboA with depthA
+    glEnable(GL_DEPTH_TEST);
+    glDepthFunc(GL_ALWAYS);
+    glDepthMask(GL_TRUE);
+    glClearDepthf(1.0f);
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    drawQuad(drawRed, essl1_shaders::PositionAttrib(), 0.0f);
+
+    // Step 2: invalidate depthA so that it is content-undefined.
+    GLenum depthAtt = GL_DEPTH_ATTACHMENT;
+    glInvalidateFramebuffer(GL_FRAMEBUFFER, 1, &depthAtt);
+
+    // fboB with depth renderbuffer depthB.
+    GLTexture colB;
+    glBindTexture(GL_TEXTURE_2D, colB);
+    glTexStorage2D(GL_TEXTURE_2D, 1, GL_RGBA8, kWidth, kHeight);
+    GLRenderbuffer depthB;
+    glBindRenderbuffer(GL_RENDERBUFFER, depthB);  // also unbinds depthA
+    glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT16, kWidth, kHeight);
+    GLFramebuffer fboB;
+    glBindFramebuffer(GL_FRAMEBUFFER, fboB);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, colB, 0);
+    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, depthB);
+    ASSERT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
+
+    // Step 3: draw on fboB
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    drawQuad(drawRed, essl1_shaders::PositionAttrib(), 0.0f);
+
+    // Step 4: rebind fboA as the draw framebuffer.
+    glBindFramebuffer(GL_DRAW_FRAMEBUFFER, fboA);
+
+    // Step 5: delete colA. This auto-detached from fboA and makes fboA dirty.
+    colA.reset();
+
+    // Step 6: glFinish(), which triggers submission. It should not access any deleted objects.
+    glFinish();
+
+    EXPECT_GL_NO_ERROR();
+}
+
 class VulkanPerformanceCounterTest_ClipDistance : public VulkanPerformanceCounterTest
 {};
 
