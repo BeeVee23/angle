@@ -4872,9 +4872,25 @@ void BufferHelper::initializeBarrierTracker(ErrorContext *context)
     mCurrentReadStages       = 0;
 }
 
+angle::Result BufferHelper::initializeRobustMemory(ErrorContext *context,
+                                                   VkBufferUsageFlags usage,
+                                                   VkDeviceSize size)
+{
+    return initializeMemoryWithValueImpl(context, usage, size, 0);
+}
+
 angle::Result BufferHelper::initializeNonZeroMemory(ErrorContext *context,
                                                     VkBufferUsageFlags usage,
                                                     VkDeviceSize size)
+{
+    constexpr int kNonZeroInitValue = 55;
+    return initializeMemoryWithValueImpl(context, usage, size, kNonZeroInitValue);
+}
+
+angle::Result BufferHelper::initializeMemoryWithValueImpl(ErrorContext *context,
+                                                          VkBufferUsageFlags usage,
+                                                          VkDeviceSize size,
+                                                          int value)
 {
     Renderer *renderer = context->getRenderer();
 
@@ -4886,6 +4902,8 @@ angle::Result BufferHelper::initializeNonZeroMemory(ErrorContext *context,
         ASSERT((usage & VK_BUFFER_USAGE_TRANSFER_DST_BIT) != 0);
         // Staging buffer memory is non-zero-initialized in 'init'.
         StagingBuffer stagingBuffer;
+        // TODO: init() includes setting the staging buffer to a non-zero value, which should be
+        // updated to use the `value` here.
         ANGLE_TRY(stagingBuffer.init(context, size, StagingUsage::Both));
 
         // Queue a DMA copy.
@@ -4919,9 +4937,8 @@ angle::Result BufferHelper::initializeNonZeroMemory(ErrorContext *context,
     {
         // Can map the memory.
         // Pick an arbitrary value to initialize non-zero memory for sanitization.
-        constexpr int kNonZeroInitValue = 55;
         uint8_t *mapPointer             = mSuballocation.getMappedMemory();
-        memset(mapPointer, kNonZeroInitValue, static_cast<size_t>(getSize()));
+        memset(mapPointer, value, static_cast<size_t>(getSize()));
         if (!isCoherent())
         {
             mSuballocation.flush(renderer);
