@@ -52,6 +52,24 @@
       "parentUuid": "4c31ccb7_e7a3ac1a",
       "revId": "66b208b51987fa1fda3f584589171199cd01d7fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35e2cb3e_7a4583ff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-05-28T07:25:16Z",
+      "side": 1,
+      "message": "Yep, the original submission was more of a hint..\nOf course I might fix the unintentional OOB read crash too, then.",
+      "parentUuid": "0e442d92_a3fa9ad9",
+      "revId": "66b208b51987fa1fda3f584589171199cd01d7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
