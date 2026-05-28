@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ecfda63d_01355db4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-05-28T13:55:06Z",
+      "side": 1,
+      "message": "I missed that you had uploaded another CL addressing the concerns.  Thanks!  One more question.",
+      "parentUuid": "d2a93673_4e6f2531",
+      "revId": "d2af252db0f9ea56c6ef377a4909bb644fc09495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "82258a06_8d1ef08c",
         "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2026-04-28T17:14:23Z",
       "side": 1,
       "message": "Rather than have two shell commands that differ only by 2 characters, let\u0027s modify the option itself, i.e. (untested):\n```\n        # Check whether to include kernel instructions, which require root.\n        event \u003d \"instructions\"\n        if (target_cpu_inst \u003d\u003d \u0027user\u0027):\n            event +\u003d \":u\"\n        else:\n            assert target_cpu_inst \u003d\u003d `user_and_kernel`, \u0027Unrecognized target_cpu_inst option: %s\u0027 % target_cpu_inst\n\n        # Collect cpu instructions of \"com.android.angle.test:test_process\"\n        run_adb_shell_command(f\u0027\u0027\u0027simpleperf record \\\n            -o {tmp_data_file} \\\n            -e {event} \\\n            -f 4000 \\\n            -g \\\n            -p $(pidof com.android.angle.test:test_process)\u0027\u0027\u0027)\n```",
+      "range": {
+        "startLine": 647,
+        "startChar": 0,
+        "endLine": 647,
+        "endChar": 39
+      },
+      "revId": "d2af252db0f9ea56c6ef377a4909bb644fc09495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8183dec0_0bf53f48",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-05-28T13:55:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82258a06_8d1ef08c",
       "range": {
         "startLine": 647,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b64be542_e2b7a22e",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-05-28T13:55:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c372ad44_67deb4d9",
+      "range": {
+        "startLine": 708,
+        "startChar": 0,
+        "endLine": 711,
+        "endChar": 49
+      },
+      "revId": "d2af252db0f9ea56c6ef377a4909bb644fc09495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "037396b1_7a924cfb",
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a86aef4_13d0c5e8",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1229,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-05-28T13:55:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "037396b1_7a924cfb",
+      "range": {
+        "startLine": 1229,
+        "startChar": 0,
+        "endLine": 1229,
+        "endChar": 61
+      },
+      "revId": "d2af252db0f9ea56c6ef377a4909bb644fc09495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0c9047b_26bd9c22",
@@ -100,6 +190,30 @@
       "writtenOn": "2026-04-28T17:14:23Z",
       "side": 1,
       "message": "I don\u0027t think there is a need to include `none` as an option.",
+      "range": {
+        "startLine": 1904,
+        "startChar": 58,
+        "endLine": 1904,
+        "endChar": 62
+      },
+      "revId": "d2af252db0f9ea56c6ef377a4909bb644fc09495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c48876dd_dc28263a",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1904,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-05-28T13:55:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0c9047b_26bd9c22",
       "range": {
         "startLine": 1904,
         "startChar": 58,
