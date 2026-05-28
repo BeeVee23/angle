@@ -34,6 +34,24 @@
       "parentUuid": "22fda511_29684970",
       "revId": "13050a1a86aa082fd77b4ac912b9504f962fe8fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb91de43_c3018b59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-05-28T00:12:26Z",
+      "side": 1,
+      "message": "Restructured this fix to instead generate `GL_INVALID_OPERATION` when attempting to redefine attachments of the current FBO regardless of whether they\u0027re PLS planes. Added a test. Please re-review.",
+      "parentUuid": "7f4304ac_15f3819a",
+      "revId": "13050a1a86aa082fd77b4ac912b9504f962fe8fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
