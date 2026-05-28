@@ -419,6 +419,98 @@ TEST_P(RobustResourceInitTest, BufferData)
     EXPECT_GL_TRUE(initState);
 }
 
+// Tests that the padding is also cleared out for a new uninitialized buffer (testing the feature
+// padBuffersToMaxVertexAttribStride (in Vulkan)).
+TEST_P(RobustResourceInitTest, PaddingTest)
+{
+    // TODO: It should also run with the padding feature force-enabled on Vulkan.
+    ANGLE_SKIP_TEST_IF(!hasGLExtension());
+
+    // Steps:
+    //  - Allocate a buffer (suballocated in a block using VMA), and initialize it to a value. Draw
+    //  to see the value.
+    //  - Delete the buffer without destroying the buffer block completely (since a small buffer
+    //  will remain in the same buffer block).
+    //  - Allocate a much smaller uninitialized buffer, which will end up in the space of the larger
+    //  buffer.
+    //  - Draw with the same buffer, which will end up using the data in the padding space if any.
+    //  - The output should be transparent black. The draw must not be affected by the stale data in
+    //  the padding space. This space must also be cleared during initialization.
+
+    constexpr size_t kWidth  = 4;
+    constexpr size_t kHeight = 4;
+    GLTexture readTex;
+    glBindTexture(GL_TEXTURE_2D, readTex);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, kWidth, kHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE,
+                 nullptr);
+
+    GLFramebuffer fbo;
+    glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, readTex, 0);
+
+    std::vector<GLColor> bufferInitData(2 * 1024 * 1024 / sizeof(GLColor), GLColor::yellow);
+
+    GLuint buffer;
+    glGenBuffers(1, &buffer);
+    glBindBuffer(GL_ARRAY_BUFFER, buffer);
+    glBufferData(GL_ARRAY_BUFFER, 128 * 1024, bufferInitData.data(), GL_STATIC_DRAW);
+
+    // To make sure the buffer block is not destroyed.
+    GLBuffer bufferPlaceholder;
+    glBindBuffer(GL_ARRAY_BUFFER, bufferPlaceholder);
+    glBufferData(GL_ARRAY_BUFFER, 16, bufferInitData.data(), GL_STATIC_DRAW);
+
+    constexpr char kVS[] = R"(
+        attribute vec2 position;
+        attribute vec4 testValue;
+        varying vec4 colorOut;
+        void main() {
+            gl_Position = vec4(position, 0, 1);
+            colorOut = testValue;
+        })";
+    constexpr char kFS[] = R"(
+        varying mediump vec4 colorOut;
+        void main() {
+            gl_FragColor = colorOut;
+        })";
+
+    ANGLE_GL_PROGRAM(program, kVS, kFS);
+
+    GLint testValueLoc = glGetAttribLocation(program, "testValue");
+    ASSERT_NE(-1, testValueLoc);
+
+    glBindBuffer(GL_ARRAY_BUFFER, buffer);
+    glVertexAttribPointer(testValueLoc, 4, GL_UNSIGNED_BYTE, GL_FALSE, 4, nullptr);
+    glEnableVertexAttribArray(testValueLoc);
+    glBindBuffer(GL_ARRAY_BUFFER, 0);
+    drawQuad(program, "position", 0.5f);
+    ASSERT_GL_NO_ERROR();
+    std::vector<GLColor> expected1(kWidth * kHeight, GLColor::yellow);
+    std::vector<GLColor> actual1(kWidth * kHeight);
+    glReadPixels(0, 0, kWidth, kHeight, GL_RGBA, GL_UNSIGNED_BYTE, actual1.data());
+    EXPECT_EQ(expected1, actual1);
+    glDeleteBuffers(1, &buffer);
+    glFinish();
+
+    // At this point, the suballocation should be deleted. We will now allocate a much smaller
+    // buffer in its place. Unlike the last one, it is not initialized. If the padding is not
+    // cleared out, it will show up in the data here (which should not).
+    glGenBuffers(1, &buffer);
+    glBindBuffer(GL_ARRAY_BUFFER, buffer);
+    glBufferData(GL_ARRAY_BUFFER, 4, nullptr, GL_STATIC_DRAW);
+    glVertexAttribPointer(testValueLoc, 4, GL_UNSIGNED_BYTE, GL_FALSE, 4, nullptr);
+    glEnableVertexAttribArray(testValueLoc);
+    glBindBuffer(GL_ARRAY_BUFFER, 0);
+    drawQuad(program, "position", 0.5f);
+    ASSERT_GL_NO_ERROR();
+
+    std::vector<GLColor> expected2(kWidth * kHeight, GLColor::transparentBlack);
+    std::vector<GLColor> actual2(kWidth * kHeight);
+    glReadPixels(0, 0, kWidth, kHeight, GL_RGBA, GL_UNSIGNED_BYTE, actual2.data());
+    EXPECT_EQ(expected2, actual2);
+    glDeleteBuffers(1, &buffer);
+}
+
 // Regression test for passing a zero size init buffer with the extension.
 TEST_P(RobustResourceInitTest, BufferDataZeroSize)
 {
