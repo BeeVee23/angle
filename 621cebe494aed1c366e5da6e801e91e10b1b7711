@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb2b002f_baa4579f",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3823,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-05-28T22:10:02Z",
+      "side": 1,
+      "message": "If FBO is dirty, we will skip onTileMemoryFallback() call here, which means FBO will still have invalid cache. But that is okay -- next time when you draw, it will trigger FramebufferVk::syncState() which will take care of everything.\n\nThis onTileMemoryFallback() was added in this CL: https://chromium-review.git.corp.google.com/c/angle/angle/+/7788290 . The usage case triggers the bug is that at draw call we trigger submitCommands which triggers fallback, which does not have a way to invalidate current FBO. In this situation, the FBO must already clean.\n\nFor the test, if I add glTexSubImage2D call to current FBO\u0027s attachment, it becomes feedback loop, which is undefined. But again, if you made FBO dirty, the bug b/505863137 goes away, which makes the test pointless.",
+      "parentUuid": "4c8480da_b2214754",
+      "revId": "621cebe494aed1c366e5da6e801e91e10b1b7711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad1b4c0a_207732d9",
         "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2026-05-28T18:41:53Z",
       "side": 1,
       "message": "```suggestion\n    GLRenderbuffer depthA;\n```",
+      "range": {
+        "startLine": 10047,
+        "startChar": 0,
+        "endLine": 10048,
+        "endChar": 31
+      },
+      "revId": "621cebe494aed1c366e5da6e801e91e10b1b7711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a328556f_a3490a36",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 10048,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-05-28T22:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad1b4c0a_207732d9",
       "range": {
         "startLine": 10047,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86d075f6_4a9b4cda",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 10075,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-05-28T22:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "890c6806_3a48bb66",
+      "range": {
+        "startLine": 10075,
+        "startChar": 0,
+        "endLine": 10075,
+        "endChar": 22
+      },
+      "revId": "621cebe494aed1c366e5da6e801e91e10b1b7711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95d7ce0f_41fb0f61",
@@ -81,6 +147,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04d856b9_9edf7a3c",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 10098,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-05-28T22:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95d7ce0f_41fb0f61",
+      "revId": "621cebe494aed1c366e5da6e801e91e10b1b7711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6e57ac5_fb021677",
@@ -94,6 +178,30 @@
       "writtenOn": "2026-05-28T18:41:53Z",
       "side": 1,
       "message": "The comments are instantly out of date when the CL lands (given the bug is fixed). Could you please reword to something like \"make sure there are no crashes\" instead? I\u0027d also not include the backtrace in `-\u003e` form, since it\u0027ll bitrot easily.",
+      "range": {
+        "startLine": 10089,
+        "startChar": 0,
+        "endLine": 10105,
+        "endChar": 15
+      },
+      "revId": "621cebe494aed1c366e5da6e801e91e10b1b7711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88f38159_0d46a8d8",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 10105,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-05-28T22:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6e57ac5_fb021677",
       "range": {
         "startLine": 10089,
         "startChar": 0,
