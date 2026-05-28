@@ -16,6 +16,23 @@
       "message": "Geoff, does this make sense? You can see the use case for it [here](https://chromium-review.googlesource.com/c/chromium/src/+/7870935) (note: I haven\u0027t yet been able to test that this all works end-to-end, but looking for any early feedback in case this fundamentally doesn\u0027t make sense)",
       "revId": "982fed150f76a1ccf7a4bb7bf38f477882ce80a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c024f63d_cb3e3b56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113941
+      },
+      "writtenOn": "2026-05-28T09:02:28Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "982fed150f76a1ccf7a4bb7bf38f477882ce80a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
