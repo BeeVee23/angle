@@ -26,6 +26,18 @@
 
 using namespace angle;
 
+namespace rx
+{
+// Defined in ContextVk.cpp.  Test-only fault-injection: when >0, the next
+// flushCommandsAndEndRenderPassWithoutSubmit() call returns
+// VK_ERROR_OUT_OF_HOST_MEMORY immediately AFTER endRenderPass() succeeds (i.e.
+// after the per-helper RenderTargetAttachment entry has been removed from the
+// depth ImageHelper) but BEFORE RenderPassCommandBufferHelper::reset() runs.
+// This simulates the production OOM window at vkCreateRenderPass /
+// vkCreateFramebuffer / vkAllocateCommandBuffers.
+extern int gPOCForceOOMAfterEndRenderPass;
+}  // namespace rx
+
 namespace
 {
 
@@ -126,7 +138,94 @@ TEST_P(VulkanFramebufferTest, R4G4B4A4TextureSampleOnlyActuallyUses444Format)
     EXPECT_EQ(textureVk->getImage().getActualFormatID(), formatID);
 }
 
-ANGLE_INSTANTIATE_TEST(VulkanFramebufferTest, ES3_VULKAN());
+// POC: Regression test for the function-level early-return in
+// RenderPassCommandBufferHelper::finalizeImageLayout() which now also gates
+// the depth/stencil/depth-resolve/stencil-resolve/FSR slot resets.  After
+// endRenderPass() removes the per-helper RenderTargetAttachment entry, an OOM
+// from one of the three subsequent ANGLE_TRY sites in
+// flushCommandsAndEndRenderPassWithoutSubmit() leaves the helper with
+// mRenderPassStarted==true and a populated bare mDepthAttachment.mImage whose
+// hasAttachmentUsage() is now false.  Both safety nets
+// (ShareGroupVk::finalizeImageLayoutInAllSharedContexts and
+// RenderPassCommandBufferHelper::finalizeImageLayout) early-return, so deleting
+// the renderbuffer SafeDelete()s the ImageHelper while the helper still holds
+// the dangling pointer.  The next flush re-runs endRenderPass() and
+// dereferences/writes the freed ImageHelper.
+//
+// Under ASAN this triggers heap-use-after-free in
+// finalizeDepthStencilImageLayout().
+TEST_P(VulkanFramebufferTest, DepthStencilFinalizeImageLayoutUAFAfterOOM)
+{
+    // 1) FBO with a color texture and a DEPTH24_STENCIL8 renderbuffer.
+    constexpr GLsizei kSize = 16;
+
+    GLTexture color;
+    glBindTexture(GL_TEXTURE_2D, color);
+    glTexStorage2D(GL_TEXTURE_2D, 1, GL_RGBA8, kSize, kSize);
+
+    GLuint depthRb = 0;
+    glGenRenderbuffers(1, &depthRb);
+    glBindRenderbuffer(GL_RENDERBUFFER, depthRb);
+    glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, kSize, kSize);
+
+    GLFramebuffer fbo;
+    glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, color, 0);
+    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_RENDERBUFFER,
+                              depthRb);
+    ASSERT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
+    ASSERT_GL_NO_ERROR();
+
+    // 2) Open a render pass with the depth attachment populated and depth
+    //    write enabled (so mDepthAttachment.mImage is set and the depth
+    //    ImageHelper's per-helper RenderTargetAttachment flag is set).
+    glViewport(0, 0, kSize, kSize);
+    glEnable(GL_DEPTH_TEST);
+    glDepthMask(GL_TRUE);
+    glDepthFunc(GL_ALWAYS);
+    ANGLE_GL_PROGRAM(prog, essl1_shaders::vs::Simple(), essl1_shaders::fs::Red());
+    drawQuad(prog, essl1_shaders::PositionAttrib(), 0.5f);
+    ASSERT_GL_NO_ERROR();
+
+    // 3) Inject OOM in the post-endRenderPass window.  Use a count >1 so any
+    //    incidental flush during deletion (e.g. via FramebufferCache release)
+    //    that re-enters flushCommandsAndEndRenderPassWithoutSubmit on the
+    //    still-live image also fails before reset() can run.
+    rx::gPOCForceOOMAfterEndRenderPass = 4;
+
+    // First flush: endRenderPass() succeeds -> removes the per-helper entry
+    // from the depth ImageHelper's ImageRenderPassUsage; injected OOM bails
+    // before reset().  Helper retains started()==true and the bare
+    // mDepthAttachment.mImage.  (Default reset strategy is
+    // GL_NO_RESET_NOTIFICATION_EXT, so the context is *not* lost on OOM.)
+    glFinish();
+    EXPECT_EQ(static_cast<GLenum>(GL_OUT_OF_MEMORY), glGetError());
+
+    // 4) Delete the depth renderbuffer.  RenderbufferVk::releaseAndDeleteImage
+    //    -> releaseImage -> ShareGroupVk::finalizeImageLayoutInAllSharedContexts
+    //    short-circuits (hasAttachmentUsage()==false), and
+    //    finalizeImageLayout() early-returns at the new RenderTargetAttachment
+    //    gate, so mDepthAttachment is *not* reset.  SafeDelete(mImage) then
+    //    frees the ImageHelper C++ object -> mDepthAttachment.mImage dangles.
+    glDeleteRenderbuffers(1, &depthRb);
+
+    // 5) Stop injecting and re-enter endRenderPass on the dangling slot.
+    rx::gPOCForceOOMAfterEndRenderPass = 0;
+
+    // ASAN: heap-use-after-free in
+    // RenderPassCommandBufferHelper::finalizeDepthStencilImageLayout
+    // (vk_helpers.cpp) when reading getRenderPassUsage().getFlags(this) /
+    // getActualFormat() and writing via updateImageLayoutAndBarrier() /
+    // restoreContent().
+    glFinish();
+
+    // Unreached under ASAN.
+    while (glGetError() != GL_NO_ERROR)
+    {
+    }
+}
+
+ANGLE_INSTANTIATE_TEST(VulkanFramebufferTest, ES3_VULKAN(), ES3_VULKAN_SWIFTSHADER());
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(VulkanFramebufferTest);
 
 }  // anonymous namespace

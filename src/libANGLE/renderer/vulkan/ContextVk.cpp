@@ -53,6 +53,10 @@
 
 namespace rx
 {
+// POC fault-injection counter (see flushCommandsAndEndRenderPassWithoutSubmit). Exposed for
+// white-box tests; production code never sets this.
+int gPOCForceOOMAfterEndRenderPass = 0;
+
 namespace
 {
 // If the total size of copyBufferToImage commands in the outside command buffer reaches the
@@ -7974,6 +7978,16 @@ angle::Result ContextVk::flushCommandsAndEndRenderPassWithoutSubmit(RenderPassCl
     pauseTransformFeedbackIfActiveUnpaused();
 
     ANGLE_TRY(mRenderPassCommands->endRenderPass(this));
+
+    // POC fault-injection: simulate VK_ERROR_OUT_OF_HOST_MEMORY from
+    // getRenderPassWithOps / packResolveViewsAndCreateFramebuffer / flushRenderPassCommands
+    // *after* endRenderPass has cleared the per-helper RenderTargetAttachment entry but
+    // *before* RenderPassCommandBufferHelper::reset() runs.
+    if (gPOCForceOOMAfterEndRenderPass > 0)
+    {
+        --gPOCForceOOMAfterEndRenderPass;
+        ANGLE_VK_TRY(this, VK_ERROR_OUT_OF_HOST_MEMORY);
+    }
 
     if (kEnableCommandStreamDiagnostics)
     {
