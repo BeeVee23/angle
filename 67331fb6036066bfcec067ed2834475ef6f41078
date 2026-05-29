@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "254d7198_c13d38ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-05-29T00:20:08Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "67331fb6036066bfcec067ed2834475ef6f41078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18aadb7c_b948f612",
+        "filename": "scripts/roll_aosp.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-05-29T00:20:08Z",
+      "side": 1,
+      "message": "nit: It could be one `echo` with multiple lines?",
+      "range": {
+        "startLine": 139,
+        "startChar": 4,
+        "endLine": 151,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "27dedae6_3e92adcd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "scripts/roll_aosp.sh",
+              "range": {
+                "startLine": 139,
+                "startChar": 0,
+                "endLine": 152,
+                "endChar": 0
+              },
+              "replacement": "    echo \"Usage: roll_aosp.sh [options]\n\nGenerate Android.bp for compiling current ANGLE code in Android repo\n\nOptions:\n  -h, --help              Show this help message and exit\n  --genAndroidBp          Only test Android.bp generation without rolling deps. This should only be done in upstream chromium ANGLE checkout for testing purposes\n  --enableApiTrace        Enable API tracing in the generated Android.bp\n  --cleanGitSubmodules    Clean up git submodules at the end (default to true when inside Android repo)\n  --noCleanGitSubmodules  Do not clean up git submodules at the end\n\nIt is allowed to pass multiple options to the script, for example:\n  roll_aosp.sh --enableApiTrace --cleanGitSubmodules\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "67331fb6036066bfcec067ed2834475ef6f41078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
