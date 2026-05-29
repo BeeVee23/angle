@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59fc4875_288fd3b4",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 10042,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-05-29T17:38:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3c8bc6e_56989559",
+      "revId": "f8cf21dd9018c880a9fcb3530ebd75bc07ae95c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "560ef090_724023fe",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "043a9fe6_544e430e",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 10064,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-05-29T17:38:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "560ef090_724023fe",
+      "revId": "f8cf21dd9018c880a9fcb3530ebd75bc07ae95c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17f54229_e35b7962",
@@ -48,6 +84,24 @@
       "writtenOn": "2026-05-29T01:05:05Z",
       "side": 1,
       "message": "Do you mean \"its mRenderTargetCache.mColorRenderTargets still points at colA\"",
+      "revId": "f8cf21dd9018c880a9fcb3530ebd75bc07ae95c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d323e3b3_f9e9e8c5",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 10155,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-05-29T17:38:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17f54229_e35b7962",
       "revId": "f8cf21dd9018c880a9fcb3530ebd75bc07ae95c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
