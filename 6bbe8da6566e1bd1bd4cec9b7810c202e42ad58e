@@ -22,6 +22,30 @@
       },
       "revId": "6bbe8da6566e1bd1bd4cec9b7810c202e42ad58e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8160254_493b09de",
+        "filename": "scripts/roll_aosp.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-05-29T18:21:26Z",
+      "side": 1,
+      "message": "That\u0027s a good point.\n\nI made the code change so that:\n1. If user passes `--cleanGitSubmodules` argument, they need to pass a \"true\" or \"false\" value to `--cleanGitSubmodules` argument.\n2. if user passes `--cleanGitSubmodules` more than once, print the error and exit.",
+      "parentUuid": "ab551e5e_1b55148a",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 67
+      },
+      "revId": "6bbe8da6566e1bd1bd4cec9b7810c202e42ad58e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
