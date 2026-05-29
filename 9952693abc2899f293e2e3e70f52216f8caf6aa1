@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dbe0cda_d58c8793",
+        "filename": "src/tests/gl_tests/DrawElementsTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-05-29T09:32:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8584df93_cec0f45c",
+      "range": {
+        "startLine": 861,
+        "startChar": 0,
+        "endLine": 864,
+        "endChar": 5
+      },
+      "revId": "9952693abc2899f293e2e3e70f52216f8caf6aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f379735_3a24ee16",
@@ -65,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f48ccf76_d523eef1",
+        "filename": "src/tests/gl_tests/DrawElementsTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-05-29T09:32:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f379735_3a24ee16",
+      "revId": "9952693abc2899f293e2e3e70f52216f8caf6aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34ebe6d5_7d522362",
@@ -78,6 +120,24 @@
       "writtenOn": "2026-05-22T14:42:22Z",
       "side": 1,
       "message": "Given all the `\u0026\u0026 !usePrimitiveRestart` cases, my suggestion is to either:\n\n1. If you take my suggestion above to use `ANGLE_INSTANTIATE_TEST_COMBINE_*`, define an enum class with 17 values, one where `usePrimitiveRestart` is false, the other 16 where it\u0027s true + the combination of `drawStrip`, `addOffset`, `useClientSideArrays` and `useProvokingVertexFirst` booleans.\n\n2. If you keep the test as an uber-test, you can remove the `for (usePrimitiveRestart...)` and have two nested loops under `useFlag`, one with 4 nested loops where `usePrimitiveRestart` is false, and one with 8 where it\u0027s true.\n\n(my preference is the first choice)",
+      "revId": "9952693abc2899f293e2e3e70f52216f8caf6aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26f3f75a_d9dba619",
+        "filename": "src/tests/gl_tests/DrawElementsTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-05-29T09:32:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34ebe6d5_7d522362",
       "revId": "9952693abc2899f293e2e3e70f52216f8caf6aa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
