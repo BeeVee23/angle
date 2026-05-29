@@ -355,8 +355,18 @@ angle::Result Buffer11::setData(const gl::Context *context,
                                 gl::BufferUsage usage,
                                 BufferFeedback *feedback)
 {
+    const void *dataForImpl = data;
+    if (zeroFillRequired == gl::ZeroFillRequired::Yes)
+    {
+        const angle::MemoryBuffer *scratchBuffer = nullptr;
+        ANGLE_CHECK_GL_ALLOC(
+            GetImplAs<Context11>(context),
+            context->getZeroFilledBuffer(static_cast<size_t>(size), &scratchBuffer));
+        dataForImpl = scratchBuffer->data();
+    }
+
     updateD3DBufferUsage(context, usage, feedback);
-    return setSubData(context, target, data, size, 0, feedback);
+    return setSubData(context, target, dataForImpl, size, 0, feedback);
 }
 
 angle::Result Buffer11::getData(const gl::Context *context, const uint8_t **outData)
