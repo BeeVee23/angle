@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32051e26_10a1f364",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-05-29T22:41:36Z",
+      "side": 1,
+      "message": "lgtm with one correction.",
+      "revId": "5ef609be18a6e965e121600c5ad5bb892ef6c9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0f9481b_4471f2f3",
+        "filename": "include/platform/autogen/FeaturesGL_autogen.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-05-29T22:41:36Z",
+      "side": 1,
+      "message": "This file shouldn\u0027t be touched by this merge.",
+      "revId": "5ef609be18a6e965e121600c5ad5bb892ef6c9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
