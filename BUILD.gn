@@ -1527,26 +1527,31 @@ angle_static_library("libGLESv2_static") {
   public_deps = [ ":libGLESv2_thin_static" ]
 }
 
-angle_shared_library("libGLESv1_CM") {
-  sources = libglesv1_cm_sources
-  output_name = "libGLESv1_CM${angle_libs_suffix}"
+if (angle_use_static_angle) {
+  group("libGLESv1_CM") {
+  }
+} else {
+  angle_shared_library("libGLESv1_CM") {
+    sources = libglesv1_cm_sources
+    output_name = "libGLESv1_CM${angle_libs_suffix}"
 
-  configs += [
-    ":angle_gl_visibility_config",
-    ":debug_annotations_config",
-    ":gl_prototypes",
-  ]
+    configs += [
+      ":angle_gl_visibility_config",
+      ":debug_annotations_config",
+      ":gl_prototypes",
+    ]
 
-  defines = []
+    defines = []
 
-  deps = [
-    ":includes",
-    ":libGLESv2",
-  ]
+    deps = [
+      ":includes",
+      ":libGLESv2",
+    ]
 
-  if (is_win) {
-    sources += [ "src/libGLESv1_CM/libGLESv1_CM.def" ]
-    deps += [ ":angle_version" ]
+    if (is_win) {
+      sources += [ "src/libGLESv1_CM/libGLESv1_CM.def" ]
+      deps += [ ":angle_version" ]
+    }
   }
 }
 
