@@ -16,6 +16,23 @@
       "message": "LGTM",
       "revId": "aa389dbd838a8cce3e580494b352fa3f31f23c18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21254a7a_05e1a84e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-05-29T19:24:33Z",
+      "side": 1,
+      "message": "lgtm\n\nAre the CQ failures unrelated? If so let\u0027s file a bug about them blocking CLs.",
+      "revId": "aa389dbd838a8cce3e580494b352fa3f31f23c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
