@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "b9233b220af5c4019b5e5c28c877e67d70fb5ce9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08263593_98bfb76b",
+        "filename": "infra/config/angle_v2_ci.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-05-29T18:30:21Z",
+      "side": 1,
+      "message": "No, the builder needs internal traces.",
+      "range": {
+        "startLine": 545,
+        "startChar": 22,
+        "endLine": 545,
+        "endChar": 41
+      },
+      "revId": "b9233b220af5c4019b5e5c28c877e67d70fb5ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c613a2eb_2aeab40c",
+        "filename": "infra/config/angle_v2_ci.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-05-29T18:30:21Z",
+      "side": 1,
+      "message": "This might be interesting, but there is anglebug.com/513999393, which I didn\u0027t investigate, so stuff can break.",
+      "range": {
+        "startLine": 554,
+        "startChar": 8,
+        "endLine": 554,
+        "endChar": 19
+      },
+      "revId": "b9233b220af5c4019b5e5c28c877e67d70fb5ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
