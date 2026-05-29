@@ -32,6 +32,10 @@ class EGLWaylandTest : public ANGLETest<>
 
         attribs.push_back(EGL_PLATFORM_ANGLE_TYPE_ANGLE);
         attribs.push_back(GetParam().getRenderer());
+        // Explicitly request Wayland so the correct backend is chosen even on
+        // systems where both X11 and Wayland are compiled in.
+        attribs.push_back(EGL_PLATFORM_ANGLE_NATIVE_PLATFORM_TYPE_ANGLE);
+        attribs.push_back(EGL_PLATFORM_WAYLAND_EXT);
         attribs.push_back(EGL_NONE);
 
         return attribs;
@@ -150,4 +154,10 @@ TEST_P(EGLWaylandTest, SwapBuffers)
     }
 }
 
-ANGLE_INSTANTIATE_TEST(EGLWaylandTest, WithNoFixture(ES2_VULKAN()));
+ANGLE_INSTANTIATE_TEST(EGLWaylandTest,
+                       WithNoFixture(ES2_VULKAN())
+#if defined(ANGLE_ENABLE_WGPU)
+                           ,
+                       WithNoFixture(ES2_WEBGPU())
+#endif
+);
