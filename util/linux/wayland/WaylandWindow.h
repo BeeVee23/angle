@@ -24,6 +24,8 @@ bool IsWaylandWindowAvailable();
 class ANGLE_UTIL_EXPORT WaylandWindow : public OSWindow
 {
   public:
+    static WaylandWindow *New() { return new WaylandWindow(); }
+
     WaylandWindow(void *nativeDisplay = nullptr);
     ~WaylandWindow() override;
 
