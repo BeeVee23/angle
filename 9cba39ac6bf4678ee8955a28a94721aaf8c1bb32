@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bd8ea66_c3413039",
+        "filename": "src/tests/gl_tests/FramebufferTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2026-05-29T20:20:17Z",
+      "side": 1,
+      "message": "I added it for them all here:\n\n[FramebufferTest: Add ES 3.1+ invocations](https://chromium-review.git.corp.google.com/c/angle/angle/+/7886358)\n\nIt looks like there are quite a few failures to be cleaned up before it can be landed though.",
+      "parentUuid": "eb57ca60_fe19e424",
+      "revId": "9cba39ac6bf4678ee8955a28a94721aaf8c1bb32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdb71f6a_3885bed3",
@@ -48,6 +66,24 @@
       "writtenOn": "2026-05-29T04:46:00Z",
       "side": 1,
       "message": "```suggestion\n    // Try to attach level 1 to GL_DEPTH_STENCIL_ATTACHMENT.\n```",
+      "revId": "9cba39ac6bf4678ee8955a28a94721aaf8c1bb32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30be555f_02aac358",
+        "filename": "src/tests/gl_tests/FramebufferTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2026-05-29T20:20:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdb71f6a_3885bed3",
       "revId": "9cba39ac6bf4678ee8955a28a94721aaf8c1bb32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
