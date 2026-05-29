@@ -31,6 +31,7 @@ class Buffer9 : public BufferD3D
     // BufferImpl implementation
     angle::Result setData(const gl::Context *context,
                           gl::BufferBinding target,
+                          GLeglClientBufferEXT clientBuffer,
                           const void *data,
                           size_t size,
                           gl::BufferUsage usage,

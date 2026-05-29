@@ -489,6 +489,7 @@ angle::Result BufferVk::setDataWithUsageFlags(const gl::Context *context,
 
 angle::Result BufferVk::setData(const gl::Context *context,
                                 gl::BufferBinding target,
+                                GLeglClientBufferEXT clientBuffer,
                                 const void *data,
                                 size_t size,
                                 gl::BufferUsage usage,
