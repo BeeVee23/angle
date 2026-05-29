@@ -1475,11 +1475,17 @@ template("angle_libGLESv2") {
   }
 }
 
-angle_libGLESv2("libGLESv2") {
-  if (angle_with_capture_by_default) {
-    deps = [ ":libANGLE_with_capture" ]
-  } else {
-    deps = [ ":libANGLE" ]
+if (angle_use_static_angle) {
+  group("libGLESv2") {
+    public_deps = [ ":libGLESv2_static" ]
+  }
+} else {
+  angle_libGLESv2("libGLESv2") {
+    if (angle_with_capture_by_default) {
+      deps = [ ":libANGLE_with_capture" ]
+    } else {
+      deps = [ ":libANGLE" ]
+    }
   }
 }
 
@@ -1614,13 +1620,19 @@ template("libEGL_shared_template") {
   }
 }
 
-libEGL_shared_template("libEGL") {
-  defines = [ "ANGLE_DISPATCH_LIBRARY=\"${_angle_glesv2_library_name}\"" ]
-  output_name = "libEGL"
-  gles_library = "libGLESv2"
-  sources = []
-  if (is_win) {
-    sources += [ "src/libEGL/libEGL_autogen.def" ]
+if (angle_use_static_angle) {
+  group("libEGL") {
+    public_deps = [ ":libEGL_static" ]
+  }
+} else {
+  libEGL_shared_template("libEGL") {
+    defines = [ "ANGLE_DISPATCH_LIBRARY=\"${_angle_glesv2_library_name}\"" ]
+    output_name = "libEGL"
+    gles_library = "libGLESv2"
+    sources = []
+    if (is_win) {
+      sources += [ "src/libEGL/libEGL_autogen.def" ]
+    }
   }
 }
 
