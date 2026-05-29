@@ -4660,6 +4660,8 @@ BufferHelper &BufferHelper::operator=(BufferHelper &&other)
         mCurrentReadEvents = std::move(other.mCurrentReadEvents);
     }
     mXFBOrComputeWriteHeuristicBits = std::move(other.mXFBOrComputeWriteHeuristicBits);
+    mPOCGroundTruthReadAccess       = other.mPOCGroundTruthReadAccess;
+    other.mPOCGroundTruthReadAccess.fill(0);
     mSerial                  = other.mSerial;
 
     // BufferHelper is usually std::move()'ed when the GL buffer backing is internally recreated as
@@ -4896,6 +4898,22 @@ void BufferHelper::initializeBarrierTracker(ErrorContext *context)
     mCurrentReadAccess       = 0;
     mCurrentWriteStages      = 0;
     mCurrentReadStages       = 0;
+    // POC instrumentation: ground-truth tracker is properly reset on reinit.
+    if (getenv("POC_TRACE"))
+    {
+        VkAccessFlags stale = 0;
+        for (size_t i = 0; i < mPOCGroundTruthReadAccess.size(); ++i)
+        {
+            stale |= mPOCGroundTruthReadAccess.data()[i];
+        }
+        fprintf(stderr,
+                "[POC] initializeBarrierTracker(this=%p) xfbBits=0x%x "
+                "groundTruthSum=0x%x\n",
+                static_cast<void *>(this),
+                static_cast<unsigned>(mXFBOrComputeWriteHeuristicBits.bits()),
+                static_cast<unsigned>(stale));
+    }
+    mPOCGroundTruthReadAccess.fill(0);
 }
 
 angle::Result BufferHelper::initializeNonZeroMemory(ErrorContext *context,
@@ -5190,11 +5208,59 @@ void BufferHelper::recordReadBarrier(Context *context,
     // If the type of read already tracked by mCurrentReadEvents, it means we must already inserted
     // the barrier when mCurrentReadEvents is set. No new barrier is needed.
     EventStage eventStage = GetBufferMemoryBarrierData(stageIndex).eventStage;
+    if (getenv("POC_TRACE"))
+    {
+        fprintf(stderr,
+                "[POC] recordReadBarrier(this=%p) stage=%d access=0x%x hasEventAndAccess=%d\n",
+                static_cast<void *>(this), static_cast<int>(eventStage),
+                static_cast<unsigned>(readAccessType),
+                mCurrentReadEvents.hasEventAndAccess(eventStage, readAccessType));
+    }
     if (mCurrentReadEvents.hasEventAndAccess(eventStage, readAccessType))
     {
         ASSERT((context->getRenderer()->getPipelineStageMask(eventStage) &
                 readPipelineStageFlags) == readPipelineStageFlags);
         ASSERT((mCurrentReadEvents.getAccessFlags(eventStage) & readAccessType) == readAccessType);
+        // POC instrumentation: hasEventAndAccess() returned true, claiming a barrier with
+        // dstAccessMask >= readAccessType was already emitted for this incarnation.  Verify
+        // against the ground-truth tracker that is properly reset in initializeBarrierTracker().
+        if ((mPOCGroundTruthReadAccess[eventStage] & readAccessType) != readAccessType)
+        {
+            fprintf(stderr,
+                    "\n"
+                    "===================================================================\n"
+                    "*** BUG TRIGGERED: BufferHelper::recordReadBarrier() barrier skip ***\n"
+                    "===================================================================\n"
+                    "hasEventAndAccess(eventStage=%d, readAccess=0x%x) == true, so the\n"
+                    "early-return is taken and NO barrier is emitted for this read.\n"
+                    "\n"
+                    "But the ground-truth tracker (reset on reinit) shows that since the\n"
+                    "last initializeBarrierTracker()/write, the only dstAccessMask bits\n"
+                    "actually emitted for this EventStage were 0x%x.\n"
+                    "\n"
+                    "mCurrentReadEvents.mAccessFlags[stage] = 0x%x  <-- contains STALE bits\n"
+                    "mPOCGroundTruthReadAccess[stage]      = 0x%x  <-- correct value\n"
+                    "stale bits surviving release()        = 0x%x\n"
+                    "\n"
+                    "Root cause: RefCountedEventArrayWithAccessFlags inherits non-virtual\n"
+                    "release() from RefCountedEventArray which clears only mBitMask, leaving\n"
+                    "mAccessFlags[] stale across BufferHelper::initializeBarrierTracker().\n"
+                    "The next replaceEventAtStage() OR-accumulates into the stale value, so\n"
+                    "hasEventAndAccess() reports a barrier that was never emitted.\n"
+                    "\n"
+                    "Vulkan consequence: the prior write is NOT made visible to access type\n"
+                    "0x%x at this stage -> SYNC-HAZARD-READ-AFTER-WRITE.\n"
+                    "===================================================================\n",
+                    static_cast<int>(eventStage), static_cast<unsigned>(readAccessType),
+                    static_cast<unsigned>(mPOCGroundTruthReadAccess[eventStage]),
+                    static_cast<unsigned>(mCurrentReadEvents.getAccessFlags(eventStage)),
+                    static_cast<unsigned>(mPOCGroundTruthReadAccess[eventStage]),
+                    static_cast<unsigned>(mCurrentReadEvents.getAccessFlags(eventStage) &
+                                          ~mPOCGroundTruthReadAccess[eventStage]),
+                    static_cast<unsigned>(readAccessType));
+            fflush(stderr);
+            abort();
+        }
         return;
     }
 
@@ -5249,12 +5315,35 @@ void BufferHelper::recordReadEvent(Context *context,
         // waitEvent later.
         mCurrentReadEvents.replaceEventAtStage(
             context, eventStage, refCountedEventArray->getEvent(eventStage), readAccessType);
+        // POC instrumentation: mirror replaceEventAtStage's mAccessFlags |= readAccessType.
+        mPOCGroundTruthReadAccess[eventStage] |= readAccessType;
+        if (getenv("POC_TRACE"))
+        {
+            fprintf(stderr,
+                    "[POC] recordReadEvent(this=%p) VkEvent path: stage=%d access=0x%x "
+                    "-> mAccessFlags=0x%x groundTruth=0x%x\n",
+                    static_cast<void *>(this), static_cast<int>(eventStage),
+                    static_cast<unsigned>(readAccessType),
+                    static_cast<unsigned>(mCurrentReadEvents.getAccessFlags(eventStage)),
+                    static_cast<unsigned>(mPOCGroundTruthReadAccess[eventStage]));
+        }
     }
     else
     {
         // Accumulate new read usage to be used in pipelineBarrier.
         mCurrentReadAccess |= readAccessType;
         mCurrentReadStages |= readPipelineStageFlags;
+        if (getenv("POC_TRACE"))
+        {
+            fprintf(stderr,
+                    "[POC] recordReadEvent(this=%p) non-VkEvent path: stage=%d access=0x%x "
+                    "(feature=%d eventStageValid=%d xfbBits=0x%x)\n",
+                    static_cast<void *>(this), static_cast<int>(eventStage),
+                    static_cast<unsigned>(readAccessType),
+                    context->getFeatures().useVkEventForBufferBarrier.enabled,
+                    eventStage != EventStage::InvalidEnum,
+                    static_cast<unsigned>(mXFBOrComputeWriteHeuristicBits.bits()));
+        }
     }
 
     if (getResourceUse() >= queueSerial)
@@ -5284,6 +5373,14 @@ void BufferHelper::recordWriteBarrier(Context *context,
     Renderer *renderer = context->getRenderer();
 
     updatePipelineStageWriteHistory(context, stageIndex);
+    if (getenv("POC_TRACE"))
+    {
+        fprintf(stderr,
+                "[POC] recordWriteBarrier(this=%p) writeStage=%d access=0x%x xfbBits(after)=0x%x\n",
+                static_cast<void *>(this), static_cast<int>(stageIndex),
+                static_cast<unsigned>(writeAccessType),
+                static_cast<unsigned>(mXFBOrComputeWriteHeuristicBits.bits()));
+    }
 
     // Barrier against prior read VkEvents.
     if (!mCurrentReadEvents.empty())
@@ -5311,6 +5408,8 @@ void BufferHelper::recordWriteBarrier(Context *context,
         }
         // Garbage collect the event, which tracks GPU completion automatically.
         mCurrentReadEvents.releaseToEventCollector(eventCollector);
+        // POC instrumentation: mirror releaseToEventCollector's mAccessFlags[*] = 0.
+        mPOCGroundTruthReadAccess.fill(0);
     }
 
     // Barrier against prior write VkEvent.

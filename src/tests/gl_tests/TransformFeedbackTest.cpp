@@ -5427,6 +5427,198 @@ TEST_P(TransformFeedbackTest, InstancedOverflowIncompletePrimitive)
     EXPECT_EQ(6u, primitivesWritten);
 }
 
+// Reproduces a Vulkan barrier-tracking bug in RefCountedEventArrayWithAccessFlags:
+// the inherited (non-virtual) RefCountedEventArray::release() clears only mBitMask,
+// leaving mAccessFlags[] stale across BufferHelper::initializeBarrierTracker().
+// After reinit, the next replaceEventAtStage() OR-accumulates into the stale flags,
+// so recordReadBarrier()'s hasEventAndAccess() early-out fires for an access type
+// for which NO barrier was emitted in the current incarnation -> required Vulkan
+// memory dependency is omitted (SYNC-HAZARD-READ-AFTER-WRITE).
+//
+// On production Android (Mali/Adreno/PowerVR), the VkEvent path is reached via native
+// VK_EXT_transform_feedback writes. On SwiftShader (no native XFB), it is reached via
+// the compute-shader heuristic gated by Feature::IsVertexSyncDeferred (Mali default).
+// Both UseVkEventForBufferBarrier and IsVertexSyncDeferred are on by default in
+// production on Mali GPUs.
+//
+// This test relies on POC instrumentation in vk_helpers.cpp that aborts when the
+// early-out is taken with stale mAccessFlags bits.
+TEST_P(TransformFeedbackTestVkEvent, StaleAccessFlagsSkipsBarrier)
+{
+    // Transform-feedback writer: outputs 0.0 so buffer bytes reinterpret as uint32 index 0.
+    constexpr char kXfbVS[]             = R"(#version 300 es
+out float xfbOut;
+void main(){ xfbOut = 0.0; gl_Position = vec4(0,0,0,1); gl_PointSize = 1.0; })";
+    constexpr char kXfbFS[]             = R"(#version 300 es
+precision mediump float; out vec4 c; void main(){ c = vec4(1); })";
+    std::vector<std::string> tfVaryings = {"xfbOut"};
+    mProgram =
+        CompileProgramWithTransformFeedback(kXfbVS, kXfbFS, tfVaryings, GL_INTERLEAVED_ATTRIBS);
+    ASSERT_NE(0u, mProgram);
+
+    // Compute writer: writes 0u to B[0] via SSBO (PipelineStage::ComputeShader).
+    GLuint csProg = 0;
+    if (getClientMajorVersion() * 10 + getClientMinorVersion() >= 31)
+    {
+        constexpr char kCS[] = R"(#version 310 es
+layout(local_size_x=1) in;
+layout(std430, binding=0) buffer Out { uint d[]; } o;
+void main(){ o.d[0] = 0u; })";
+        csProg               = CompileComputeProgram(kCS);
+        ASSERT_NE(0u, csProg);
+    }
+
+    // Draw program: reads attribute 0 as position.
+    constexpr char kDrawVS[] = R"(#version 300 es
+layout(location=0) in vec4 a;
+void main(){ gl_Position = a; gl_PointSize = 1.0; })";
+    constexpr char kDrawFS[] = R"(#version 300 es
+precision mediump float; out vec4 c; void main(){ c = vec4(0,1,0,1); })";
+    ANGLE_GL_PROGRAM(drawProg, kDrawVS, kDrawFS);
+
+    // Buffer B: the buffer whose BufferHelper is reinit'd in-place.
+    constexpr GLsizeiptr kBufSize = 256;
+    std::vector<uint8_t> zeros(kBufSize, 0);
+    GLBuffer bufB;
+    glBindBuffer(GL_ARRAY_BUFFER, bufB);
+    glBufferData(GL_ARRAY_BUFFER, kBufSize, zeros.data(), GL_STREAM_DRAW);
+    glBindBuffer(GL_ARRAY_BUFFER, 0);
+
+    // Position buffer P: provides one vertex for indexed draws.
+    GLBuffer bufP;
+    constexpr GLfloat kPos[4] = {0.0f, 0.0f, 0.0f, 1.0f};
+    glBindBuffer(GL_ARRAY_BUFFER, bufP);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(kPos), kPos, GL_STATIC_DRAW);
+    glBindBuffer(GL_ARRAY_BUFFER, 0);
+
+    // VAO 1: B as ELEMENT_ARRAY_BUFFER, P as vertex attrib 0.
+    GLVertexArray vaoIdx;
+    glBindVertexArray(vaoIdx);
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, bufB);
+    glBindBuffer(GL_ARRAY_BUFFER, bufP);
+    glEnableVertexAttribArray(0);
+    glVertexAttribPointer(0, 4, GL_FLOAT, GL_FALSE, 0, nullptr);
+    glBindVertexArray(0);
+
+    // VAO 2: B as vertex attrib 0.
+    GLVertexArray vaoAttr;
+    glBindVertexArray(vaoAttr);
+    glBindBuffer(GL_ARRAY_BUFFER, bufB);
+    glEnableVertexAttribArray(0);
+    glVertexAttribPointer(0, 1, GL_FLOAT, GL_FALSE, 0, nullptr);
+    glBindVertexArray(0);
+
+    // Render target.
+    GLTexture colorTex;
+    glBindTexture(GL_TEXTURE_2D, colorTex);
+    glTexStorage2D(GL_TEXTURE_2D, 1, GL_RGBA8, 4, 4);
+    GLFramebuffer fbo;
+    glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, colorTex, 0);
+    glViewport(0, 0, 4, 4);
+    ASSERT_GL_NO_ERROR();
+
+    // Writes B from the GPU. Uses native XFB if available (PipelineStage::TransformFeedback,
+    // production path on Android TBR), otherwise compute SSBO write (PipelineStage::ComputeShader,
+    // sets heuristic via IsVertexSyncDeferred). Both are production-default on Mali.
+    auto gpuWriteB = [&]() {
+        glMemoryBarrier(GL_SHADER_STORAGE_BARRIER_BIT);
+        if (csProg != 0)
+        {
+            glUseProgram(csProg);
+            glBindBufferBase(GL_SHADER_STORAGE_BUFFER, 0, bufB);
+            glDispatchCompute(1, 1, 1);
+            glBindBufferBase(GL_SHADER_STORAGE_BUFFER, 0, 0);
+            glMemoryBarrier(GL_VERTEX_ATTRIB_ARRAY_BARRIER_BIT | GL_ELEMENT_ARRAY_BARRIER_BIT);
+        }
+        else
+        {
+            glBindTransformFeedback(GL_TRANSFORM_FEEDBACK, mTransformFeedback);
+            glBindBufferBase(GL_TRANSFORM_FEEDBACK_BUFFER, 0, bufB);
+            glUseProgram(mProgram);
+            glEnable(GL_RASTERIZER_DISCARD);
+            glBeginTransformFeedback(GL_POINTS);
+            glDrawArrays(GL_POINTS, 0, 1);
+            glEndTransformFeedback();
+            glDisable(GL_RASTERIZER_DISCARD);
+            glBindBufferBase(GL_TRANSFORM_FEEDBACK_BUFFER, 0, 0);
+            glBindTransformFeedback(GL_TRANSFORM_FEEDBACK, 0);
+        }
+    };
+
+    // ---- STEP 0: prime mXFBOrComputeWriteHeuristicBits. For the compute path, the heuristic
+    // requires (mCurrentReadStages & VERTEX_INPUT_BIT) != 0 at write time, so read B at
+    // VertexInput first (non-VkEvent path since heuristic==0). ----
+    glUseProgram(drawProg);
+    glBindVertexArray(vaoAttr);
+    glDrawArrays(GL_POINTS, 0, 1);
+    glBindVertexArray(0);
+    ASSERT_GL_NO_ERROR();
+
+    // ---- STEP 1: GPU-write B. updatePipelineStageWriteHistory sets the heuristic bit so
+    // subsequent reads take the VkEvent path. recordWriteEvent sets mCurrentWriteEvent. ----
+    gpuWriteB();
+    ASSERT_GL_NO_ERROR();
+
+    // ---- STEP 2: read B as INDEX_READ at EventStage::VertexInput.
+    // recordReadBarrier emits a barrier; recordReadEvent (VkEvent path) does
+    // replaceEventAtStage(VertexInput, E1, VK_ACCESS_INDEX_READ_BIT). ----
+    glUseProgram(drawProg);
+    glBindVertexArray(vaoIdx);
+    glDrawElements(GL_POINTS, 1, GL_UNSIGNED_INT, nullptr);
+    glBindVertexArray(0);
+    ASSERT_GL_NO_ERROR();
+
+    // ---- STEP 3: orphan B while in-use.  glBufferData(NULL, sameSize, sameUsage) on an
+    // in-use buffer => calculateBufferUpdateTypeOnFullUpdate => StorageRedefined =>
+    // acquireBufferHelper => releaseBufferAllocation => BufferHelper::release(Context*)
+    // [base RefCountedEventArray::release() clears mBitMask only, mAccessFlags[VertexInput]
+    //  STALE = INDEX_READ_BIT] => initBufferAllocation => initializeBarrierTracker
+    // (resets mCurrentWrite*/mCurrentRead* but NOT mAccessFlags or heuristic bits). ----
+    glBindBuffer(GL_ARRAY_BUFFER, bufB);
+    glBufferData(GL_ARRAY_BUFFER, kBufSize, nullptr, GL_STREAM_DRAW);
+    glBindBuffer(GL_ARRAY_BUFFER, 0);
+    ASSERT_GL_NO_ERROR();
+
+    // ---- STEP 4: GPU-write the new B incarnation. mCurrentReadEvents.empty() so
+    // releaseToEventCollector is NOT called -> stale mAccessFlags survives. recordWriteEvent
+    // sets mCurrentWriteEvent (heuristic bit still set; not reset on reinit). ----
+    gpuWriteB();
+    ASSERT_GL_NO_ERROR();
+
+    // ---- STEP 5: read B as VERTEX_ATTRIBUTE_READ at EventStage::VertexInput.
+    // mBitMask[VertexInput]==false so recordReadBarrier emits a barrier with
+    // dstAccessMask = VK_ACCESS_VERTEX_ATTRIBUTE_READ_BIT.  recordReadEvent then
+    // replaceEventAtStage OR-accumulates into the STALE mAccessFlags:
+    //   mAccessFlags[VertexInput] = INDEX_READ | VERTEX_ATTRIBUTE_READ
+    //   mBitMask[VertexInput]     = true ----
+    glUseProgram(drawProg);
+    glBindVertexArray(vaoAttr);
+    glDrawArrays(GL_POINTS, 0, 1);
+    glBindVertexArray(0);
+    ASSERT_GL_NO_ERROR();
+
+    // ---- STEP 6: read B as INDEX_READ at EventStage::VertexInput.
+    // recordReadBarrier: hasEventAndAccess(VertexInput, INDEX_READ_BIT)
+    //   = mBitMask[VertexInput] && ((INDEX_READ|VERTEX_ATTRIBUTE_READ) & INDEX_READ)==INDEX_READ
+    //   = true  -> early return, NO barrier emitted.
+    // But the only barrier between STEP 4's write and this read had
+    // dstAccessMask = VERTEX_ATTRIBUTE_READ_BIT, which per the Vulkan spec does NOT make
+    // the write visible to VK_ACCESS_INDEX_READ_BIT.
+    // The POC instrumentation in vk_helpers.cpp aborts here with a diagnostic. ----
+    glUseProgram(drawProg);
+    glBindVertexArray(vaoIdx);
+    glDrawElements(GL_POINTS, 1, GL_UNSIGNED_INT, nullptr);
+    glBindVertexArray(0);
+
+    glFinish();
+    if (csProg != 0)
+    {
+        glDeleteProgram(csProg);
+    }
+    ASSERT_GL_NO_ERROR();
+}
+
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(TransformFeedbackTest);
 ANGLE_INSTANTIATE_TEST_ES3_AND(TransformFeedbackTest,
                                ES3_VULKAN().disable(Feature::SupportsTransformFeedbackExtension),
@@ -5475,5 +5667,10 @@ ANGLE_INSTANTIATE_TEST_ES3_AND(WebGLTransformFeedbackTest,
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(TransformFeedbackTestVkEvent);
 ANGLE_INSTANTIATE_TEST_ES3_AND(
     TransformFeedbackTestVkEvent,
-    ES3_VULKAN().enable(Feature::UseVkEventForBufferBarrier).disable(Feature::RecycleVkEvent));
+    ES3_VULKAN().enable(Feature::UseVkEventForBufferBarrier).disable(Feature::RecycleVkEvent),
+    // POC: SwiftShader has no native VK_EXT_transform_feedback, so the VkEvent heuristic is
+    // reached via the compute path with IsVertexSyncDeferred (Mali production default).
+    ES31_VULKAN_SWIFTSHADER()
+        .enable(Feature::UseVkEventForBufferBarrier)
+        .enable(Feature::IsVertexSyncDeferred));
 }  // anonymous namespace

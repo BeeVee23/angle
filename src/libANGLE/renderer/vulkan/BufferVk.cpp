@@ -1337,6 +1337,11 @@ angle::Result BufferVk::acquireBufferHelper(ContextVk *contextVk,
     size_t size            = roundUpPow2(sizeInBytes, kBufferSizeGranularity);
     size_t alignment       = renderer->getDefaultBufferAlignment();
 
+    if (getenv("POC_TRACE"))
+    {
+        fprintf(stderr, "[POC] acquireBufferHelper(mBuffer.valid=%d, &mBuffer=%p)\n",
+                mBuffer.valid(), static_cast<void *>(&mBuffer));
+    }
     if (mBuffer.valid())
     {
         ANGLE_TRY(contextVk->releaseBufferAllocation(&mBuffer));

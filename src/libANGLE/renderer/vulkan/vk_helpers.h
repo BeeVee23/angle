@@ -1108,6 +1108,11 @@ class BufferHelper : public ReadWriteResource
     static constexpr uint32_t kXFBOrComputeWriteHeuristicWindowSize = 16;
     angle::BitSet16<kXFBOrComputeWriteHeuristicWindowSize> mXFBOrComputeWriteHeuristicBits;
 
+    // POC instrumentation: ground-truth dstAccessMask actually emitted per EventStage
+    // for the current incarnation. Properly reset in initializeBarrierTracker(), unlike
+    // RefCountedEventArrayWithAccessFlags::mAccessFlags which survives base release().
+    angle::PackedEnumMap<EventStage, VkAccessFlags> mPOCGroundTruthReadAccess;
+
     BufferSerial mSerial;
     // Manages the descriptorSet cache that created with this BufferHelper object.
     DescriptorSetCacheManager mDescriptorSetCacheManager;
