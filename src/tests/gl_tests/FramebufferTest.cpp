@@ -9413,23 +9413,28 @@ void main()
     EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);
 }
 
-ANGLE_INSTANTIATE_TEST_ES2_AND(AddMockTextureNoRenderTargetTest,
-                               ES2_D3D9().enable(Feature::AddMockTextureNoRenderTarget),
-                               ES2_D3D11().enable(Feature::AddMockTextureNoRenderTarget));
+ANGLE_INSTANTIATE_TEST_ES2_AND_ES3_AND_ES31_AND_ES32_AND(
+    AddMockTextureNoRenderTargetTest,
+    ES2_D3D9().enable(Feature::AddMockTextureNoRenderTarget),
+    ES2_D3D11().enable(Feature::AddMockTextureNoRenderTarget));
 
-ANGLE_INSTANTIATE_TEST_ES2_AND(FramebufferTest,
-                               ES2_VULKAN().disable(Feature::PreferDynamicRendering));
-ANGLE_INSTANTIATE_TEST_ES2_AND(FramebufferExtensionsTest,
-                               ES2_VULKAN().disable(Feature::PreferDynamicRendering));
-ANGLE_INSTANTIATE_TEST_ES2_AND_ES3_AND(FramebufferFormatsTest,
-                                       ES2_VULKAN().disable(Feature::PreferDynamicRendering));
+ANGLE_INSTANTIATE_TEST_ES2_AND_ES3_AND_ES31_AND_ES32_AND(
+    FramebufferTest,
+    ES2_VULKAN().disable(Feature::PreferDynamicRendering));
+ANGLE_INSTANTIATE_TEST_ES2_AND_ES3_AND_ES31_AND_ES32_AND(
+    FramebufferExtensionsTest,
+    ES2_VULKAN().disable(Feature::PreferDynamicRendering));
+ANGLE_INSTANTIATE_TEST_ES2_AND_ES3_AND_ES31_AND_ES32_AND(
+    FramebufferFormatsTest,
+    ES2_VULKAN().disable(Feature::PreferDynamicRendering));
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(FramebufferTest_ES3);
-ANGLE_INSTANTIATE_TEST_ES3_AND(FramebufferTest_ES3,
-                               ES3_VULKAN().enable(Feature::EmulatedPrerotation90),
-                               ES3_VULKAN().enable(Feature::EmulatedPrerotation180),
-                               ES3_VULKAN().enable(Feature::EmulatedPrerotation270),
-                               ES3_VULKAN().disable(Feature::PreferDynamicRendering));
+ANGLE_INSTANTIATE_TEST_ES3_AND_ES31_AND_ES32_AND(
+    FramebufferTest_ES3,
+    ES3_VULKAN().enable(Feature::EmulatedPrerotation90),
+    ES3_VULKAN().enable(Feature::EmulatedPrerotation180),
+    ES3_VULKAN().enable(Feature::EmulatedPrerotation270),
+    ES3_VULKAN().disable(Feature::PreferDynamicRendering));
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(FramebufferTest_ES3_WebGPU);
 ANGLE_INSTANTIATE_TEST(FramebufferTest_ES3_WebGPU, ES3_WEBGPU());
@@ -9439,16 +9444,19 @@ ANGLE_INSTANTIATE_TEST(FramebufferTest_ES3Metal,
                        ES3_METAL().enable(Feature::LimitMaxColorTargetBitsForTesting));
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(FramebufferTest_ES31);
-ANGLE_INSTANTIATE_TEST_ES31_AND(FramebufferTest_ES31,
-                                ES31_VULKAN().disable(Feature::SupportsImagelessFramebuffer),
-                                ES31_VULKAN().disable(Feature::PreferDynamicRendering),
-                                ES31_VULKAN()
-                                    .disable(Feature::PreferDynamicRendering)
-                                    .disable(Feature::SupportsImagelessFramebuffer));
-ANGLE_INSTANTIATE_TEST_ES3_AND(FramebufferTestWithFormatFallback,
-                               ES3_VULKAN().disable(Feature::PreferDynamicRendering));
-ANGLE_INSTANTIATE_TEST_ES3_AND(DefaultFramebufferTest,
-                               ES3_VULKAN().disable(Feature::PreferDynamicRendering));
+ANGLE_INSTANTIATE_TEST_ES31_AND_ES32_AND(
+    FramebufferTest_ES31,
+    ES31_VULKAN().disable(Feature::SupportsImagelessFramebuffer),
+    ES31_VULKAN().disable(Feature::PreferDynamicRendering),
+    ES31_VULKAN()
+        .disable(Feature::PreferDynamicRendering)
+        .disable(Feature::SupportsImagelessFramebuffer));
+ANGLE_INSTANTIATE_TEST_ES3_AND_ES31_AND_ES32_AND(
+    FramebufferTestWithFormatFallback,
+    ES3_VULKAN().disable(Feature::PreferDynamicRendering));
+ANGLE_INSTANTIATE_TEST_ES3_AND_ES31_AND_ES32_AND(
+    DefaultFramebufferTest,
+    ES3_VULKAN().disable(Feature::PreferDynamicRendering));
 
 class FramebufferTest_ES3FBOWorkaround : public ANGLETest<>
 {
@@ -9727,6 +9735,7 @@ TEST_P(FramebufferTest_ES3FBOWorkaround, FBOAndFenceSync)
 }
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(FramebufferTest_ES3FBOWorkaround);
-ANGLE_INSTANTIATE_TEST_ES3_AND(FramebufferTest_ES3FBOWorkaround,
-                               ES3_OPENGL().enable(Feature::RecreateFboUponFlush),
-                               ES3_OPENGLES().enable(Feature::RecreateFboUponFlush));
+ANGLE_INSTANTIATE_TEST_ES3_AND_ES31_AND_ES32_AND(
+    FramebufferTest_ES3FBOWorkaround,
+    ES3_OPENGL().enable(Feature::RecreateFboUponFlush),
+    ES3_OPENGLES().enable(Feature::RecreateFboUponFlush));
