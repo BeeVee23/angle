@@ -86,6 +86,7 @@ void BufferGL::destroy(const gl::Context *context)
 
 angle::Result BufferGL::setData(const gl::Context *context,
                                 gl::BufferBinding target,
+                                gl::EGLClientBufferUsed clientBufferUsed,
                                 const void *data,
                                 size_t size,
                                 gl::BufferUsage usage,
@@ -105,15 +106,25 @@ angle::Result BufferGL::setData(const gl::Context *context,
 
     stateManager->bindBuffer(DestBufferOperationTarget, mBufferID);
 
+    // If we are using robust resource init, make sure the buffer starts cleared.
+    // Note: the Context is checked for nullptr because of some testing code.
     const void *uploadData = data;
+    if (context != nullptr && context->isRobustResourceInitEnabled() &&
+        clientBufferUsed == gl::EGLClientBufferUsed::Yes && data == nullptr && size > 0)
+    {
+        const angle::MemoryBuffer *scratchBuffer = nullptr;
+        ANGLE_CHECK_GL_ALLOC(
+            contextGL, context->getZeroFilledBuffer(static_cast<size_t>(size), &scratchBuffer));
+        uploadData = scratchBuffer->data();
+    }
 
     if (mShadowCopy.has_value())
     {
         ANGLE_CHECK_GL_ALLOC(contextGL, mShadowCopy->resize(size));
 
-        if (size > 0 && data != nullptr)
+        if (size > 0 && uploadData != nullptr)
         {
-            memcpy(mShadowCopy->data(), data, size);
+            memcpy(mShadowCopy->data(), uploadData, size);
             uploadData = mShadowCopy->data();
         }
     }

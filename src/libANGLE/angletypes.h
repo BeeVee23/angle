@@ -1631,6 +1631,14 @@ enum class BufferStorage : bool
     Immutable,
 };
 
+enum class EGLClientBufferUsed : bool
+{
+    // No EGL client buffer has been used to initialize the buffer
+    No,
+    // An EGL client buffer has been used to initialize the buffer
+    Yes,
+};
+
 }  // namespace gl
 
 #endif  // LIBANGLE_ANGLETYPES_H_
