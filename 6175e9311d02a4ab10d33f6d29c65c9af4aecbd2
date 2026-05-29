@@ -69,6 +69,24 @@
       "parentUuid": "bee17aff_8a8bf668",
       "revId": "6175e9311d02a4ab10d33f6d29c65c9af4aecbd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7648a31_474f55e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1560837
+      },
+      "writtenOn": "2026-05-29T15:11:56Z",
+      "side": 1,
+      "message": "pixelFormat 35 externalFormatID 243 vkFormat 0x7f3b97ae2718 mFormat 0x00008051 getIntendedGLFormat 0",
+      "parentUuid": "70622a50_7b2acedc",
+      "revId": "6175e9311d02a4ab10d33f6d29c65c9af4aecbd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
