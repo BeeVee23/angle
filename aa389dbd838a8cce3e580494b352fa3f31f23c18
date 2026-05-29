@@ -33,6 +33,23 @@
       "message": "lgtm\n\nAre the CQ failures unrelated? If so let\u0027s file a bug about them blocking CLs.",
       "revId": "aa389dbd838a8cce3e580494b352fa3f31f23c18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "591735dc_7ae64f37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-05-29T21:26:55Z",
+      "side": 1,
+      "message": "https://anglebug.com/514941924 is filed about angle-cq-win-x64-rel being too flaky. If that\u0027s the only CQ bot blocking this CL then we should consider submitting it manually.",
+      "revId": "aa389dbd838a8cce3e580494b352fa3f31f23c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
