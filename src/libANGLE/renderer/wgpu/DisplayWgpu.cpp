@@ -22,33 +22,14 @@
 #include "libANGLE/renderer/wgpu/SurfaceWgpu.h"
 #include "libANGLE/renderer/wgpu/wgpu_proc_utils.h"
 
-#if defined(ANGLE_PLATFORM_LINUX)
-#    if defined(ANGLE_USE_X11)
-#        define ANGLE_WEBGPU_HAS_WINDOW_SURFACE_TYPE 1
-#        define ANGLE_WEBGPU_WINDOW_SYSTEM angle::NativeWindowSystem::X11
-#    elif defined(ANGLE_USE_WAYLAND)
-#        define ANGLE_WEBGPU_HAS_WINDOW_SURFACE_TYPE 1
-#        define ANGLE_WEBGPU_WINDOW_SYSTEM angle::NativeWindowSystem::Wayland
-#    else
-#        define ANGLE_WEBGPU_HAS_WINDOW_SURFACE_TYPE 0
-#        define ANGLE_WEBGPU_WINDOW_SYSTEM angle::NativeWindowSystem::Other
-#    endif
-#else
-#    define ANGLE_WEBGPU_HAS_WINDOW_SURFACE_TYPE 1
-#    define ANGLE_WEBGPU_WINDOW_SYSTEM angle::NativeWindowSystem::Other
+#include "EGL/eglext.h"
+
+#if defined(ANGLE_USE_WAYLAND)
+#    include <wayland-client.h>
 #endif
 
 namespace rx
 {
-
-#if !ANGLE_WEBGPU_HAS_WINDOW_SURFACE_TYPE
-WindowSurfaceWgpu *CreateWgpuWindowSurface(const egl::SurfaceState &surfaceState,
-                                           EGLNativeWindowType window)
-{
-    UNIMPLEMENTED();
-    return nullptr;
-}
-#endif
 
 DisplayWgpu::DisplayWgpu(const egl::DisplayState &state) : DisplayImpl(state) {}
 
@@ -97,6 +78,36 @@ egl::Error DisplayWgpu::initialize(egl::Display *display)
     mLimitsWgpu = WGPU_LIMITS_INIT;
     mProcTable.deviceGetLimits(mDevice.get(), &mLimitsWgpu);
 
+#if defined(ANGLE_PLATFORM_LINUX)
+    {
+        EGLAttrib platformType = attribs.get(EGL_PLATFORM_ANGLE_NATIVE_PLATFORM_TYPE_ANGLE, 0);
+#    if defined(ANGLE_USE_X11)
+        if (platformType == EGL_PLATFORM_X11_EXT)
+        {
+            mWindowSystem = angle::NativeWindowSystem::X11;
+        }
+#    endif
+#    if defined(ANGLE_USE_WAYLAND)
+        if (platformType == EGL_PLATFORM_WAYLAND_EXT)
+        {
+            mWindowSystem                      = angle::NativeWindowSystem::Wayland;
+            EGLNativeDisplayType nativeDisplay = display->getNativeDisplayId();
+            if (nativeDisplay == EGL_DEFAULT_DISPLAY)
+            {
+                mOwnWaylandDisplay = true;
+                mWaylandDisplay    = wl_display_connect(nullptr);
+            }
+            else
+            {
+                mWaylandDisplay = reinterpret_cast<struct wl_display *>(nativeDisplay);
+            }
+        }
+#    endif
+    }
+#elif !defined(ANGLE_PLATFORM_LINUX)
+    mWindowSystem = angle::NativeWindowSystem::Other;
+#endif
+
     initializeFeatures();
 
     webgpu::GenerateCaps(mLimitsWgpu, &mGLCaps, &mGLTextureCaps, &mGLExtensions, &mGLLimitations,
@@ -111,6 +122,14 @@ void DisplayWgpu::terminate()
     mInstance = nullptr;
     mDevice   = nullptr;
     mQueue    = nullptr;
+#if defined(ANGLE_USE_WAYLAND)
+    if (mOwnWaylandDisplay)
+    {
+        wl_display_disconnect(mWaylandDisplay);
+        mOwnWaylandDisplay = false;
+    }
+    mWaylandDisplay = nullptr;
+#endif
 }
 
 egl::Error DisplayWgpu::makeCurrent(egl::Display *display,
@@ -156,10 +175,7 @@ egl::ConfigSet DisplayWgpu::generateConfigs()
     config.sampleBuffers         = 0;
     config.samples               = 0;
     config.stencilSize           = 8;
-    config.surfaceType           = EGL_PBUFFER_BIT;
-#if ANGLE_WEBGPU_HAS_WINDOW_SURFACE_TYPE
-    config.surfaceType |= EGL_WINDOW_BIT;
-#endif
+    config.surfaceType           = EGL_PBUFFER_BIT | EGL_WINDOW_BIT;
     config.optimalOrientation    = 0;
     config.transparentType       = EGL_NONE;
     config.transparentRedValue   = 0;
@@ -278,7 +294,26 @@ SurfaceImpl *DisplayWgpu::createWindowSurface(const egl::SurfaceState &state,
                                               EGLNativeWindowType window,
                                               const egl::AttributeMap &attribs)
 {
+#if defined(ANGLE_USE_X11)
+    if (mWindowSystem == angle::NativeWindowSystem::X11)
+    {
+        return CreateWgpuX11WindowSurface(state, window);
+    }
+#endif
+#if defined(ANGLE_USE_WAYLAND)
+    if (mWindowSystem == angle::NativeWindowSystem::Wayland)
+    {
+        return CreateWgpuWaylandWindowSurface(state, window);
+    }
+#endif
+    // Fall back to the first available compiled backend
+#if defined(ANGLE_USE_X11)
+    return CreateWgpuX11WindowSurface(state, window);
+#elif defined(ANGLE_USE_WAYLAND)
+    return CreateWgpuWaylandWindowSurface(state, window);
+#else
     return CreateWgpuWindowSurface(state, window);
+#endif
 }
 
 SurfaceImpl *DisplayWgpu::createPbufferSurface(const egl::SurfaceState &state,
@@ -354,7 +389,7 @@ void DisplayWgpu::populateFeatureList(angle::FeatureList *features)
 
 angle::NativeWindowSystem DisplayWgpu::getWindowSystem() const
 {
-    return ANGLE_WEBGPU_WINDOW_SYSTEM;
+    return mWindowSystem;
 }
 
 const webgpu::Format *DisplayWgpu::getFormatForImportedTexture(const egl::AttributeMap &attribs,
@@ -429,6 +464,7 @@ egl::Error DisplayWgpu::createWgpuDevice()
     RequestAdapterResult adapterResult;
 
     WGPURequestAdapterOptions requestAdapterOptions = WGPU_REQUEST_ADAPTER_OPTIONS_INIT;
+    requestAdapterOptions.powerPreference           = WGPUPowerPreference_HighPerformance;
 
     WGPURequestAdapterCallbackInfo requestAdapterCallback = WGPU_REQUEST_ADAPTER_CALLBACK_INFO_INIT;
     requestAdapterCallback.mode                           = WGPUCallbackMode_WaitAnyOnly;
