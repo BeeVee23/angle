@@ -484,21 +484,36 @@ angle::Result BufferVk::setDataWithUsageFlags(const gl::Context *context,
 
         return angle::Result::Continue;
     }
-    return setDataWithMemoryType(context, target, data, size, memoryPropertyFlags, usage, feedback);
+
+    // If we are using robust resource init, make sure the buffer starts cleared.
+    // Note: the Context is checked for nullptr because of some testing code.
+    const void *dataForImpl = data;
+    if (context != nullptr && context->isRobustResourceInitEnabled() && clientBuffer == nullptr &&
+        data == nullptr && size > 0)
+    {
+        const angle::MemoryBuffer *scratchBuffer = nullptr;
+        ANGLE_VK_CHECK(contextVk,
+                       context->getZeroFilledBuffer(static_cast<size_t>(size), &scratchBuffer),
+                       VK_ERROR_OUT_OF_HOST_MEMORY);
+        dataForImpl = scratchBuffer->data();
+    }
+
+    return setDataWithMemoryType(context, target, dataForImpl, size, memoryPropertyFlags, usage,
+                                 feedback);
 }
 
 angle::Result BufferVk::setData(const gl::Context *context,
                                 gl::BufferBinding target,
+                                gl::EGLClientBufferUsed clientBufferUsed,
                                 const void *data,
                                 size_t size,
                                 gl::BufferUsage usage,
                                 BufferFeedback *feedback)
 {
-    ContextVk *contextVk = vk::GetImpl(context);
-    // Assume host visible/coherent memory available.
-    VkMemoryPropertyFlags memoryPropertyFlags =
-        GetPreferredMemoryType(contextVk->getRenderer(), target, usage);
-    return setDataWithMemoryType(context, target, data, size, memoryPropertyFlags, usage, feedback);
+    // setDataWithUsageFlags() is always called for the Vulkan backend, and the setData() callback
+    // is not used.
+    UNREACHABLE();
+    return angle::Result::Continue;
 }
 
 angle::Result BufferVk::setDataWithMemoryType(const gl::Context *context,

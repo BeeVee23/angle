@@ -30,6 +30,7 @@ class BufferGL : public BufferImpl
 
     angle::Result setData(const gl::Context *context,
                           gl::BufferBinding target,
+                          gl::EGLClientBufferUsed clientBufferUsed,
                           const void *data,
                           size_t size,
                           gl::BufferUsage usage,

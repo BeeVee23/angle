@@ -70,6 +70,7 @@ BufferWgpu::~BufferWgpu() {}
 
 angle::Result BufferWgpu::setData(const gl::Context *context,
                                   gl::BufferBinding target,
+                                  gl::EGLClientBufferUsed clientBufferUsed,
                                   const void *data,
                                   size_t size,
                                   gl::BufferUsage usage,
@@ -79,7 +80,19 @@ angle::Result BufferWgpu::setData(const gl::Context *context,
     const DawnProcTable *wgpu   = webgpu::GetProcs(contextWgpu);
     webgpu::DeviceHandle device = webgpu::GetDevice(context);
 
-    bool hasData = data && size > 0;
+    // If we are using robust resource init, make sure the buffer starts cleared.
+    // Note: the Context is checked for nullptr because of some testing code.
+    const void *dataForImpl = data;
+    if (context != nullptr && context->isRobustResourceInitEnabled() &&
+        clientBufferUsed == gl::EGLClientBufferUsed::No && data == nullptr && size > 0)
+    {
+        const angle::MemoryBuffer *scratchBuffer = nullptr;
+        ANGLE_CHECK_GL_ALLOC(
+            contextWgpu, context->getZeroFilledBuffer(static_cast<size_t>(size), &scratchBuffer));
+        dataForImpl = scratchBuffer->data();
+    }
+
+    bool hasData = dataForImpl && size > 0;
 
     // Allocate a new buffer if the current one is invalid, the size is different, or the current
     // buffer cannot be mapped for writing when data needs to be uploaded.
@@ -102,7 +115,7 @@ angle::Result BufferWgpu::setData(const gl::Context *context,
         }
 
         uint8_t *mappedData = mBuffer.getMapWritePointer(0, size);
-        memcpy(mappedData, data, size);
+        memcpy(mappedData, dataForImpl, size);
     }
 
     return angle::Result::Continue;
