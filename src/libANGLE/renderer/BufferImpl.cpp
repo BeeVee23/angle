@@ -30,7 +30,7 @@ angle::Result BufferImpl::setDataWithUsageFlags(const gl::Context *context,
                                                 gl::BufferStorage bufferStorage,
                                                 BufferFeedback *feedback)
 {
-    return setData(context, target, data, size, usage, feedback);
+    return setData(context, target, clientBuffer, data, size, usage, feedback);
 }
 
 angle::Result BufferImpl::onLabelUpdate(const gl::Context *context)

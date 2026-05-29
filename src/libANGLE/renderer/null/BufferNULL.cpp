@@ -48,15 +48,31 @@ angle::Result BufferNULL::setDataWithUsageFlags(const gl::Context *context,
                          mAllocationTracker->updateMemoryAllocation(mData.size(), size));
 
     mData.resize(size, 0);
-    if (size > 0 && data != nullptr)
+
+    // If we are using robust resource init, make sure the buffer starts cleared.
+    // Note: the Context is checked for nullptr because of some testing code.
+    // TODO(jmadill): Investigate lazier clearing.
+    const void *dataForImpl = data;
+    if (context != nullptr && context->isRobustResourceInitEnabled() && clientBuffer == nullptr &&
+        data == nullptr && size > 0)
     {
-        memcpy(mData.data(), data, size);
+        const angle::MemoryBuffer *scratchBuffer = nullptr;
+        ANGLE_CHECK_GL_ALLOC(
+            GetImplAs<ContextNULL>(context),
+            context->getZeroFilledBuffer(static_cast<size_t>(size), &scratchBuffer));
+        dataForImpl = scratchBuffer->data();
+    }
+
+    if (size > 0 && dataForImpl != nullptr)
+    {
+        memcpy(mData.data(), dataForImpl, size);
     }
     return angle::Result::Continue;
 }
 
 angle::Result BufferNULL::setData(const gl::Context *context,
                                   gl::BufferBinding target,
+                                  GLeglClientBufferEXT clientBuffer,
                                   const void *data,
                                   size_t size,
                                   gl::BufferUsage usage,
