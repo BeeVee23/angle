@@ -46,6 +46,30 @@
       },
       "revId": "6bbe8da6566e1bd1bd4cec9b7810c202e42ad58e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94a13c8e_e1c3d269",
+        "filename": "scripts/roll_aosp.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2026-05-29T18:31:44Z",
+      "side": 1,
+      "message": "\u003e 2. if user passes `--cleanGitSubmodules` more than once, print the error and exit.\n\nPersonally, I\u0027m not too worried about this case, so I\u0027d be fine removing the code that\u0027s detecting that case to simplify things. Up to you though.",
+      "parentUuid": "f8160254_493b09de",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 67
+      },
+      "revId": "6bbe8da6566e1bd1bd4cec9b7810c202e42ad58e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
