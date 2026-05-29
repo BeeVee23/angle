@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39752c54_b8b316a3",
+        "filename": "src/tests/gl_tests/FramebufferTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 9416,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-29T22:46:08Z",
+      "side": 1,
+      "message": "I was thinking of just adding `ES3_1_VULKAN()` to some of these, but I guess this works too.\n\nNot sure if ES32 is worth adding though, that\u0027s pretty much the same as ES3.1 + extensions.",
+      "revId": "ac9656918a45ec4a54f667762590886e48d530e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
