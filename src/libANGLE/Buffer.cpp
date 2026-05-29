@@ -234,13 +234,13 @@ angle::Result Buffer::bufferDataImpl(Context *context,
     // Note: the Context is checked for nullptr because of some testing code.
     // TODO(jmadill): Investigate lazier clearing.
     // TODO: Move the robustness clear part from here into the backends? (Follow-up?)
-    if (context && context->isRobustResourceInitEnabled() && !data && size > 0)
-    {
-        const angle::MemoryBuffer *scratchBuffer = nullptr;
-        ANGLE_CHECK_GL_ALLOC(
-            context, context->getZeroFilledBuffer(static_cast<size_t>(size), &scratchBuffer));
-        dataForImpl = scratchBuffer->data();
-    }
+    //    if (context && context->isRobustResourceInitEnabled() && !data && size > 0)
+    //    {
+    //        const angle::MemoryBuffer *scratchBuffer = nullptr;
+    //        ANGLE_CHECK_GL_ALLOC(
+    //            context, context->getZeroFilledBuffer(static_cast<size_t>(size), &scratchBuffer));
+    //        dataForImpl = scratchBuffer->data();
+    //    }
 
     ANGLE_TRY(setDataWithUsageFlags(context, target, nullptr, dataForImpl, size, usage, flags,
                                     bufferStorage));
