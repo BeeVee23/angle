@@ -16,6 +16,24 @@
       "message": "This would be ready for review. I don\u0027t understand the test failure reports, though.",
       "revId": "c06e0e3308e36c8a2705213c60420622bc2541f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fd32b55_13b8e807",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-05-29T13:02:02Z",
+      "side": 1,
+      "message": "Test names might exceed 256 chars on some configs. That\u0027s not supported by the test infra.\n\nThe `angle-cq-win-x64-rel` bot seems to be broken with \"no space on device\", that error should go away eventually.",
+      "parentUuid": "eead6193_d74912ff",
+      "revId": "c06e0e3308e36c8a2705213c60420622bc2541f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
