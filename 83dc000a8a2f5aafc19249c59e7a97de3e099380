@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "83dc000a8a2f5aafc19249c59e7a97de3e099380",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44e97401_5185592e",
+        "filename": "infra/config/gn_args.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-05-29T21:33:55Z",
+      "side": 1,
+      "message": "Dawn sets this even though only local compilation is performed and it doesn\u0027t seem to cause any issues.",
+      "range": {
+        "startLine": 276,
+        "startChar": 9,
+        "endLine": 276,
+        "endChar": 13
+      },
+      "revId": "83dc000a8a2f5aafc19249c59e7a97de3e099380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
