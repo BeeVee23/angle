@@ -22,6 +22,30 @@
       },
       "revId": "014c7464efec33d6a0cbc4b9ca457b219f99e81b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a183078d_6b8ef964",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1228344
+      },
+      "writtenOn": "2026-05-29T15:19:12Z",
+      "side": 1,
+      "message": "Their lifetimes differ depending on the `EGL_CONTEXT_VIRTUALIZATION_GROUP_ANGLE` flag which is active during the MultithreadingTest.\n\n**Case 1: Default (No Virtualization Group)**\n`DisplayGLX` holds the only long-lived owning reference to the renderer:\n- [DisplayGLX.h#123](https://chromium.googlesource.com/angle/angle/+/refs/heads/main/src/libANGLE/renderer/gl/glx/DisplayGLX.h#123) - Stored as `std::shared_ptr`: \n\n**Case 2: With Virtualization Group (Active in this test)**\n`DisplayGLX` only holds a weak reference, meaning the renderer\u0027s lifetime is entirely bound to the contexts and programs using it:\n*   [DisplayGLX.h#157](https://chromium.googlesource.com/angle/angle/+/refs/heads/main/src/libANGLE/renderer/gl/glx/DisplayGLX.h#157) - Stored as `std::weak_ptr`: `std::map\u003cEGLAttrib, std::weak_ptr\u003cRendererGLX\u003e\u003e mVirtualizationGroups;`\n*   [DisplayGLX.cpp#512](https://chromium.googlesource.com/angle/angle/+/refs/heads/main/src/libANGLE/renderer/gl/glx/DisplayGLX.cpp#512) - Assigned to map: `mVirtualizationGroups[virtualizationGroup] \u003d renderer;`",
+      "parentUuid": "baf057b2_ecf737db",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 14
+      },
+      "revId": "014c7464efec33d6a0cbc4b9ca457b219f99e81b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
