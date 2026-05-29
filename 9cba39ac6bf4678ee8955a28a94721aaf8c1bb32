@@ -16,6 +16,23 @@
       "message": "Adding the same reviewers from the CL that added the test:\n\n[GL: Add glInvalidateFramebuffer workaround for incomplete FBOs.](https://chromium-review.git.corp.google.com/c/angle/angle/+/7834009)",
       "revId": "9cba39ac6bf4678ee8955a28a94721aaf8c1bb32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdb71f6a_3885bed3",
+        "filename": "src/tests/gl_tests/FramebufferTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-29T04:46:00Z",
+      "side": 1,
+      "message": "```suggestion\n    // Try to attach level 1 to GL_DEPTH_STENCIL_ATTACHMENT.\n```",
+      "revId": "9cba39ac6bf4678ee8955a28a94721aaf8c1bb32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
