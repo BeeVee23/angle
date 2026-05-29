@@ -70,6 +70,30 @@
       },
       "revId": "6bbe8da6566e1bd1bd4cec9b7810c202e42ad58e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9581d5ba_b742c9ca",
+        "filename": "scripts/roll_aosp.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-05-29T18:36:56Z",
+      "side": 1,
+      "message": "This would be the case you described earlier: where user runs the script with `roll_aosp.sh --cleanGitSubmodules\u003dtrue --cleanGitSubmodules\u003dfalse`, and the second argument value overrides the first. I think what you brought up is a good point and it\u0027s nice to handle it properly.",
+      "parentUuid": "94a13c8e_e1c3d269",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 67
+      },
+      "revId": "6bbe8da6566e1bd1bd4cec9b7810c202e42ad58e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
