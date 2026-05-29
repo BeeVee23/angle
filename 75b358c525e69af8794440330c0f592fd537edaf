@@ -16,6 +16,23 @@
       "message": "PTAL\n\nApologies for the massive CL, but there isn\u0027t a good way to split this up since all child testers need to be migrated at the same time.\n\n[Currently running led job](https://ci.chromium.org/ui/p/angle/builders/try.shadow/angle-cq-linux-x64-rel/4/infra) with this CL + its follow-up applied.\n\nThe Starlark-generated test specs should be identical except for the following differences:\n\n* Ordering of some test args due to use of mixins\n* The renaming of `angle_oclcts_*` tests to `angle_cl_*_tests`\n* The renaming of SwANGLE tests to be prefixed with `swangle_` instead of `angle_`\n* The inclusion of `smoke` in several perf tests that are used as smoketests\n* The inclusion of a trailing `/` for the `module_name`\n\nI had Gemini verify that the new and old test specs match % those known differences using a deterministic script so we don\u0027t have to trust its word. I checked the generated script and everything looks expected. So, there should not be any functional differences.",
       "revId": "75b358c525e69af8794440330c0f592fd537edaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a6ee358_11ca1315",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-05-29T17:58:06Z",
+      "side": 1,
+      "message": "Cool, looking good, thanks!",
+      "revId": "75b358c525e69af8794440330c0f592fd537edaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
