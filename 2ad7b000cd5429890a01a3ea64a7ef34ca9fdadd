@@ -16,6 +16,24 @@
       "message": "PTAL P10 failures https://ci.chromium.org/ui/p/angle/builders/ci/angle-android-arm64-google-pixel10-rel/291/overview",
       "revId": "2ad7b000cd5429890a01a3ea64a7ef34ca9fdadd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b0c915c_58e29146",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-05-29T14:06:38Z",
+      "side": 1,
+      "message": "Thanks Yuly - I\u0027ll take care of this right away.  My initial CL included the skip, but I didn\u0027t think the failing driver actually made it public.",
+      "parentUuid": "7bdc3f8d_d338dc48",
+      "revId": "2ad7b000cd5429890a01a3ea64a7ef34ca9fdadd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
