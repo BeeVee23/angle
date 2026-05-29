@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb57ca60_fe19e424",
+        "filename": "src/tests/gl_tests/FramebufferTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-29T04:47:01Z",
+      "side": 1,
+      "message": "You can consider adding `ES3_1_Something()` to the configs of this suite, so we run it with ES3.1+ somewhere.",
+      "revId": "9cba39ac6bf4678ee8955a28a94721aaf8c1bb32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cdb71f6a_3885bed3",
         "filename": "src/tests/gl_tests/FramebufferTest.cpp",
         "patchSetId": 1
