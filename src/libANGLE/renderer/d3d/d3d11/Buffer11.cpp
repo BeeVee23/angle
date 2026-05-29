@@ -350,13 +350,28 @@ Buffer11::~Buffer11()
 
 angle::Result Buffer11::setData(const gl::Context *context,
                                 gl::BufferBinding target,
+                                GLeglClientBufferEXT clientBuffer,
                                 const void *data,
                                 size_t size,
                                 gl::BufferUsage usage,
                                 BufferFeedback *feedback)
 {
+    // If we are using robust resource init, make sure the buffer starts cleared.
+    // Note: the Context is checked for nullptr because of some testing code.
+    // TODO(jmadill): Investigate lazier clearing.
+    const void *dataForImpl = data;
+    if (context != nullptr && context->isRobustResourceInitEnabled() && clientBuffer == nullptr &&
+        data == nullptr && size > 0)
+    {
+        const angle::MemoryBuffer *scratchBuffer = nullptr;
+        ANGLE_CHECK_GL_ALLOC(
+            GetImplAs<Context11>(context),
+            context->getZeroFilledBuffer(static_cast<size_t>(size), &scratchBuffer));
+        dataForImpl = scratchBuffer->data();
+    }
+
     updateD3DBufferUsage(context, usage, feedback);
-    return setSubData(context, target, data, size, 0, feedback);
+    return setSubData(context, target, dataForImpl, size, 0, feedback);
 }
 
 angle::Result Buffer11::getData(const gl::Context *context, const uint8_t **outData)
