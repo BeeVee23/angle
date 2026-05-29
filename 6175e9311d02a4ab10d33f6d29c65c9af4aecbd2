@@ -87,6 +87,24 @@
       "parentUuid": "70622a50_7b2acedc",
       "revId": "6175e9311d02a4ab10d33f6d29c65c9af4aecbd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90e87b13_34211697",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-05-29T17:20:39Z",
+      "side": 1,
+      "message": "So the problem is that mFormat is GL_RGB8, which on other platform it is renderable. But on your platform it is not renderable. But it is renderable with external_format_resolve. The fix here is basically use colorAttachmentFormat to deduce mFormat, this works for all cases. (In your case, colorAttachmentFormat is GL_RGBA8 which is renderable)",
+      "parentUuid": "d7648a31_474f55e5",
+      "revId": "6175e9311d02a4ab10d33f6d29c65c9af4aecbd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
