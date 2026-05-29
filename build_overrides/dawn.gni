@@ -1,3 +1,5 @@
+import("//gni/angle.gni")
+
 build_with_chromium = false
 build_with_angle = true
 dawn_build_dxc = false
@@ -20,3 +22,5 @@ dawn_agility_sdk_dir = "//third_party/dawn/third_party/agility-sdk"
 dawn_opengl_registry_dir = "//third_party/OpenGL-Registry/src"
 dawn_egl_registry_dir = "//third_party/EGL-Registry/src"
 dawn_abseil_dir = "//third_party/abseil-cpp/"
+
+dawn_use_wayland = angle_use_wayland
