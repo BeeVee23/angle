@@ -239,6 +239,10 @@ declare_args() {
 
   angle_enable_metal = is_apple
 
+  angle_force_asan_for_cq =
+      (is_linux || is_android) && !is_asan && !is_tsan && !is_msan &&
+      !is_ubsan && !is_cfi && !build_with_chromium
+
   # Enables the OpenCL pass-through back end
   angle_enable_cl_passthrough = angle_enable_cl
 
@@ -465,6 +469,10 @@ template("angle_executable") {
 
     configs += invoker.configs
     configs -= invoker.suppressed_configs
+    if (angle_force_asan_for_cq) {
+      configs += [ angle_root + ":angle_force_asan_config" ]
+      configs -= [ "//build/config/compiler:no_unresolved_symbols" ]
+    }
 
     if (angle_has_build && is_win) {
       data_deps += [ "//build/win:runtime_libs" ]
@@ -500,6 +508,10 @@ template("angle_shared_library") {
 
     configs += invoker.configs
     configs -= invoker.suppressed_configs
+    if (angle_force_asan_for_cq) {
+      configs += [ angle_root + ":angle_force_asan_config" ]
+      configs -= [ "//build/config/compiler:no_unresolved_symbols" ]
+    }
 
     if (is_apple) {
       # If a "build with ARC" config is present, remove it.
@@ -554,6 +566,9 @@ template("angle_source_set") {
 
     configs += invoker.configs
     configs -= invoker.suppressed_configs
+    if (angle_force_asan_for_cq) {
+      configs += [ angle_root + ":angle_force_asan_config" ]
+    }
 
     if (is_apple) {
       # If a "build with ARC" config is present, remove it.
@@ -580,6 +595,9 @@ template("angle_static_library") {
 
     configs += invoker.configs
     configs -= invoker.suppressed_configs
+    if (angle_force_asan_for_cq) {
+      configs += [ angle_root + ":angle_force_asan_config" ]
+    }
 
     if (is_apple) {
       # If a "build with ARC" config is present, remove it.
@@ -605,6 +623,9 @@ if (angle_standalone || build_with_chromium ||
 
       configs += invoker.configs
       configs -= invoker.suppressed_configs
+      if (angle_force_asan_for_cq) {
+        configs += [ angle_root + ":angle_force_asan_config" ]
+      }
 
       if (is_apple) {
         # If a "build with ARC" config is present, remove it.
