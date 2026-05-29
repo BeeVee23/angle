@@ -86,6 +86,24 @@
       "parentUuid": "4faba0c0_276fb776",
       "revId": "aa389dbd838a8cce3e580494b352fa3f31f23c18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77797790_25a13435",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-05-29T21:50:07Z",
+      "side": 1,
+      "message": "Since this CL removes a feature that\u0027s not exposed on the Vulkan backend, there could be only two reasons for that failure to be caused by this CL:\n- The test relies on uninitialized memory and that memory became different because of the code changes.\n- The test is affected by previous tests and the order is new because the CL removes all `TextureExternalUpdateTest` tests.",
+      "parentUuid": "a69271cb_2ef31061",
+      "revId": "aa389dbd838a8cce3e580494b352fa3f31f23c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
