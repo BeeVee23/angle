@@ -529,6 +529,13 @@ config("angle_common_config") {
   }
 }
 
+config("angle_force_asan_config") {
+  if (is_clang) {
+    cflags = [ "-fsanitize=address" ]
+    ldflags = [ "-fsanitize=address" ]
+  }
+}
+
 # Silences the "indirect call of a function with wrong dynamic type" cfi error
 config("angle_no_cfi_icall") {
   if (is_cfi && use_cfi_icall && current_toolchain == default_toolchain) {
