@@ -28,4 +28,8 @@ angle_source_set("angle_wgpu_backend") {
     "${angle_dawn_dir}/src/dawn/native",
     "${angle_root}:translator",
   ]
+
+  if (angle_use_wayland) {
+    public_configs += [ "$angle_root:angle_wayland_config" ]
+  }
 }
