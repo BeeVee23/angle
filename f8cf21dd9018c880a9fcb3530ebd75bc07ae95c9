@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3c8bc6e_56989559",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 10042,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-05-29T01:05:05Z",
+      "side": 1,
+      "message": "nit: do you mean fboA with depth renderbuffer **depthA**? Feel free to submit in a follow-up CL.",
+      "revId": "f8cf21dd9018c880a9fcb3530ebd75bc07ae95c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "560ef090_724023fe",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 10064,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-05-29T01:05:05Z",
+      "side": 1,
+      "message": "do you mean invalidate depth so **depthA** is content-undefined when RP_A ends.",
+      "revId": "f8cf21dd9018c880a9fcb3530ebd75bc07ae95c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17f54229_e35b7962",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 10155,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-05-29T01:05:05Z",
+      "side": 1,
+      "message": "Do you mean \"its mRenderTargetCache.mColorRenderTargets still points at colA\"",
+      "revId": "f8cf21dd9018c880a9fcb3530ebd75bc07ae95c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
