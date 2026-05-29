@@ -18,6 +18,10 @@
 #include "libANGLE/renderer/wgpu/wgpu_utils.h"
 #include "platform/autogen/FeaturesWgpu_autogen.h"
 
+#if defined(ANGLE_USE_WAYLAND)
+struct wl_display;
+#endif
+
 namespace rx
 {
 class ShareGroupWgpu : public ShareGroupImpl
@@ -161,6 +165,18 @@ class DisplayWgpu : public DisplayImpl
     webgpu::FormatTable mFormatTable;
 
     angle::FeaturesWgpu mFeatures;
+
+    angle::NativeWindowSystem mWindowSystem = angle::NativeWindowSystem::Other;
+
+#if defined(ANGLE_USE_WAYLAND)
+    struct wl_display *mWaylandDisplay = nullptr;
+    bool mOwnWaylandDisplay            = false;
+
+  public:
+    struct wl_display *getWaylandDisplay() const { return mWaylandDisplay; }
+
+  private:
+#endif
 };
 
 }  // namespace rx
