@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab551e5e_1b55148a",
+        "filename": "scripts/roll_aosp.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2026-05-29T15:36:59Z",
+      "side": 1,
+      "message": "I think it would be cleaner if `cleanGitSubmodules` took a value (`--cleanGitSubmodules true` or `--cleanGitSubmodules\u003dfalse`), rather than just being a boolean enabled or not.\n\nThat would also avoid the possibility of a user specifying both arguments, with the last one parsed being the that \"wins\".",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 67
+      },
+      "revId": "6bbe8da6566e1bd1bd4cec9b7810c202e42ad58e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
