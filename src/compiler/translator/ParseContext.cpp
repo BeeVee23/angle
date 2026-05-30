@@ -516,6 +516,7 @@ TParseContext::TParseContext(TSymbolTable &symt,
       mCompileOptions(options),
       mResources(resources),
       mShaderVersion(100),
+      mVersionError(false),
       mTreeRoot(nullptr),
       mStructNestingLevel(0),
       mCurrentFunction(nullptr),
@@ -597,9 +598,15 @@ ir::IR TParseContext::getIR()
     return ir::Builder::destroy(std::move(mIRBuilder));
 }
 
-void TParseContext::onShaderVersionDeclared(int version)
+void TParseContext::onShaderVersionDeclared(const TSourceLoc &loc, int version)
 {
     mShaderVersion = version;
+    if (GetMaxShaderVersionForSpec(mShaderSpec) < mShaderVersion)
+    {
+        error(loc, "unsupported shader version", "");
+        mVersionError = true;
+        mPreprocessor.forceEOF();
+    }
     // Update cached decisions that depend on the shader version
     mValidateESSL100Limitations = ShouldEnforceESSL100LoopAndIndexingLimitations(
         mShaderSpec, mShaderVersion, mCompileOptions);

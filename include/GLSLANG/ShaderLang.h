@@ -26,7 +26,7 @@
 
 // Version number for shader translation API.
 // It is incremented every time the API changes.
-#define ANGLE_SH_VERSION 412
+#define ANGLE_SH_VERSION 413
 
 enum ShShaderSpec
 {
@@ -909,6 +909,8 @@ const std::vector<ShPixelLocalStorageLayout> *GetPixelLocalStorageLayouts(const 
 // Parameters:
 // maxVectors: the available rows of registers.
 // variables: an array of variables.
+int GetMaxShaderVersionForSpec(ShShaderSpec spec);
+
 bool CheckVariablesWithinPackingLimits(int maxVectors,
                                        const std::vector<sh::ShaderVariable> &variables);
 
