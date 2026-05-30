@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70d3dc61_c3054dcf",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1646,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-05-30T01:04:26Z",
+      "side": 1,
+      "message": "Should the count also be updated for the actual draw call?",
+      "range": {
+        "startLine": 1646,
+        "startChar": 16,
+        "endLine": 1646,
+        "endChar": 28
+      },
+      "revId": "47f54da2082d762b72c6531bfdd3572992c10ae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
