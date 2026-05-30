@@ -104,6 +104,24 @@
       "parentUuid": "a69271cb_2ef31061",
       "revId": "aa389dbd838a8cce3e580494b352fa3f31f23c18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3693f5c9_d1201b90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-05-30T07:49:53Z",
+      "side": 1,
+      "message": "A few more details.\n\n`VulkanPerformanceCounterTest.EndXfbAfterRenderPassClosed/ES3_Vulkan` fails with (TIMEOUT in 60.3 s) on Intel/Win.\n\n`LineLoopIndirectTest.UseAsUBOThenUpdateThenUShortIndexIndirectBuffer/ES3_1_OpenGL` fails on NV/Linux. A similar `UseAsUBOThenUpdateThenUByteIndexIndirectBuffer` test is already suppressed on that platform.\n\nAdditionally, one shard of the `angle-cq-linux-x64-rel` bot fails with multiple random timeouts, even on the Null backend.",
+      "parentUuid": "77797790_25a13435",
+      "revId": "aa389dbd838a8cce3e580494b352fa3f31f23c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
