@@ -187,8 +187,7 @@ bool HasKhronosValidationLayer(const std::vector<VkLayerProperties> &layerProps)
 {
     for (const auto &layerProp : layerProps)
     {
-        std::string layerPropLayerName = std::string(layerProp.layerName);
-        if (layerPropLayerName == kVkKhronosValidationLayerName[0])
+        if (strcmp(layerProp.layerName, kVkKhronosValidationLayerName[0]) == 0)
         {
             return true;
         }
