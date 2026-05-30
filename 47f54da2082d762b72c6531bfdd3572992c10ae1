@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fe72aac_94e268e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-30T01:09:04Z",
+      "side": 1,
+      "message": "Thanks for taking care of this Amirali!",
+      "revId": "47f54da2082d762b72c6531bfdd3572992c10ae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70d3dc61_c3054dcf",
@@ -14,6 +31,30 @@
       "writtenOn": "2026-05-30T01:04:26Z",
       "side": 1,
       "message": "Should the count also be updated for the actual draw call?",
+      "range": {
+        "startLine": 1646,
+        "startChar": 16,
+        "endLine": 1646,
+        "endChar": 28
+      },
+      "revId": "47f54da2082d762b72c6531bfdd3572992c10ae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4102a76_15379195",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1646,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-30T01:09:04Z",
+      "side": 1,
+      "message": "I don\u0027t think so. I\u0027m not sure actually; if the primitive is not complete, is the vertex shader still run for the extra vertices? If it _is_ run, then SSBO writes from those vertices would not be visible.",
+      "parentUuid": "70d3dc61_c3054dcf",
       "range": {
         "startLine": 1646,
         "startChar": 16,
