@@ -86,7 +86,8 @@ class TParseContext : angle::NonCopyable
     void *getScanner() const { return mScanner; }
     void setScanner(void *scanner) { mScanner = scanner; }
     int getShaderVersion() const { return mShaderVersion; }
-    void onShaderVersionDeclared(int version);
+    bool isVersionError() const { return mVersionError; }
+    void onShaderVersionDeclared(const TSourceLoc &loc, int version);
     sh::GLenum getShaderType() const { return mShaderType; }
     ShShaderSpec getShaderSpec() const { return mShaderSpec; }
     int numErrors() const { return mDiagnostics->numErrors(); }
@@ -849,6 +850,7 @@ class TParseContext : angle::NonCopyable
     const ShBuiltInResources &mResources;  // Limits passed to TCompiler
 
     int mShaderVersion;
+    bool mVersionError;
     TIntermBlock *mTreeRoot;  // root of parse tree being created
     int mStructNestingLevel;  // incremented while parsing a struct declaration
     const TFunction *mCurrentFunction;   // the function that's currently being parsed

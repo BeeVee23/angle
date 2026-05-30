@@ -357,6 +357,8 @@ class [[nodiscard]] TScopedSymbolTableLevel
     TSymbolTable *mTable;
 };
 
+}  // namespace
+
 int GetMaxShaderVersionForSpec(ShShaderSpec spec)
 {
     switch (spec)
@@ -376,8 +378,6 @@ int GetMaxShaderVersionForSpec(ShShaderSpec spec)
             return 0;
     }
 }
-
-}  // namespace
 
 TShHandleBase::TShHandleBase()
 {
