@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd2c2365_d280e8f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-05-30T02:24:44Z",
+      "side": 1,
+      "message": "Thanks",
+      "revId": "47f54da2082d762b72c6531bfdd3572992c10ae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70d3dc61_c3054dcf",
@@ -55,6 +72,30 @@
       "side": 1,
       "message": "I don\u0027t think so. I\u0027m not sure actually; if the primitive is not complete, is the vertex shader still run for the extra vertices? If it _is_ run, then SSBO writes from those vertices would not be visible.",
       "parentUuid": "70d3dc61_c3054dcf",
+      "range": {
+        "startLine": 1646,
+        "startChar": 16,
+        "endLine": 1646,
+        "endChar": 28
+      },
+      "revId": "47f54da2082d762b72c6531bfdd3572992c10ae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bd23f4c_31455a7f",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1646,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-05-30T02:24:44Z",
+      "side": 1,
+      "message": "It looks like the extra vertex data would still be accessed by the shader, but it is discarded later during the draw.\n\nRegarding transform feedback (from GLES 3.2 spec):\n```\nIndividual lines or triangles of a strip or fan primitive will be extracted and\nrecorded separately. Incomplete primitives are not recorded.\n```",
+      "parentUuid": "c4102a76_15379195",
       "range": {
         "startLine": 1646,
         "startChar": 16,
