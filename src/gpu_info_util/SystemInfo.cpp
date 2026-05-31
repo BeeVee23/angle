@@ -254,7 +254,12 @@ bool CMDeviceIDToDeviceAndVendorID(const std::string &id, uint32_t *vendorId, ui
     unsigned int vendor = 0;
     unsigned int device = 0;
 
-    bool success = id.length() >= 21 && HexStringToUInt(id.substr(8, 4), &vendor) &&
+    constexpr char kPrefix[] = "PCI\\VEN_";
+    constexpr char kDevTag[] = "&DEV_";
+
+    bool success = id.length() >= 21 && id.rfind(kPrefix, 0) == 0 &&
+                   id.compare(12, std::strlen(kDevTag), kDevTag) == 0 &&
+                   HexStringToUInt(id.substr(8, 4), &vendor) &&
                    HexStringToUInt(id.substr(17, 4), &device);
 
     *vendorId = vendor;
