@@ -135,6 +135,16 @@ TEST(SystemInfoTest, CMDeviceIDToDeviceAndVendorID)
     EXPECT_FALSE(CMDeviceIDToDeviceAndVendorID("PCI\\VEN_XXXX&DEV_XXXX", &vendor, &device));
     EXPECT_EQ(0u, vendor);
     EXPECT_EQ(0u, device);
+
+    // Test malformed prefix.
+    EXPECT_FALSE(CMDeviceIDToDeviceAndVendorID("PCI\\VEX_10DE&DEV_0FFA", &vendor, &device));
+    EXPECT_EQ(0u, vendor);
+    EXPECT_EQ(0u, device);
+
+    // Test malformed separator/tag.
+    EXPECT_FALSE(CMDeviceIDToDeviceAndVendorID("PCI\\VEN_10DE+DEV_0FFA", &vendor, &device));
+    EXPECT_EQ(0u, vendor);
+    EXPECT_EQ(0u, device);
 }
 
 }  // anonymous namespace
