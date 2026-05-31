@@ -126,6 +126,16 @@ TEST(SystemInfoTest, CMDeviceIDToDeviceAndVendorID)
     EXPECT_EQ(0x10deu, vendor);
     EXPECT_EQ(0x0ffau, device);
 
+    // Test lower-case key names.
+    EXPECT_TRUE(CMDeviceIDToDeviceAndVendorID("pci\\ven_10de&dev_0ffa", &vendor, &device));
+    EXPECT_EQ(0x10deu, vendor);
+    EXPECT_EQ(0x0ffau, device);
+
+    // Test mixed-case key names.
+    EXPECT_TRUE(CMDeviceIDToDeviceAndVendorID("Pci\\Ven_8086&DeV_3E92", &vendor, &device));
+    EXPECT_EQ(0x8086u, vendor);
+    EXPECT_EQ(0x3e92u, device);
+
     // Test on a string that is too small
     EXPECT_FALSE(CMDeviceIDToDeviceAndVendorID("\\VEN_10DE&DEV_0FFA", &vendor, &device));
     EXPECT_EQ(0u, vendor);

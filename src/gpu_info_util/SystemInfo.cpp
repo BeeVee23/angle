@@ -251,16 +251,19 @@ bool ParseAMDCatalystDriverVersion(const std::string &content, std::string *vers
 
 bool CMDeviceIDToDeviceAndVendorID(const std::string &id, uint32_t *vendorId, uint32_t *deviceId)
 {
+    std::string normalizedID(id);
+    ToUpper(&normalizedID);
+
     unsigned int vendor = 0;
     unsigned int device = 0;
 
     constexpr char kPrefix[] = "PCI\\VEN_";
     constexpr char kDevTag[] = "&DEV_";
 
-    bool success = id.length() >= 21 && id.rfind(kPrefix, 0) == 0 &&
-                   id.compare(12, std::strlen(kDevTag), kDevTag) == 0 &&
-                   HexStringToUInt(id.substr(8, 4), &vendor) &&
-                   HexStringToUInt(id.substr(17, 4), &device);
+    bool success = normalizedID.length() >= 21 && normalizedID.rfind(kPrefix, 0) == 0 &&
+                   normalizedID.compare(12, std::strlen(kDevTag), kDevTag) == 0 &&
+                   HexStringToUInt(normalizedID.substr(8, 4), &vendor) &&
+                   HexStringToUInt(normalizedID.substr(17, 4), &device);
 
     *vendorId = vendor;
     *deviceId = device;
