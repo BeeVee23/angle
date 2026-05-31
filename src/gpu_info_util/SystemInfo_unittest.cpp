@@ -70,6 +70,16 @@ TEST(SystemInfoTest, AMDCatalystVersionParsing)
         ParseAMDCatalystDriverVersion("ReleaseVersion=42.0.56\nReleaseVersion=0", &version));
     ASSERT_EQ("42.0.56", version);
 
+    // Check parsing is case-insensitive on the key.
+    ASSERT_TRUE(ParseAMDCatalystDriverVersion("releaseversion=42.0.56", &version));
+    ASSERT_EQ("42.0.56", version);
+    ASSERT_TRUE(ParseAMDCatalystDriverVersion("ReLeAsEvErSiOn=42.0.57", &version));
+    ASSERT_EQ("42.0.57", version);
+    ASSERT_TRUE(ParseAMDCatalystDriverVersion("   ReleaseVersion=42.0.58   ", &version));
+    ASSERT_EQ("42.0.58", version);
+    ASSERT_TRUE(ParseAMDCatalystDriverVersion("\treleaseversion=42.0.59\t", &version));
+    ASSERT_EQ("42.0.59", version);
+
     // Check parsing with prefix / suffix
     ASSERT_TRUE(ParseAMDCatalystDriverVersion("ReleaseVersion=version is 42.0.56", &version));
     ASSERT_EQ("42.0.56", version);
@@ -126,6 +136,16 @@ TEST(SystemInfoTest, CMDeviceIDToDeviceAndVendorID)
     EXPECT_EQ(0x10deu, vendor);
     EXPECT_EQ(0x0ffau, device);
 
+    // Test lower-case key names.
+    EXPECT_TRUE(CMDeviceIDToDeviceAndVendorID("pci\\ven_10de&dev_0ffa", &vendor, &device));
+    EXPECT_EQ(0x10deu, vendor);
+    EXPECT_EQ(0x0ffau, device);
+
+    // Test mixed-case key names.
+    EXPECT_TRUE(CMDeviceIDToDeviceAndVendorID("Pci\\Ven_8086&DeV_3E92", &vendor, &device));
+    EXPECT_EQ(0x8086u, vendor);
+    EXPECT_EQ(0x3e92u, device);
+
     // Test on a string that is too small
     EXPECT_FALSE(CMDeviceIDToDeviceAndVendorID("\\VEN_10DE&DEV_0FFA", &vendor, &device));
     EXPECT_EQ(0u, vendor);
@@ -133,6 +153,16 @@ TEST(SystemInfoTest, CMDeviceIDToDeviceAndVendorID)
 
     // Test with invalid number
     EXPECT_FALSE(CMDeviceIDToDeviceAndVendorID("PCI\\VEN_XXXX&DEV_XXXX", &vendor, &device));
+    EXPECT_EQ(0u, vendor);
+    EXPECT_EQ(0u, device);
+
+    // Test malformed prefix.
+    EXPECT_FALSE(CMDeviceIDToDeviceAndVendorID("PCI\\VEX_10DE&DEV_0FFA", &vendor, &device));
+    EXPECT_EQ(0u, vendor);
+    EXPECT_EQ(0u, device);
+
+    // Test malformed separator/tag.
+    EXPECT_FALSE(CMDeviceIDToDeviceAndVendorID("PCI\\VEN_10DE+DEV_0FFA", &vendor, &device));
     EXPECT_EQ(0u, vendor);
     EXPECT_EQ(0u, device);
 }

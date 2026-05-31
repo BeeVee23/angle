@@ -235,13 +235,16 @@ bool ParseAMDCatalystDriverVersion(const std::string &content, std::string *vers
     std::string line;
     while (std::getline(stream, line))
     {
-        static const char kReleaseVersion[] = "ReleaseVersion=";
-        if (line.compare(0, std::strlen(kReleaseVersion), kReleaseVersion) != 0)
+        static const char kReleaseVersion[] = "releaseversion=";
+        std::string trimmedLine = TrimString(line, kWhitespaceASCII);
+        std::string lowerLine(trimmedLine);
+        ToLower(&lowerLine);
+        if (!BeginsWith(lowerLine, kReleaseVersion))
         {
             continue;
         }
 
-        if (ParseAMDBrahmaDriverVersion(line, version))
+        if (ParseAMDBrahmaDriverVersion(trimmedLine, version))
         {
             return true;
         }
@@ -251,11 +254,19 @@ bool ParseAMDCatalystDriverVersion(const std::string &content, std::string *vers
 
 bool CMDeviceIDToDeviceAndVendorID(const std::string &id, uint32_t *vendorId, uint32_t *deviceId)
 {
+    std::string normalizedID(id);
+    ToUpper(&normalizedID);
+
     unsigned int vendor = 0;
     unsigned int device = 0;
 
-    bool success = id.length() >= 21 && HexStringToUInt(id.substr(8, 4), &vendor) &&
-                   HexStringToUInt(id.substr(17, 4), &device);
+    constexpr char kPrefix[] = "PCI\\VEN_";
+    constexpr char kDevTag[] = "&DEV_";
+
+    bool success = normalizedID.length() >= 21 && normalizedID.rfind(kPrefix, 0) == 0 &&
+                   normalizedID.compare(12, std::strlen(kDevTag), kDevTag) == 0 &&
+                   HexStringToUInt(normalizedID.substr(8, 4), &vendor) &&
+                   HexStringToUInt(normalizedID.substr(17, 4), &device);
 
     *vendorId = vendor;
     *deviceId = device;
