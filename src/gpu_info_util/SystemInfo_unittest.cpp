@@ -70,6 +70,12 @@ TEST(SystemInfoTest, AMDCatalystVersionParsing)
         ParseAMDCatalystDriverVersion("ReleaseVersion=42.0.56\nReleaseVersion=0", &version));
     ASSERT_EQ("42.0.56", version);
 
+    // Check parsing is case-insensitive on the key.
+    ASSERT_TRUE(ParseAMDCatalystDriverVersion("releaseversion=42.0.56", &version));
+    ASSERT_EQ("42.0.56", version);
+    ASSERT_TRUE(ParseAMDCatalystDriverVersion("ReLeAsEvErSiOn=42.0.57", &version));
+    ASSERT_EQ("42.0.57", version);
+
     // Check parsing with prefix / suffix
     ASSERT_TRUE(ParseAMDCatalystDriverVersion("ReleaseVersion=version is 42.0.56", &version));
     ASSERT_EQ("42.0.56", version);
