@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dfdaa03_41d88161",
+        "filename": "src/gpu_info_util/SystemInfo_vulkan.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-31T00:42:52Z",
+      "side": 1,
+      "message": "While we\u0027re at it, we could make this a little safer in case a driver doesn\u0027t nul-terminate the string\n\n```suggestion\n        ASSERT(strlen(layerProp.layerName) \u003c sizeof(layerProp.layerName));\n        if (strncmp(layerProp.layerName, kVkKhronosValidationLayerName[0], sizeof(layerProp.layerName)) \u003d\u003d 0)\n```",
+      "revId": "5ae13dd97a68c2443f5020134932133cb1b167b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
