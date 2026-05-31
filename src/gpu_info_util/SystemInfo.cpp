@@ -236,14 +236,15 @@ bool ParseAMDCatalystDriverVersion(const std::string &content, std::string *vers
     while (std::getline(stream, line))
     {
         static const char kReleaseVersion[] = "releaseversion=";
-        std::string lowerLine(line);
+        std::string trimmedLine = TrimString(line, kWhitespaceASCII);
+        std::string lowerLine(trimmedLine);
         ToLower(&lowerLine);
         if (!BeginsWith(lowerLine, kReleaseVersion))
         {
             continue;
         }
 
-        if (ParseAMDBrahmaDriverVersion(line, version))
+        if (ParseAMDBrahmaDriverVersion(trimmedLine, version))
         {
             return true;
         }

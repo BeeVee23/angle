@@ -75,6 +75,10 @@ TEST(SystemInfoTest, AMDCatalystVersionParsing)
     ASSERT_EQ("42.0.56", version);
     ASSERT_TRUE(ParseAMDCatalystDriverVersion("ReLeAsEvErSiOn=42.0.57", &version));
     ASSERT_EQ("42.0.57", version);
+    ASSERT_TRUE(ParseAMDCatalystDriverVersion("   ReleaseVersion=42.0.58   ", &version));
+    ASSERT_EQ("42.0.58", version);
+    ASSERT_TRUE(ParseAMDCatalystDriverVersion("\treleaseversion=42.0.59\t", &version));
+    ASSERT_EQ("42.0.59", version);
 
     // Check parsing with prefix / suffix
     ASSERT_TRUE(ParseAMDCatalystDriverVersion("ReleaseVersion=version is 42.0.56", &version));
