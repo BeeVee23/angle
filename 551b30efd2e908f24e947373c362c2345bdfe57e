@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cbb71ff5_33eee014",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-31T00:38:24Z",
+      "side": 1,
+      "message": "By the way, looks like this caught a few real test bugs, like `GLSLValidationTest.CompareStructsContainingSamplersESSL300` should have been in the `GLSLValidationTest_ES3` test suite instead.",
+      "revId": "551b30efd2e908f24e947373c362c2345bdfe57e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "204df49e_a004f966",
         "filename": "include/GLSLANG/ShaderLang.h",
         "patchSetId": 2
