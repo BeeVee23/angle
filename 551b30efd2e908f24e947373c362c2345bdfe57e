@@ -16,6 +16,126 @@
       "message": "Geoff, Shabi: please review. Thanks.",
       "revId": "551b30efd2e908f24e947373c362c2345bdfe57e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "204df49e_a004f966",
+        "filename": "include/GLSLANG/ShaderLang.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-31T00:36:47Z",
+      "side": 1,
+      "message": "Please move this to an internal header, there\u0027s no need to modify the public header for it.",
+      "revId": "551b30efd2e908f24e947373c362c2345bdfe57e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b76dc941_138bf099",
+        "filename": "src/compiler/translator/ParseContext.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-31T00:36:47Z",
+      "side": 1,
+      "message": "* I suggest moving `TCompiler::checkShaderVersion` to parser, since it\u0027s a parse time check now.\n* Split `TCompiler::checkShaderVersion` in two; one that actually does a version check (including checks for CS, GS, T*S), and call that here instead of this `if`. The other half checks whether extensions are usable, we can call that `checkCanUseShaderType`, and call it from `postParseChecks()`.",
+      "revId": "551b30efd2e908f24e947373c362c2345bdfe57e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f3777c2_7af93d2e",
+        "filename": "src/compiler/translator/ParseContext.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-31T00:36:47Z",
+      "side": 1,
+      "message": "I suspect this is going to come in handy elsewhere in no time, how about adding a `fatal()` helper that looks just like `error()` except it also does `forceEOF()`?",
+      "range": {
+        "startLine": 606,
+        "startChar": 0,
+        "endLine": 608,
+        "endChar": 33
+      },
+      "revId": "551b30efd2e908f24e947373c362c2345bdfe57e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd58e3a6_a62b0a8e",
+        "filename": "src/compiler/translator/ParseContext.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-31T00:36:47Z",
+      "side": 1,
+      "message": "What is the point of `mVersionError` and `isVersionError`?",
+      "revId": "551b30efd2e908f24e947373c362c2345bdfe57e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3863131a_b91037d3",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6960,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-31T00:36:47Z",
+      "side": 1,
+      "message": "For completeness, try another test that uses `#version 300 es` with `float big[65536][65536];`. If something goes wrong by letting the parser reach the end before failing with a version error, maybe something also goes wrong by letting the parser reach the end despite the array-of-array error?",
+      "range": {
+        "startLine": 6958,
+        "startChar": 0,
+        "endLine": 6960,
+        "endChar": 24
+      },
+      "revId": "551b30efd2e908f24e947373c362c2345bdfe57e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d2627ed_24aa0c99",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6986,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-31T00:36:47Z",
+      "side": 1,
+      "message": "Please move this test to GLSLValidationTest, where there is a helper for verifying the error message.",
+      "range": {
+        "startLine": 6972,
+        "startChar": 0,
+        "endLine": 6986,
+        "endChar": 5
+      },
+      "revId": "551b30efd2e908f24e947373c362c2345bdfe57e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
