@@ -235,8 +235,10 @@ bool ParseAMDCatalystDriverVersion(const std::string &content, std::string *vers
     std::string line;
     while (std::getline(stream, line))
     {
-        static const char kReleaseVersion[] = "ReleaseVersion=";
-        if (line.compare(0, std::strlen(kReleaseVersion), kReleaseVersion) != 0)
+        static const char kReleaseVersion[] = "releaseversion=";
+        std::string lowerLine(line);
+        ToLower(&lowerLine);
+        if (!BeginsWith(lowerLine, kReleaseVersion))
         {
             continue;
         }
