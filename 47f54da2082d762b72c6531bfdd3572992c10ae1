@@ -104,6 +104,30 @@
       },
       "revId": "47f54da2082d762b72c6531bfdd3572992c10ae1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd72cda5_8a6528af",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1646,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-05-31T00:16:16Z",
+      "side": 1,
+      "message": "Yeah, so for xfb it should be clamped, but to answer your original question, the draw count itself shouldn\u0027t be clamped.",
+      "parentUuid": "5bd23f4c_31455a7f",
+      "range": {
+        "startLine": 1646,
+        "startChar": 16,
+        "endLine": 1646,
+        "endChar": 28
+      },
+      "revId": "47f54da2082d762b72c6531bfdd3572992c10ae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
