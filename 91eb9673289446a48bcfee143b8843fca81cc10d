@@ -22,6 +22,30 @@
       },
       "revId": "91eb9673289446a48bcfee143b8843fca81cc10d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b780449_7e076c88",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-06-01T15:15:37Z",
+      "side": 1,
+      "message": "I copied directly from the bug. Both should work.",
+      "parentUuid": "847d6240_8f033c91",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 6
+      },
+      "revId": "91eb9673289446a48bcfee143b8843fca81cc10d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
