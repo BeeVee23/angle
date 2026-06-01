@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc14f859_3743e230",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-01T14:42:56Z",
+      "side": 1,
+      "message": "Thank you for the contributions. Could you please open an issue at anglebug.com/new and describe what the problem is? Then associated these changes with that issue:\n\n```suggestion\nBug: angleproject:?????????\n```",
+      "revId": "19548f4bdd386c0b2b72133af8480324b4761f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
