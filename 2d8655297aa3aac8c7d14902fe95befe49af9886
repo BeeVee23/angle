@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b69626ac_dd8e8150",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-01T14:46:47Z",
+      "side": 1,
+      "message": "Per the other CL, please open an issue and describe the problem, then associate the change with it. As it stands, it\u0027s unclear whether this change is needed",
+      "revId": "2d8655297aa3aac8c7d14902fe95befe49af9886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
