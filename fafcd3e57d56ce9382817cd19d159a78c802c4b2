@@ -39,6 +39,30 @@
       },
       "revId": "fafcd3e57d56ce9382817cd19d159a78c802c4b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "953b6d90_2f7448c0",
+        "filename": "src/tests/gl_tests/VulkanImageTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1143,
+      "author": {
+        "id": 3600181
+      },
+      "writtenOn": "2026-06-01T20:38:54Z",
+      "side": 1,
+      "message": "Okay, accepting your suggestion + deleted new test.",
+      "parentUuid": "7ce0605e_70f671b3",
+      "range": {
+        "startLine": 1138,
+        "startChar": 0,
+        "endLine": 1143,
+        "endChar": 94
+      },
+      "revId": "fafcd3e57d56ce9382817cd19d159a78c802c4b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
