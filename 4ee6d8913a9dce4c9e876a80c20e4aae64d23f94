@@ -22,6 +22,30 @@
       },
       "revId": "4ee6d8913a9dce4c9e876a80c20e4aae64d23f94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "748f230e_83a6321a",
+        "filename": "src/tests/gl_tests/DrawElementsTest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1397,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-06-01T11:04:42Z",
+      "side": 1,
+      "message": "Nope, the idea is to instantiate different test suites with different names.\nLeaving the part empty instantiates different test suites with the same name.",
+      "parentUuid": "e025805d_549a6e92",
+      "range": {
+        "startLine": 1396,
+        "startChar": 0,
+        "endLine": 1397,
+        "endChar": 29
+      },
+      "revId": "4ee6d8913a9dce4c9e876a80c20e4aae64d23f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
