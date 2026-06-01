@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d132fe36_03abc23f",
+        "filename": "src/tests/gl_tests/DrawElementsTest.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 1395,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-01T14:57:07Z",
+      "side": 1,
+      "message": "Please define something similar to `ANGLE_INSTANTIATE_TEST_COMBINE_6` and use that. We don\u0027t use `INSTANTIATE_TEST_SUITE_P` directly in any of the end2end tests.\n\nWe also don\u0027t use the first parameter of `INSTANTIATE_TEST_SUITE_P` as Alexey pointed out. You can move the test to a helper function and have two classes (like `DrawElementsNoRestartTest` and `DrawElementsRestartTest`) call that, each instantiated as below.\n\nOnce again, you can take a look at `MaskedScissoredClearTest` for inspiration.",
+      "revId": "0f4c78fea863ff6755470a4bddde55839e1f2fdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
