@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6352aaed_d6d15066",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3823,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-01T16:03:01Z",
+      "side": 1,
+      "message": "Got it, thanks for the explanation. Would you add the test anyway just for more coverage? `glTexSubImage2D` doesn\u0027t cause a feedback loop, it will close the render pass. Then `glFinish()` (or `submitCommands` really) sees a dirty framebuffer here.\n\nIt\u0027ll be good to have a new draw following `glFinish()` that starts a new render pass. It should all work per your explanation",
+      "parentUuid": "85465d07_8f52d3ec",
+      "revId": "621cebe494aed1c366e5da6e801e91e10b1b7711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad1b4c0a_207732d9",
         "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
         "patchSetId": 1
