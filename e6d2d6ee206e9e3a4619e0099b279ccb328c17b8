@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd231348_cd5a213b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-06-01T21:42:13Z",
+      "side": 1,
+      "message": "PTAL\n\nI\u0027ll defer to you whether we want to land this or handle the issue in a different way.",
+      "revId": "e6d2d6ee206e9e3a4619e0099b279ccb328c17b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
