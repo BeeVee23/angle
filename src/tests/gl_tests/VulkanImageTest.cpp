@@ -1026,10 +1026,13 @@ TEST_P(VulkanMemoryTest, AllocateBufferAfterFreeing2DGarbageWhenDeviceOOM)
 
 // Use this to select which configurations (e.g. which renderer, which GLES major version) these
 // tests should be run against.
-ANGLE_INSTANTIATE_TEST_ES2_AND_ES3(VulkanImageTest);
+ANGLE_INSTANTIATE_TEST_ES2_AND_ES3_AND(VulkanImageTest,
+                                       ES3_VULKAN().enable(Feature::ForceFallbackFormat));
 ANGLE_INSTANTIATE_TEST_ES2_AND_ES3_AND(
     VulkanRGB565Test,
-    ES3_VULKAN_SWIFTSHADER().enable(Feature::PreferBGR565ToRGB565));
+    ES3_VULKAN_SWIFTSHADER().enable(Feature::PreferBGR565ToRGB565),
+    ES3_VULKAN().enable(Feature::PreferBGR565ToRGB565).enable(Feature::ForceFallbackFormat));
+
 ANGLE_INSTANTIATE_TEST_ES3(VulkanMemoryTest);
 
 }  // namespace angle
