@@ -16,6 +16,24 @@
       "message": "This roll was needed for a build fix unfortunately :/\n\nGeoff what do you say, do we want to keep running tests on webgpu or should we turn it down until the projects\u0027 future is clearer?\n\nAlso CC @cwallez@chromium.org, this roll is causing time outs on Linux, there might be an actual bug in it (Vulkan backend?).",
       "revId": "5255db780073cfefa70be74cea31a583975d88e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "035065fa_e3cf4ca5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-06-01T20:25:42Z",
+      "side": 1,
+      "message": "\u003e this roll is causing time outs on Linux, there might be an actual bug in it (Vulkan backend?).\n\nThat\u0027s still speculative at this point, attempting to confirm now by triggering a number of builds with this revert in place.\n\nThe main evidence I have for it so far is that\n\n1. This CL went a bit before we saw the first occurrence of the issue on the CI builder\n2. In every timeout occurrence I\u0027ve seen, the first test to time out has been running with `ES2_WebGPU`",
+      "parentUuid": "67bbff36_ee6169ff",
+      "revId": "5255db780073cfefa70be74cea31a583975d88e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
