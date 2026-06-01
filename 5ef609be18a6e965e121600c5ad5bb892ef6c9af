@@ -33,6 +33,24 @@
       "message": "This file shouldn\u0027t be touched by this merge.",
       "revId": "5ef609be18a6e965e121600c5ad5bb892ef6c9af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fae5fed4_34a4ee9d",
+        "filename": "include/platform/autogen/FeaturesGL_autogen.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1540017
+      },
+      "writtenOn": "2026-06-01T15:04:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0f9481b_4471f2f3",
+      "revId": "5ef609be18a6e965e121600c5ad5bb892ef6c9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
