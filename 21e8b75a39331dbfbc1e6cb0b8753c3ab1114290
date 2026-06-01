@@ -33,6 +33,23 @@
       "message": "LTS Sheriff LGTM",
       "revId": "21e8b75a39331dbfbc1e6cb0b8753c3ab1114290",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27eacdb7_c7382a83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3562289
+      },
+      "writtenOn": "2026-06-01T01:23:28Z",
+      "side": 1,
+      "message": "@cclao@google.com and @syoussefi@chromium.org, The CL has not been merged. Could you guys please land the CL manually?",
+      "revId": "21e8b75a39331dbfbc1e6cb0b8753c3ab1114290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
