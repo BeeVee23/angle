@@ -140,6 +140,24 @@
       "parentUuid": "3693f5c9_d1201b90",
       "revId": "aa389dbd838a8cce3e580494b352fa3f31f23c18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0278fb43_8f7a3420",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-06-01T09:34:58Z",
+      "side": 1,
+      "message": "FWIW, the `EndXfbAfterRenderPassClosed`\u0027s timeout also happened on CL 7867724 that updates only the Metal backend and adds new tests.",
+      "parentUuid": "225ee794_f514a75b",
+      "revId": "aa389dbd838a8cce3e580494b352fa3f31f23c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
