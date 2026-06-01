@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e025805d_549a6e92",
+        "filename": "src/tests/gl_tests/DrawElementsTest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1397,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-06-01T09:24:05Z",
+      "side": 1,
+      "message": "The first suite param (`InstantiationName`) seems to be unused in all end2end tests. Please consider calling it like this\n```\nINSTANTIATE_TEST_SUITE_P(\n    ,\n    DrawElementsVariantsNoRestartTest,\n```\n\nAlso below.",
+      "range": {
+        "startLine": 1396,
+        "startChar": 0,
+        "endLine": 1397,
+        "endChar": 29
+      },
+      "revId": "4ee6d8913a9dce4c9e876a80c20e4aae64d23f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
