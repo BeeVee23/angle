@@ -33,6 +33,23 @@
       "message": "lgtm",
       "revId": "bea04bddafd7a658825fafb3f6ea2b7c84e47070",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "236536d6_691a91fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-06-01T17:19:47Z",
+      "side": 1,
+      "message": "ANGLE doesn\u0027t have a branch CQ, so the CQ+1 won\u0027t do anything. Submitting manually.",
+      "revId": "bea04bddafd7a658825fafb3f6ea2b7c84e47070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
