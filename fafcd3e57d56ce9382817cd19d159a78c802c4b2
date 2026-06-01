@@ -16,6 +16,29 @@
       "message": "PTAL, thanks (source code was changed manually, the test was AI generated).",
       "revId": "fafcd3e57d56ce9382817cd19d159a78c802c4b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ce0605e_70f671b3",
+        "filename": "src/tests/gl_tests/VulkanImageTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1143,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-01T18:24:59Z",
+      "side": 1,
+      "message": "If you\u0027re feeling brave enough, we can enable this feature on all the existing tests (at which point you won\u0027t need a new test suite). You\u0027re not obliged to fix any that fail, but at least we\u0027d know what bugs exist\n\n```suggestion\nANGLE_INSTANTIATE_TEST_ES2_AND_ES3_AND(VulkanImageTest, ES3_VULKAN().enable(Feature::ForceFallbackFormat));\nANGLE_INSTANTIATE_TEST_ES2_AND_ES3_AND(\n    VulkanRGB565Test,\n    ES3_VULKAN_SWIFTSHADER().enable(Feature::PreferBGR565ToRGB565),\n    ES3_VULKAN().enable(Feature::PreferBGR565ToRGB565).enable(Feature::ForceFallbackFormat));\n```",
+      "range": {
+        "startLine": 1138,
+        "startChar": 0,
+        "endLine": 1143,
+        "endChar": 94
+      },
+      "revId": "fafcd3e57d56ce9382817cd19d159a78c802c4b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
