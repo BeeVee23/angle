@@ -582,7 +582,7 @@ bool ValidateES3TexImageParametersBase(const Context *context,
     }
 
     GLenum actualInternalFormat =
-        isSubImage ? texture->getFormat(target, level).info->internalFormat : internalformat;
+        isSubImage ? texture->getFormat(target, level).info->sizedInternalFormat : internalformat;
     if (isSubImage && actualInternalFormat == GL_NONE)
     {
         ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kInvalidMipLevel);
@@ -687,6 +687,10 @@ bool ValidateES3TexImageParametersBase(const Context *context,
             }
         }
 
+        // The combination of internal format, format, and type should be valid. In case of
+        // subimage (which has no internal format arg), the current texture's sized internal format
+        // should be used instead. In case the texture was defined using an unsized internal format,
+        // the determined sized internal format is used.
         if (!ValidateTexImageFormatCombination(context, entryPoint, texType, actualInternalFormat,
                                                format, type))
         {
