@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bcaeb00_4ae2a438",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-02T02:39:56Z",
+      "side": 1,
+      "message": "Note: we don\u0027t have CQ on branches. I\u0027ll submit this manually",
+      "revId": "74261ad0215a10b8934d8d8948e40b4df5a25465",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
