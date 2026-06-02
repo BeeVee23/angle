@@ -781,10 +781,13 @@ angle::Result BlitGL::copySubTextureCPUReadback(const gl::Context *context,
     gl::Rectangle readPixelsArea = sourceArea;
 
     mStateManager->bindFramebuffer(GL_FRAMEBUFFER, mScratchFBO);
-    bool supportExternalTarget =
-        source->getType() == gl::TextureType::External && context->getExtensions().YUVTargetEXT;
     GLenum status = GL_FRAMEBUFFER_INCOMPLETE_MISSING_ATTACHMENT;
-    if (supportExternalTarget || source->getType() != gl::TextureType::External)
+    // glReadPixels from a framebuffer with a YUV attachment generates INVALID_OPERATION (or crashes
+    // on NVIDIA drivers). Since external textures are frequently YUV, we cannot reliably attach
+    // them directly for readback. Skip framebufferTexture2D to force the fallback path, which
+    // correctly uses copySubTexture (a rendering pass) to convert the source into a 2D RGBA
+    // texture.
+    if (source->getType() != gl::TextureType::External)
     {
         ANGLE_GL_TRY(context, mFunctions->framebufferTexture2D(
                                   GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, ToGLenum(source->getType()),
