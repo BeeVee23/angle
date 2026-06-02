@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89f72c60_f682d2da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4825344
+      },
+      "writtenOn": "2026-06-02T04:00:26Z",
+      "side": 1,
+      "message": "is angle-cq-mac-x64-rel trybot flakey? i saw there was ongoing discussion https://issues.angleproject.org/issues/518872399",
+      "revId": "cea09e7ae641796e044616e511480dc949166a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
