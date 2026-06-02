@@ -16,6 +16,23 @@
       "message": "Filed https://anglebug.com/518872399 about the angle-cq-mac-x64-rel failures, which I think are unrelated to this CL.\n\nI think the Android failures are flakes too. Trying a dry run again.",
       "revId": "b764668094c0b8a6e7e782602e8fa2017f771978",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71f9e6a7_711b5a3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-06-02T21:28:40Z",
+      "side": 1,
+      "message": "I\u0027m quite sure the Linux/NVIDIA failures are flakes. Filed anglebug.com/519079381 and suppressing in https://crrev.com/c/7896374 .",
+      "revId": "b764668094c0b8a6e7e782602e8fa2017f771978",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
