@@ -39,6 +39,30 @@
       },
       "revId": "59e4563eade61aae35e6e80ef4f34a45ee8c9cd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9006fa2_5b06de03",
+        "filename": "src/libANGLE/ResourceMap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2026-06-02T13:44:42Z",
+      "side": 1,
+      "message": "Actually I was a bit confused whether `~10K` in the original comment meant the lock-free case or the lock based case.\nThen I thought that `~10K` is probably referring to `0x3000`. Please correct me if I\u0027m wrong @syoussefi@chromium.org\n\nIn a new comment here, since I wanted the number to refer to the lock-free case, I changed it to 12K. Please let me know if I need to change it again.",
+      "parentUuid": "a2dc22db_b455d3a2",
+      "range": {
+        "startLine": 209,
+        "startChar": 70,
+        "endLine": 209,
+        "endChar": 74
+      },
+      "revId": "59e4563eade61aae35e6e80ef4f34a45ee8c9cd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
