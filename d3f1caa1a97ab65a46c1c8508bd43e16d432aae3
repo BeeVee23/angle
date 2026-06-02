@@ -51,6 +51,24 @@
       "parentUuid": "0b01729b_f7a9213e",
       "revId": "d3f1caa1a97ab65a46c1c8508bd43e16d432aae3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a47301a1_070cff5a",
+        "filename": "gni/angle.gni",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-02T15:50:39Z",
+      "side": 1,
+      "message": "Ack, I was just curious",
+      "parentUuid": "c9954b6d_c1b1aff8",
+      "revId": "d3f1caa1a97ab65a46c1c8508bd43e16d432aae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
