@@ -24000,11 +24000,14 @@ out vec4 fragColor;
 uniform lowp float u_posval;
 
 void main() {
-  lowp float result = u_posval - 0.4;
-  if (result != 0.0) {
-    fragColor = vec4(1.0, 0.0, 0.0, 1.0);
-  } else {
+  lowp float result = u_posval - 0.25;
+
+  if (result == 0.0) {
+    // PASS
     fragColor = vec4(0.0, 1.0, 0.0, 1.0);
+  } else {
+    // FAIL
+    fragColor = vec4(1.0, 0.0, 0.0, 1.0);
   }
 })";
     ANGLE_GL_PROGRAM(program, essl3_shaders::vs::Simple(), kFS);
@@ -24012,7 +24015,8 @@ void main() {
 
     GLint zeroValLoc = glGetUniformLocation(program, "u_posval");
     EXPECT_NE(zeroValLoc, -1);
-    glUniform1f(zeroValLoc, 0.4f);
+    // 0.25 can be represented exactly by both FP16 and FP32, so we get to 0.0 exactly.
+    glUniform1f(zeroValLoc, 0.25f);
 
     drawQuad(program, essl3_shaders::PositionAttrib(), 0.5f);
     EXPECT_PIXEL_RECT_EQ(0, 0, getWindowWidth(), getWindowHeight(), GLColor::green);
@@ -24202,7 +24206,8 @@ ANGLE_INSTANTIATE_TEST_ES3_AND(
     ES3_OPENGLES().enable(Feature::ScalarizeVecAndMatConstructorArgs),
     ES3_VULKAN().enable(Feature::AvoidOpSelectWithMismatchingRelaxedPrecision),
     ES3_VULKAN().enable(Feature::ForceInitShaderVariables),
-    ES3_VULKAN().disable(Feature::SupportsSPIRV14));
+    ES3_VULKAN().disable(Feature::SupportsSPIRV14),
+    ES3_VULKAN().disable(Feature::ConvertLowpAndMediumpFloatUniformsTo16Bits));
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(GLSLTestLoops);
 ANGLE_INSTANTIATE_TEST_ES3(GLSLTestLoops);
