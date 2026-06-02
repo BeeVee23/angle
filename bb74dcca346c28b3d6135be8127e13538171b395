@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "417ec570_d05fba21",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-06-02T22:45:44Z",
+      "side": 1,
+      "message": "Would you add another paragraph / sentence with a little more detail? Maybe \"It added little value; folded into ValidateES2TexImageParameters\"?",
+      "revId": "bb74dcca346c28b3d6135be8127e13538171b395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfe4357c_761f2c9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-06-02T22:45:44Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "bb74dcca346c28b3d6135be8127e13538171b395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
