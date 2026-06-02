@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "58ec0914_83f31f12",
+        "filename": "src/libANGLE/ResourceMap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-02T14:43:18Z",
+      "side": 1,
+      "message": "In retrospect, using hex values was clearer. Feel free to convert the other ones too to hex.\n\n```suggestion\n    static constexpr size_t kInitialFlatResourcesSize \u003d 0x6000;\n```",
+      "revId": "59e4563eade61aae35e6e80ef4f34a45ee8c9cd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a2dc22db_b455d3a2",
         "filename": "src/libANGLE/ResourceMap.h",
         "patchSetId": 1
