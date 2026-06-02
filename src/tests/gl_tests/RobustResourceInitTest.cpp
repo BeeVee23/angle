@@ -11,6 +11,7 @@
 
 #include "test_utils/ANGLETest.h"
 
+#include "common/system_utils.h"
 #include "test_utils/gl_raii.h"
 #include "util/EGLWindow.h"
 #include "util/gles_loader_autogen.h"
@@ -3604,6 +3605,87 @@ TEST_P(RobustResourceInitTest, AttachToBoundReadFramebufferBypass)
     EXPECT_GL_NO_ERROR();
 }
 
+// POC: demonstrate that the front-end commits InitState::Initialized for a full-extent
+// setSubImage BEFORE dispatching to the backend, so a backend Result::Stop that maps to a
+// non-OOM GL error (here injected as VK_ERROR_FORMAT_NOT_SUPPORTED -> GL_INVALID_OPERATION)
+// leaves the level marked Initialized while its GPU memory was never written.  Subsequent
+// reads bypass robust-resource-init and disclose uninitialized GPU memory.
+//
+// This test relies on:
+//   * The Vulkan backend (fault is injected in TextureVk::setSubImageImpl).
+//   * Feature::AllocateNonZeroMemory so that "uninitialized" GPU memory is observably non-zero.
+//
+// In a real attack the backend Stop would arise from a driver / staging-buffer failure
+// (Metal newBuffer == nil, ANGLE_MTL_CHECK, ANGLE_VK_CHECK_MATH, native-driver
+// GL_INVALID_OPERATION, etc.); on macOS Metal the loseContextOnOutOfMemory mitigation is not
+// engaged because DisplayMtl does not advertise createContextRobustness.
+TEST_P(RobustResourceInitTestES3, InitStateDesyncOnBackendStop)
+{
+    ANGLE_SKIP_TEST_IF(!hasGLExtension());
+    // The fault injection lives in TextureVk::setSubImageImpl; AllocateNonZeroMemory is needed
+    // so that the freshly-allocated VkImage contains an observable non-zero pattern.
+    ANGLE_SKIP_TEST_IF(!IsVulkan());
+    ANGLE_SKIP_TEST_IF(!getEGLWindow()->isFeatureEnabled(Feature::AllocateNonZeroMemory));
+
+    constexpr int W = 64;
+    constexpr int H = 64;
+
+    // Allocate immutable storage; level 0 is now MayNeedInit and the underlying GPU memory will
+    // (when allocated) contain the AllocateNonZeroMemory poison pattern.
+    GLTexture tex;
+    glBindTexture(GL_TEXTURE_2D, tex);
+    glTexStorage2D(GL_TEXTURE_2D, 1, GL_RGBA8, W, H);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+    ASSERT_GL_NO_ERROR();
+
+    // Full-extent upload.  Texture::ensureSubImageInitialized observes
+    // area.coversSameExtent(desc.size) == true, skips initializeContents(), and unconditionally
+    // sets InitState::Initialized.  The backend then returns Result::Stop with
+    // GL_INVALID_OPERATION (injected), so no texel is ever written.
+    std::vector<GLubyte> zeros(W * H * 4, 0);
+    angle::SetEnvironmentVar("ANGLE_POC_FORCE_SETSUBIMAGE_STOP", "1");
+    glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, W, H, GL_RGBA, GL_UNSIGNED_BYTE, zeros.data());
+    angle::UnsetEnvironmentVar("ANGLE_POC_FORCE_SETSUBIMAGE_STOP");
+
+    // Backend Stop with VK_ERROR_FORMAT_NOT_SUPPORTED -> GL_INVALID_OPERATION.  Crucially this
+    // is NOT GL_OUT_OF_MEMORY, so ErrorSet::handleError does not markContextLost(): the context
+    // survives with the InitState desync.
+    EXPECT_GLENUM_EQ(GL_INVALID_OPERATION, glGetError());
+    EXPECT_GLENUM_EQ(GL_NO_ERROR, glGetError());
+
+    // Now read the texture back via an FBO.  Because the front-end believes the level is
+    // Initialized, Framebuffer::ensureReadAttachmentsInitialized performs no clear.
+    GLFramebuffer fbo;
+    glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, tex, 0);
+    ASSERT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
+
+    std::vector<GLColor> actual(W * H);
+    glReadPixels(0, 0, W, H, GL_RGBA, GL_UNSIGNED_BYTE, actual.data());
+    ASSERT_GL_NO_ERROR();
+
+    // With robust-resource-init working correctly, every pixel must be zero (transparentBlack):
+    // either via the (skipped) initializeContents() path or via the (failed) setSubImage upload
+    // of all-zero data.  Any non-zero pixel is leaked uninitialized GPU memory.
+    int nonZero = 0;
+    for (const GLColor &c : actual)
+    {
+        if (c != GLColor::transparentBlack)
+        {
+            ++nonZero;
+        }
+    }
+    std::cout << "[InitStateDesyncOnBackendStop] non-zero pixels = " << nonZero << " / "
+              << actual.size() << ", first pixel = " << actual[0] << "\n";
+
+    // *** This EXPECT is intentionally written from the security invariant's point of view: ***
+    // robust-resource-init guarantees the application never observes uninitialized data.  A
+    // FAILURE here (nonZero > 0) demonstrates the InitState desync vulnerability.
+    EXPECT_EQ(0, nonZero) << "robust-resource-init bypassed: " << nonZero
+                          << " uninitialized texels readable after backend Result::Stop";
+}
+
 ANGLE_INSTANTIATE_TEST_ES2_AND_ES3_AND(
     RobustResourceInitTest,
     ES3_METAL().enable(Feature::EmulateDontCareLoadWithRandomClear),
@@ -3615,7 +3697,8 @@ GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(RobustResourceInitTestES3);
 ANGLE_INSTANTIATE_TEST_ES3_AND(RobustResourceInitTestES3,
                                ES3_METAL().enable(Feature::EmulateDontCareLoadWithRandomClear),
                                ES3_METAL().enable(Feature::AllocateNonZeroTextures),
-                               ES3_VULKAN().enable(Feature::AllocateNonZeroMemory));
+                               ES3_VULKAN().enable(Feature::AllocateNonZeroMemory),
+                               ES3_VULKAN_SWIFTSHADER().enable(Feature::AllocateNonZeroMemory));
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(RobustResourceInitTestES31);
 ANGLE_INSTANTIATE_TEST_ES31_AND(RobustResourceInitTestES31,
