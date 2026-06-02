@@ -63,6 +63,30 @@
       },
       "revId": "59e4563eade61aae35e6e80ef4f34a45ee8c9cd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "471a7bca_058c764b",
+        "filename": "src/libANGLE/ResourceMap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-02T14:40:47Z",
+      "side": 1,
+      "message": "Yes looks like it (that 10K was referring to 0x3000).\n\nIt\u0027s probably more reasonable to say that \"testing suggests that 10K is a reasonable upper limit, rounded up to 0x3000 here for simplicity.\"\n\nMy point is that the data, that 10K is reasonable, is not lost even if we\u0027re not exactly using 10K as the value.",
+      "parentUuid": "b9006fa2_5b06de03",
+      "range": {
+        "startLine": 209,
+        "startChar": 70,
+        "endLine": 209,
+        "endChar": 74
+      },
+      "revId": "59e4563eade61aae35e6e80ef4f34a45ee8c9cd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
