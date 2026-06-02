@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ca3c2c6_6c896804",
+        "filename": "src/libANGLE/renderer/BufferImpl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-02T17:13:19Z",
+      "side": 1,
+      "message": "Since `clientBuffer` is otherwise not needed by the backends, I suggest passing an `enum class` (basically a bool) instead",
+      "revId": "661944e97e41b902fbeaa5e6cf40c1157e3f8097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57db81b5_b7cbcc8d",
+        "filename": "src/libANGLE/renderer/d3d/d3d11/Buffer11.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-02T17:13:19Z",
+      "side": 1,
+      "message": "Let\u0027s leave out the TODO, if anyone cared all these years, they would have done it already.\n\n```suggestion\n    // Note: the Context is checked for nullptr because of some testing code.\n```",
+      "range": {
+        "startLine": 360,
+        "startChar": 0,
+        "endLine": 361,
+        "endChar": 50
+      },
+      "revId": "661944e97e41b902fbeaa5e6cf40c1157e3f8097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0d7bb08_90e2229f",
+        "filename": "src/libANGLE/renderer/gl/BufferGL.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-02T17:13:19Z",
+      "side": 1,
+      "message": "```suggestion\n    const void *uploadData \u003d data;\n    if (context !\u003d nullptr \u0026\u0026 context-\u003eisRobustResourceInitEnabled() \u0026\u0026 clientBuffer \u003d\u003d nullptr \u0026\u0026\n        data \u003d\u003d nullptr \u0026\u0026 size \u003e 0)\n    {\n        const angle::MemoryBuffer *scratchBuffer \u003d nullptr;\n        ANGLE_CHECK_GL_ALLOC(\n            contextGL, context-\u003egetZeroFilledBuffer(static_cast\u003csize_t\u003e(size), \u0026scratchBuffer));\n        uploadData \u003d scratchBuffer-\u003edata();\n    }\n```",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 41
+      },
+      "revId": "661944e97e41b902fbeaa5e6cf40c1157e3f8097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba4189cf_af483a74",
+        "filename": "src/libANGLE/renderer/vulkan/BufferVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-02T17:13:19Z",
+      "side": 1,
+      "message": "```suggestion\n    // Note: the Context is checked for nullptr because of some testing code.\n```",
+      "range": {
+        "startLine": 489,
+        "startChar": 0,
+        "endLine": 490,
+        "endChar": 50
+      },
+      "revId": "661944e97e41b902fbeaa5e6cf40c1157e3f8097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5862e638_229d3dce",
+        "filename": "src/libANGLE/renderer/vulkan/BufferVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-02T17:13:19Z",
+      "side": 1,
+      "message": "To be extra clear why zero-init is not needed here:\n\n```suggestion\n    // setDataWithUsageFlags() is always called and the setData() callback is not used.\n    UNREACHABLE();\n```\n\nAs follow ups, you could consider deleting `setData()` from the backends and make them all use `setDataWithUsageFlags` instead. The front-end never calls it, and it\u0027s only used in BufferImpl.cpp as fallback for `setDataWithUsageFlags`.",
+      "range": {
+        "startLine": 514,
+        "startChar": 0,
+        "endLine": 518,
+        "endChar": 100
+      },
+      "revId": "661944e97e41b902fbeaa5e6cf40c1157e3f8097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b14324a_ad10ab6b",
+        "filename": "src/libANGLE/renderer/wgpu/BufferWgpu.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-02T17:13:19Z",
+      "side": 1,
+      "message": "```suggestion\n    const void *dataForImpl \u003d data;\n```",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 35
+      },
+      "revId": "661944e97e41b902fbeaa5e6cf40c1157e3f8097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
