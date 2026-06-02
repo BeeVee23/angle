@@ -1629,7 +1629,6 @@ bool ValidateES2TexImageParametersBase(const Context *context,
             return false;
         }
 
-        if (context->isWebGL())
         {
             const GLenum textureSizedInternalFormat = textureInternalFormat.sizedInternalFormat;
             auto isValid                            = false;
