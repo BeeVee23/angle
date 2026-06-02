@@ -47,7 +47,8 @@ struct SelectResourceMapMutex<false>
 
 // Analysis of ANGLE's traces as well as Chrome usage reveals the following:
 //
-// - Buffers: Typical applications use no more than 4000 ids.  Very few use over 6000.
+// - Buffers: Typical applications use no more than 4000 ids.  Some workloads (e.g. mobile games)
+//   can reach around 20000 ids, so the flat map is sized accordingly.
 // - Textures: Typical applications use no more than 1200 ids.  Very few use over 2000.
 // - Samplers: Typical applications use no more than 50 ids.  Very few use over 100.
 // - Shaders and Programs: Typical applications use no more than 500.  Very few use over 700.
@@ -63,7 +64,7 @@ struct SelectResourceMapMutex<false>
 template <typename IDType>
 struct ResourceMapParams
 {
-    static constexpr size_t kInitialFlatResourcesSize = 192;
+    static constexpr size_t kInitialFlatResourcesSize = 0xC0;
 
     // The following are private to the context and don't need a lock:
     //
@@ -80,25 +81,25 @@ struct ResourceMapParams
 template <>
 struct ResourceMapParams<BufferID>
 {
-    static constexpr size_t kInitialFlatResourcesSize = 6144;
+    static constexpr size_t kInitialFlatResourcesSize = 0x6000;
     static constexpr bool kNeedsLock                  = true;
 };
 template <>
 struct ResourceMapParams<TextureID>
 {
-    static constexpr size_t kInitialFlatResourcesSize = 1536;
+    static constexpr size_t kInitialFlatResourcesSize = 0x600;
     static constexpr bool kNeedsLock                  = false;
 };
 template <>
 struct ResourceMapParams<ShaderProgramID>
 {
-    static constexpr size_t kInitialFlatResourcesSize = 1536;
+    static constexpr size_t kInitialFlatResourcesSize = 0x600;
     static constexpr bool kNeedsLock                  = false;
 };
 template <>
 struct ResourceMapParams<SyncID>
 {
-    static constexpr size_t kInitialFlatResourcesSize = 1536;
+    static constexpr size_t kInitialFlatResourcesSize = 0x600;
     static constexpr bool kNeedsLock                  = false;
 };
 // For the purpose of unit testing, |int| is considered private (not needing lock), and
@@ -106,7 +107,7 @@ struct ResourceMapParams<SyncID>
 template <>
 struct ResourceMapParams<unsigned int>
 {
-    static constexpr size_t kInitialFlatResourcesSize = 192;
+    static constexpr size_t kInitialFlatResourcesSize = 0xC0;
     static constexpr bool kNeedsLock                  = true;
 };
 
@@ -201,11 +202,13 @@ class ResourceMap final : angle::NonCopyable
 
     // Always grow from a small initial allocation when locks are disabled. Chromium uses very few
     // total resources.
-    static constexpr size_t kInitialFlatResourcesSize = 192;
+    static constexpr size_t kInitialFlatResourcesSize = 0xC0;
 #endif
 
     using Mutex = typename SelectResourceMapMutex<kNeedsLock>::type;
-    // Experimental testing suggests that ~10k is a reasonable upper limit.
+    // For the lock-free flat map, experimental testing suggests that 10K is a reasonable upper
+    // limit, rounded up to 0x3000 here for simplicity.  For the map that needs a lock, the flat
+    // array size is fixed based on observed usage.
     static constexpr size_t kFlatResourcesLimit = kNeedsLock ? kInitialFlatResourcesSize : 0x3000;
     // Due to the way assign() is implemented, kFlatResourcesLimit / kInitialFlatResourcesSize must
     // be a power of 2.
