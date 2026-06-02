@@ -4389,11 +4389,15 @@ void TextureVk::releaseImage(ContextVk *contextVk)
 {
     ShareGroupVk *shareGroupVk = contextVk->getShareGroup();
 
-    releaseImageViews(contextVk);
-
     if (mImage)
     {
+        // finalizeImageLayoutInAllSharedContexts() may re-entrantly call
+        // ContextVk::flushAndSubmitCommands() -> submitCommands(), which can dereference
+        // FramebufferVk::mRenderTargetCache.mDepthStencilRenderTarget pointing into this
+        // texture's mSingleLayerRenderTargets vectors. Finalize before releaseImageViews()
+        // frees those vectors.
         shareGroupVk->finalizeImageLayoutInAllSharedContexts(mImage);
+
         if (mOwnsImage)
         {
             mImage->releaseImage(contextVk);
@@ -4428,6 +4432,7 @@ void TextureVk::releaseImage(ContextVk *contextVk)
         mRgbDrawImageForYuvResolve.reset();
     }
 
+    releaseImageViews(contextVk);
     onStateChange(angle::SubjectMessage::SubjectChanged);
     mRedefinedLevels = {};
 }
