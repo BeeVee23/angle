@@ -21,6 +21,7 @@ bool ValidateTexImageFormatCombination(const Context *context,
                                        angle::EntryPoint entryPoint,
                                        TextureType target,
                                        GLenum internalFormat,
+                                       GLenum effectiveInternalFormat,
                                        GLenum format,
                                        GLenum type);
 
