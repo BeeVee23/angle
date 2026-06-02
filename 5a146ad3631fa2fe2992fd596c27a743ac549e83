@@ -16,6 +16,23 @@
       "message": "Ping Kyle, Shahbaz",
       "revId": "5a146ad3631fa2fe2992fd596c27a743ac549e83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c5f3758_be0dac08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146978
+      },
+      "writtenOn": "2026-06-02T14:00:41Z",
+      "side": 1,
+      "message": "lgtm although I don\u0027t have ability to vote in angle repo",
+      "revId": "5a146ad3631fa2fe2992fd596c27a743ac549e83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
