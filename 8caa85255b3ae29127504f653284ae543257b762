@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "8caa85255b3ae29127504f653284ae543257b762",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7daf7cac_3e1e8f0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-06-02T21:46:07Z",
+      "side": 1,
+      "message": "Probably won\u0027t submit this since `no_history` does not work consistently due to the builder needing some amount of history and `shallow` not offering a sufficiently large speedup.",
+      "revId": "8caa85255b3ae29127504f653284ae543257b762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
