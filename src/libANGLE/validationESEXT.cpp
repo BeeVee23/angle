@@ -264,7 +264,8 @@ bool ValidateClearTexImageFormat(const Context *context,
     }
 
     if (!ValidateTexImageFormatCombination(context, entryPoint, textureType,
-                                           textureFormat.info->internalFormat, format, type))
+                                           textureFormat.info->internalFormat,
+                                           textureFormat.info->sizedInternalFormat, format, type))
     {
         return false;
     }

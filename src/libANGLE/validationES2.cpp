@@ -1614,10 +1614,12 @@ bool ValidateES2TexImageParameters(const Context *context,
             return false;
         }
 
-        if (context->isWebGL())
+        // TODO: It looks like the combination check here is flawed (Combination of RGB565 with
+        // RGB/UNSIGNED_BYTE is deemed invalid. But should it be valid?)
+        if (context->isWebGL())  // TODO: Remove?
         {
             const GLenum textureSizedInternalFormat = textureInternalFormat.sizedInternalFormat;
-            auto isValid                            = false;
+            bool isValid                            = false;
 
             if (textureSizedInternalFormat == GL_RGBX8_ANGLE)
             {
