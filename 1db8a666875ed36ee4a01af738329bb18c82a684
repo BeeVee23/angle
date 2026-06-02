@@ -16,6 +16,23 @@
       "message": "+kbr to stamp since they stamped the revert",
       "revId": "1db8a666875ed36ee4a01af738329bb18c82a684",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0b91371_5db7ca5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-06-02T21:49:50Z",
+      "side": 1,
+      "message": "lgtm, but what was the cause of the timeouts? Can you add some notes to the bug and mention them in the CL description?",
+      "revId": "1db8a666875ed36ee4a01af738329bb18c82a684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
