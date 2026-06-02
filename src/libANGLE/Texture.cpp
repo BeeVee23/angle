@@ -2688,6 +2688,20 @@ angle::Result Texture::ensureSubImageInitialized(const Context *context,
         // initialization logic in copySubImage will be incorrect.
         ANGLE_TRY(initializeContents(context, GL_NONE, imageIndex));
     }
+    else if (context->isRobustResourceInitEnabled() &&
+             mState.mInitState != InitState::Initialized &&
+             mState.getImageDesc(imageIndex).initState == InitState::MayNeedInit)
+    {
+        // |area| covers the full extent so doesSubImageNeedInit() returned false on the
+        // assumption that the imminent backend write will overwrite every texel.  However,
+        // because InitState::Initialized is committed below *before* the backend write
+        // executes, a backend Result::Stop (driver error, ANGLE_*_CHECK_MATH, OOM on a
+        // platform without LOSE_CONTEXT_ON_RESET, etc.) would leave the level permanently
+        // flagged Initialized while its GPU memory was never written, defeating
+        // robust-resource-init.  Perform the clear unconditionally so the security invariant
+        // holds regardless of backend success.
+        ANGLE_TRY(initializeContents(context, GL_NONE, imageIndex));
+    }
     // Note: binding is ignored for textures.
     setInitState(GL_NONE, imageIndex, InitState::Initialized);
     return angle::Result::Continue;

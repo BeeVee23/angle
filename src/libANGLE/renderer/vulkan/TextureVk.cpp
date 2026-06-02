@@ -1233,6 +1233,15 @@ angle::Result TextureVk::setSubImageImpl(const gl::Context *context,
 {
     ContextVk *contextVk = vk::GetImpl(context);
 
+    // POC fault injection: simulate a backend Result::Stop with a non-OOM error code
+    // (VK_ERROR_FORMAT_NOT_SUPPORTED -> GL_INVALID_OPERATION via DefaultGLErrorCode default case).
+    // This models the residual gap described in the InitState-desync vulnerability: any backend
+    // Stop that maps to GL_INVALID_OPERATION bypasses the loseContextOnOutOfMemory mitigation.
+    if (getenv("ANGLE_POC_FORCE_SETSUBIMAGE_STOP") != nullptr)
+    {
+        ANGLE_VK_CHECK(contextVk, false, VK_ERROR_FORMAT_NOT_SUPPORTED);
+    }
+
     ANGLE_TRY(ghostOnOverwrite(contextVk, index, area));
 
     bool mustStage =
