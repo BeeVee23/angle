@@ -592,6 +592,71 @@ void main()
     }
 }
 
+// Regression test for a parallel-link race when validation is skipped.
+//
+// With GL_KHR_no_error, GL_LinkProgram does not call ValidateLinkProgram and
+// therefore does not resolve a previously in-flight asynchronous link.
+// Program::makeNewExecutable() (reached from the second glLinkProgram) then
+// reassigns mState.mExecutable and frees the previous LinkingState while the
+// first link's MainLinkTask is still running on a worker thread, which holds
+// raw pointers into both. ASAN reports heap-use-after-free.
+//
+// Chrome WebGL contexts are not affected because they are always created
+// without EGL_CONTEXT_OPENGL_NO_ERROR_KHR, so ValidateLinkProgram joins the
+// previous link via GetValidProgram -> Program::resolveLink. This test
+// demonstrates that the only thing preventing the race is that join.
+TEST_P(ContextNoErrorTest, ParallelLinkRelinkRace)
+{
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_KHR_parallel_shader_compile"));
+
+    // Unique source so the in-memory program cache cannot short-circuit the
+    // link to a synchronous cache hit.
+    constexpr char kVS[] = R"(// ParallelLinkRelinkRace
+attribute vec4 a_position;
+varying vec4 v;
+void main() { v = a_position; gl_Position = a_position; })";
+    constexpr char kFS[] = R"(// ParallelLinkRelinkRace
+precision mediump float;
+varying vec4 v;
+uniform vec4 u;
+void main() { gl_FragColor = v + u; })";
+
+    GLuint vs       = glCreateShader(GL_VERTEX_SHADER);
+    const char *vsp = kVS;
+    glShaderSource(vs, 1, &vsp, nullptr);
+    glCompileShader(vs);
+
+    GLuint fs       = glCreateShader(GL_FRAGMENT_SHADER);
+    const char *fsp = kFS;
+    glShaderSource(fs, 1, &fsp, nullptr);
+    glCompileShader(fs);
+
+    GLuint prog = glCreateProgram();
+    glAttachShader(prog, vs);
+    glAttachShader(prog, fs);
+
+    // First link: Program::link() posts a MainLinkTask to the worker pool and
+    // returns.
+    glLinkProgram(prog);
+
+    // Second link: with no_error there is no ValidateLinkProgram call, so
+    // Context::linkProgram -> Program::link -> makeNewExecutable runs while
+    // the worker is still inside the first link.  This reassigns
+    // mState.mExecutable (UninstallExecutable destroys the old
+    // ProgramExecutable when use_count()==1) and replaces mLinkingState,
+    // freeing the LinkingVariables / ProgramLinkedResources the worker is
+    // about to write through.
+    glLinkProgram(prog);
+
+    // Join so ASAN flushes the report before teardown.
+    GLint linked = 0;
+    glGetProgramiv(prog, GL_LINK_STATUS, &linked);
+
+    glDeleteProgram(prog);
+    glDeleteShader(vs);
+    glDeleteShader(fs);
+}
+
 ANGLE_INSTANTIATE_TEST_ES2_AND_ES3(ContextNoErrorTest);
 
 #define ANGLE_ALL_MULTIDRAW_TEST_PLATFORMS_ES3                                             \
