@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e96ccfa4_3c116605",
+        "filename": "src/tests/gl_tests/BlitFramebufferANGLETest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-06-03T06:00:11Z",
+      "side": 0,
+      "message": "The comments are ambiguous so it messes with the thinking. Probably caused the condition to be incorrect. Thus the comments are changed.",
+      "revId": "f730939670204e8a374c8d9c246ade482b1e1888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
