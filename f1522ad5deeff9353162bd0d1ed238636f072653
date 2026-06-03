@@ -16,6 +16,24 @@
       "message": "The `ANGLE`-suffixed test group is supposed to target ES 2.0. There is the `BlitFramebufferTest` group for ES 3.0.\n\nThe bot failures happen in `testSetUp`, likely due to https://anglebug.com/42260299.",
       "revId": "f1522ad5deeff9353162bd0d1ed238636f072653",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89db59be_89e25466",
+        "filename": "src/tests/gl_tests/BlitFramebufferANGLETest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-06-03T05:34:38Z",
+      "side": 1,
+      "message": "Moved it downwards",
+      "parentUuid": "8dd42eba_ea1a4e6b",
+      "revId": "f1522ad5deeff9353162bd0d1ed238636f072653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
