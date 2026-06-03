@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00412a93_17cfab2d",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4401,
+      "author": {
+        "id": 1003154
+      },
+      "writtenOn": "2026-06-03T16:42:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2649896_9c3cd110",
+      "revId": "acb9251c81645b744c683beaba65c914e4b8cb2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30e2a8e0_84918a27",
@@ -75,6 +93,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "496fc806_0c0ff6f8",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 10394,
+      "author": {
+        "id": 1003154
+      },
+      "writtenOn": "2026-06-03T16:42:21Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "30e2a8e0_84918a27",
+      "range": {
+        "startLine": 10386,
+        "startChar": 0,
+        "endLine": 10394,
+        "endChar": 76
+      },
+      "revId": "acb9251c81645b744c683beaba65c914e4b8cb2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "737cf7c4_142067ca",
@@ -88,6 +130,30 @@
       "writtenOn": "2026-06-03T15:47:08Z",
       "side": 1,
       "message": "This too\n\n```suggestion\n        // Both contexts now have an open render pass with |sharedDepthTex| as depth attachment.\n        // In the Vulkan backend if tile memory is used, a reference to |depthRB| may be kept.\n        // The draw framebuffer is not dirty.\n        //\n        // Redefine level 0 of |sharedDepthTex| to recreate its views.  This should not cause use-after-free.\n```",
+      "range": {
+        "startLine": 10441,
+        "startChar": 0,
+        "endLine": 10449,
+        "endChar": 85
+      },
+      "revId": "acb9251c81645b744c683beaba65c914e4b8cb2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a754e156_f5a9f683",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 10449,
+      "author": {
+        "id": 1003154
+      },
+      "writtenOn": "2026-06-03T16:42:21Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "737cf7c4_142067ca",
       "range": {
         "startLine": 10441,
         "startChar": 0,
