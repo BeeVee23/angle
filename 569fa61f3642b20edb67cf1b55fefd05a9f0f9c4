@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dc0d829_996ca952",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-06-03T09:40:09Z",
+      "side": 1,
+      "message": "Although unsized internal formats were introduced before ES 3.0, the newer specs have this language that seems relevant:\n\n\u003e If _internalformat_ is a sized internal format, the _effective internal format_ is the specified sized internal format. Otherwise, if _internalformat_ is a base internal format, the effective internal format is a sized internal format that is derived from the _format_ and _type_ for internal use by the GL. Table 8.9 specifies the mapping of _format_ and _type_ to effective internal formats. The effective internal format is used by the GL for purposes such as texture completeness or type checks for **CopyTex\\*** and **TexSubImage\\*** commands. In these cases, the GL is required to operate as if the effective internal format was used as the _internalformat_ when specifying the texture data.\n\nSo it seems that a texture created with `RGBA`/`RGBA`/`UNSIGNED_BYTE` has `RGBA8` as its effective internal format and thus cannot be updated with `UNSIGNED_SHORT_4_4_4_4` data.\n\nHowever, note that some internal formats do support multiple types so it should be valid to do the following for example (requires ES 3.0+): create a texture with `RGBA`/`RGBA`/`UNSIGNED_SHORT_5_5_5_1` (unsized) and update its content with `RGBA`/`UNSIGNED_INT_2_10_10_10_REV` data. Please add this or similar test case.",
+      "revId": "569fa61f3642b20edb67cf1b55fefd05a9f0f9c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
