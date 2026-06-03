@@ -9,15 +9,12 @@
 #ifndef COMPILER_TRANSLATOR_SYMBOL_H_
 #define COMPILER_TRANSLATOR_SYMBOL_H_
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include "common/angleutils.h"
 #include "compiler/translator/ExtensionBehavior.h"
 #include "compiler/translator/ImmutableString.h"
 #include "compiler/translator/IntermNode.h"
 #include "compiler/translator/SymbolUniqueId.h"
+#include "src/common/unsafe_buffers.h"
 
 namespace sh
 {
@@ -337,7 +334,7 @@ class TFunction : public TSymbol
     bool hasVoidParameter() const { return mHasVoidParameter; }
 
     size_t getParamCount() const { return mParamCount; }
-    const TVariable *getParam(size_t i) const { return mParameters[i]; }
+    const TVariable *getParam(size_t i) const { return ANGLE_UNSAFE_TODO(mParameters[i]); }
 
     bool isKnownToNotHaveSideEffects() const { return mKnownToNotHaveSideEffects; }
 

@@ -6,11 +6,8 @@
 // png_utils: Wrapper around libpng.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_libc_calls
-#endif
-
 #include "util/png_utils.h"
+#include "src/common/unsafe_buffers.h"
 
 #include <array>
 #include <cstring>
@@ -52,7 +49,7 @@ bool SavePNGRGB(const char *fileName,
     ScopedFILE fp(fopen(fileName, "wb"));
     if (!fp.get())
     {
-        fprintf(stderr, "Error opening '%s'.\n", fileName);
+        ANGLE_UNSAFE_TODO(fprintf(stderr, "Error opening '%s'.\n", fileName));
         return false;
     }
 
@@ -89,9 +86,9 @@ bool SavePNGRGB(const char *fileName,
     if (title != nullptr && strlen(title) > 0)
     {
         std::array<char, 50> mutableKey = {};
-        strcpy(mutableKey.data(), "Title");
+        ANGLE_UNSAFE_TODO(strcpy(mutableKey.data(), "Title"));
         std::array<char, 200> mutableText = {};
-        strncpy(mutableText.data(), title, 199);
+        ANGLE_UNSAFE_TODO(strncpy(mutableText.data(), title, 199));
 
         png_text titleText;
         titleText.compression = PNG_TEXT_COMPRESSION_NONE;

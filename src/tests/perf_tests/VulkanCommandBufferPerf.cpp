@@ -9,10 +9,6 @@
 //  When running on Android with run_angle_white_box_perftests, use "-v" option.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include "ANGLEPerfTest.h"
 #include "common/platform.h"
 #include "test_utils/third_party/vulkan_command_buffer_utils.h"

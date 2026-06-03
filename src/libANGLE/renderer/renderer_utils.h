@@ -10,11 +10,8 @@
 #ifndef LIBANGLE_RENDERER_RENDERER_UTILS_H_
 #define LIBANGLE_RENDERER_RENDERER_UTILS_H_
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include <cstdint>
+#include "src/common/unsafe_buffers.h"
 
 #include <limits>
 #include <map>
@@ -376,7 +373,7 @@ uint32_t LineLoopRestartIndexCountHelper(GLsizei indexCount, const uint8_t *srcP
     GLsizei loopStartIndex = 0;
     for (GLsizei curIndex = 0; curIndex < indexCount; curIndex++)
     {
-        In vertex = inIndices[curIndex];
+        In vertex = ANGLE_UNSAFE_TODO(inIndices[curIndex]);
         if (vertex != restartIndex)
         {
             numIndices++;

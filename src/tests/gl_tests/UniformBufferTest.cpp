@@ -4,10 +4,7 @@
 // found in the LICENSE file.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
+#include "src/common/unsafe_buffers.h"
 #include "test_utils/ANGLETest.h"
 #include "test_utils/gl_raii.h"
 #include "util/random_utils.h"
@@ -171,7 +168,7 @@ void main()
             case BufferUpdateMethod::MAP_BUFFER:
                 void *mappedBuffer =
                     glMapBufferRange(GL_UNIFORM_BUFFER, 0, sizeof(float) * 4, GL_MAP_WRITE_BIT);
-                memcpy(mappedBuffer, floatData2, sizeof(floatData2));
+                ANGLE_UNSAFE_TODO(memcpy(mappedBuffer, floatData2, sizeof(floatData2)));
                 glUnmapBuffer(GL_UNIFORM_BUFFER);
                 break;
         }
@@ -214,18 +211,18 @@ TEST_P(UniformBufferTest, UniformBufferRange)
     } while (stride < vec4Size);
 
     std::vector<char> v(2 * stride);
-    float *first  = reinterpret_cast<float *>(v.data());
-    float *second = reinterpret_cast<float *>(v.data() + stride);
+    float *first  = ANGLE_UNSAFE_TODO(reinterpret_cast<float *>(v.data()));
+    float *second = reinterpret_cast<float *>(ANGLE_UNSAFE_TODO(v.data() + stride));
 
     first[0] = 10.f / 255.f;
-    first[1] = 20.f / 255.f;
-    first[2] = 30.f / 255.f;
-    first[3] = 40.f / 255.f;
+    ANGLE_UNSAFE_TODO(first[1]) = 20.f / 255.f;
+    ANGLE_UNSAFE_TODO(first[2]) = 30.f / 255.f;
+    ANGLE_UNSAFE_TODO(first[3]) = 40.f / 255.f;
 
     second[0] = 110.f / 255.f;
-    second[1] = 120.f / 255.f;
-    second[2] = 130.f / 255.f;
-    second[3] = 140.f / 255.f;
+    ANGLE_UNSAFE_TODO(second[1]) = 120.f / 255.f;
+    ANGLE_UNSAFE_TODO(second[2]) = 130.f / 255.f;
+    ANGLE_UNSAFE_TODO(second[3]) = 140.f / 255.f;
 
     glBindBuffer(GL_UNIFORM_BUFFER, mUniformBuffer);
     // We use on purpose a size which is not a multiple of the alignment.
@@ -264,12 +261,12 @@ TEST_P(UniformBufferTest, UniformBufferBindings)
     // Let's create a buffer which contains one vec4.
     GLuint vec4Size = 4 * sizeof(float);
     std::vector<char> v(vec4Size);
-    float *first = reinterpret_cast<float *>(v.data());
+    float *first = ANGLE_UNSAFE_TODO(reinterpret_cast<float *>(v.data()));
 
     first[0] = 10.f / 255.f;
-    first[1] = 20.f / 255.f;
-    first[2] = 30.f / 255.f;
-    first[3] = 40.f / 255.f;
+    ANGLE_UNSAFE_TODO(first[1]) = 20.f / 255.f;
+    ANGLE_UNSAFE_TODO(first[2]) = 30.f / 255.f;
+    ANGLE_UNSAFE_TODO(first[3]) = 40.f / 255.f;
 
     glBindBuffer(GL_UNIFORM_BUFFER, mUniformBuffer);
     glBufferData(GL_UNIFORM_BUFFER, vec4Size, v.data(), GL_STATIC_DRAW);
@@ -479,12 +476,12 @@ TEST_P(UniformBufferTest, ManyUniformBufferRange)
 
     for (size_t i = 0; i < 8; ++i)
     {
-        float *data = reinterpret_cast<float *>(v.data() + i * stride);
+        float *data = reinterpret_cast<float *>(ANGLE_UNSAFE_TODO(v.data() + i * stride));
 
         data[0] = (i + 10.f) / 255.f;
-        data[1] = (i + 20.f) / 255.f;
-        data[2] = (i + 30.f) / 255.f;
-        data[3] = (i + 40.f) / 255.f;
+        ANGLE_UNSAFE_TODO(data[1]) = (i + 20.f) / 255.f;
+        ANGLE_UNSAFE_TODO(data[2]) = (i + 30.f) / 255.f;
+        ANGLE_UNSAFE_TODO(data[3]) = (i + 40.f) / 255.f;
     }
 
     glBindBuffer(GL_UNIFORM_BUFFER, mUniformBuffer);
@@ -796,7 +793,7 @@ TEST_P(UniformBufferTest, VeryLargeReadback)
     // Do a small update.
     GLsizei smallSize              = sizeof(float) * 4;
     std::array<float, 4> floatData = {{0.5f, 0.75f, 0.25f, 1.0f}};
-    memcpy(expectedData.data(), floatData.data(), smallSize);
+    ANGLE_UNSAFE_TODO(memcpy(expectedData.data(), floatData.data(), smallSize));
 
     glBufferSubData(GL_UNIFORM_BUFFER, 0, smallSize, expectedData.data());
 
@@ -812,7 +809,7 @@ TEST_P(UniformBufferTest, VeryLargeReadback)
     const void *mapPtr = glMapBufferRange(GL_UNIFORM_BUFFER, 0, bigSize, GL_MAP_READ_BIT);
     ASSERT_GL_NO_ERROR();
     const GLubyte *bytePtr = reinterpret_cast<const GLubyte *>(mapPtr);
-    std::vector<GLubyte> actualData(bytePtr, bytePtr + bigSize);
+    std::vector<GLubyte> actualData(bytePtr, ANGLE_UNSAFE_TODO(bytePtr + bigSize));
     EXPECT_EQ(expectedData, actualData);
 
     glUnmapBuffer(GL_UNIFORM_BUFFER);
@@ -990,12 +987,12 @@ TEST_P(UniformBufferTest31, UniformBufferBindings)
     // Let's create a buffer which contains one vec4.
     GLuint vec4Size = 4 * sizeof(float);
     std::vector<char> v(vec4Size);
-    float *first = reinterpret_cast<float *>(v.data());
+    float *first = ANGLE_UNSAFE_TODO(reinterpret_cast<float *>(v.data()));
 
     first[0] = 10.f / 255.f;
-    first[1] = 20.f / 255.f;
-    first[2] = 30.f / 255.f;
-    first[3] = 40.f / 255.f;
+    ANGLE_UNSAFE_TODO(first[1]) = 20.f / 255.f;
+    ANGLE_UNSAFE_TODO(first[2]) = 30.f / 255.f;
+    ANGLE_UNSAFE_TODO(first[3]) = 40.f / 255.f;
 
     glBindBuffer(GL_UNIFORM_BUFFER, uniformBuffer);
     glBufferData(GL_UNIFORM_BUFFER, vec4Size, v.data(), GL_STATIC_DRAW);
@@ -1046,12 +1043,12 @@ TEST_P(UniformBufferTest31, ConsecutiveBindingsForBlockArray)
     // Let's create a buffer which contains one vec4.
     GLuint vec4Size = 4 * sizeof(float);
     std::vector<char> v(vec4Size);
-    float *first = reinterpret_cast<float *>(v.data());
+    float *first = ANGLE_UNSAFE_TODO(reinterpret_cast<float *>(v.data()));
 
     first[0] = 10.f / 255.f;
-    first[1] = 20.f / 255.f;
-    first[2] = 30.f / 255.f;
-    first[3] = 40.f / 255.f;
+    ANGLE_UNSAFE_TODO(first[1]) = 20.f / 255.f;
+    ANGLE_UNSAFE_TODO(first[2]) = 30.f / 255.f;
+    ANGLE_UNSAFE_TODO(first[3]) = 40.f / 255.f;
 
     glBindBuffer(GL_UNIFORM_BUFFER, uniformBuffers[0]);
     glBufferData(GL_UNIFORM_BUFFER, vec4Size, v.data(), GL_STATIC_DRAW);
@@ -2162,10 +2159,10 @@ TEST_P(UniformBufferTest, BlockContainingArrayOfStructs)
     const GLsizei kBytesPerElement    = 4;
     const GLsizei kDataSize           = kStructCount * kVectorElementCount * kBytesPerElement;
     std::vector<GLubyte> v(kDataSize, 0);
-    float *vAsFloat = reinterpret_cast<float *>(v.data());
+    float *vAsFloat = ANGLE_UNSAFE_TODO(reinterpret_cast<float *>(v.data()));
 
-    vAsFloat[1]                       = 0.5f;
-    vAsFloat[kVectorElementCount + 1] = 0.5f;
+    ANGLE_UNSAFE_TODO(vAsFloat[1])                       = 0.5f;
+    ANGLE_UNSAFE_TODO(vAsFloat[kVectorElementCount + 1]) = 0.5f;
 
     glBufferData(GL_UNIFORM_BUFFER, kDataSize, v.data(), GL_STATIC_DRAW);
 
@@ -2212,19 +2209,19 @@ TEST_P(UniformBufferTest, BlockArrayContainingArrayOfStructs)
     const GLsizei kBytesPerElement    = 4;
     const GLsizei kDataSize           = kStructCount * kVectorElementCount * kBytesPerElement;
     std::vector<GLubyte> v(kDataSize, 0);
-    float *vAsFloat = reinterpret_cast<float *>(v.data());
+    float *vAsFloat = ANGLE_UNSAFE_TODO(reinterpret_cast<float *>(v.data()));
 
     // In the first struct/vector of the first block
-    vAsFloat[1] = 0.5f;
+    ANGLE_UNSAFE_TODO(vAsFloat[1]) = 0.5f;
 
     glBufferData(GL_UNIFORM_BUFFER, kDataSize, v.data(), GL_STATIC_DRAW);
 
     GLBuffer uniformBuffer2;
     glBindBuffer(GL_UNIFORM_BUFFER, uniformBuffer2);
 
-    vAsFloat[1] = 0.0f;
+    ANGLE_UNSAFE_TODO(vAsFloat[1]) = 0.0f;
     // In the second struct/vector of the second block
-    vAsFloat[kVectorElementCount + 1] = 0.5f;
+    ANGLE_UNSAFE_TODO(vAsFloat[kVectorElementCount + 1]) = 0.5f;
     glBufferData(GL_UNIFORM_BUFFER, kDataSize, v.data(), GL_STATIC_DRAW);
 
     glBindBufferBase(GL_UNIFORM_BUFFER, 0, mUniformBuffer);
@@ -2271,10 +2268,11 @@ TEST_P(UniformBufferTest, BlockContainingArrayOfStructsContainingArrays)
     const GLsizei kDataSize =
         kStructCount * kVectorsPerStruct * kElementsPerVector * kBytesPerElement;
     std::vector<GLubyte> v(kDataSize, 0);
-    float *vAsFloat = reinterpret_cast<float *>(v.data());
+    float *vAsFloat = ANGLE_UNSAFE_TODO(reinterpret_cast<float *>(v.data()));
 
-    vAsFloat[kElementsPerVector + 1]                                          = 0.5f;
-    vAsFloat[kVectorsPerStruct * kElementsPerVector + kElementsPerVector + 1] = 0.5f;
+    ANGLE_UNSAFE_TODO(vAsFloat[kElementsPerVector + 1]) = 0.5f;
+    ANGLE_UNSAFE_TODO(vAsFloat[kVectorsPerStruct * kElementsPerVector + kElementsPerVector + 1]) =
+        0.5f;
 
     glBufferData(GL_UNIFORM_BUFFER, kDataSize, v.data(), GL_STATIC_DRAW);
     glBindBufferBase(GL_UNIFORM_BUFFER, 0, mUniformBuffer);
@@ -2321,9 +2319,9 @@ TEST_P(UniformBufferTest, BlockContainingNestedStructs)
     const GLsizei kBytesPerElement   = 4;
     const GLsizei kDataSize          = kVectorsPerStruct * kElementsPerVector * kBytesPerElement;
     std::vector<GLubyte> v(kDataSize, 0);
-    float *vAsFloat = reinterpret_cast<float *>(v.data());
+    float *vAsFloat = ANGLE_UNSAFE_TODO(reinterpret_cast<float *>(v.data()));
 
-    vAsFloat[1] = 1.0f;
+    ANGLE_UNSAFE_TODO(vAsFloat[1]) = 1.0f;
 
     glBufferData(GL_UNIFORM_BUFFER, kDataSize, v.data(), GL_STATIC_DRAW);
     glBindBufferBase(GL_UNIFORM_BUFFER, 0, mUniformBuffer);
@@ -2361,10 +2359,10 @@ TEST_P(UniformBufferTest, UniformBlockReservedOpenGLName)
     const GLsizei kBytesPerElement   = 4;
     const GLsizei kDataSize          = kElementsPerVector * kBytesPerElement;
     std::vector<GLubyte> v(kDataSize, 0);
-    float *vAsFloat = reinterpret_cast<float *>(v.data());
+    float *vAsFloat = ANGLE_UNSAFE_TODO(reinterpret_cast<float *>(v.data()));
 
-    vAsFloat[1] = 1.0f;
-    vAsFloat[3] = 1.0f;
+    ANGLE_UNSAFE_TODO(vAsFloat[1]) = 1.0f;
+    ANGLE_UNSAFE_TODO(vAsFloat[3]) = 1.0f;
 
     glBufferData(GL_UNIFORM_BUFFER, kDataSize, v.data(), GL_STATIC_DRAW);
     glBindBufferBase(GL_UNIFORM_BUFFER, 0, mUniformBuffer);
@@ -2394,10 +2392,10 @@ TEST_P(UniformBufferTest, UniformBlockInstanceReservedOpenGLName)
     const GLsizei kBytesPerElement   = 4;
     const GLsizei kDataSize          = kElementsPerVector * kBytesPerElement;
     std::vector<GLubyte> v(kDataSize, 0);
-    float *vAsFloat = reinterpret_cast<float *>(v.data());
+    float *vAsFloat = ANGLE_UNSAFE_TODO(reinterpret_cast<float *>(v.data()));
 
-    vAsFloat[1] = 1.0f;
-    vAsFloat[3] = 1.0f;
+    ANGLE_UNSAFE_TODO(vAsFloat[1]) = 1.0f;
+    ANGLE_UNSAFE_TODO(vAsFloat[3]) = 1.0f;
 
     glBufferData(GL_UNIFORM_BUFFER, kDataSize, v.data(), GL_STATIC_DRAW);
     glBindBufferBase(GL_UNIFORM_BUFFER, 0, mUniformBuffer);
@@ -2452,11 +2450,11 @@ TEST_P(UniformBufferTest, Std140UniformBlockInstanceWithNestedStructsContainingV
     const GLsizei kBytesPerElement         = 4;
     const GLsizei kDataSize = kVectorsPerBlock * kElementsPerPaddedVector * kBytesPerElement;
     std::vector<GLubyte> v(kDataSize, 0);
-    float *vAsFloat = reinterpret_cast<float *>(v.data());
+    float *vAsFloat = ANGLE_UNSAFE_TODO(reinterpret_cast<float *>(v.data()));
 
     // Set second value in each vec3.
-    vAsFloat[1u]      = 1.0f;
-    vAsFloat[4u + 1u] = 1.0f;
+    ANGLE_UNSAFE_TODO(vAsFloat[1u])      = 1.0f;
+    ANGLE_UNSAFE_TODO(vAsFloat[4u + 1u]) = 1.0f;
 
     glBufferData(GL_UNIFORM_BUFFER, kDataSize, v.data(), GL_STATIC_DRAW);
     glBindBufferBase(GL_UNIFORM_BUFFER, 0, mUniformBuffer);
@@ -2537,12 +2535,12 @@ TEST_P(UniformBufferTest, Std140UniformBlockWithRowMajorQualifier)
     const GLsizei kBytesPerElement   = 4;
     const GLsizei kDataSize          = kElementsPerMatrix * kBytesPerElement;
     std::vector<GLubyte> v(kDataSize, 0);
-    float *vAsFloat = reinterpret_cast<float *>(v.data());
+    float *vAsFloat = ANGLE_UNSAFE_TODO(reinterpret_cast<float *>(v.data()));
 
     vAsFloat[0u] = 1.0f;
-    vAsFloat[1u] = 128.0f / 255.0f;
-    vAsFloat[4u] = 64.0f / 255.0f;
-    vAsFloat[5u] = 32.0f / 255.0f;
+    ANGLE_UNSAFE_TODO(vAsFloat[1u]) = 128.0f / 255.0f;
+    ANGLE_UNSAFE_TODO(vAsFloat[4u]) = 64.0f / 255.0f;
+    ANGLE_UNSAFE_TODO(vAsFloat[5u]) = 32.0f / 255.0f;
 
     glBufferData(GL_UNIFORM_BUFFER, kDataSize, v.data(), GL_STATIC_DRAW);
     glBindBufferBase(GL_UNIFORM_BUFFER, 0, mUniformBuffer);
@@ -2585,12 +2583,12 @@ TEST_P(UniformBufferTest, Std140UniformBlockWithPerMemberRowMajorQualifier)
     const GLsizei kBytesPerElement   = 4;
     const GLsizei kDataSize          = kElementsPerMatrix * kBytesPerElement;
     std::vector<GLubyte> v(kDataSize, 0);
-    float *vAsFloat = reinterpret_cast<float *>(v.data());
+    float *vAsFloat = ANGLE_UNSAFE_TODO(reinterpret_cast<float *>(v.data()));
 
     vAsFloat[0u] = 1.0f;
-    vAsFloat[1u] = 128.0f / 255.0f;
-    vAsFloat[4u] = 64.0f / 255.0f;
-    vAsFloat[5u] = 32.0f / 255.0f;
+    ANGLE_UNSAFE_TODO(vAsFloat[1u]) = 128.0f / 255.0f;
+    ANGLE_UNSAFE_TODO(vAsFloat[4u]) = 64.0f / 255.0f;
+    ANGLE_UNSAFE_TODO(vAsFloat[5u]) = 32.0f / 255.0f;
 
     glBufferData(GL_UNIFORM_BUFFER, kDataSize, v.data(), GL_STATIC_DRAW);
     glBindBufferBase(GL_UNIFORM_BUFFER, 0, mUniformBuffer);
@@ -2630,14 +2628,14 @@ TEST_P(UniformBufferTest, Std140UniformBlockWithPerMemberColumnMajorQualifier)
     const GLsizei kBytesPerElement   = 4;
     const GLsizei kDataSize          = kElementsPerMatrix * kBytesPerElement;
     std::vector<GLubyte> v(kDataSize, 0);
-    float *vAsFloat = reinterpret_cast<float *>(v.data());
+    float *vAsFloat = ANGLE_UNSAFE_TODO(reinterpret_cast<float *>(v.data()));
 
     vAsFloat[0u] = 1.0f;
-    vAsFloat[1u] = 192.0f / 255.0f;
-    vAsFloat[2u] = 128.0f / 255.0f;
-    vAsFloat[4u] = 96.0f / 255.0f;
-    vAsFloat[5u] = 64.0f / 255.0f;
-    vAsFloat[6u] = 32.0f / 255.0f;
+    ANGLE_UNSAFE_TODO(vAsFloat[1u]) = 192.0f / 255.0f;
+    ANGLE_UNSAFE_TODO(vAsFloat[2u]) = 128.0f / 255.0f;
+    ANGLE_UNSAFE_TODO(vAsFloat[4u]) = 96.0f / 255.0f;
+    ANGLE_UNSAFE_TODO(vAsFloat[5u]) = 64.0f / 255.0f;
+    ANGLE_UNSAFE_TODO(vAsFloat[6u]) = 32.0f / 255.0f;
 
     glBufferData(GL_UNIFORM_BUFFER, kDataSize, v.data(), GL_STATIC_DRAW);
     glBindBufferBase(GL_UNIFORM_BUFFER, 0, mUniformBuffer);
@@ -2684,12 +2682,12 @@ TEST_P(UniformBufferTest, Std140UniformBlockWithRowMajorQualifierOnStruct)
     const GLsizei kBytesPerElement   = 4;
     const GLsizei kDataSize          = kElementsPerMatrix * kBytesPerElement;
     std::vector<GLubyte> v(kDataSize, 0);
-    float *vAsFloat = reinterpret_cast<float *>(v.data());
+    float *vAsFloat = ANGLE_UNSAFE_TODO(reinterpret_cast<float *>(v.data()));
 
     vAsFloat[0u] = 1.0f;
-    vAsFloat[1u] = 128.0f / 255.0f;
-    vAsFloat[4u] = 64.0f / 255.0f;
-    vAsFloat[5u] = 32.0f / 255.0f;
+    ANGLE_UNSAFE_TODO(vAsFloat[1u]) = 128.0f / 255.0f;
+    ANGLE_UNSAFE_TODO(vAsFloat[4u]) = 64.0f / 255.0f;
+    ANGLE_UNSAFE_TODO(vAsFloat[5u]) = 32.0f / 255.0f;
 
     glBufferData(GL_UNIFORM_BUFFER, kDataSize, v.data(), GL_STATIC_DRAW);
     glBindBufferBase(GL_UNIFORM_BUFFER, 0, mUniformBuffer);
@@ -3006,7 +3004,7 @@ TEST_P(UniformBufferTest, Std140UniformBlockWithDynamicallyIndexedRowMajorArray)
     const GLsizei kBytesPerElement   = 4;
     const GLsizei kDataSize          = kElementsPerMatrix * kBytesPerElement;
     std::vector<GLubyte> v(kDataSize, 0);
-    float *vAsFloat = reinterpret_cast<float *>(v.data());
+    float *vAsFloat = ANGLE_UNSAFE_TODO(reinterpret_cast<float *>(v.data()));
     // Write out this initializer to make it clearer what the matrix contains.
     float matrixData[kElementsPerMatrix] = {
         // clang-format off
@@ -3018,7 +3016,7 @@ TEST_P(UniformBufferTest, Std140UniformBlockWithDynamicallyIndexedRowMajorArray)
     };
     for (int ii = 0; ii < kElementsPerMatrix; ++ii)
     {
-        vAsFloat[ii] = matrixData[ii];
+        ANGLE_UNSAFE_TODO(vAsFloat[ii]) = ANGLE_UNSAFE_TODO(matrixData[ii]);
     }
     glBufferData(GL_UNIFORM_BUFFER, kDataSize, v.data(), GL_STATIC_DRAW);
     glBindBufferBase(GL_UNIFORM_BUFFER, 0, mUniformBuffer);
@@ -3080,20 +3078,20 @@ TEST_P(UniformBufferTest, ManyBlocks)
     bufferIndex[11] = glGetUniformBlockIndex(program, "uboBlock[11]");
 
     std::vector<GLubyte> v(16, 0);
-    float *vAsFloat = reinterpret_cast<float *>(v.data());
+    float *vAsFloat = ANGLE_UNSAFE_TODO(reinterpret_cast<float *>(v.data()));
 
     for (int i = 0; i < 12; ++i)
     {
-        glBindBuffer(GL_UNIFORM_BUFFER, buffers[i]);
+        glBindBuffer(GL_UNIFORM_BUFFER, ANGLE_UNSAFE_TODO(buffers[i]));
         vAsFloat[0] = (i + 1) / 255.0f;
-        vAsFloat[1] = (i + 1) / 255.0f;
-        vAsFloat[2] = (i + 1) / 255.0f;
-        vAsFloat[3] = .0f;
+        ANGLE_UNSAFE_TODO(vAsFloat[1]) = (i + 1) / 255.0f;
+        ANGLE_UNSAFE_TODO(vAsFloat[2]) = (i + 1) / 255.0f;
+        ANGLE_UNSAFE_TODO(vAsFloat[3]) = .0f;
 
         glBufferData(GL_UNIFORM_BUFFER, v.size(), v.data(), GL_STATIC_DRAW);
 
-        glBindBufferBase(GL_UNIFORM_BUFFER, i, buffers[i]);
-        glUniformBlockBinding(program, bufferIndex[i], i);
+        glBindBufferBase(GL_UNIFORM_BUFFER, i, ANGLE_UNSAFE_TODO(buffers[i]));
+        glUniformBlockBinding(program, ANGLE_UNSAFE_TODO(bufferIndex[i]), i);
     }
 
     glViewport(0, 0, getWindowWidth() / 2, getWindowHeight());
@@ -3103,9 +3101,9 @@ TEST_P(UniformBufferTest, ManyBlocks)
     glBindBuffer(GL_UNIFORM_BUFFER, buffers[1]);
 
     vAsFloat[0] = 2 / 255.0f;
-    vAsFloat[1] = 22 / 255.0f;  // green channel increased by 20
-    vAsFloat[2] = 2 / 255.0f;
-    vAsFloat[3] = .0f;
+    ANGLE_UNSAFE_TODO(vAsFloat[1]) = 22 / 255.0f;  // green channel increased by 20
+    ANGLE_UNSAFE_TODO(vAsFloat[2]) = 2 / 255.0f;
+    ANGLE_UNSAFE_TODO(vAsFloat[3]) = .0f;
 
     glBufferData(GL_UNIFORM_BUFFER, v.size(), v.data(), GL_STATIC_DRAW);
 
@@ -3266,21 +3264,28 @@ class UniformBlockWithOneLargeArrayMemberTest : public ANGLETest<>
     {
         for (GLuint i = 0; i < kPositionCount; i++)
         {
-            if (positionToTest[i][1] >= 0 && positionToTest[i][1] < 32)
+            if (ANGLE_UNSAFE_TODO(positionToTest[i])[1] >= 0 &&
+                ANGLE_UNSAFE_TODO(positionToTest[i])[1] < 32)
             {
-                EXPECT_PIXEL_COLOR_EQ(positionToTest[i][0], positionToTest[i][1], firstQuarter);
+                ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(positionToTest[i][0], positionToTest[i][1],
+                                                        firstQuarter));
             }
-            else if (positionToTest[i][1] >= 32 && positionToTest[i][1] < 64)
+            else if (ANGLE_UNSAFE_TODO(positionToTest[i])[1] >= 32 &&
+                     ANGLE_UNSAFE_TODO(positionToTest[i])[1] < 64)
             {
-                EXPECT_PIXEL_COLOR_EQ(positionToTest[i][0], positionToTest[i][1], secondQuarter);
+                ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(positionToTest[i][0], positionToTest[i][1],
+                                                        secondQuarter));
             }
-            else if (positionToTest[i][1] >= 64 && positionToTest[i][1] < 96)
+            else if (ANGLE_UNSAFE_TODO(positionToTest[i])[1] >= 64 &&
+                     ANGLE_UNSAFE_TODO(positionToTest[i])[1] < 96)
             {
-                EXPECT_PIXEL_COLOR_EQ(positionToTest[i][0], positionToTest[i][1], thirdQuarter);
+                ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(positionToTest[i][0], positionToTest[i][1],
+                                                        thirdQuarter));
             }
             else
             {
-                EXPECT_PIXEL_COLOR_EQ(positionToTest[i][0], positionToTest[i][1], fourthQuarter);
+                ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(positionToTest[i][0], positionToTest[i][1],
+                                                        fourthQuarter));
             }
         }
     }
@@ -4659,11 +4664,12 @@ TEST_P(UniformBufferTest, BufferDataInLoop)
     GLFramebuffer fbos[2];
     for (int i = 0; i < 2; i++)
     {
-        glBindTexture(GL_TEXTURE_2D, textures[i]);
+        glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(textures[i]));
         glTexStorage2D(GL_TEXTURE_2D, 1, GL_RGBA8, 256, 256);
 
-        glBindFramebuffer(GL_FRAMEBUFFER, fbos[i]);
-        glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, textures[i], 0);
+        glBindFramebuffer(GL_FRAMEBUFFER, ANGLE_UNSAFE_TODO(fbos[i]));
+        glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D,
+                               ANGLE_UNSAFE_TODO(textures[i]), 0);
         EXPECT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
     }
 
@@ -4671,7 +4677,7 @@ TEST_P(UniformBufferTest, BufferDataInLoop)
     {
         int i = loop & 0x1;
         // Switch FBO to get around deferred flush
-        glBindFramebuffer(GL_FRAMEBUFFER, fbos[i]);
+        glBindFramebuffer(GL_FRAMEBUFFER, ANGLE_UNSAFE_TODO(fbos[i]));
         glBindBuffer(GL_UNIFORM_BUFFER, mUniformBuffer);
         glBufferData(GL_UNIFORM_BUFFER, kBufferSize, floatData.data(), GL_STATIC_DRAW);
 

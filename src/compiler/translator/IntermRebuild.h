@@ -7,10 +7,6 @@
 #ifndef COMPILER_TRANSLATOR_INTERMREBUILD_H_
 #define COMPILER_TRANSLATOR_INTERMREBUILD_H_
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include "compiler/translator/NodeType.h"
 #include "compiler/translator/tree_util/IntermTraverse.h"
 

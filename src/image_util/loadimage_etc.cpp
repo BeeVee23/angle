@@ -6,11 +6,8 @@
 
 // loadimage_etc.cpp: Decodes ETC and EAC encoded textures.
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include "image_util/loadimage.h"
+#include "src/common/unsafe_buffers.h"
 
 #include <type_traits>
 #include "common/mathutil.h"
@@ -70,10 +67,10 @@ struct ETC2Block
     {
         for (size_t j = 0; j < 4 && (y + j) < h; j++)
         {
-            uint8_t *row = dest + (j * destRowPitch);
+            uint8_t *row = ANGLE_UNSAFE_TODO(dest + (j * destRowPitch));
             for (size_t i = 0; i < 4 && (x + i) < w; i++)
             {
-                uint8_t *pixel = row + (i * destPixelStride);
+                uint8_t *pixel = ANGLE_UNSAFE_TODO(row + (i * destPixelStride));
                 if (isSigned)
                 {
                     *pixel = clampSByte(getSingleETC2Channel(i, j, isSigned));
@@ -102,14 +99,14 @@ struct ETC2Block
             {
                 if (isSigned)
                 {
-                    alpha[k] = clampSByte(getSingleETC2Channel(i, j, isSigned));
+                    ANGLE_UNSAFE_TODO(alpha[k]) = clampSByte(getSingleETC2Channel(i, j, isSigned));
                 }
                 else
                 {
-                    alpha[k] = clampByte(getSingleETC2Channel(i, j, isSigned));
+                    ANGLE_UNSAFE_TODO(alpha[k]) = clampByte(getSingleETC2Channel(i, j, isSigned));
                 }
-                minAlpha = std::min(minAlpha, alpha[k]);
-                maxAlpha = std::max(maxAlpha, alpha[k]);
+                minAlpha = std::min(minAlpha, ANGLE_UNSAFE_TODO(alpha[k]));
+                maxAlpha = std::max(maxAlpha, ANGLE_UNSAFE_TODO(alpha[k]));
                 k++;
             }
         }
@@ -120,7 +117,7 @@ struct ETC2Block
             float dist = static_cast<float>(maxAlpha - minAlpha);
             for (size_t i = 0; i < 16; i++)
             {
-                int ind = int(roundf((alpha[i] - minAlpha) / dist * 7.0f));
+                int ind = int(roundf((ANGLE_UNSAFE_TODO(alpha[i]) - minAlpha) / dist * 7.0f));
                 // 0 : maxAlpha
                 // 1 : minAlpha
                 // 2 : 6/7*maxAlpha + 1/7*minAlpha;
@@ -138,7 +135,7 @@ struct ETC2Block
                 // 5 -> 3
                 // 6 -> 2
                 // 7 -> 0
-                *result |= ((uint64_t)kIndexMap[ind]) << ((3 * i) + 16);
+                *result |= ((uint64_t)ANGLE_UNSAFE_TODO(kIndexMap[ind])) << ((3 * i) + 16);
             }
         }
     }
@@ -156,11 +153,11 @@ struct ETC2Block
     {
         for (size_t j = 0; j < 4 && (y + j) < h; j++)
         {
-            uint16_t *row = reinterpret_cast<uint16_t *>(reinterpret_cast<uint8_t *>(dest) +
-                                                         (j * destRowPitch));
+            uint16_t *row = reinterpret_cast<uint16_t *>(
+                ANGLE_UNSAFE_TODO(reinterpret_cast<uint8_t *>(dest) + (j * destRowPitch)));
             for (size_t i = 0; i < 4 && (x + i) < w; i++)
             {
-                uint16_t *pixel = row + (i * destPixelStride);
+                uint16_t *pixel = ANGLE_UNSAFE_TODO(row + (i * destPixelStride));
                 if (isSigned)
                 {
                     int16_t tempPixel =
@@ -541,11 +538,11 @@ struct ETC2Block
         R8G8B8A8 subblockColors1[4];
         for (size_t modifierIdx = 0; modifierIdx < 4; modifierIdx++)
         {
-            const int i1                 = intensityModifier[u.idht.mode.idm.cw1][modifierIdx];
-            subblockColors0[modifierIdx] = createRGBA(r1 + i1, g1 + i1, b1 + i1);
+            const int i1 = ANGLE_UNSAFE_TODO(intensityModifier[u.idht.mode.idm.cw1][modifierIdx]);
+            ANGLE_UNSAFE_TODO(subblockColors0[modifierIdx]) = createRGBA(r1 + i1, g1 + i1, b1 + i1);
 
-            const int i2                 = intensityModifier[u.idht.mode.idm.cw2][modifierIdx];
-            subblockColors1[modifierIdx] = createRGBA(r2 + i2, g2 + i2, b2 + i2);
+            const int i2 = ANGLE_UNSAFE_TODO(intensityModifier[u.idht.mode.idm.cw2][modifierIdx]);
+            ANGLE_UNSAFE_TODO(subblockColors1[modifierIdx]) = createRGBA(r2 + i2, g2 + i2, b2 + i2);
         }
 
         if (u.idht.mode.idm.flipbit)
@@ -556,20 +553,20 @@ struct ETC2Block
                 R8G8B8A8 *row = reinterpret_cast<R8G8B8A8 *>(curPixel);
                 for (size_t i = 0; i < 4 && (x + i) < w; i++)
                 {
-                    row[i]   = subblockColors0[getIndex(i, j)];
-                    row[i].A = alphaValues[j][i];
+                    ANGLE_UNSAFE_TODO(row[i]) = ANGLE_UNSAFE_TODO(subblockColors0[getIndex(i, j)]);
+                    ANGLE_UNSAFE_TODO(row[i]).A = ANGLE_UNSAFE_TODO(alphaValues[j][i]);
                 }
-                curPixel += destRowPitch;
+                ANGLE_UNSAFE_TODO(curPixel += destRowPitch);
             }
             for (size_t j = 2; j < 4 && (y + j) < h; j++)
             {
                 R8G8B8A8 *row = reinterpret_cast<R8G8B8A8 *>(curPixel);
                 for (size_t i = 0; i < 4 && (x + i) < w; i++)
                 {
-                    row[i]   = subblockColors1[getIndex(i, j)];
-                    row[i].A = alphaValues[j][i];
+                    ANGLE_UNSAFE_TODO(row[i]) = ANGLE_UNSAFE_TODO(subblockColors1[getIndex(i, j)]);
+                    ANGLE_UNSAFE_TODO(row[i]).A = ANGLE_UNSAFE_TODO(alphaValues[j][i]);
                 }
-                curPixel += destRowPitch;
+                ANGLE_UNSAFE_TODO(curPixel += destRowPitch);
             }
         }
         else
@@ -580,15 +577,15 @@ struct ETC2Block
                 R8G8B8A8 *row = reinterpret_cast<R8G8B8A8 *>(curPixel);
                 for (size_t i = 0; i < 2 && (x + i) < w; i++)
                 {
-                    row[i]   = subblockColors0[getIndex(i, j)];
-                    row[i].A = alphaValues[j][i];
+                    ANGLE_UNSAFE_TODO(row[i]) = ANGLE_UNSAFE_TODO(subblockColors0[getIndex(i, j)]);
+                    ANGLE_UNSAFE_TODO(row[i]).A = ANGLE_UNSAFE_TODO(alphaValues[j][i]);
                 }
                 for (size_t i = 2; i < 4 && (x + i) < w; i++)
                 {
-                    row[i]   = subblockColors1[getIndex(i, j)];
-                    row[i].A = alphaValues[j][i];
+                    ANGLE_UNSAFE_TODO(row[i]) = ANGLE_UNSAFE_TODO(subblockColors1[getIndex(i, j)]);
+                    ANGLE_UNSAFE_TODO(row[i]).A = ANGLE_UNSAFE_TODO(alphaValues[j][i]);
                 }
-                curPixel += destRowPitch;
+                ANGLE_UNSAFE_TODO(curPixel += destRowPitch);
             }
         }
         if (nonOpaquePunchThroughAlpha)
@@ -617,7 +614,7 @@ struct ETC2Block
         int b2 = extend_4to8bits(block.TB2);
 
         static int distance[8] = {3, 6, 11, 16, 23, 32, 41, 64};
-        const int d            = distance[block.Tda << 1 | block.Tdb];
+        const int d            = ANGLE_UNSAFE_TODO(distance[block.Tda << 1 | block.Tdb]);
 
         const R8G8B8A8 paintColors[4] = {
             createRGBA(r1, g1, b1),
@@ -632,10 +629,10 @@ struct ETC2Block
             R8G8B8A8 *row = reinterpret_cast<R8G8B8A8 *>(curPixel);
             for (size_t i = 0; i < 4 && (x + i) < w; i++)
             {
-                row[i]   = paintColors[getIndex(i, j)];
-                row[i].A = alphaValues[j][i];
+                ANGLE_UNSAFE_TODO(row[i])   = ANGLE_UNSAFE_TODO(paintColors[getIndex(i, j)]);
+                ANGLE_UNSAFE_TODO(row[i]).A = ANGLE_UNSAFE_TODO(alphaValues[j][i]);
             }
-            curPixel += destRowPitch;
+            ANGLE_UNSAFE_TODO(curPixel += destRowPitch);
         }
 
         if (nonOpaquePunchThroughAlpha)
@@ -666,7 +663,8 @@ struct ETC2Block
         static const int distance[8] = {3, 6, 11, 16, 23, 32, 41, 64};
         const int orderingTrickBit =
             ((r1 << 16 | g1 << 8 | b1) >= (r2 << 16 | g2 << 8 | b2) ? 1 : 0);
-        const int d = distance[(block.Hda << 2) | (block.Hdb << 1) | orderingTrickBit];
+        const int d =
+            ANGLE_UNSAFE_TODO(distance[(block.Hda << 2) | (block.Hdb << 1) | orderingTrickBit]);
 
         const R8G8B8A8 paintColors[4] = {
             createRGBA(r1 + d, g1 + d, b1 + d),
@@ -681,10 +679,10 @@ struct ETC2Block
             R8G8B8A8 *row = reinterpret_cast<R8G8B8A8 *>(curPixel);
             for (size_t i = 0; i < 4 && (x + i) < w; i++)
             {
-                row[i]   = paintColors[getIndex(i, j)];
-                row[i].A = alphaValues[j][i];
+                ANGLE_UNSAFE_TODO(row[i])   = ANGLE_UNSAFE_TODO(paintColors[getIndex(i, j)]);
+                ANGLE_UNSAFE_TODO(row[i]).A = ANGLE_UNSAFE_TODO(alphaValues[j][i]);
             }
-            curPixel += destRowPitch;
+            ANGLE_UNSAFE_TODO(curPixel += destRowPitch);
         }
 
         if (nonOpaquePunchThroughAlpha)
@@ -722,12 +720,13 @@ struct ETC2Block
             int by = static_cast<int>(j) * (bv - bo) + 2;
             for (size_t i = 0; i < 4 && (x + i) < w; i++)
             {
-                row[i] = createRGBA(((static_cast<int>(i) * (rh - ro) + ry) >> 2) + ro,
-                                    ((static_cast<int>(i) * (gh - go) + gy) >> 2) + go,
-                                    ((static_cast<int>(i) * (bh - bo) + by) >> 2) + bo,
-                                    alphaValues[j][i]);
+                ANGLE_UNSAFE_TODO(row[i]) =
+                    createRGBA(((static_cast<int>(i) * (rh - ro) + ry) >> 2) + ro,
+                               ((static_cast<int>(i) * (gh - go) + gy) >> 2) + go,
+                               ((static_cast<int>(i) * (bh - bo) + by) >> 2) + bo,
+                               ANGLE_UNSAFE_TODO(alphaValues[j][i]));
             }
-            curPixel += pitch;
+            ANGLE_UNSAFE_TODO(curPixel += pitch);
         }
     }
 
@@ -736,8 +735,10 @@ struct ETC2Block
     {
         size_t bitIndex  = x * 4 + y;
         size_t bitOffset = bitIndex & 7;
-        size_t lsb       = (u.idht.pixelIndexLSB[1 - (bitIndex >> 3)] >> bitOffset) & 1;
-        size_t msb       = (u.idht.pixelIndexMSB[1 - (bitIndex >> 3)] >> bitOffset) & 1;
+        size_t lsb =
+            (ANGLE_UNSAFE_TODO(u.idht.pixelIndexLSB[1 - (bitIndex >> 3)]) >> bitOffset) & 1;
+        size_t msb =
+            (ANGLE_UNSAFE_TODO(u.idht.pixelIndexMSB[1 - (bitIndex >> 3)]) >> bitOffset) & 1;
         return (msb << 1) | lsb;
     }
 
@@ -756,10 +757,10 @@ struct ETC2Block
             {
                 if (getIndex(i, j) == 2)  //  msb == 1 && lsb == 0
                 {
-                    row[i] = createRGBA(0, 0, 0, 0);
+                    ANGLE_UNSAFE_TODO(row[i]) = createRGBA(0, 0, 0, 0);
                 }
             }
-            curPixel += destRowPitch;
+            ANGLE_UNSAFE_TODO(curPixel += destRowPitch);
         }
     }
 
@@ -787,14 +788,16 @@ struct ETC2Block
         int direction[3];
         for (int ch = 0; ch < 3; ch++)
         {
-            direction[ch] = decodedColors[0][ch] - decodedColors[1][ch];
+            ANGLE_UNSAFE_TODO(direction[ch]) =
+                ANGLE_UNSAFE_TODO(decodedColors[0][ch]) - ANGLE_UNSAFE_TODO(decodedColors[1][ch]);
         }
 
         int stops[2];
         for (int i = 0; i < 2; i++)
         {
-            stops[i] = decodedColors[i][0] * direction[0] + decodedColors[i][1] * direction[1] +
-                       decodedColors[i][2] * direction[2];
+            ANGLE_UNSAFE_TODO(stops[i]) = ANGLE_UNSAFE_TODO(decodedColors[i])[0] * direction[0] +
+                                          ANGLE_UNSAFE_TODO(decodedColors[i])[1] * direction[1] +
+                                          ANGLE_UNSAFE_TODO(decodedColors[i])[2] * direction[2];
         }
 
         ASSERT(numColors <= kNumPixelsInBlock);
@@ -804,18 +807,18 @@ struct ETC2Block
         {
             for (size_t i = 0; i < numColors; i++)
             {
-                const int count = pixelIndexCounts[i];
+                const int count = ANGLE_UNSAFE_TODO(pixelIndexCounts[i]);
                 if (count > 0)
                 {
                     // In non-opaque mode, 3 is for tranparent pixels.
 
-                    if (0 == subblockColors[i].A)
+                    if (0 == ANGLE_UNSAFE_TODO(subblockColors[i]).A)
                     {
-                        encodedColors[i] = 3;
+                        ANGLE_UNSAFE_TODO(encodedColors[i]) = 3;
                     }
                     else
                     {
-                        const R8G8B8A8 &pixel = subblockColors[i];
+                        const R8G8B8A8 &pixel = ANGLE_UNSAFE_TODO(subblockColors[i]);
                         const int dot         = pixel.R * direction[0] + pixel.G * direction[1] +
                                         pixel.B * direction[2];
                         const int factor = gl::clamp(
@@ -826,14 +829,14 @@ struct ETC2Block
                         switch (factor)
                         {
                             case 0:
-                                encodedColors[i] = 0;
+                                ANGLE_UNSAFE_TODO(encodedColors[i]) = 0;
                                 break;
                             case 1:
-                                encodedColors[i] = 2;
+                                ANGLE_UNSAFE_TODO(encodedColors[i]) = 2;
                                 break;
                             case 2:
                             default:
-                                encodedColors[i] = 1;
+                                ANGLE_UNSAFE_TODO(encodedColors[i]) = 1;
                                 break;
                         }
                     }
@@ -844,12 +847,12 @@ struct ETC2Block
         {
             for (size_t i = 0; i < numColors; i++)
             {
-                const int count = pixelIndexCounts[i];
+                const int count = ANGLE_UNSAFE_TODO(pixelIndexCounts[i]);
                 if (count > 0)
                 {
                     // In opaque mode, the code is from 0 to 3.
 
-                    const R8G8B8A8 &pixel = subblockColors[i];
+                    const R8G8B8A8 &pixel = ANGLE_UNSAFE_TODO(subblockColors[i]);
                     const int dot =
                         pixel.R * direction[0] + pixel.G * direction[1] + pixel.B * direction[2];
                     const int factor = gl::clamp(
@@ -860,17 +863,17 @@ struct ETC2Block
                     switch (factor)
                     {
                         case 0:
-                            encodedColors[i] = 1;
+                            ANGLE_UNSAFE_TODO(encodedColors[i]) = 1;
                             break;
                         case 1:
-                            encodedColors[i] = 3;
+                            ANGLE_UNSAFE_TODO(encodedColors[i]) = 3;
                             break;
                         case 2:
-                            encodedColors[i] = 2;
+                            ANGLE_UNSAFE_TODO(encodedColors[i]) = 2;
                             break;
                         case 3:
                         default:
-                            encodedColors[i] = 0;
+                            ANGLE_UNSAFE_TODO(encodedColors[i]) = 0;
                             break;
                     }
                 }
@@ -881,7 +884,7 @@ struct ETC2Block
         for (int i = kNumPixelsInBlock - 1; i >= 0; i--)
         {
             bits <<= 2;
-            bits |= encodedColors[pixelIndices[i]];
+            bits |= ANGLE_UNSAFE_TODO(encodedColors[pixelIndices[i])];
         }
 
         return bits;
@@ -896,8 +899,8 @@ struct ETC2Block
                  int maxColorIndex,
                  bool nonOpaquePunchThroughAlpha) const
     {
-        const R8G8B8A8 &minColor = subblockColors[minColorIndex];
-        const R8G8B8A8 &maxColor = subblockColors[maxColorIndex];
+        const R8G8B8A8 &minColor = ANGLE_UNSAFE_TODO(subblockColors[minColorIndex]);
+        const R8G8B8A8 &maxColor = ANGLE_UNSAFE_TODO(subblockColors[maxColorIndex]);
 
         uint32_t bits;
         uint16_t max16 = RGB8ToRGB565(maxColor);
@@ -917,7 +920,7 @@ struct ETC2Block
             {
                 for (int i = 0; i < kNumPixelsInBlock; i++)
                 {
-                    if (0 == subblockColors[pixelIndices[i]].A)
+                    if (0 == ANGLE_UNSAFE_TODO(subblockColors[pixelIndices[i])].A)
                     {
                         bits |= (3 << (i * 2));
                     }
@@ -1032,12 +1035,12 @@ struct ETC2Block
 
         for (size_t j = dyBegin; j < dyEnd; j++)
         {
-            int *row = &pixelIndices[j * 4];
+            int *row = &ANGLE_UNSAFE_TODO(pixelIndices[j * 4]);
             for (size_t i = dxBegin; i < dxEnd; i++)
             {
                 const size_t pixelIndex = subblockIdx * 4 + getIndex(i, j);
-                row[i]                  = static_cast<int>(pixelIndex);
-                pixelIndicesCounts[pixelIndex]++;
+                ANGLE_UNSAFE_TODO(row[i]) = static_cast<int>(pixelIndex);
+                ANGLE_UNSAFE_TODO(pixelIndicesCounts[pixelIndex])++;
             }
         }
     }
@@ -1057,33 +1060,33 @@ struct ETC2Block
             int maxv = 0;
             for (size_t i = 0; i < numColors; i++)
             {
-                const int count = pixelIndexCounts[i];
+                const int count = ANGLE_UNSAFE_TODO(pixelIndexCounts[i]);
                 if (count > 0)
                 {
-                    const auto &pixel = subblockColors[i];
+                    const auto &pixel = ANGLE_UNSAFE_TODO(subblockColors[i]);
                     if (pixel.A > 0)
                     {
                         // Non-transparent pixels
-                        muv += (&pixel.R)[ch] * count;
-                        minv = std::min<int>(minv, (&pixel.R)[ch]);
-                        maxv = std::max<int>(maxv, (&pixel.R)[ch]);
+                        muv += ANGLE_UNSAFE_TODO((&pixel.R)[ch]) * count;
+                        minv = std::min<int>(minv, ANGLE_UNSAFE_TODO((&pixel.R)[ch]));
+                        maxv = std::max<int>(maxv, ANGLE_UNSAFE_TODO((&pixel.R)[ch]));
                     }
                 }
             }
 
-            mu[ch]  = (muv + kNumPixelsInBlock / 2) / kNumPixelsInBlock;
-            min[ch] = minv;
-            max[ch] = maxv;
+            ANGLE_UNSAFE_TODO(mu[ch])  = (muv + kNumPixelsInBlock / 2) / kNumPixelsInBlock;
+            ANGLE_UNSAFE_TODO(min[ch]) = minv;
+            ANGLE_UNSAFE_TODO(max[ch]) = maxv;
         }
 
         // determine covariance matrix
         int cov[6] = {0, 0, 0, 0, 0, 0};
         for (size_t i = 0; i < numColors; i++)
         {
-            const int count = pixelIndexCounts[i];
+            const int count = ANGLE_UNSAFE_TODO(pixelIndexCounts[i]);
             if (count > 0)
             {
-                const auto &pixel = subblockColors[i];
+                const auto &pixel = ANGLE_UNSAFE_TODO(subblockColors[i]);
                 if (pixel.A > 0)
                 {
                     int r = pixel.R - mu[0];
@@ -1159,10 +1162,10 @@ struct ETC2Block
         size_t maxIndex = 0;
         for (size_t i = 0; i < numColors; i++)
         {
-            const int count = pixelIndexCounts[i];
+            const int count = ANGLE_UNSAFE_TODO(pixelIndexCounts[i]);
             if (count > 0)
             {
-                const auto &pixel = subblockColors[i];
+                const auto &pixel = ANGLE_UNSAFE_TODO(subblockColors[i]);
                 if (pixel.A > 0)
                 {
                     int dot = pixel.R * vr + pixel.G * vg + pixel.B * vb;
@@ -1230,16 +1233,20 @@ struct ETC2Block
                 // differential blocks take index 2 as transparent pixel.
                 // Thus we don't need to compute its color, just assign it
                 // as black.
-                subblockColors[modifierIdx]     = createRGBA(0, 0, 0, 0);
-                subblockColors[4 + modifierIdx] = createRGBA(0, 0, 0, 0);
+                ANGLE_UNSAFE_TODO(subblockColors[modifierIdx])     = createRGBA(0, 0, 0, 0);
+                ANGLE_UNSAFE_TODO(subblockColors[4 + modifierIdx]) = createRGBA(0, 0, 0, 0);
             }
             else
             {
-                const int i1                = intensityModifier[u.idht.mode.idm.cw1][modifierIdx];
-                subblockColors[modifierIdx] = createRGBA(r1 + i1, g1 + i1, b1 + i1);
+                const int i1 =
+                    ANGLE_UNSAFE_TODO(intensityModifier[u.idht.mode.idm.cw1][modifierIdx]);
+                ANGLE_UNSAFE_TODO(subblockColors[modifierIdx]) =
+                    createRGBA(r1 + i1, g1 + i1, b1 + i1);
 
-                const int i2 = intensityModifier[u.idht.mode.idm.cw2][modifierIdx];
-                subblockColors[4 + modifierIdx] = createRGBA(r2 + i2, g2 + i2, b2 + i2);
+                const int i2 =
+                    ANGLE_UNSAFE_TODO(intensityModifier[u.idht.mode.idm.cw2][modifierIdx]);
+                ANGLE_UNSAFE_TODO(subblockColors[4 + modifierIdx]) =
+                    createRGBA(r2 + i2, g2 + i2, b2 + i2);
             }
         }
 
@@ -1281,7 +1288,7 @@ struct ETC2Block
         int b2 = extend_4to8bits(block.TB2);
 
         static int distance[8] = {3, 6, 11, 16, 23, 32, 41, 64};
-        const int d            = distance[block.Tda << 1 | block.Tdb];
+        const int d            = ANGLE_UNSAFE_TODO(distance[block.Tda << 1 | block.Tdb]);
 
         // In ETC opaque punch through formats, index == 2 means transparent pixel.
         // Thus we don't need to compute its color, just assign it as black.
@@ -1296,12 +1303,12 @@ struct ETC2Block
         int pixelIndexCounts[kNumColors] = {0};
         for (size_t j = 0; j < 4; j++)
         {
-            int *row = &pixelIndices[j * 4];
+            int *row = &ANGLE_UNSAFE_TODO(pixelIndices[j * 4]);
             for (size_t i = 0; i < 4; i++)
             {
                 const size_t pixelIndex = getIndex(i, j);
-                row[i]                  = static_cast<int>(pixelIndex);
-                pixelIndexCounts[pixelIndex]++;
+                ANGLE_UNSAFE_TODO(row[i]) = static_cast<int>(pixelIndex);
+                ANGLE_UNSAFE_TODO(pixelIndexCounts[pixelIndex])++;
             }
         }
 
@@ -1336,7 +1343,8 @@ struct ETC2Block
         static const int distance[8] = {3, 6, 11, 16, 23, 32, 41, 64};
         const int orderingTrickBit =
             ((r1 << 16 | g1 << 8 | b1) >= (r2 << 16 | g2 << 8 | b2) ? 1 : 0);
-        const int d = distance[(block.Hda << 2) | (block.Hdb << 1) | orderingTrickBit];
+        const int d =
+            ANGLE_UNSAFE_TODO(distance[(block.Hda << 2) | (block.Hdb << 1) | orderingTrickBit]);
 
         // In ETC opaque punch through formats, index == 2 means transparent pixel.
         // Thus we don't need to compute its color, just assign it as black.
@@ -1352,12 +1360,12 @@ struct ETC2Block
         int pixelIndexCounts[kNumColors] = {0};
         for (size_t j = 0; j < 4; j++)
         {
-            int *row = &pixelIndices[j * 4];
+            int *row = &ANGLE_UNSAFE_TODO(pixelIndices[j * 4]);
             for (size_t i = 0; i < 4; i++)
             {
                 const size_t pixelIndex = getIndex(i, j);
-                row[i]                  = static_cast<int>(pixelIndex);
-                pixelIndexCounts[pixelIndex]++;
+                ANGLE_UNSAFE_TODO(row[i]) = static_cast<int>(pixelIndex);
+                ANGLE_UNSAFE_TODO(pixelIndexCounts[pixelIndex])++;
             }
         }
 
@@ -1460,7 +1468,7 @@ struct ETC2Block
         };
         // clang-format on
 
-        return modifierTable[u.scblk.table_index][getSingleChannelIndex(x, y)];
+        return ANGLE_UNSAFE_TODO(modifierTable[u.scblk.table_index][getSingleChannelIndex(x, y)]);
     }
 };
 
@@ -1497,8 +1505,8 @@ void LoadR11EACToR8(const ImageLoadContext &context,
 
             for (size_t x = 0; x < width; x += 4)
             {
-                const ETC2Block *sourceBlock = sourceRow + (x / 4);
-                uint8_t *destPixels          = destRow + x;
+                const ETC2Block *sourceBlock = ANGLE_UNSAFE_TODO(sourceRow + (x / 4));
+                uint8_t *destPixels          = ANGLE_UNSAFE_TODO(destRow + x);
 
                 sourceBlock->decodeAsSingleETC2Channel(destPixels, x, y, width, height, 1,
                                                        outputRowPitch, isSigned);
@@ -1530,13 +1538,13 @@ void LoadRG11EACToRG8(const ImageLoadContext &context,
 
             for (size_t x = 0; x < width; x += 4)
             {
-                uint8_t *destPixelsRed          = destRow + (x * 2);
-                const ETC2Block *sourceBlockRed = sourceRow + (x / 2);
+                uint8_t *destPixelsRed          = ANGLE_UNSAFE_TODO(destRow + (x * 2));
+                const ETC2Block *sourceBlockRed = ANGLE_UNSAFE_TODO(sourceRow + (x / 2));
                 sourceBlockRed->decodeAsSingleETC2Channel(destPixelsRed, x, y, width, height, 2,
                                                           outputRowPitch, isSigned);
 
-                uint8_t *destPixelsGreen          = destPixelsRed + 1;
-                const ETC2Block *sourceBlockGreen = sourceBlockRed + 1;
+                uint8_t *destPixelsGreen          = ANGLE_UNSAFE_TODO(destPixelsRed + 1);
+                const ETC2Block *sourceBlockGreen = ANGLE_UNSAFE_TODO(sourceBlockRed + 1);
                 sourceBlockGreen->decodeAsSingleETC2Channel(destPixelsGreen, x, y, width, height, 2,
                                                             outputRowPitch, isSigned);
             }
@@ -1568,8 +1576,8 @@ void LoadR11EACToR16(const ImageLoadContext &context,
 
             for (size_t x = 0; x < width; x += 4)
             {
-                const ETC2Block *sourceBlock = sourceRow + (x / 4);
-                uint16_t *destPixels         = destRow + x;
+                const ETC2Block *sourceBlock = ANGLE_UNSAFE_TODO(sourceRow + (x / 4));
+                uint16_t *destPixels         = ANGLE_UNSAFE_TODO(destRow + x);
 
                 sourceBlock->decodeAsSingleEACChannel(destPixels, x, y, width, height, 1,
                                                       outputRowPitch, isSigned, isFloat);
@@ -1602,13 +1610,13 @@ void LoadRG11EACToRG16(const ImageLoadContext &context,
 
             for (size_t x = 0; x < width; x += 4)
             {
-                uint16_t *destPixelsRed         = destRow + (x * 2);
-                const ETC2Block *sourceBlockRed = sourceRow + (x / 2);
+                uint16_t *destPixelsRed         = ANGLE_UNSAFE_TODO(destRow + (x * 2));
+                const ETC2Block *sourceBlockRed = ANGLE_UNSAFE_TODO(sourceRow + (x / 2));
                 sourceBlockRed->decodeAsSingleEACChannel(destPixelsRed, x, y, width, height, 2,
                                                          outputRowPitch, isSigned, isFloat);
 
-                uint16_t *destPixelsGreen         = destPixelsRed + 1;
-                const ETC2Block *sourceBlockGreen = sourceBlockRed + 1;
+                uint16_t *destPixelsGreen         = ANGLE_UNSAFE_TODO(destPixelsRed + 1);
+                const ETC2Block *sourceBlockGreen = ANGLE_UNSAFE_TODO(sourceBlockRed + 1);
                 sourceBlockGreen->decodeAsSingleEACChannel(destPixelsGreen, x, y, width, height, 2,
                                                            outputRowPitch, isSigned, isFloat);
             }
@@ -1639,8 +1647,8 @@ void LoadETC2RGB8ToRGBA8(const ImageLoadContext &context,
 
             for (size_t x = 0; x < width; x += 4)
             {
-                const ETC2Block *sourceBlock = sourceRow + (x / 4);
-                uint8_t *destPixels          = destRow + (x * 4);
+                const ETC2Block *sourceBlock = ANGLE_UNSAFE_TODO(sourceRow + (x / 4));
+                uint8_t *destPixels          = ANGLE_UNSAFE_TODO(destRow + (x * 4));
 
                 sourceBlock->decodeAsRGB(destPixels, x, y, width, height, outputRowPitch,
                                          DefaultETCAlphaValues, punchthroughAlpha);
@@ -1672,8 +1680,8 @@ void LoadETC2RGB8ToBC1(const ImageLoadContext &context,
 
             for (size_t x = 0; x < width; x += 4)
             {
-                const ETC2Block *sourceBlock = sourceRow + (x / 4);
-                uint8_t *destPixels          = destRow + (x * 2);
+                const ETC2Block *sourceBlock = ANGLE_UNSAFE_TODO(sourceRow + (x / 4));
+                uint8_t *destPixels          = ANGLE_UNSAFE_TODO(destRow + (x * 2));
 
                 sourceBlock->transcodeAsBC1(destPixels, x, y, width, height, DefaultETCAlphaValues,
                                             punchthroughAlpha);
@@ -1706,11 +1714,11 @@ void LoadETC2RGBA8ToBC3(const ImageLoadContext &context,
 
             for (size_t x = 0; x < width; x += 4)
             {
-                const ETC2Block *sourceAlphaBlock = sourceRow + (x / 4) * 2;
-                uint8_t *destAlphaPixels          = destRow + (x * 4);
+                const ETC2Block *sourceAlphaBlock = ANGLE_UNSAFE_TODO(sourceRow + (x / 4)) * 2;
+                uint8_t *destAlphaPixels          = ANGLE_UNSAFE_TODO(destRow + (x * 4));
 
-                const ETC2Block *sourceRgbBlock = sourceAlphaBlock + 1;
-                uint8_t *destRgbPixels          = destAlphaPixels + 8;
+                const ETC2Block *sourceRgbBlock = ANGLE_UNSAFE_TODO(sourceAlphaBlock + 1);
+                uint8_t *destRgbPixels          = ANGLE_UNSAFE_TODO(destAlphaPixels + 8);
 
                 sourceRgbBlock->transcodeAsBC1(destRgbPixels, x, y, width, height,
                                                DefaultETCAlphaValues, punchthroughAlpha);
@@ -1746,13 +1754,13 @@ void LoadETC2RGBA8ToRGBA8(const ImageLoadContext &context,
 
             for (size_t x = 0; x < width; x += 4)
             {
-                const ETC2Block *sourceBlockAlpha = sourceRow + (x / 2);
+                const ETC2Block *sourceBlockAlpha = ANGLE_UNSAFE_TODO(sourceRow + (x / 2));
                 sourceBlockAlpha->decodeAsSingleETC2Channel(
                     reinterpret_cast<uint8_t *>(decodedAlphaValues), x, y, width, height, 1, 4,
                     false);
 
-                uint8_t *destPixels             = destRow + (x * 4);
-                const ETC2Block *sourceBlockRGB = sourceBlockAlpha + 1;
+                uint8_t *destPixels             = ANGLE_UNSAFE_TODO(destRow + (x * 4));
+                const ETC2Block *sourceBlockRGB = ANGLE_UNSAFE_TODO(sourceBlockAlpha + 1);
                 sourceBlockRGB->decodeAsRGB(destPixels, x, y, width, height, outputRowPitch,
                                             decodedAlphaValues, false);
             }
@@ -2175,8 +2183,8 @@ void LoadEACR11ToBC4(const ImageLoadContext &context,
 
             for (size_t x = 0; x < width; x += 4)
             {
-                const ETC2Block *sourceR11Block = sourceRow + (x / 4);
-                uint8_t *destR11Pixels          = destRow + (x * 2);
+                const ETC2Block *sourceR11Block = ANGLE_UNSAFE_TODO(sourceRow + (x / 4));
+                uint8_t *destR11Pixels          = ANGLE_UNSAFE_TODO(destRow + (x * 2));
                 sourceR11Block->transcodeAsBC4(destR11Pixels, x, y, width, height, isSigned);
             }
         }
@@ -2206,11 +2214,11 @@ void LoadEACRG11ToBC5(const ImageLoadContext &context,
 
             for (size_t x = 0; x < width; x += 4)
             {
-                const ETC2Block *sourceR11Block = sourceRow + (x / 2);
-                uint8_t *destR11Pixels          = destRow + (x * 4);
+                const ETC2Block *sourceR11Block = ANGLE_UNSAFE_TODO(sourceRow + (x / 2));
+                uint8_t *destR11Pixels          = ANGLE_UNSAFE_TODO(destRow + (x * 4));
 
-                const ETC2Block *sourceG11Block = sourceR11Block + 1;
-                uint8_t *destG11Pixels          = destR11Pixels + 8;
+                const ETC2Block *sourceG11Block = ANGLE_UNSAFE_TODO(sourceR11Block + 1);
+                uint8_t *destG11Pixels          = ANGLE_UNSAFE_TODO(destR11Pixels + 8);
                 sourceR11Block->transcodeAsBC4(destR11Pixels, x, y, width, height, isSigned);
                 sourceG11Block->transcodeAsBC4(destG11Pixels, x, y, width, height, isSigned);
             }

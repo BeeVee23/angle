@@ -6,10 +6,7 @@
 // D3DTextureTest:
 //   Tests of the EGL_ANGLE_d3d_texture_client_buffer extension
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
+#include "src/common/unsafe_buffers.h"
 #include "test_utils/ANGLETest.h"
 #include "test_utils/gl_raii.h"
 
@@ -313,7 +310,7 @@ TEST_P(D3DTextureTest, TestD3D11SupportedFormatsSurface)
                                    DXGI_FORMAT_B8G8R8A8_UNORM, DXGI_FORMAT_B8G8R8A8_UNORM_SRGB};
     for (size_t i = 0; i < 4; ++i)
     {
-        if (formats[i] == DXGI_FORMAT_B8G8R8A8_UNORM_SRGB)
+        if (ANGLE_UNSAFE_TODO(formats[i]) == DXGI_FORMAT_B8G8R8A8_UNORM_SRGB)
         {
             if (IsOpenGL())
             {
@@ -324,8 +321,9 @@ TEST_P(D3DTextureTest, TestD3D11SupportedFormatsSurface)
             }
         }
 
-        EGLSurface pbuffer = createD3D11PBuffer(32, 32, EGL_TEXTURE_RGBA, EGL_TEXTURE_2D, 1, 0,
-                                                D3D11_BIND_RENDER_TARGET, formats[i]);
+        EGLSurface pbuffer =
+            createD3D11PBuffer(32, 32, EGL_TEXTURE_RGBA, EGL_TEXTURE_2D, 1, 0,
+                               D3D11_BIND_RENDER_TARGET, ANGLE_UNSAFE_TODO(formats[i]));
         ASSERT_EGL_SUCCESS();
         ASSERT_NE(EGL_NO_SURFACE, pbuffer);
 
@@ -335,8 +333,8 @@ TEST_P(D3DTextureTest, TestD3D11SupportedFormatsSurface)
         EGLint colorspace = EGL_NONE;
         eglQuerySurface(display, pbuffer, EGL_GL_COLORSPACE, &colorspace);
 
-        if (formats[i] == DXGI_FORMAT_R8G8B8A8_UNORM_SRGB ||
-            formats[i] == DXGI_FORMAT_B8G8R8A8_UNORM_SRGB)
+        if (ANGLE_UNSAFE_TODO(formats[i]) == DXGI_FORMAT_R8G8B8A8_UNORM_SRGB ||
+            ANGLE_UNSAFE_TODO(formats[i]) == DXGI_FORMAT_B8G8R8A8_UNORM_SRGB)
         {
             EXPECT_EQ(EGL_GL_COLORSPACE_SRGB, colorspace);
         }
@@ -367,7 +365,7 @@ TEST_P(D3DTextureTest, TestD3D11SupportedFormatsTexture)
                                    DXGI_FORMAT_B8G8R8A8_UNORM_SRGB};
     for (size_t i = 0; i < 4; ++i)
     {
-        if (formats[i] == DXGI_FORMAT_B8G8R8A8_UNORM_SRGB)
+        if (ANGLE_UNSAFE_TODO(formats[i]) == DXGI_FORMAT_B8G8R8A8_UNORM_SRGB)
         {
             if (IsOpenGL())
             {
@@ -382,9 +380,9 @@ TEST_P(D3DTextureTest, TestD3D11SupportedFormatsTexture)
         EGLWindow *window  = getEGLWindow();
         EGLDisplay display = window->getDisplay();
 
-        EGLSurface pbuffer =
-            createD3D11PBuffer(32, 32, EGL_TEXTURE_RGBA, EGL_TEXTURE_2D, 1, 0,
-                               D3D11_BIND_RENDER_TARGET | D3D11_BIND_SHADER_RESOURCE, formats[i]);
+        EGLSurface pbuffer = createD3D11PBuffer(
+            32, 32, EGL_TEXTURE_RGBA, EGL_TEXTURE_2D, 1, 0,
+            D3D11_BIND_RENDER_TARGET | D3D11_BIND_SHADER_RESOURCE, ANGLE_UNSAFE_TODO(formats[i]));
         ASSERT_EGL_SUCCESS();
         ASSERT_NE(EGL_NO_SURFACE, pbuffer);
 
@@ -409,8 +407,8 @@ TEST_P(D3DTextureTest, TestD3D11SupportedFormatsTexture)
                                               GL_FRAMEBUFFER_ATTACHMENT_COLOR_ENCODING_EXT,
                                               &colorEncoding);
 
-        if (formats[i] == DXGI_FORMAT_R8G8B8A8_UNORM_SRGB ||
-            formats[i] == DXGI_FORMAT_B8G8R8A8_UNORM_SRGB)
+        if (ANGLE_UNSAFE_TODO(formats[i]) == DXGI_FORMAT_R8G8B8A8_UNORM_SRGB ||
+            ANGLE_UNSAFE_TODO(formats[i]) == DXGI_FORMAT_B8G8R8A8_UNORM_SRGB)
         {
             EXPECT_EQ(EGL_GL_COLORSPACE_SRGB, colorspace);
             EXPECT_EQ(GL_SRGB_EXT, colorEncoding);
@@ -1720,7 +1718,7 @@ class D3DTextureYUVTestES3 : public D3DTextureTest
         if (isNV12)
         {
             imageData.resize(bufferSize * bufferSize * 3 / 2);
-            memset(imageData.data(), kYFillValue, bufferSize * bufferSize);
+            ANGLE_UNSAFE_TODO(memset(imageData.data(), kYFillValue, bufferSize * bufferSize));
             const size_t kUVOffset = bufferSize * bufferSize;
             for (size_t i = 0; i < bufferSize * bufferSize / 2; i += 2)
             {
@@ -1962,21 +1960,28 @@ class D3DTextureYUVTestES3 : public D3DTextureTest
         EXPECT_TRUE(SUCCEEDED(context->Map(stagingTexture.Get(), 0, D3D11_MAP_READ, 0, &mapped)));
 
         uint8_t *yPlane  = reinterpret_cast<uint8_t *>(mapped.pData);
-        uint8_t *uvPlane = yPlane + bufferSize * mapped.RowPitch;
+        uint8_t *uvPlane = ANGLE_UNSAFE_TODO(yPlane + bufferSize * mapped.RowPitch);
         if (isNV12)
         {
-            EXPECT_EQ(yPlane[mapped.RowPitch * bufferSize / 2], kYFillValue);
-            EXPECT_EQ(uvPlane[mapped.RowPitch * bufferSize / 4], kUFillValue);
-            EXPECT_EQ(uvPlane[mapped.RowPitch * bufferSize / 4 + 1], kVFillValue);
+            EXPECT_EQ(ANGLE_UNSAFE_TODO(yPlane[mapped.RowPitch * bufferSize / 2]), kYFillValue);
+            EXPECT_EQ(ANGLE_UNSAFE_TODO(uvPlane[mapped.RowPitch * bufferSize / 4]), kUFillValue);
+            EXPECT_EQ(ANGLE_UNSAFE_TODO(uvPlane[mapped.RowPitch * bufferSize / 4 + 1]),
+                      kVFillValue);
         }
         else
         {
-            EXPECT_EQ(yPlane[mapped.RowPitch * bufferSize / 2], kYFillValue & 0xff);
-            EXPECT_EQ(yPlane[mapped.RowPitch * bufferSize / 2 + 1], (kYFillValue >> 8) & 0xff);
-            EXPECT_EQ(uvPlane[mapped.RowPitch * bufferSize / 4], kUFillValue & 0xff);
-            EXPECT_EQ(uvPlane[mapped.RowPitch * bufferSize / 4 + 1], (kUFillValue >> 8) & 0xff);
-            EXPECT_EQ(uvPlane[mapped.RowPitch * bufferSize / 4 + 2], kVFillValue & 0xff);
-            EXPECT_EQ(uvPlane[mapped.RowPitch * bufferSize / 4 + 3], (kVFillValue >> 8) & 0xff);
+            EXPECT_EQ(ANGLE_UNSAFE_TODO(yPlane[mapped.RowPitch * bufferSize / 2]),
+                      kYFillValue & 0xff);
+            EXPECT_EQ(ANGLE_UNSAFE_TODO(yPlane[mapped.RowPitch * bufferSize / 2 + 1]),
+                      (kYFillValue >> 8) & 0xff);
+            EXPECT_EQ(ANGLE_UNSAFE_TODO(uvPlane[mapped.RowPitch * bufferSize / 4]),
+                      kUFillValue & 0xff);
+            EXPECT_EQ(ANGLE_UNSAFE_TODO(uvPlane[mapped.RowPitch * bufferSize / 4 + 1]),
+                      (kUFillValue >> 8) & 0xff);
+            EXPECT_EQ(ANGLE_UNSAFE_TODO(uvPlane[mapped.RowPitch * bufferSize / 4 + 2]),
+                      kVFillValue & 0xff);
+            EXPECT_EQ(ANGLE_UNSAFE_TODO(uvPlane[mapped.RowPitch * bufferSize / 4 + 3]),
+                      (kVFillValue >> 8) & 0xff);
         }
 
         context->Unmap(stagingTexture.Get(), 0);
@@ -2143,21 +2148,28 @@ class D3DTextureYUVTestES3 : public D3DTextureTest
         EXPECT_TRUE(SUCCEEDED(context->Map(stagingTexture.Get(), 0, D3D11_MAP_READ, 0, &mapped)));
 
         uint8_t *yPlane  = reinterpret_cast<uint8_t *>(mapped.pData);
-        uint8_t *uvPlane = yPlane + bufferSize * mapped.RowPitch;
+        uint8_t *uvPlane = ANGLE_UNSAFE_TODO(yPlane + bufferSize * mapped.RowPitch);
         if (isNV12)
         {
-            EXPECT_EQ(yPlane[mapped.RowPitch * bufferSize / 2], kYFillValue);
-            EXPECT_EQ(uvPlane[mapped.RowPitch * bufferSize / 4], kUFillValue);
-            EXPECT_EQ(uvPlane[mapped.RowPitch * bufferSize / 4 + 1], kVFillValue);
+            EXPECT_EQ(ANGLE_UNSAFE_TODO(yPlane[mapped.RowPitch * bufferSize / 2]), kYFillValue);
+            EXPECT_EQ(ANGLE_UNSAFE_TODO(uvPlane[mapped.RowPitch * bufferSize / 4]), kUFillValue);
+            EXPECT_EQ(ANGLE_UNSAFE_TODO(uvPlane[mapped.RowPitch * bufferSize / 4 + 1]),
+                      kVFillValue);
         }
         else
         {
-            EXPECT_EQ(yPlane[mapped.RowPitch * bufferSize / 2], kYFillValue & 0xff);
-            EXPECT_EQ(yPlane[mapped.RowPitch * bufferSize / 2 + 1], (kYFillValue >> 8) & 0xff);
-            EXPECT_EQ(uvPlane[mapped.RowPitch * bufferSize / 4], kUFillValue & 0xff);
-            EXPECT_EQ(uvPlane[mapped.RowPitch * bufferSize / 4 + 1], (kUFillValue >> 8) & 0xff);
-            EXPECT_EQ(uvPlane[mapped.RowPitch * bufferSize / 4 + 2], kVFillValue & 0xff);
-            EXPECT_EQ(uvPlane[mapped.RowPitch * bufferSize / 4 + 3], (kVFillValue >> 8) & 0xff);
+            EXPECT_EQ(ANGLE_UNSAFE_TODO(yPlane[mapped.RowPitch * bufferSize / 2]),
+                      kYFillValue & 0xff);
+            EXPECT_EQ(ANGLE_UNSAFE_TODO(yPlane[mapped.RowPitch * bufferSize / 2 + 1]),
+                      (kYFillValue >> 8) & 0xff);
+            EXPECT_EQ(ANGLE_UNSAFE_TODO(uvPlane[mapped.RowPitch * bufferSize / 4]),
+                      kUFillValue & 0xff);
+            EXPECT_EQ(ANGLE_UNSAFE_TODO(uvPlane[mapped.RowPitch * bufferSize / 4 + 1]),
+                      (kUFillValue >> 8) & 0xff);
+            EXPECT_EQ(ANGLE_UNSAFE_TODO(uvPlane[mapped.RowPitch * bufferSize / 4 + 2]),
+                      kVFillValue & 0xff);
+            EXPECT_EQ(ANGLE_UNSAFE_TODO(uvPlane[mapped.RowPitch * bufferSize / 4 + 3]),
+                      (kVFillValue >> 8) & 0xff);
         }
 
         context->Unmap(stagingTexture.Get(), 0);
@@ -2333,20 +2345,23 @@ class D3DTextureYUVTestES3 : public D3DTextureTest
         EXPECT_TRUE(SUCCEEDED(context->Map(stagingTexture.Get(), 0, D3D11_MAP_READ, 0, &mapped)));
 
         uint8_t *yPlane  = reinterpret_cast<uint8_t *>(mapped.pData);
-        uint8_t *uvPlane = yPlane + bufferSize * mapped.RowPitch;
+        uint8_t *uvPlane = ANGLE_UNSAFE_TODO(yPlane + bufferSize * mapped.RowPitch);
         auto getYValue   = [&](int x, int y) {
-            const T *lineStart = reinterpret_cast<const T *>(yPlane + y * mapped.RowPitch);
-            return lineStart[x];
+            const T *lineStart =
+                reinterpret_cast<const T *>(ANGLE_UNSAFE_TODO(yPlane + y * mapped.RowPitch));
+            return ANGLE_UNSAFE_TODO(lineStart[x]);
         };
 
         auto getUValue = [&](int x, int y) {
-            const T *lineStart = reinterpret_cast<const T *>(uvPlane + y * mapped.RowPitch);
-            return lineStart[x * 2 + 0];
+            const T *lineStart =
+                reinterpret_cast<const T *>(ANGLE_UNSAFE_TODO(uvPlane + y * mapped.RowPitch));
+            return ANGLE_UNSAFE_TODO(lineStart[x * 2 + 0]);
         };
 
         auto getVValue = [&](int x, int y) {
-            const T *lineStart = reinterpret_cast<const T *>(uvPlane + y * mapped.RowPitch);
-            return lineStart[x * 2 + 1];
+            const T *lineStart =
+                reinterpret_cast<const T *>(ANGLE_UNSAFE_TODO(uvPlane + y * mapped.RowPitch));
+            return ANGLE_UNSAFE_TODO(lineStart[x * 2 + 1]);
         };
         // Compare first y pixel with full write values.
         EXPECT_EQ(getYValue(0, 0), kYFillValueFull);

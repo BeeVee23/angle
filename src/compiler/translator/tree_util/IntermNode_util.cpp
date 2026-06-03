@@ -7,9 +7,6 @@
 // meant to be used in AST transforms.
 
 #include "compiler/translator/util.h"
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
 
 #include "compiler/translator/tree_util/IntermNode_util.h"
 

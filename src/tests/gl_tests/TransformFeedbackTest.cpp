@@ -4,10 +4,7 @@
 // found in the LICENSE file.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
+#include "src/common/unsafe_buffers.h"
 #include "test_utils/ANGLETest.h"
 #include "test_utils/gl_raii.h"
 #include "util/EGLWindow.h"
@@ -164,7 +161,7 @@ void main()
     float *mappedFloats = static_cast<float *>(mappedBuffer);
     for (uint32_t i = 0; i < 24; ++i)
     {
-        EXPECT_EQ(mappedFloats[i], expect[i]);
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(mappedFloats[i], expect[i]));
     }
     glUnmapBuffer(GL_TRANSFORM_FEEDBACK_BUFFER);
 
@@ -324,9 +321,9 @@ void main() {
     constexpr GLsizei kInitSize = 4 * 1024;
     for (int i = 0; i < 4; ++i)
     {
-        glBindBuffer(GL_TRANSFORM_FEEDBACK_BUFFER, xfbBuffers[i]);
+        glBindBuffer(GL_TRANSFORM_FEEDBACK_BUFFER, ANGLE_UNSAFE_TODO(xfbBuffers[i]));
         glBufferData(GL_TRANSFORM_FEEDBACK_BUFFER, kInitSize, nullptr, GL_DYNAMIC_DRAW);
-        glBindBufferBase(GL_TRANSFORM_FEEDBACK_BUFFER, i, xfbBuffers[i]);
+        glBindBufferBase(GL_TRANSFORM_FEEDBACK_BUFFER, i, ANGLE_UNSAFE_TODO(xfbBuffers[i]));
         ASSERT_GL_NO_ERROR();
     }
 
@@ -340,7 +337,7 @@ void main() {
     // Validate the XFB values for the first program.
     for (int i = 0; i < 4; ++i)
     {
-        glBindBuffer(GL_TRANSFORM_FEEDBACK_BUFFER, xfbBuffers[i]);
+        glBindBuffer(GL_TRANSFORM_FEEDBACK_BUFFER, ANGLE_UNSAFE_TODO(xfbBuffers[i]));
         const float *bufferData = reinterpret_cast<float *>(
             glMapBufferRange(GL_TRANSFORM_FEEDBACK_BUFFER, 0, sizeof(GLfloat), GL_MAP_READ_BIT));
         ASSERT_NE(nullptr, bufferData);
@@ -378,7 +375,7 @@ void main() {
     // Validate the XFB values for the second program.
     for (int i = 0; i < 2; ++i)
     {
-        glBindBuffer(GL_TRANSFORM_FEEDBACK_BUFFER, xfbBuffers[i]);
+        glBindBuffer(GL_TRANSFORM_FEEDBACK_BUFFER, ANGLE_UNSAFE_TODO(xfbBuffers[i]));
         const float *bufferData = reinterpret_cast<float *>(
             glMapBufferRange(GL_TRANSFORM_FEEDBACK_BUFFER, 0, sizeof(GLfloat), GL_MAP_READ_BIT));
         ASSERT_NE(nullptr, bufferData);
@@ -436,9 +433,9 @@ void main() {
     constexpr GLsizei kInitSize = 4 * 1024;
     for (int i = 0; i < 4; ++i)
     {
-        glBindBuffer(GL_TRANSFORM_FEEDBACK_BUFFER, xfbBuffers[i]);
+        glBindBuffer(GL_TRANSFORM_FEEDBACK_BUFFER, ANGLE_UNSAFE_TODO(xfbBuffers[i]));
         glBufferData(GL_TRANSFORM_FEEDBACK_BUFFER, kInitSize, nullptr, GL_DYNAMIC_DRAW);
-        glBindBufferBase(GL_TRANSFORM_FEEDBACK_BUFFER, i, xfbBuffers[i]);
+        glBindBufferBase(GL_TRANSFORM_FEEDBACK_BUFFER, i, ANGLE_UNSAFE_TODO(xfbBuffers[i]));
         ASSERT_GL_NO_ERROR();
     }
 
@@ -452,7 +449,7 @@ void main() {
     // Validate the XFB values for the first program.
     for (int i = 0; i < 4; ++i)
     {
-        glBindBuffer(GL_TRANSFORM_FEEDBACK_BUFFER, xfbBuffers[i]);
+        glBindBuffer(GL_TRANSFORM_FEEDBACK_BUFFER, ANGLE_UNSAFE_TODO(xfbBuffers[i]));
         const float *bufferData = reinterpret_cast<float *>(
             glMapBufferRange(GL_TRANSFORM_FEEDBACK_BUFFER, 0, sizeof(GLfloat), GL_MAP_READ_BIT));
         ASSERT_NE(nullptr, bufferData);
@@ -496,7 +493,7 @@ void main() {
     // Validate the XFB values for the second program.
     for (int i = 0; i < 2; ++i)
     {
-        glBindBuffer(GL_TRANSFORM_FEEDBACK_BUFFER, xfbBuffers[i]);
+        glBindBuffer(GL_TRANSFORM_FEEDBACK_BUFFER, ANGLE_UNSAFE_TODO(xfbBuffers[i]));
         const float *bufferData = reinterpret_cast<float *>(
             glMapBufferRange(GL_TRANSFORM_FEEDBACK_BUFFER, 0, sizeof(GLfloat), GL_MAP_READ_BIT));
         ASSERT_NE(nullptr, bufferData);
@@ -514,7 +511,7 @@ void main() {
     // Validate the XFB values for the first program again.
     for (int i = 0; i < 4; ++i)
     {
-        glBindBuffer(GL_TRANSFORM_FEEDBACK_BUFFER, xfbBuffers[i]);
+        glBindBuffer(GL_TRANSFORM_FEEDBACK_BUFFER, ANGLE_UNSAFE_TODO(xfbBuffers[i]));
         const float *bufferData = reinterpret_cast<float *>(
             glMapBufferRange(GL_TRANSFORM_FEEDBACK_BUFFER, 0, sizeof(GLfloat), GL_MAP_READ_BIT));
         ASSERT_NE(nullptr, bufferData);
@@ -590,12 +587,13 @@ TEST_P(TransformFeedbackTest, BufferRebinding)
     {
         // Check the third (Z) component of each vertex written and make sure it has the final
         // value
-        EXPECT_NEAR(finalZ, bufferData[vertexIdx * 4 + 2], 0.0001);
+        ANGLE_UNSAFE_TODO(EXPECT_NEAR(finalZ, bufferData[vertexIdx * 4 + 2], 0.0001));
     }
 
     for (size_t dataIdx = 24; dataIdx < mTransformFeedbackBufferSize / sizeof(float); dataIdx++)
     {
-        EXPECT_EQ(data[dataIdx], bufferData[dataIdx]) << "Buffer overrun detected.";
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(data[dataIdx], bufferData[dataIdx]))
+            << "Buffer overrun detected.";
     }
 
     glUnmapBuffer(GL_TRANSFORM_FEEDBACK_BUFFER);
@@ -726,7 +724,8 @@ TEST_P(TransformFeedbackTest, SpanMultipleRenderPasses)
     EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::black);
 
     // Draw the second set of three points
-    glVertexAttribPointer(positionLocation, 3, GL_FLOAT, GL_FALSE, 0, vertices + 9);
+    glVertexAttribPointer(positionLocation, 3, GL_FLOAT, GL_FALSE, 0,
+                          ANGLE_UNSAFE_TODO(vertices + 9));
     glDrawArrays(GL_POINTS, 0, 3);
 
     glDisableVertexAttribArray(positionLocation);
@@ -905,7 +904,8 @@ void TransformFeedbackTest::midRecordOpDoesNotContributeTest(std::function<void(
     op();
 
     // Draw the second set of three points
-    glVertexAttribPointer(positionLocation, 3, GL_FLOAT, GL_FALSE, 0, vertices + 9);
+    glVertexAttribPointer(positionLocation, 3, GL_FLOAT, GL_FALSE, 0,
+                          ANGLE_UNSAFE_TODO(vertices + 9));
     glDrawArrays(GL_POINTS, 0, 3);
 
     glDisableVertexAttribArray(positionLocation);
@@ -1239,7 +1239,7 @@ TEST_P(TransformFeedbackTest, VertexOnly)
     float *mappedFloats = static_cast<float *>(mappedBuffer);
     for (unsigned int cnt = 0; cnt < 6; ++cnt)
     {
-        EXPECT_EQ(attribData[cnt], mappedFloats[cnt]);
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(attribData[cnt], mappedFloats[cnt]));
     }
     glUnmapBuffer(GL_TRANSFORM_FEEDBACK_BUFFER);
 
@@ -1312,7 +1312,7 @@ TEST_P(TransformFeedbackTest, InactiveStructureVarying)
     float *mappedFloats = static_cast<float *>(mappedBuffer);
     for (unsigned int cnt = 0; cnt < 6; ++cnt)
     {
-        EXPECT_EQ(attribData[cnt], mappedFloats[cnt]);
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(attribData[cnt], mappedFloats[cnt]));
     }
     glUnmapBuffer(GL_TRANSFORM_FEEDBACK_BUFFER);
 
@@ -1382,12 +1382,12 @@ void main(void)
 
     for (size_t i = 0; i < transformFeedbackCount; i++)
     {
-        glBindTransformFeedback(GL_TRANSFORM_FEEDBACK, transformFeedbacks[i]);
+        glBindTransformFeedback(GL_TRANSFORM_FEEDBACK, ANGLE_UNSAFE_TODO(transformFeedbacks[i]));
 
-        glBindBuffer(GL_TRANSFORM_FEEDBACK_BUFFER, buffers[i]);
+        glBindBuffer(GL_TRANSFORM_FEEDBACK_BUFFER, ANGLE_UNSAFE_TODO(buffers[i]));
         glBufferData(GL_TRANSFORM_FEEDBACK_BUFFER, bufferSize * sizeof(GLfloat),
                      &bufferInitialData[0], GL_DYNAMIC_DRAW);
-        glBindBufferBase(GL_TRANSFORM_FEEDBACK_BUFFER, 0, buffers[i]);
+        glBindBufferBase(GL_TRANSFORM_FEEDBACK_BUFFER, 0, ANGLE_UNSAFE_TODO(buffers[i]));
         ASSERT_GL_NO_ERROR();
 
         glBeginTransformFeedback(GL_POINTS);
@@ -1401,9 +1401,9 @@ void main(void)
 
     for (size_t i = 0; i < transformFeedbackCount; i++)
     {
-        glBindTransformFeedback(GL_TRANSFORM_FEEDBACK, transformFeedbacks[i]);
+        glBindTransformFeedback(GL_TRANSFORM_FEEDBACK, ANGLE_UNSAFE_TODO(transformFeedbacks[i]));
         glEndTransformFeedback();
-        glDeleteTransformFeedbacks(1, &transformFeedbacks[i]);
+        glDeleteTransformFeedbacks(1, &ANGLE_UNSAFE_TODO(transformFeedbacks[i]));
 
         EXPECT_GL_NO_ERROR();
     }
@@ -1532,7 +1532,8 @@ void main(void)
         {
             eglMakeCurrent(display, surface, surface, context.context);
 
-            glDrawArrays(GL_POINTS, 0, static_cast<GLsizei>(context.primitiveCounts[pass]));
+            glDrawArrays(GL_POINTS, 0,
+                         static_cast<GLsizei>(ANGLE_UNSAFE_TODO(context.primitiveCounts[pass])));
         }
     }
 
@@ -1565,7 +1566,7 @@ void main(void)
         {
             for (size_t prim = 0; prim < primCount; prim++)
             {
-                failures += (bufferData[curBufferIndex] != (prim + 1)) ? 1 : 0;
+                failures += (ANGLE_UNSAFE_TODO(bufferData[curBufferIndex]) != (prim + 1)) ? 1 : 0;
                 curBufferIndex++;
             }
         }
@@ -1574,7 +1575,7 @@ void main(void)
 
         while (curBufferIndex < bufferSize)
         {
-            EXPECT_EQ(bufferData[curBufferIndex], 0.0f);
+            ANGLE_UNSAFE_TODO(EXPECT_EQ(bufferData[curBufferIndex], 0.0f));
             curBufferIndex++;
         }
 
@@ -1669,8 +1670,8 @@ TEST_P(TransformFeedbackTest, PackingBug)
     {
         unsigned int stream1Index = vectorIndex * 2;
         unsigned int stream2Index = vectorIndex * 2 + 1;
-        EXPECT_EQ(attrib1Data[vectorIndex], vecPointer[stream1Index]);
-        EXPECT_EQ(attrib2Data[vectorIndex], vecPointer[stream2Index]);
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(attrib1Data[vectorIndex], vecPointer[stream1Index]));
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(attrib2Data[vectorIndex], vecPointer[stream2Index]));
     }
     glUnmapBuffer(GL_TRANSFORM_FEEDBACK_BUFFER);
 
@@ -1786,8 +1787,8 @@ TEST_P(TransformFeedbackTest, TwoUnreferencedInFragShader)
     {
         unsigned int stream1Index = vectorIndex * 2;
         unsigned int stream2Index = vectorIndex * 2 + 1;
-        EXPECT_EQ(quadVertices[vectorIndex], vecPointer[stream1Index]);
-        EXPECT_EQ(quadVertices[vectorIndex], vecPointer[stream2Index]);
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(quadVertices[vectorIndex], vecPointer[stream1Index]));
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(quadVertices[vectorIndex], vecPointer[stream2Index]));
     }
     glUnmapBuffer(GL_TRANSFORM_FEEDBACK_BUFFER);
 
@@ -1871,7 +1872,7 @@ TEST_P(TransformFeedbackTest, OffsetResetOnBeginTransformFeedback)
 
     const Vector4 *vecPointer = static_cast<const Vector4 *>(mapPointer);
     ASSERT_EQ(drawVertex2, vecPointer[0]);
-    ASSERT_EQ(drawVertex1, vecPointer[1]);
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(drawVertex1, vecPointer[1]));
 
     glUnmapBuffer(GL_TRANSFORM_FEEDBACK_BUFFER);
 
@@ -2219,8 +2220,8 @@ TEST_P(TransformFeedbackTestES31, DifferentArrayElementVaryings)
     {
         unsigned int stream1Index = vectorIndex * 2;
         unsigned int stream2Index = vectorIndex * 2 + 1;
-        EXPECT_EQ(quadVertices[vectorIndex], vecPointer[stream1Index]);
-        EXPECT_EQ(quadVertices[vectorIndex], vecPointer[stream2Index]);
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(quadVertices[vectorIndex], vecPointer[stream1Index]));
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(quadVertices[vectorIndex], vecPointer[stream2Index]));
     }
     glUnmapBuffer(GL_TRANSFORM_FEEDBACK_BUFFER);
 
@@ -2286,8 +2287,8 @@ TEST_P(TransformFeedbackTestES31, DifferentArrayElementVaryingsNonZeroIndex)
     {
         unsigned int stream1Index = vectorIndex * 2;
         unsigned int stream2Index = vectorIndex * 2 + 1;
-        EXPECT_EQ(quadVertices[vectorIndex], vecPointer[stream1Index]);
-        EXPECT_EQ(quadVertices[vectorIndex], vecPointer[stream2Index]);
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(quadVertices[vectorIndex], vecPointer[stream1Index]));
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(quadVertices[vectorIndex], vecPointer[stream2Index]));
     }
     glUnmapBuffer(GL_TRANSFORM_FEEDBACK_BUFFER);
 
@@ -2361,8 +2362,8 @@ void main() {
     {
         unsigned int stream1Index = vectorIndex * 2;
         unsigned int stream2Index = vectorIndex * 2 + 1;
-        EXPECT_EQ(quadVertices[vectorIndex], vecPointer[stream1Index]);
-        EXPECT_EQ(quadVertices[vectorIndex], vecPointer[stream2Index]);
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(quadVertices[vectorIndex], vecPointer[stream1Index]));
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(quadVertices[vectorIndex], vecPointer[stream2Index]));
     }
     glUnmapBuffer(GL_TRANSFORM_FEEDBACK_BUFFER);
 
@@ -2484,9 +2485,9 @@ TEST_P(TransformFeedbackTestES31, CaptureArray)
     float *mappedFloats = static_cast<float *>(mappedBuffer);
     for (int i = 0; i < 6; i++)
     {
-        EXPECT_NEAR(data1[i], mappedFloats[i * 3], 0.001f);
-        EXPECT_NEAR(data2[i], mappedFloats[i * 3 + 1], 0.001f);
-        EXPECT_NEAR(data3[i], mappedFloats[i * 3 + 2], 0.001f);
+        ANGLE_UNSAFE_TODO(EXPECT_NEAR(data1[i], mappedFloats[i * 3], 0.001f));
+        ANGLE_UNSAFE_TODO(EXPECT_NEAR(data2[i], mappedFloats[i * 3 + 1], 0.001f));
+        ANGLE_UNSAFE_TODO(EXPECT_NEAR(data3[i], mappedFloats[i * 3 + 2], 0.001f));
     }
 
     glUnmapBuffer(GL_TRANSFORM_FEEDBACK_BUFFER);
@@ -2573,7 +2574,7 @@ TEST_P(TransformFeedbackTest, VaryingReservedOpenGLName)
     const Vector3 *vecPointer = static_cast<const Vector3 *>(mapPointer);
     for (unsigned int vectorIndex = 0; vectorIndex < 3; ++vectorIndex)
     {
-        EXPECT_EQ(quadVertices[vectorIndex], vecPointer[vectorIndex]);
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(quadVertices[vectorIndex], vecPointer[vectorIndex]));
     }
     glUnmapBuffer(GL_TRANSFORM_FEEDBACK_BUFFER);
 
@@ -2845,13 +2846,14 @@ void VerifyVertexFloats(const GLfloat *mapPtrFloat,
     for (size_t floatIndex = 0; floatIndex < vertices.size() * copies; ++floatIndex)
     {
         size_t vertIndex = floatIndex % vertices.size();
-        ASSERT_EQ(mapPtrFloat[floatIndex], vertices[vertIndex]) << "at float index " << floatIndex;
+        ANGLE_UNSAFE_TODO(ASSERT_EQ(mapPtrFloat[floatIndex], vertices[vertIndex]))
+            << "at float index " << floatIndex;
     }
 
     // The rest should be zero.
     for (size_t floatIndex = vertices.size() * copies; floatIndex < numFloats; ++floatIndex)
     {
-        ASSERT_EQ(mapPtrFloat[floatIndex], 0) << "at float index " << floatIndex;
+        ANGLE_UNSAFE_TODO(ASSERT_EQ(mapPtrFloat[floatIndex], 0)) << "at float index " << floatIndex;
     }
 }
 
@@ -3071,7 +3073,7 @@ TEST_P(TransformFeedbackTest, EndThenBindNewBufferAndRestart)
     ASSERT_NE(posMap1, nullptr);
 
     std::vector<GLfloat> actualData1(posData1.size());
-    memcpy(actualData1.data(), posMap1, posBytes);
+    ANGLE_UNSAFE_TODO(memcpy(actualData1.data(), posMap1, posBytes));
 
     EXPECT_EQ(posData1, actualData1);
 
@@ -3080,7 +3082,7 @@ TEST_P(TransformFeedbackTest, EndThenBindNewBufferAndRestart)
     ASSERT_NE(posMap2, nullptr);
 
     std::vector<GLfloat> actualData2(posData2.size());
-    memcpy(actualData2.data(), posMap2, posBytes);
+    ANGLE_UNSAFE_TODO(memcpy(actualData2.data(), posMap2, posBytes));
 
     EXPECT_EQ(posData2, actualData2);
 }
@@ -3176,7 +3178,7 @@ void main() {
     float *xfbOutput = static_cast<float *>(mappedBuffer);
     for (size_t index = 0; index < kXfbInitData.size(); ++index)
     {
-        EXPECT_EQ(xfbOutput[index], kAttribInitData[index] * 2);
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(xfbOutput[index], kAttribInitData[index] * 2));
     }
     glUnmapBuffer(GL_TRANSFORM_FEEDBACK_BUFFER);
 
@@ -3403,7 +3405,7 @@ void main()
 
         for (uint32_t index = 0; index < kBufferSize; ++index)
         {
-            EXPECT_NEAR(bufferData[index], expectedData[index], 1e-6)
+            ANGLE_UNSAFE_TODO(EXPECT_NEAR(bufferData[index], expectedData[index], 1e-6))
                 << "index: " << index << " usage: " << usage;
         }
 
@@ -3562,16 +3564,18 @@ TEST_P(TransformFeedbackTestES32, PrimitivesWrittenAndGenerated)
     for (size_t queryIndex = 0; queryIndex < kQueryCount; ++queryIndex)
     {
         GLuint primitivesWritten = 0;
-        glGetQueryObjectuiv(primitivesWrittenQueries[queryIndex], GL_QUERY_RESULT,
-                            &primitivesWritten);
+        glGetQueryObjectuiv(ANGLE_UNSAFE_TODO(primitivesWrittenQueries[queryIndex]),
+                            GL_QUERY_RESULT, &primitivesWritten);
 
         GLuint primitivesGenerated = 0;
-        glGetQueryObjectuiv(primitivesGeneratedQueries[queryIndex], GL_QUERY_RESULT,
-                            &primitivesGenerated);
+        glGetQueryObjectuiv(ANGLE_UNSAFE_TODO(primitivesGeneratedQueries[queryIndex]),
+                            GL_QUERY_RESULT, &primitivesGenerated);
         EXPECT_GL_NO_ERROR();
 
-        EXPECT_EQ(primitivesWritten, kPrimitivesWrittenExpected[queryIndex]) << queryIndex;
-        EXPECT_EQ(primitivesGenerated, kPrimitivesGeneratedExpected[queryIndex]) << queryIndex;
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(primitivesWritten, kPrimitivesWrittenExpected[queryIndex]))
+            << queryIndex;
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(primitivesGenerated, kPrimitivesGeneratedExpected[queryIndex]))
+            << queryIndex;
     }
 }
 
@@ -4118,7 +4122,8 @@ void main()
     {
         for (size_t component = 0; component < kCaptureSizes[index]; ++component)
         {
-            EXPECT_NEAR(bufferData[currentOffset + component], kExpected[index][component], 0.001f)
+            ANGLE_UNSAFE_TODO(EXPECT_NEAR(bufferData[currentOffset + component],
+                                          kExpected[index][component], 0.001f))
                 << index << " " << component;
         }
         currentOffset += kCaptureSizes[index];
@@ -4217,7 +4222,8 @@ void main()
 
         for (size_t component = 0; component < kCaptureSizes[index]; ++component)
         {
-            EXPECT_NEAR(bufferData[component], kExpected[index][component], 0.001f)
+            ANGLE_UNSAFE_TODO(
+                EXPECT_NEAR(bufferData[component], kExpected[index][component], 0.001f))
                 << index << " " << component;
         }
 
@@ -4363,10 +4369,10 @@ void main()
     float *mappedFloats = static_cast<float *>(mappedBuffer);
     for (unsigned int cnt = 0; cnt < 6; ++cnt)
     {
-        EXPECT_NEAR(mappedFloats[4 * cnt + 0], 0.25f, 0.01f) << cnt;
-        EXPECT_NEAR(mappedFloats[4 * cnt + 1], 0.5f, 0.01f) << cnt;
-        EXPECT_NEAR(mappedFloats[4 * cnt + 2], 0.75f, 0.01f) << cnt;
-        EXPECT_NEAR(mappedFloats[4 * cnt + 3], 1.0f, 0.01f) << cnt;
+        ANGLE_UNSAFE_TODO(EXPECT_NEAR(mappedFloats[4 * cnt + 0], 0.25f, 0.01f)) << cnt;
+        ANGLE_UNSAFE_TODO(EXPECT_NEAR(mappedFloats[4 * cnt + 1], 0.5f, 0.01f)) << cnt;
+        ANGLE_UNSAFE_TODO(EXPECT_NEAR(mappedFloats[4 * cnt + 2], 0.75f, 0.01f)) << cnt;
+        ANGLE_UNSAFE_TODO(EXPECT_NEAR(mappedFloats[4 * cnt + 3], 1.0f, 0.01f)) << cnt;
     }
     glUnmapBuffer(GL_TRANSFORM_FEEDBACK_BUFFER);
 
@@ -4442,7 +4448,7 @@ void main (void)
 
     for (size_t i = 0; i < ArraySize(expected); ++i)
     {
-        EXPECT_EQ(actual[i], expected[i]) << "i:" << i;
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(actual[i], expected[i])) << "i:" << i;
     }
 
     glUnmapBuffer(GL_TRANSFORM_FEEDBACK_BUFFER);
@@ -4544,7 +4550,7 @@ TEST_P(TransformFeedbackTest, BaseInstance)
     float *mappedFloats = static_cast<float *>(mappedBuffer);
     for (unsigned int cnt = 0; cnt < 10; ++cnt)
     {
-        EXPECT_EQ(attribData[cnt] * 2, mappedFloats[cnt]);
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(attribData[cnt] * 2, mappedFloats[cnt]));
     }
     glUnmapBuffer(GL_TRANSFORM_FEEDBACK_BUFFER);
 
@@ -4813,39 +4819,39 @@ TEST_P(TransformFeedbackTestES31, ModeMismatchButSameClass)
 
     // First triangle
     EXPECT_EQ(mapped[0], -1.0);
-    EXPECT_EQ(mapped[1], -1.0);
-    EXPECT_EQ(mapped[2], 0.0);
-    EXPECT_EQ(mapped[3], 1.0);
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(mapped[1], -1.0));
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(mapped[2], 0.0));
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(mapped[3], 1.0));
 
-    EXPECT_EQ(mapped[4], 1.0);
-    EXPECT_EQ(mapped[5], -1.0);
-    EXPECT_EQ(mapped[6], 0.0);
-    EXPECT_EQ(mapped[7], 1.0);
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(mapped[4], 1.0));
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(mapped[5], -1.0));
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(mapped[6], 0.0));
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(mapped[7], 1.0));
 
-    EXPECT_EQ(mapped[8], -1.0);
-    EXPECT_EQ(mapped[9], 1.0);
-    EXPECT_EQ(mapped[10], 0.0);
-    EXPECT_EQ(mapped[11], 1.0);
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(mapped[8], -1.0));
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(mapped[9], 1.0));
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(mapped[10], 0.0));
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(mapped[11], 1.0));
 
     // Second triangle.  The ordering of the vertices is driver-dependent.
     // Most drivers produce (-1, 1), (1, -1), (1, 1) (variant 1). But some drivers produce
     // (1, -1), (1, 1), (-1, 1) (variant 2).
-    const bool isVariant2 = mapped[12] == 1;
+    const bool isVariant2 = ANGLE_UNSAFE_TODO(mapped[12]) == 1;
 
-    EXPECT_EQ(mapped[12], isVariant2 ? 1.0 : -1.0);
-    EXPECT_EQ(mapped[13], isVariant2 ? -1.0 : 1.0);
-    EXPECT_EQ(mapped[14], 0.0);
-    EXPECT_EQ(mapped[15], 1.0);
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(mapped[12], isVariant2 ? 1.0 : -1.0));
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(mapped[13], isVariant2 ? -1.0 : 1.0));
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(mapped[14], 0.0));
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(mapped[15], 1.0));
 
-    EXPECT_EQ(mapped[16], 1.0);
-    EXPECT_EQ(mapped[17], isVariant2 ? 1.0 : -1.0);
-    EXPECT_EQ(mapped[18], 0.0);
-    EXPECT_EQ(mapped[19], 1.0);
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(mapped[16], 1.0));
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(mapped[17], isVariant2 ? 1.0 : -1.0));
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(mapped[18], 0.0));
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(mapped[19], 1.0));
 
-    EXPECT_EQ(mapped[20], isVariant2 ? -1.0 : 1.0);
-    EXPECT_EQ(mapped[21], 1.0);
-    EXPECT_EQ(mapped[22], 0.0);
-    EXPECT_EQ(mapped[23], 1.0);
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(mapped[20], isVariant2 ? -1.0 : 1.0));
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(mapped[21], 1.0));
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(mapped[22], 0.0));
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(mapped[23], 1.0));
 
     glUnmapBuffer(GL_TRANSFORM_FEEDBACK_BUFFER);
     ASSERT_GL_NO_ERROR();
@@ -4900,19 +4906,19 @@ TEST_P(TransformFeedbackTestES31, ModeMismatchClassMismatch)
 
     // First triangle
     EXPECT_EQ(mapped[0], -1.0);
-    EXPECT_EQ(mapped[1], -1.0);
-    EXPECT_EQ(mapped[2], 0.0);
-    EXPECT_EQ(mapped[3], 1.0);
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(mapped[1], -1.0));
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(mapped[2], 0.0));
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(mapped[3], 1.0));
 
-    EXPECT_EQ(mapped[4], 1.0);
-    EXPECT_EQ(mapped[5], -1.0);
-    EXPECT_EQ(mapped[6], 0.0);
-    EXPECT_EQ(mapped[7], 1.0);
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(mapped[4], 1.0));
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(mapped[5], -1.0));
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(mapped[6], 0.0));
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(mapped[7], 1.0));
 
-    EXPECT_EQ(mapped[8], -1.0);
-    EXPECT_EQ(mapped[9], 1.0);
-    EXPECT_EQ(mapped[10], 0.0);
-    EXPECT_EQ(mapped[11], 1.0);
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(mapped[8], -1.0));
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(mapped[9], 1.0));
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(mapped[10], 0.0));
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(mapped[11], 1.0));
 
     // Second triangle is not verified.  The ordering of the vertices is driver-dependent, and the
     // ModeMismatchButSameClass test above already verifies correctness for this case.
@@ -5409,13 +5415,14 @@ TEST_P(TransformFeedbackTest, InstancedOverflowIncompletePrimitive)
     // Instance 0 should fill the first 9 floats with values 0 to 8.
     for (unsigned int i = 0; i < 9; ++i)
     {
-        EXPECT_EQ(mappedFloats[i], float(i)) << "At index " << i;
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(mappedFloats[i], float(i))) << "At index " << i;
     }
 
     // Instance 1 should fill the next 9 floats with values 100 to 108.
     for (unsigned int i = 0; i < 9; ++i)
     {
-        EXPECT_EQ(mappedFloats[9 + i], 100.0f + float(i)) << "At index " << (9 + i);
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(mappedFloats[9 + i], 100.0f + float(i)))
+            << "At index " << (9 + i);
     }
 
     glUnmapBuffer(GL_TRANSFORM_FEEDBACK_BUFFER);

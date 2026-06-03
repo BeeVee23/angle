@@ -4,10 +4,7 @@
 // found in the LICENSE file.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
+#include "src/common/unsafe_buffers.h"
 #include "test_utils/ANGLETest.h"
 #include "test_utils/gl_raii.h"
 
@@ -68,7 +65,7 @@ class DrawBuffersTest : public ANGLETest<>
 
         for (size_t texIndex = 0; texIndex < ArraySize(mTextures); texIndex++)
         {
-            glBindTexture(GL_TEXTURE_2D, mTextures[texIndex]);
+            glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(mTextures[texIndex]));
             glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, getWindowWidth(), getWindowHeight(), 0, GL_RGBA,
                          GL_UNSIGNED_BYTE, nullptr);
         }
@@ -90,7 +87,7 @@ class DrawBuffersTest : public ANGLETest<>
 
         for (unsigned int index = 0; index < 8; index++)
         {
-            if (bufferEnabled[index])
+            if (ANGLE_UNSAFE_TODO(bufferEnabled[index]))
             {
                 strstr << "layout(location = " << index
                        << ") "
@@ -104,7 +101,7 @@ class DrawBuffersTest : public ANGLETest<>
 
         for (unsigned int index = 0; index < 8; index++)
         {
-            if (bufferEnabled[index])
+            if (ANGLE_UNSAFE_TODO(bufferEnabled[index]))
             {
                 unsigned int r = (index + 1) & 1;
                 unsigned int g = (index + 1) & 2;
@@ -135,7 +132,7 @@ class DrawBuffersTest : public ANGLETest<>
 
         for (unsigned int index = 0; index < 8; index++)
         {
-            if (bufferEnabled[index])
+            if (ANGLE_UNSAFE_TODO(bufferEnabled[index]))
             {
                 unsigned int r = (index + 1) & 1;
                 unsigned int g = (index + 1) & 2;
@@ -582,11 +579,12 @@ TEST_P(DrawBuffersTest, FirstHalfNULL)
 
     for (GLuint texIndex = 0; texIndex < halfMaxDrawBuffers; texIndex++)
     {
-        glBindTexture(GL_TEXTURE_2D, mTextures[texIndex]);
+        glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(mTextures[texIndex]));
         glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0 + halfMaxDrawBuffers + texIndex,
-                               GL_TEXTURE_2D, mTextures[texIndex], 0);
-        flags[texIndex + halfMaxDrawBuffers] = true;
-        bufs[texIndex + halfMaxDrawBuffers]  = GL_COLOR_ATTACHMENT0 + halfMaxDrawBuffers + texIndex;
+                               GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(mTextures[texIndex]), 0);
+        ANGLE_UNSAFE_TODO(flags[texIndex + halfMaxDrawBuffers]) = true;
+        ANGLE_UNSAFE_TODO(bufs[texIndex + halfMaxDrawBuffers]) =
+            GL_COLOR_ATTACHMENT0 + halfMaxDrawBuffers + texIndex;
     }
 
     GLuint program;
@@ -597,7 +595,8 @@ TEST_P(DrawBuffersTest, FirstHalfNULL)
 
     for (GLuint texIndex = 0; texIndex < halfMaxDrawBuffers; texIndex++)
     {
-        verifyAttachment2D(texIndex + halfMaxDrawBuffers, mTextures[texIndex], GL_TEXTURE_2D, 0);
+        verifyAttachment2D(texIndex + halfMaxDrawBuffers, ANGLE_UNSAFE_TODO(mTextures[texIndex]),
+                           GL_TEXTURE_2D, 0);
     }
 
     EXPECT_GL_NO_ERROR();
@@ -661,13 +660,13 @@ TEST_P(DrawBuffersTest, None)
     ASSERT_LE(mMaxDrawBuffers, 8);
     for (GLint texIndex = 0; texIndex < mMaxDrawBuffers; ++texIndex)
     {
-        glBindTexture(GL_TEXTURE_2D, textures[texIndex]);
+        glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(textures[texIndex]));
         glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, getWindowWidth(), getWindowHeight(), 0, GL_RGBA,
                      GL_UNSIGNED_BYTE, nullptr);
         glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0 + texIndex, GL_TEXTURE_2D,
-                               textures[texIndex], 0);
-        flags[texIndex] = true;
-        bufs[texIndex]  = GL_COLOR_ATTACHMENT0 + texIndex;
+                               ANGLE_UNSAFE_TODO(textures[texIndex]), 0);
+        ANGLE_UNSAFE_TODO(flags[texIndex]) = true;
+        ANGLE_UNSAFE_TODO(bufs[texIndex])  = GL_COLOR_ATTACHMENT0 + texIndex;
     }
 
     GLuint program;
@@ -679,7 +678,7 @@ TEST_P(DrawBuffersTest, None)
 
     for (GLint texIndex = 0; texIndex < mMaxDrawBuffers; ++texIndex)
     {
-        bufs[texIndex] = GL_NONE;
+        ANGLE_UNSAFE_TODO(bufs[texIndex]) = GL_NONE;
     }
 
     setDrawBuffers(mMaxDrawBuffers, bufs);
@@ -690,7 +689,7 @@ TEST_P(DrawBuffersTest, None)
     for (GLint texIndex = 0; texIndex < mMaxDrawBuffers; ++texIndex)
     {
         glFramebufferTexture2D(GL_READ_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D,
-                               textures[texIndex], 0);
+                               ANGLE_UNSAFE_TODO(textures[texIndex]), 0);
         EXPECT_PIXEL_NEAR(getWindowWidth() / 2, getWindowHeight() / 2, 127, 127, 127, 255, 1);
     }
 
@@ -834,15 +833,15 @@ TEST_P(DrawBuffersTest, AllRGBA8)
     ASSERT_LE(mMaxDrawBuffers, 8);
     for (GLint texIndex = 0; texIndex < mMaxDrawBuffers; ++texIndex)
     {
-        glBindTexture(GL_TEXTURE_2D, textures[texIndex]);
+        glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(textures[texIndex]));
         glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, getWindowWidth(), getWindowHeight(), 0, GL_RGBA,
                      GL_UNSIGNED_BYTE, nullptr);
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
         glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0 + texIndex, GL_TEXTURE_2D,
-                               textures[texIndex], 0);
-        flags[texIndex] = true;
-        bufs[texIndex]  = GL_COLOR_ATTACHMENT0 + texIndex;
+                               ANGLE_UNSAFE_TODO(textures[texIndex]), 0);
+        ANGLE_UNSAFE_TODO(flags[texIndex]) = true;
+        ANGLE_UNSAFE_TODO(bufs[texIndex])  = GL_COLOR_ATTACHMENT0 + texIndex;
     }
 
     GLuint program;
@@ -853,7 +852,7 @@ TEST_P(DrawBuffersTest, AllRGBA8)
 
     for (GLint texIndex = 0; texIndex < mMaxDrawBuffers; ++texIndex)
     {
-        verifyAttachment2D(texIndex, textures[texIndex], GL_TEXTURE_2D, 0);
+        verifyAttachment2D(texIndex, ANGLE_UNSAFE_TODO(textures[texIndex]), GL_TEXTURE_2D, 0);
     }
 
     EXPECT_GL_NO_ERROR();
@@ -882,14 +881,14 @@ TEST_P(DrawBuffersWebGL2Test, TwoProgramsWithDifferentOutputsAndClear)
     // Enable all draw buffers.
     for (GLuint texIndex = 0; texIndex < kMaxBuffers; texIndex++)
     {
-        glBindTexture(GL_TEXTURE_2D, mTextures[texIndex]);
+        glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(mTextures[texIndex]));
         glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0 + texIndex, GL_TEXTURE_2D,
-                               mTextures[texIndex], 0);
-        someBufs[texIndex] =
+                               ANGLE_UNSAFE_TODO(mTextures[texIndex]), 0);
+        ANGLE_UNSAFE_TODO(someBufs[texIndex]) =
             texIndex >= kHalfMaxBuffers ? GL_COLOR_ATTACHMENT0 + texIndex : GL_NONE;
 
         // Mask out the first two buffers.
-        flags[texIndex] = texIndex >= kHalfMaxBuffers;
+        ANGLE_UNSAFE_TODO(flags[texIndex]) = texIndex >= kHalfMaxBuffers;
     }
 
     GLuint program;
@@ -974,9 +973,9 @@ TEST_P(DrawBuffersWebGL2Test, Clear)
     // Enable all draw buffers.
     for (GLuint texIndex = 0; texIndex < kMaxBuffers; texIndex++)
     {
-        glBindTexture(GL_TEXTURE_2D, mTextures[texIndex]);
+        glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(mTextures[texIndex]));
         glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0 + texIndex, GL_TEXTURE_2D,
-                               mTextures[texIndex], 0);
+                               ANGLE_UNSAFE_TODO(mTextures[texIndex]), 0);
     }
 
     // Clear with all draw buffers.
@@ -1320,10 +1319,10 @@ TEST_P(DrawBuffersTestES3, BlendWithDrawBufferAndFramebufferChanges)
             glBindFramebuffer(GL_FRAMEBUFFER, fbo[1]);
         }
 
-        glBindTexture(GL_TEXTURE_2D, tex[texIndex]);
+        glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(tex[texIndex]));
         glTexStorage2D(GL_TEXTURE_2D, 1, GL_RGBA8, 1, 1);
         glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0 + colorAttachmentIndex,
-                               GL_TEXTURE_2D, tex[texIndex], 0);
+                               GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(tex[texIndex]), 0);
         EXPECT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
 
         glDrawBuffers(4, bufs);
@@ -1385,8 +1384,8 @@ void main()
     {
         char uniformName[20];
         snprintf(uniformName, sizeof uniformName, "value%u", attachmentIndex);
-        uniforms[attachmentIndex] = glGetUniformLocation(program, uniformName);
-        ASSERT_NE(uniforms[attachmentIndex], -1);
+        ANGLE_UNSAFE_TODO(uniforms[attachmentIndex]) = glGetUniformLocation(program, uniformName);
+        ANGLE_UNSAFE_TODO(ASSERT_NE(uniforms[attachmentIndex], -1));
     }
 
     // Currently, fbo3 is bound.  The attachment states are:
@@ -1481,14 +1480,14 @@ TEST_P(DrawBuffersTestES3, DrawWithDisabledIncompatibleAttachment)
     ASSERT_GE(mMaxDrawBuffers, 4);
     for (GLuint texIndex = 0; texIndex < 4; texIndex++)
     {
-        glBindTexture(GL_TEXTURE_2D, mTextures[texIndex]);
+        glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(mTextures[texIndex]));
         if (texIndex == 1)
         {
             glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8UI, getWindowWidth(), getWindowHeight(), 0,
                          GL_RGBA_INTEGER, GL_UNSIGNED_BYTE, nullptr);
         }
         glFramebufferTexture2D(GL_DRAW_FRAMEBUFFER, GL_COLOR_ATTACHMENT0 + texIndex, GL_TEXTURE_2D,
-                               mTextures[texIndex], 0);
+                               ANGLE_UNSAFE_TODO(mTextures[texIndex]), 0);
     }
     ASSERT_GL_NO_ERROR();
     EXPECT_GL_FRAMEBUFFER_COMPLETE(GL_DRAW_FRAMEBUFFER);
@@ -1567,7 +1566,7 @@ class ColorMaskForDrawBuffersTest : public DrawBuffersTest
 
         for (int i = 0; i < 4; i++)
         {
-            drawBuffers[i] = GL_NONE;
+            ANGLE_UNSAFE_TODO(drawBuffers[i]) = GL_NONE;
         }
     }
 

@@ -6,10 +6,6 @@
 // CLKernelVk.cpp: Implements the class methods for CLKernelVk.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_libc_calls
-#endif
-
 #include "common/PackedEnums.h"
 
 #include "libANGLE/renderer/vulkan/CLContextVk.h"

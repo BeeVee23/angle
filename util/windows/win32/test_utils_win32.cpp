@@ -6,10 +6,7 @@
 
 // test_utils_win32.cpp: Implementation of OS-specific functions for Win32 (Windows)
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
+#include "src/common/unsafe_buffers.h"
 #include "util/test_utils.h"
 
 #include <windows.h>
@@ -50,19 +47,23 @@ class CustomStackWalker : public StackWalker
         if ((eType != lastEntry) && (entry.offset != 0))
         {
             if (entry.name[0] == 0)
-                strncpy_s(entry.name, STACKWALK_MAX_NAMELEN, "(function-name not available)",
-                          _TRUNCATE);
+                ANGLE_UNSAFE_TODO(strncpy_s(entry.name, STACKWALK_MAX_NAMELEN,
+                                            "(function-name not available)", ) _TRUNCATE);
             if (entry.undName[0] != 0)
-                strncpy_s(entry.name, STACKWALK_MAX_NAMELEN, entry.undName, _TRUNCATE);
+                ANGLE_UNSAFE_TODO(
+                    strncpy_s(entry.name, STACKWALK_MAX_NAMELEN, entry.undName, _TRUNCATE));
             if (entry.undFullName[0] != 0)
-                strncpy_s(entry.name, STACKWALK_MAX_NAMELEN, entry.undFullName, _TRUNCATE);
+                ANGLE_UNSAFE_TODO(
+                    strncpy_s(entry.name, STACKWALK_MAX_NAMELEN, entry.undFullName, _TRUNCATE));
             if (entry.lineFileName[0] == 0)
             {
-                strncpy_s(entry.lineFileName, STACKWALK_MAX_NAMELEN, "(filename not available)",
-                          _TRUNCATE);
+                ANGLE_UNSAFE_TODO(strncpy_s(entry.lineFileName, STACKWALK_MAX_NAMELEN,
+                                            "(filename not available)", ) _TRUNCATE);
                 if (entry.moduleName[0] == 0)
-                    strncpy_s(entry.moduleName, STACKWALK_MAX_NAMELEN,
-                              "(module-name not available)", _TRUNCATE);
+                    ANGLE_UNSAFE_TODO(
+                        strncpy_s(entry.moduleName,
+                                  STACKWALK_MAX_NAMELEN, ) "(module-name not available)",
+                        _TRUNCATE);
                 _snprintf_s(buffer, maxLen, "    %s - %p (%s): %s\n", entry.name,
                             reinterpret_cast<void *>(entry.offset), entry.moduleName,
                             entry.lineFileName);
@@ -71,7 +72,7 @@ class CustomStackWalker : public StackWalker
                 _snprintf_s(buffer, maxLen, "    %s (%s:%d)\n", entry.name, entry.lineFileName,
                             entry.lineNumber);
             buffer[STACKWALK_MAX_NAMELEN - 1] = 0;
-            printf("%s", buffer);
+            ANGLE_UNSAFE_TODO(printf("%s", buffer));
             OutputDebugStringA(buffer);
         }
     }
@@ -92,9 +93,9 @@ LONG WINAPI StackTraceCrashHandler(EXCEPTION_POINTERS *e)
     printf("\nCaught exception %lu", code);
     for (size_t i = 0; i < ArraySize(kExceptions); i++)
     {
-        if (kExceptions[i].code == code)
+        if (ANGLE_UNSAFE_TODO(kExceptions[i]).code == code)
         {
-            printf(" %s", kExceptions[i].name);
+            ANGLE_UNSAFE_TODO(printf(" %s", kExceptions[i].name));
         }
     }
     printf("\n");
@@ -146,7 +147,7 @@ bool StabilizeCPUForBenchmarking()
 void PrintStackBacktrace()
 {
     CONTEXT context;
-    ZeroMemory(&context, sizeof(CONTEXT));
+    ANGLE_UNSAFE_TODO(ZeroMemory(&context, sizeof(CONTEXT)));
     RtlCaptureContext(&context);
     PrintBacktrace(&context);
 }
