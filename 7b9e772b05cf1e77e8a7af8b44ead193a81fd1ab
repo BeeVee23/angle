@@ -16,6 +16,24 @@
       "message": "Tim, please make sure @cnorthrop@google.com is in the loop. This test reproduces an issue with a real app (that is exactly as you described, some precision issue with `0.4`). There is little value in these tests if they don\u0027t exercise what the app does.",
       "revId": "7b9e772b05cf1e77e8a7af8b44ead193a81fd1ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03aa6491_74b3b75f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-06-03T00:50:12Z",
+      "side": 1,
+      "message": "+1\n(Although, the test reproducing the issue is  `ClampLowpVaryingAndSubtractLowerLimitAndRoot`. The other similar tests in `GLSLPrecisionTest_ES3` are added variations.)\nTesting on Pixel10, changing `0.4` to `0.25` causes the previously failing tests to pass. (`SubtractLowpUniformByItsValue` already passes with `0.4`.)",
+      "parentUuid": "d487fa5b_b3fe6bcd",
+      "revId": "7b9e772b05cf1e77e8a7af8b44ead193a81fd1ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
