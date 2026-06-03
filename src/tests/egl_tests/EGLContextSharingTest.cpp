@@ -1673,6 +1673,124 @@ TEST_P(EGLPriorityContextSharingTestNoFixture, MultiContextsCreateDestroy)
     eglReleaseThread();
     ASSERT_EGL_SUCCESS();
 }
+
+// Tests that we can share a texture backed by an Android native buffer between threads and
+// successfully synchronize and sample it.
+TEST_P(EGLContextSharingTest, SharedAndroidHardwareBufferThreadSync)
+{
+    EGLDisplay dpy = getEGLWindow()->getDisplay();
+
+    // Check extensions
+    ANGLE_SKIP_TEST_IF(!IsEGLDisplayExtensionEnabled(dpy, "EGL_ANDROID_image_native_buffer"));
+    ANGLE_SKIP_TEST_IF(!platformSupportsMultithreading());
+
+    EGLConfig config = EGL_NO_CONFIG_KHR;
+    ASSERT_TRUE(chooseConfig(dpy, &config));
+
+    EGLint clientMajorVersion = getEGLWindow()->getClientMajorVersion();
+    EGLint contextAttribs[]   = {EGL_CONTEXT_CLIENT_VERSION, clientMajorVersion, EGL_NONE};
+
+    // Create Android Native Client Buffer
+    EGLint attribs[] = {EGL_WIDTH,
+                        16,
+                        EGL_HEIGHT,
+                        16,
+                        EGL_RED_SIZE,
+                        8,
+                        EGL_GREEN_SIZE,
+                        8,
+                        EGL_BLUE_SIZE,
+                        8,
+                        EGL_ALPHA_SIZE,
+                        8,
+                        EGL_NATIVE_BUFFER_USAGE_ANDROID,
+                        EGL_NATIVE_BUFFER_USAGE_TEXTURE_BIT_ANDROID,
+                        EGL_NONE};
+
+    EGLClientBuffer clientBuffer = eglCreateNativeClientBufferANDROID(attribs);
+    ASSERT_NE(clientBuffer, nullptr);
+
+    EGLImageKHR image =
+        eglCreateImageKHR(dpy, EGL_NO_CONTEXT, EGL_NATIVE_BUFFER_ANDROID, clientBuffer, nullptr);
+    ASSERT_NE(image, EGL_NO_IMAGE_KHR);
+
+    EGLContext ctx1            = eglCreateContext(dpy, config, EGL_NO_CONTEXT, contextAttribs);
+    EGLContext ctx2            = eglCreateContext(dpy, config, ctx1, contextAttribs);
+    EGLint pbufferAttributes[] = {EGL_WIDTH, 16, EGL_HEIGHT, 16, EGL_NONE};
+    EGLSurface surf1           = eglCreatePbufferSurface(dpy, config, pbufferAttributes);
+    EGLSurface surf2           = eglCreatePbufferSurface(dpy, config, pbufferAttributes);
+
+    std::atomic<GLuint> tex1(0);
+    std::atomic<bool> thread1Finished(false);
+
+    std::thread thread1([&]() {
+        ASSERT_EGL_TRUE(eglMakeCurrent(dpy, surf1, surf1, ctx1));
+
+        GLuint t1;
+        glGenTextures(1, &t1);
+        glBindTexture(GL_TEXTURE_2D, t1);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, 16, 16, 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
+        glEGLImageTargetTexture2DOES(GL_TEXTURE_2D, image);
+        std::vector<GLColor> pixels(16 * 16, GLColor::red);
+        glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, 16, 16, GL_RGBA, GL_UNSIGNED_BYTE, pixels.data());
+
+        ASSERT_GL_NO_ERROR();
+        tex1            = t1;
+        thread1Finished = true;
+    });
+
+    std::thread thread2([&]() {
+        while (!thread1Finished)
+        {
+            angle::Sleep(1);
+        }
+
+        ASSERT_EGL_TRUE(eglMakeCurrent(dpy, surf2, surf2, ctx2));
+
+        EGLSyncKHR sync = eglCreateSyncKHR(dpy, EGL_SYNC_FENCE_KHR, nullptr);
+        ASSERT_NE(sync, EGL_NO_SYNC_KHR);
+
+        glFlush();
+
+        GLuint t1 = tex1.load();
+
+        glBindTexture(GL_TEXTURE_2D, t1);
+        ASSERT_GL_NO_ERROR();
+
+        ANGLE_GL_PROGRAM(texsampleProgram, essl1_shaders::vs::Texture2D(),
+                         essl1_shaders::fs::Texture2D());
+        glUseProgram(texsampleProgram);
+
+        GLint textureLocation =
+            glGetUniformLocation(texsampleProgram, essl1_shaders::Texture2DUniform());
+        ASSERT_NE(textureLocation, -1);
+        glUniform1i(textureLocation, 0);
+
+        glActiveTexture(GL_TEXTURE0);
+        glBindTexture(GL_TEXTURE_2D, t1);
+
+        glViewport(0, 0, 16, 16);
+        drawQuad(texsampleProgram, essl1_shaders::PositionAttrib(), 0.5f);
+
+        EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);
+
+        eglDestroySyncKHR(dpy, sync);
+        glDeleteTextures(1, &t1);
+    });
+
+    thread1.join();
+    thread2.join();
+
+    eglDestroyContext(dpy, ctx1);
+    eglDestroyContext(dpy, ctx2);
+    eglDestroySurface(dpy, surf1);
+    eglDestroySurface(dpy, surf2);
+    eglDestroyImageKHR(dpy, image);
+}
 }  // anonymous namespace
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(EGLContextSharingTest);
