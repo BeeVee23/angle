@@ -6,10 +6,6 @@
 // ProgramExecutableWgpu.cpp: Implementation of ProgramExecutableWgpu.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include "libANGLE/renderer/wgpu/ProgramExecutableWgpu.h"
 
 #include <iterator>

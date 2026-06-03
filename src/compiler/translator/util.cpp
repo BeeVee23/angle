@@ -5,9 +5,6 @@
 //
 
 #include "compiler/translator/IntermNode.h"
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
 
 #include "compiler/translator/util.h"
 

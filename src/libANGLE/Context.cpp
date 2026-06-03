@@ -8,9 +8,6 @@
 // rendering operations. It is the GLES2 specific implementation of EGLContext.
 
 #include "common/entry_points_enum_autogen.h"
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
 
 #include "libANGLE/Context.inl.h"
 

@@ -445,6 +445,7 @@ angle_source_set("angle_png_utils") {
     "png_utils.cpp",
     "png_utils.h",
   ]
+  public_deps = [ "//:angle_common" ]
   public_configs = [ ":angle_png_utils_config" ]
 }
 

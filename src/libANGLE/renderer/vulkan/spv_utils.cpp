@@ -7,10 +7,6 @@
 // accordingly.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include "libANGLE/renderer/vulkan/spv_utils.h"
 
 #include <array>

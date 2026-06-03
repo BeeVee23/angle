@@ -7,10 +7,6 @@
 //    Implements the class methods for DisplayVkXcb.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include "libANGLE/renderer/vulkan/linux/xcb/DisplayVkXcb.h"
 
 #include <xcb/xcb.h>

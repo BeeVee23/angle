@@ -7,10 +7,6 @@
 //    Implements the class methods for VertexArrayNULL.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_libc_calls
-#endif
-
 #include "libANGLE/renderer/null/VertexArrayNULL.h"
 
 #include "common/debug.h"

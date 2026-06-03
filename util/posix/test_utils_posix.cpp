@@ -6,10 +6,7 @@
 
 // test_utils_posix.cpp: Implementation of OS-specific functions for Posix systems
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
+#include "src/common/unsafe_buffers.h"
 #include "util/test_utils.h"
 
 #include <dlfcn.h>
@@ -58,10 +55,10 @@ struct ScopedPipe
 
     void closeEndPoint(int index)
     {
-        if (fds[index] >= 0)
+        if (ANGLE_UNSAFE_TODO(fds[index]) >= 0)
         {
-            close(fds[index]);
-            fds[index] = -1;
+            close(ANGLE_UNSAFE_TODO(fds[index]));
+            ANGLE_UNSAFE_TODO(fds[index]) = -1;
         }
     }
 
@@ -360,7 +357,7 @@ void WriteDebugMessage(const char *format, ...)
 {
     va_list vararg;
     va_start(vararg, format);
-    vfprintf(stderr, format, vararg);
+    ANGLE_UNSAFE_TODO(vfprintf(stderr, format, vararg));
     va_end(vararg);
 }
 
@@ -380,7 +377,7 @@ bool StabilizeCPUForBenchmarking()
     }
 #    if ANGLE_PLATFORM_LINUX
     cpu_set_t affinity;
-    CPU_SET(0, &affinity);
+    ANGLE_UNSAFE_TODO(CPU_SET(0, &affinity));
     errno = 0;
     if (sched_setaffinity(getpid(), sizeof(affinity), &affinity))
     {

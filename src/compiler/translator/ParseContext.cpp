@@ -4,10 +4,6 @@
 // found in the LICENSE file.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 // Note: During transition to IR, ParseContext.cpp builds the AST and IR at the same time, which is
 // not efficient.  The AST is used for validation purposes, but a stack that only contains the
 // necessary information needed for validation is sufficient, so for example operations such as

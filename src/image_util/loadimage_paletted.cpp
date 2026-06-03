@@ -4,10 +4,6 @@
 // found in the LICENSE file.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 // loadimage_paletted.cpp: Decodes GL_PALETTE_* textures.
 
 #include "image_util/loadimage.h"

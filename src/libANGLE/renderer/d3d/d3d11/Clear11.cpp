@@ -6,10 +6,6 @@
 
 // Clear11.cpp: Framebuffer clear utility class.
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_libc_calls
-#endif
-
 #include "libANGLE/renderer/d3d/d3d11/Clear11.h"
 
 #include <algorithm>

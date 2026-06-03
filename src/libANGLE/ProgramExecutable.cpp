@@ -7,10 +7,6 @@
 // ProgramPipelines in order to execute/draw with either.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include "libANGLE/ProgramExecutable.h"
 
 #include "common/string_utils.h"

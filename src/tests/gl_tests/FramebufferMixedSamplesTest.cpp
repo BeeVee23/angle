@@ -8,10 +8,6 @@
 //   This extension allows rendering to a framebuffer that has different
 //   sample counts for different render buffers (stencil, depth, color)
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include "test_utils/ANGLETest.h"
 
 using namespace angle;

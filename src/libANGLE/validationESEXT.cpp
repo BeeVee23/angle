@@ -6,10 +6,6 @@
 // validationESEXT.cpp: Validation functions for OpenGL ES extension entry points.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include "libANGLE/validationESEXT_autogen.h"
 
 #include "libANGLE/Context.h"
