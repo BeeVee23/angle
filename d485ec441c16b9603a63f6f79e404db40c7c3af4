@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7308e66d_887ab89b",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-03T16:01:51Z",
+      "side": 1,
+      "message": "```suggestion\n519580088 PIXEL6 VULKAN : VulkanImageTest.ImportRGB565/ES3_Vulkan_ForceFallbackFormat \u003d SKIP\n```",
+      "revId": "d485ec441c16b9603a63f6f79e404db40c7c3af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
