@@ -419,6 +419,10 @@ class Renderer : angle::NonCopyable
     void onAllocateHandle(vk::HandleType handleType);
     void onDeallocateHandle(vk::HandleType handleType, uint32_t count);
 
+    void incrementContextsWithDisplayTextureShareGroup();
+    void decrementContextsWithDisplayTextureShareGroup();
+    size_t getContextsWithDisplayTextureShareGroup() const;
+
     bool getEnableValidationLayers() const { return mEnableValidationLayers; }
 
     vk::ResourceSerialFactory &getResourceSerialFactory() { return mResourceSerialFactory; }
@@ -431,6 +435,7 @@ class Renderer : angle::NonCopyable
 
     void cleanupGarbage(bool *anyGarbageCleanedOut);
     void cleanupPendingSubmissionGarbage();
+    bool cleanupOrphanedSamplers();
 
     angle::Result submitCommands(vk::ErrorContext *context,
                                  const vk::Semaphore *signalSemaphore,
@@ -804,8 +809,6 @@ class Renderer : angle::NonCopyable
     // should be flushed.
     void calculatePendingGarbageSizeLimit();
 
-    bool cleanupOrphanedSamplers();
-
     template <typename CommandBufferHelperT, typename RecyclerT>
     angle::Result getCommandBufferImpl(vk::ErrorContext *context,
                                        vk::SecondaryCommandPool *commandPool,
@@ -1134,6 +1137,7 @@ class Renderer : angle::NonCopyable
     // The number of minimum write commands in the command buffer to trigger one submission of
     // pending commands at draw call time
     uint32_t mMinRPWriteCommandCountToEarlySubmit;
+    std::atomic<size_t> mContextsWithDisplayTextureShareGroup;
 };
 
 ANGLE_INLINE Serial Renderer::generateQueueSerial(SerialIndex index)

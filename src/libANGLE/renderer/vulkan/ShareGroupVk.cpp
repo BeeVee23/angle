@@ -186,6 +186,11 @@ void ShareGroupVk::onDestroy(const egl::Display *display)
 
     mFramebufferCache.destroy(mRenderer);
     resetPrevTexture();
+
+    if (mRenderer->getContextsWithDisplayTextureShareGroup() == 0)
+    {
+        mRenderer->cleanupOrphanedSamplers();
+    }
 }
 
 angle::Result ShareGroupVk::onMutableTextureUpload(ContextVk *contextVk, TextureVk *newTexture)
