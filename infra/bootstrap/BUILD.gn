@@ -1,0 +1,26 @@
+# Copyright 2026 The ANGLE Project Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+group("bootstrap_all") {
+  write_runtime_deps = "$root_out_dir/bootstrap_all.runtime_deps"
+
+  data_deps = [
+    ":bootstrap_mb",
+    ":bootstrap_merge_scripts",
+  ]
+}
+
+group("bootstrap_mb") {
+  data = [
+    "//build/gn_helpers.py",
+    "//tools/mb/",
+  ]
+}
+
+group("bootstrap_merge_scripts") {
+  data = [
+    "//scripts/",
+    "//testing/merge_scripts/",
+  ]
+}
