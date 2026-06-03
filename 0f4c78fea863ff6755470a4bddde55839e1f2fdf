@@ -34,6 +34,24 @@
       "parentUuid": "d132fe36_03abc23f",
       "revId": "0f4c78fea863ff6755470a4bddde55839e1f2fdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e6d12d8_2602d98c",
+        "filename": "src/tests/gl_tests/DrawElementsTest.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 1395,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-03T15:53:48Z",
+      "side": 1,
+      "message": "I\u0027d still rather we remove the first \"variant\" parameter from the instantiation macro. We never use it in ANGLE, and I\u0027m worried it\u0027ll trip people / scripts up.\n\n`MaskedScissoredClearTest` already runs for all backends. `VulkanClearTest` is there due to a long-fixed limitation in the way we used to enable features, I think you can just remove that suite and put its tests under `MaskedScissoredClearTest`. Thanks for the offer to clean up (definitely a separate CL nevertheless)",
+      "parentUuid": "94895990_66647e5e",
+      "revId": "0f4c78fea863ff6755470a4bddde55839e1f2fdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
