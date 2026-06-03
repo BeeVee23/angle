@@ -34,6 +34,24 @@
       "parentUuid": "7308e66d_887ab89b",
       "revId": "d485ec441c16b9603a63f6f79e404db40c7c3af4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f64645e6_31ed21dd",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 3600181
+      },
+      "writtenOn": "2026-06-03T17:15:56Z",
+      "side": 1,
+      "message": "Resolving.",
+      "parentUuid": "7273c185_c0edac75",
+      "revId": "d485ec441c16b9603a63f6f79e404db40c7c3af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
