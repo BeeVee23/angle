@@ -192,6 +192,7 @@ class BufferSuballocation final : angle::NonCopyable
 
     const Buffer &getBuffer() const;
     VkDeviceSize getSize() const;
+    VkDeviceSize getAllocatedSize() const;
     const DeviceMemory &getDeviceMemory() const;
     VkMemoryMapFlags getMemoryPropertyFlags() const;
     bool isHostVisible() const;
@@ -222,6 +223,7 @@ class BufferSuballocation final : angle::NonCopyable
     VmaVirtualAllocation mAllocation;
     VkDeviceSize mOffset;
     VkDeviceSize mSize;
+    VkDeviceSize mAllocatedSize;
 };
 
 class BufferSuballocationGarbage
@@ -308,7 +310,7 @@ ANGLE_INLINE uint8_t *BufferBlock::getMappedMemory() const
 
 // BufferSuballocation implementation.
 ANGLE_INLINE BufferSuballocation::BufferSuballocation()
-    : mBufferBlock(nullptr), mAllocation(VK_NULL_HANDLE), mOffset(0), mSize(0)
+    : mBufferBlock(nullptr), mAllocation(VK_NULL_HANDLE), mOffset(0), mSize(0), mAllocatedSize(0)
 {}
 
 ANGLE_INLINE BufferSuballocation::BufferSuballocation(BufferSuballocation &&other)
@@ -321,6 +323,7 @@ ANGLE_INLINE BufferSuballocation &BufferSuballocation::operator=(BufferSuballoca
 {
     std::swap(mBufferBlock, other.mBufferBlock);
     std::swap(mSize, other.mSize);
+    std::swap(mAllocatedSize, other.mAllocatedSize);
     std::swap(mAllocation, other.mAllocation);
     std::swap(mOffset, other.mOffset);
     return *this;
@@ -352,6 +355,7 @@ ANGLE_INLINE void BufferSuballocation::destroy(Renderer *renderer)
         mAllocation = VK_NULL_HANDLE;
         mOffset     = 0;
         mSize       = 0;
+        mAllocatedSize = 0;
     }
 }
 
@@ -368,6 +372,7 @@ ANGLE_INLINE void BufferSuballocation::init(BufferBlock *block,
     mAllocation  = allocation;
     mOffset      = offset;
     mSize        = size;
+    mAllocatedSize = size;
 }
 
 ANGLE_INLINE void BufferSuballocation::initWithEntireBuffer(
@@ -390,6 +395,7 @@ ANGLE_INLINE void BufferSuballocation::initWithEntireBuffer(
     mAllocation  = VK_NULL_HANDLE;
     mOffset      = 0;
     mSize        = mBufferBlock->getMemorySize();
+    mAllocatedSize = mBufferBlock->getAllocatedBufferSize();
 }
 
 ANGLE_INLINE const Buffer &BufferSuballocation::getBuffer() const
@@ -400,6 +406,11 @@ ANGLE_INLINE const Buffer &BufferSuballocation::getBuffer() const
 ANGLE_INLINE VkDeviceSize BufferSuballocation::getSize() const
 {
     return mSize;
+}
+
+ANGLE_INLINE VkDeviceSize BufferSuballocation::getAllocatedSize() const
+{
+    return mAllocatedSize;
 }
 
 ANGLE_INLINE const DeviceMemory &BufferSuballocation::getDeviceMemory() const
@@ -442,6 +453,7 @@ ANGLE_INLINE void BufferSuballocation::setOffsetAndSize(VkDeviceSize offset, VkD
 {
     mOffset = offset;
     mSize   = size;
+    mAllocatedSize = size;
 }
 
 ANGLE_INLINE uint8_t *BufferSuballocation::getBlockMemory() const
