@@ -4711,7 +4711,7 @@ angle::Result BufferHelper::init(ErrorContext *context,
 
     if (renderer->getFeatures().allocateNonZeroMemory.enabled)
     {
-        ANGLE_TRY(initializeNonZeroMemory(context, createInfo->usage, sizeOut));
+        ANGLE_TRY(initializeNonZeroMemory(context, createInfo->usage));
     }
 
     return angle::Result::Continue;
@@ -4872,28 +4872,24 @@ void BufferHelper::initializeBarrierTracker(ErrorContext *context)
     mCurrentReadStages       = 0;
 }
 
-angle::Result BufferHelper::initializeRobustMemory(ErrorContext *context,
-                                                   VkBufferUsageFlags usage,
-                                                   VkDeviceSize size)
+angle::Result BufferHelper::initializeRobustMemory(ErrorContext *context, VkBufferUsageFlags usage)
 {
     constexpr int kInitZeroValue = 0;
-    return initializeMemoryWithValueImpl(context, usage, size, kInitZeroValue);
+    return initializeMemoryWithValueImpl(context, usage, kInitZeroValue);
 }
 
-angle::Result BufferHelper::initializeNonZeroMemory(ErrorContext *context,
-                                                    VkBufferUsageFlags usage,
-                                                    VkDeviceSize size)
+angle::Result BufferHelper::initializeNonZeroMemory(ErrorContext *context, VkBufferUsageFlags usage)
 {
     constexpr int kInitNonZeroValue = 55;
-    return initializeMemoryWithValueImpl(context, usage, size, kInitNonZeroValue);
+    return initializeMemoryWithValueImpl(context, usage, kInitNonZeroValue);
 }
 
 angle::Result BufferHelper::initializeMemoryWithValueImpl(ErrorContext *context,
                                                           VkBufferUsageFlags usage,
-                                                          VkDeviceSize size,
                                                           const int value)
 {
     Renderer *renderer = context->getRenderer();
+    VkDeviceSize size  = getAllocatedSize();
 
     // This memory can't be mapped, so the buffer must be marked as a transfer destination so we
     // can use a staging resource to initialize it to a non-zero value. If the memory is

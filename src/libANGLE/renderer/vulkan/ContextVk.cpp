@@ -7060,13 +7060,13 @@ angle::Result ContextVk::initBufferAllocation(vk::BufferHelper *bufferHelper,
     {
         if (isRobustResourceInitEnabled())
         {
-            ANGLE_TRY(bufferHelper->initializeRobustMemory(
-                this, GetDefaultBufferUsageFlags(mRenderer), bufferHelper->getSize()));
+            ANGLE_TRY(
+                bufferHelper->initializeRobustMemory(this, GetDefaultBufferUsageFlags(mRenderer)));
         }
         else if (mRenderer->getFeatures().allocateNonZeroMemory.enabled)
         {
-            ANGLE_TRY(bufferHelper->initializeNonZeroMemory(
-                this, GetDefaultBufferUsageFlags(mRenderer), bufferHelper->getSize()));
+            ANGLE_TRY(
+                bufferHelper->initializeNonZeroMemory(this, GetDefaultBufferUsageFlags(mRenderer)));
         }
 
         return angle::Result::Continue;
@@ -7115,13 +7115,13 @@ angle::Result ContextVk::initBufferAllocation(vk::BufferHelper *bufferHelper,
     // Initialize with value if needed.
     if (isRobustResourceInitEnabled())
     {
-        ANGLE_TRY(bufferHelper->initializeRobustMemory(this, GetDefaultBufferUsageFlags(mRenderer),
-                                                       bufferHelper->getSize()));
+        ANGLE_TRY(
+            bufferHelper->initializeRobustMemory(this, GetDefaultBufferUsageFlags(mRenderer)));
     }
     else if (mRenderer->getFeatures().allocateNonZeroMemory.enabled)
     {
-        ANGLE_TRY(bufferHelper->initializeNonZeroMemory(this, GetDefaultBufferUsageFlags(mRenderer),
-                                                        bufferHelper->getSize()));
+        ANGLE_TRY(
+            bufferHelper->initializeNonZeroMemory(this, GetDefaultBufferUsageFlags(mRenderer)));
     }
 
     return angle::Result::Continue;

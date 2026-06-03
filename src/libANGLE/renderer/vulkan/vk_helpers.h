@@ -913,6 +913,7 @@ class BufferHelper : public ReadWriteResource
     const Buffer &getBuffer() const { return mSuballocation.getBuffer(); }
     VkDeviceSize getOffset() const { return mSuballocation.getOffset(); }
     VkDeviceSize getSize() const { return mSuballocation.getSize(); }
+    VkDeviceSize getAllocatedSize() const { return mSuballocation.getAllocatedSize(); }
     VkMemoryMapFlags getMemoryPropertyFlags() const
     {
         return mSuballocation.getMemoryPropertyFlags();
@@ -1011,13 +1012,9 @@ class BufferHelper : public ReadWriteResource
         mDescriptorSetCacheManager.addKey(sharedCacheKey);
     }
 
-    angle::Result initializeRobustMemory(ErrorContext *context,
-                                         VkBufferUsageFlags usage,
-                                         VkDeviceSize size);
+    angle::Result initializeRobustMemory(ErrorContext *context, VkBufferUsageFlags usage);
 
-    angle::Result initializeNonZeroMemory(ErrorContext *context,
-                                          VkBufferUsageFlags usage,
-                                          VkDeviceSize size);
+    angle::Result initializeNonZeroMemory(ErrorContext *context, VkBufferUsageFlags usage);
 
     // Buffer's user size and allocation size may be different due to alignment requirement. In
     // normal usage we just use the actual allocation size and it is good enough. But when
@@ -1078,7 +1075,6 @@ class BufferHelper : public ReadWriteResource
 
     angle::Result initializeMemoryWithValueImpl(ErrorContext *context,
                                                 VkBufferUsageFlags usage,
-                                                VkDeviceSize size,
                                                 const int value);
 
     // Suballocation object.
