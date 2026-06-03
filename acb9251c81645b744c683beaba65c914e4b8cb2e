@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b9ddc10_c7c8c688",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4401,
+      "author": {
+        "id": 1003154
+      },
+      "writtenOn": "2026-06-03T18:06:04Z",
+      "side": 1,
+      "message": "OK, moving it to right before onStateChange() caused a bunch of test failures. So I am keeping the previous change.",
+      "parentUuid": "00412a93_17cfab2d",
+      "revId": "acb9251c81645b744c683beaba65c914e4b8cb2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30e2a8e0_84918a27",
