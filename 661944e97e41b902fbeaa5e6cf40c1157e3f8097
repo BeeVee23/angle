@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad1acc95_2760e3b4",
+        "filename": "src/libANGLE/renderer/BufferImpl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-06-03T21:46:44Z",
+      "side": 1,
+      "message": "Thanks. Replaced with `gl::EGLClientBufferUsed`.",
+      "parentUuid": "2ca3c2c6_6c896804",
+      "revId": "661944e97e41b902fbeaa5e6cf40c1157e3f8097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57db81b5_b7cbcc8d",
@@ -31,6 +49,30 @@
       "writtenOn": "2026-06-02T17:13:19Z",
       "side": 1,
       "message": "Let\u0027s leave out the TODO, if anyone cared all these years, they would have done it already.\n\n```suggestion\n    // Note: the Context is checked for nullptr because of some testing code.\n```",
+      "range": {
+        "startLine": 360,
+        "startChar": 0,
+        "endLine": 361,
+        "endChar": 50
+      },
+      "revId": "661944e97e41b902fbeaa5e6cf40c1157e3f8097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "413f5e55_d72e94a9",
+        "filename": "src/libANGLE/renderer/d3d/d3d11/Buffer11.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-06-03T21:46:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57db81b5_b7cbcc8d",
       "range": {
         "startLine": 360,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c58d33b3_f6582e13",
+        "filename": "src/libANGLE/renderer/gl/BufferGL.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-06-03T21:46:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0d7bb08_90e2229f",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 41
+      },
+      "revId": "661944e97e41b902fbeaa5e6cf40c1157e3f8097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba4189cf_af483a74",
@@ -77,6 +143,30 @@
       "writtenOn": "2026-06-02T17:13:19Z",
       "side": 1,
       "message": "```suggestion\n    // Note: the Context is checked for nullptr because of some testing code.\n```",
+      "range": {
+        "startLine": 489,
+        "startChar": 0,
+        "endLine": 490,
+        "endChar": 50
+      },
+      "revId": "661944e97e41b902fbeaa5e6cf40c1157e3f8097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f13ce365_b9dbd40f",
+        "filename": "src/libANGLE/renderer/vulkan/BufferVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-06-03T21:46:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba4189cf_af483a74",
       "range": {
         "startLine": 489,
         "startChar": 0,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c41cf311_dda08631",
+        "filename": "src/libANGLE/renderer/vulkan/BufferVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-06-03T21:46:44Z",
+      "side": 1,
+      "message": "Makes sense. Thanks!",
+      "parentUuid": "5862e638_229d3dce",
+      "range": {
+        "startLine": 514,
+        "startChar": 0,
+        "endLine": 518,
+        "endChar": 100
+      },
+      "revId": "661944e97e41b902fbeaa5e6cf40c1157e3f8097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b14324a_ad10ab6b",
@@ -123,6 +237,30 @@
       "writtenOn": "2026-06-02T17:13:19Z",
       "side": 1,
       "message": "```suggestion\n    const void *dataForImpl \u003d data;\n```",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 35
+      },
+      "revId": "661944e97e41b902fbeaa5e6cf40c1157e3f8097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60a7f92c_fed2350a",
+        "filename": "src/libANGLE/renderer/wgpu/BufferWgpu.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-06-03T21:46:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b14324a_ad10ab6b",
       "range": {
         "startLine": 85,
         "startChar": 0,
