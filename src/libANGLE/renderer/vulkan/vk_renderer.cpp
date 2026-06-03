@@ -2126,7 +2126,8 @@ Renderer::Renderer()
       mNativeVectorWidthHalf(0),
       mPreferredVectorWidthDouble(0),
       mPreferredVectorWidthHalf(0),
-      mMinRPWriteCommandCountToEarlySubmit(UINT32_MAX)
+      mMinRPWriteCommandCountToEarlySubmit(UINT32_MAX),
+      mContextsWithDisplayTextureShareGroup(0)
 {
     VkFormatProperties invalid = {0, 0, kInvalidFormatFeatureFlags};
     mFormatProperties.fill(invalid);
@@ -7462,9 +7463,6 @@ void Renderer::cleanupGarbage(bool *anyGarbageCleanedOut)
     // Clean up RefCountedEvent that are done resetting
     anyCleaned = mRefCountedEventRecycler.cleanupResettingEvents(this) > 0 || anyCleaned;
 
-    // Clean up samplers that couldn't be destroyed when the share group was.
-    anyCleaned = cleanupOrphanedSamplers() || anyCleaned;
-
     if (anyGarbageCleanedOut != nullptr)
     {
         *anyGarbageCleanedOut = anyCleaned;
@@ -7473,6 +7471,11 @@ void Renderer::cleanupGarbage(bool *anyGarbageCleanedOut)
 
 bool Renderer::cleanupOrphanedSamplers()
 {
+    if (mContextsWithDisplayTextureShareGroup > 0)
+    {
+        return false;
+    }
+
     std::unique_lock<angle::SimpleMutex> lock(mOrphanedSamplerMutex);
 
     if (mOrphanedSamplers.empty() && mOrphanedSamplerYcbcrConversions.empty())
@@ -7480,14 +7483,13 @@ bool Renderer::cleanupOrphanedSamplers()
         return false;
     }
 
-    // Destroy any sampler that is no longer referenced.
-    const size_t samplerCountBefore = mOrphanedSamplers.size();
-    // Using remove_if to avoid unnecessary reference counter updates.
-    mOrphanedSamplers.erase(
-        std::remove_if(mOrphanedSamplers.begin(), mOrphanedSamplers.end(),
-                       [](SharedSamplerPtr &sampler) { return sampler.unique(); }),
-        mOrphanedSamplers.end());
-    const size_t destroyedSamplerCount = samplerCountBefore - mOrphanedSamplers.size();
+    const size_t destroyedSamplerCount = mOrphanedSamplers.size();
+
+    for (const SharedSamplerPtr &sampler : mOrphanedSamplers)
+    {
+        ASSERT(sampler.unique());
+    }
+    mOrphanedSamplers.clear();
 
     bool anyCleaned = destroyedSamplerCount > 0;
 
@@ -7496,9 +7498,7 @@ bool Renderer::cleanupOrphanedSamplers()
         onDeallocateHandle(vk::HandleType::Sampler, static_cast<uint32_t>(destroyedSamplerCount));
     }
 
-    // If all samplers are gone, destroy all the ycbcr conversion objects too.  We don't track which
-    // samplers use which ycbcr conversion objects, so they are destroyed conservatively.
-    if (mOrphanedSamplers.empty() && !mOrphanedSamplerYcbcrConversions.empty())
+    if (!mOrphanedSamplerYcbcrConversions.empty())
     {
         anyCleaned = true;
         for (VkSamplerYcbcrConversion handle : mOrphanedSamplerYcbcrConversions)
@@ -7971,6 +7971,22 @@ void Renderer::addSamplerYcbcrConversionToOrphanList(VkSamplerYcbcrConversion co
 {
     std::unique_lock<angle::SimpleMutex> lock(mOrphanedSamplerMutex);
     mOrphanedSamplerYcbcrConversions.push_back(conversion);
+}
+
+void Renderer::incrementContextsWithDisplayTextureShareGroup()
+{
+    mContextsWithDisplayTextureShareGroup++;
+}
+
+void Renderer::decrementContextsWithDisplayTextureShareGroup()
+{
+    ASSERT(mContextsWithDisplayTextureShareGroup > 0);
+    mContextsWithDisplayTextureShareGroup--;
+}
+
+size_t Renderer::getContextsWithDisplayTextureShareGroup() const
+{
+    return mContextsWithDisplayTextureShareGroup.load();
 }
 
 void Renderer::logFeatures() const

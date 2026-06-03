@@ -870,6 +870,10 @@ ContextVk::ContextVk(const gl::State &state, gl::ErrorSet *errorSet, vk::Rendere
       mGraphicsDriverUniforms(renderer)
 {
     ANGLE_TRACE_EVENT0("gpu.angle", "ContextVk::ContextVk");
+    if (hasDisplayTextureShareGroup())
+    {
+        mRenderer->incrementContextsWithDisplayTextureShareGroup();
+    }
     memset(&mClearColorValue, 0, sizeof(mClearColorValue));
     memset(&mClearDepthStencilValue, 0, sizeof(mClearDepthStencilValue));
     memset(&mViewport, 0, sizeof(mViewport));
@@ -1228,6 +1232,10 @@ ContextVk::~ContextVk() {}
 
 void ContextVk::onDestroy(const gl::Context *context)
 {
+    if (hasDisplayTextureShareGroup())
+    {
+        mRenderer->decrementContextsWithDisplayTextureShareGroup();
+    }
     VkDevice device = getDevice();
 
     ASSERT(mImageWithTileMemory == nullptr);
