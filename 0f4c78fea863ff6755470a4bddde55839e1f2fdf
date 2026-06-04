@@ -52,6 +52,24 @@
       "parentUuid": "94895990_66647e5e",
       "revId": "0f4c78fea863ff6755470a4bddde55839e1f2fdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11dd336f_27e4f8eb",
+        "filename": "src/tests/gl_tests/DrawElementsTest.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 1395,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-06-04T12:16:20Z",
+      "side": 1,
+      "message": "\u003e I\u0027d still rather we remove the first \"variant\" parameter from the instantiation macro. We never use it in ANGLE, and I\u0027m worried it\u0027ll trip people / scripts up.\n\nWe should start using it. It gets rid of the anti pattern in places like BlitFramebufferANGLETest.cpp that reduces test coverage (ANGLE variant callable but not tested for ES3)) and skips tests by mistake (increases skips because we cannot instantiate same test twice, increased skips cause too many skips because skips are hard to analyse, like that TEST_P(BlitFramebufferANGLETest, BlitColorWithMesaYFlipInteger) having bogus condition.\n\nPeople can learn and scripts won\u0027t trip as the instantiation variant parameter is already used in the test suites in ANGLE",
+      "parentUuid": "3e6d12d8_2602d98c",
+      "revId": "0f4c78fea863ff6755470a4bddde55839e1f2fdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
