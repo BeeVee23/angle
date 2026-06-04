@@ -1111,24 +1111,13 @@ angle::Result TextureVk::ensureImageInitializedIfUpdatesNeedStageOrFlush(
     const bool canFlushStagedUpdates =
         !mustStage && mImage->valid() && mImage->hasBufferSourcedStagedUpdatesInAllLevels();
 
-    // If texture has all levels being specified, then do the flush immediately. This tries to avoid
-    // issue flush as each level is being provided which may end up flushing out the staged clear
-    // that otherwise might able to be removed. It also helps tracking all updates with just one
-    // VkEvent instead of one for each level.
+    // If texture has all levels being specified, then do the
+    // flush immediately. This tries to avoid issue flush as each level is being provided which may
+    // end up flushing out the staged clear that otherwise might able to be removed. It also helps
+    // tracking all updates with just one VkEvent instead of one for each level.
     if (mustFlush || canFlushStagedUpdates)
     {
         ANGLE_TRY(ensureImageInitialized(contextVk, ImageMipLevels::EnabledLevels));
-
-        // To handle use cases where shared resources are not properly synchronized between multiple
-        // contexts, forceSubmitImmutableTextureUpdates submits the staged updates to force
-        // synchronization. This is limited to cases where the resource is an immutable texture and
-        // there are multiple active shared contexts.
-        if (canFlushStagedUpdates && contextVk->getShareGroup()->getContexts().size() > 1 &&
-            mState.getImmutableFormat() &&
-            contextVk->getFeatures().forceSubmitImmutableTextureUpdates.enabled)
-        {
-            ANGLE_TRY(contextVk->submitStagedTextureUpdates());
-        }
     }
     else if (usesBufferForUpdate && contextVk->isEligibleForMutableTextureFlush() &&
              !mState.getImmutableFormat())
@@ -1346,9 +1335,17 @@ angle::Result TextureVk::setSubImageImpl(const gl::Context *context,
         return angle::Result::Continue;
     }
 
-    // Flush the staged updates if needed.
-    ANGLE_TRY(ensureImageInitializedIfUpdatesNeedStageOrFlush(
-        contextVk, gl::LevelIndex(index.getLevelIndex()), vkFormat, applyUpdate, true));
+    // Some apps is assuming TexSubImage call will not use GPU to do data copy, thus not issuing
+    // glFlush after glTexSubImage call and this works on native OpenGLES. In order to match native
+    // OpenGLES driver behavior, we keep the updates staged if multiple contexts are used.
+    // Otherwise, we try to flush the updates so that we move the DMA work earlier (likely during
+    // level loading time) instead of draw call time.
+    if (contextVk->getShareGroup()->getContexts().size() == 1)
+    {
+        ANGLE_TRY(ensureImageInitializedIfUpdatesNeedStageOrFlush(
+            contextVk, gl::LevelIndex(index.getLevelIndex()), vkFormat, applyUpdate, true));
+    }
+
     return angle::Result::Continue;
 }
 
