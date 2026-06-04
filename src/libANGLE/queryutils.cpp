@@ -6,11 +6,8 @@
 
 // queryutils.cpp: Utilities for querying values from GL objects
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include "libANGLE/queryutils.h"
+#include "common/unsafe_buffers.h"
 
 #include <algorithm>
 
@@ -61,12 +58,15 @@ ColorGeneric ConvertToColor(const GLint *params)
 {
     if (isPureInteger)
     {
-        return ColorGeneric(ColorI(params[0], params[1], params[2], params[3]));
+        return ColorGeneric(ColorI(params[0], ANGLE_UNSAFE_TODO(params[1]),
+                                   ANGLE_UNSAFE_TODO(params[2]), ANGLE_UNSAFE_TODO(params[3])));
     }
     else
     {
-        return ColorGeneric(ColorF(normalizedToFloat(params[0]), normalizedToFloat(params[1]),
-                                   normalizedToFloat(params[2]), normalizedToFloat(params[3])));
+        return ColorGeneric(ColorF(normalizedToFloat(params[0]),
+                                   normalizedToFloat(ANGLE_UNSAFE_TODO(params[1])),
+                                   normalizedToFloat(ANGLE_UNSAFE_TODO(params[2])),
+                                   normalizedToFloat(ANGLE_UNSAFE_TODO(params[3]))));
     }
 }
 
@@ -75,7 +75,8 @@ ColorGeneric ConvertToColor(const GLuint *params)
 {
     if (isPureInteger)
     {
-        return ColorGeneric(ColorUI(params[0], params[1], params[2], params[3]));
+        return ColorGeneric(ColorUI(params[0], ANGLE_UNSAFE_TODO(params[1]),
+                                    ANGLE_UNSAFE_TODO(params[2]), ANGLE_UNSAFE_TODO(params[3])));
     }
     else
     {
@@ -103,16 +104,16 @@ void ConvertFromColor(const ColorGeneric &color, GLint *outParams)
     if (isPureInteger)
     {
         outParams[0] = color.colorI.red;
-        outParams[1] = color.colorI.green;
-        outParams[2] = color.colorI.blue;
-        outParams[3] = color.colorI.alpha;
+        ANGLE_UNSAFE_TODO(outParams[1]) = color.colorI.green;
+        ANGLE_UNSAFE_TODO(outParams[2]) = color.colorI.blue;
+        ANGLE_UNSAFE_TODO(outParams[3]) = color.colorI.alpha;
     }
     else
     {
         outParams[0] = floatToNormalized<GLint>(color.colorF.red);
-        outParams[1] = floatToNormalized<GLint>(color.colorF.green);
-        outParams[2] = floatToNormalized<GLint>(color.colorF.blue);
-        outParams[3] = floatToNormalized<GLint>(color.colorF.alpha);
+        ANGLE_UNSAFE_TODO(outParams[1]) = floatToNormalized<GLint>(color.colorF.green);
+        ANGLE_UNSAFE_TODO(outParams[2]) = floatToNormalized<GLint>(color.colorF.blue);
+        ANGLE_UNSAFE_TODO(outParams[3]) = floatToNormalized<GLint>(color.colorF.alpha);
     }
 }
 
@@ -124,9 +125,9 @@ void ConvertFromColor(const ColorGeneric &color, GLuint *outParams)
         constexpr unsigned int kMinValue = 0;
 
         outParams[0] = std::max(color.colorUI.red, kMinValue);
-        outParams[1] = std::max(color.colorUI.green, kMinValue);
-        outParams[2] = std::max(color.colorUI.blue, kMinValue);
-        outParams[3] = std::max(color.colorUI.alpha, kMinValue);
+        ANGLE_UNSAFE_TODO(outParams[1]) = std::max(color.colorUI.green, kMinValue);
+        ANGLE_UNSAFE_TODO(outParams[2]) = std::max(color.colorUI.blue, kMinValue);
+        ANGLE_UNSAFE_TODO(outParams[3]) = std::max(color.colorUI.alpha, kMinValue);
     }
     else
     {
@@ -327,9 +328,12 @@ void QueryTexParameterBase(const Context *context,
         {
             const gl::Rectangle &crop = texture->getCrop();
             params[0]                 = CastFromSpecialValue<isGLfixed, ParamType>(pname, crop.x);
-            params[1]                 = CastFromSpecialValue<isGLfixed, ParamType>(pname, crop.y);
-            params[2] = CastFromSpecialValue<isGLfixed, ParamType>(pname, crop.width);
-            params[3] = CastFromSpecialValue<isGLfixed, ParamType>(pname, crop.height);
+            ANGLE_UNSAFE_TODO(params[1]) =
+                CastFromSpecialValue<isGLfixed, ParamType>(pname, crop.y);
+            ANGLE_UNSAFE_TODO(params[2]) =
+                CastFromSpecialValue<isGLfixed, ParamType>(pname, crop.width);
+            ANGLE_UNSAFE_TODO(params[3]) =
+                CastFromSpecialValue<isGLfixed, ParamType>(pname, crop.height);
             break;
         }
         case GL_GENERATE_MIPMAP:
@@ -485,10 +489,11 @@ void SetTexParameterBase(Context *context, Texture *texture, GLenum pname, const
             texture->setSRGBOverride(context, ConvertToGLenum(pname, params[0]));
             break;
         case GL_TEXTURE_CROP_RECT_OES:
-            texture->setCrop(gl::Rectangle(ConvertTexParam<isGLfixed, GLint>(pname, params[0]),
-                                           ConvertTexParam<isGLfixed, GLint>(pname, params[1]),
-                                           ConvertTexParam<isGLfixed, GLint>(pname, params[2]),
-                                           ConvertTexParam<isGLfixed, GLint>(pname, params[3])));
+            texture->setCrop(gl::Rectangle(
+                ConvertTexParam<isGLfixed, GLint>(pname, params[0]),
+                ConvertTexParam<isGLfixed, GLint>(pname, ANGLE_UNSAFE_TODO(params[1])),
+                ConvertTexParam<isGLfixed, GLint>(pname, ANGLE_UNSAFE_TODO(params[2])),
+                ConvertTexParam<isGLfixed, GLint>(pname, ANGLE_UNSAFE_TODO(params[3]))));
             break;
         case GL_GENERATE_MIPMAP:
             texture->setGenerateMipmapHint(ConvertToGLenum(params[0]));
@@ -648,7 +653,8 @@ void QueryVertexAttribBase(const VertexAttribute &attrib,
         case GL_CURRENT_VERTEX_ATTRIB:
             for (size_t i = 0; i < CurrentValueCount; ++i)
             {
-                params[i] = CastFromStateValue<ParamType>(pname, currentValueData[i]);
+                ANGLE_UNSAFE_TODO(params[i]) =
+                    CastFromStateValue<ParamType>(pname, ANGLE_UNSAFE_TODO(currentValueData[i]));
             }
             break;
         case GL_VERTEX_ATTRIB_ARRAY_ENABLED:
@@ -1055,37 +1061,42 @@ void GetShaderVariableBufferResourceProperty(const ShaderVariableT &buffer,
     switch (pname)
     {
         case GL_BUFFER_DATA_SIZE:
-            params[(*outputPosition)++] = clampCast<GLint>(buffer.pod.dataSize);
+            ANGLE_UNSAFE_TODO(params[(*outputPosition)++]) = clampCast<GLint>(buffer.pod.dataSize);
             break;
         case GL_NUM_ACTIVE_VARIABLES:
-            params[(*outputPosition)++] = buffer.numActiveVariables();
+            ANGLE_UNSAFE_TODO(params[(*outputPosition)++]) = buffer.numActiveVariables();
             break;
         case GL_ACTIVE_VARIABLES:
             for (size_t memberIndex = 0;
                  memberIndex < buffer.memberIndexes.size() && *outputPosition < count;
                  ++memberIndex)
             {
-                params[(*outputPosition)++] = clampCast<GLint>(buffer.memberIndexes[memberIndex]);
+                ANGLE_UNSAFE_TODO(params[(*outputPosition)++]) =
+                    clampCast<GLint>(buffer.memberIndexes[memberIndex]);
             }
             break;
         case GL_REFERENCED_BY_VERTEX_SHADER:
-            params[(*outputPosition)++] = static_cast<GLint>(buffer.isActive(ShaderType::Vertex));
+            ANGLE_UNSAFE_TODO(params[(*outputPosition)++]) =
+                static_cast<GLint>(buffer.isActive(ShaderType::Vertex));
             break;
         case GL_REFERENCED_BY_FRAGMENT_SHADER:
-            params[(*outputPosition)++] = static_cast<GLint>(buffer.isActive(ShaderType::Fragment));
+            ANGLE_UNSAFE_TODO(params[(*outputPosition)++]) =
+                static_cast<GLint>(buffer.isActive(ShaderType::Fragment));
             break;
         case GL_REFERENCED_BY_COMPUTE_SHADER:
-            params[(*outputPosition)++] = static_cast<GLint>(buffer.isActive(ShaderType::Compute));
+            ANGLE_UNSAFE_TODO(params[(*outputPosition)++]) =
+                static_cast<GLint>(buffer.isActive(ShaderType::Compute));
             break;
         case GL_REFERENCED_BY_GEOMETRY_SHADER_EXT:
-            params[(*outputPosition)++] = static_cast<GLint>(buffer.isActive(ShaderType::Geometry));
+            ANGLE_UNSAFE_TODO(params[(*outputPosition)++]) =
+                static_cast<GLint>(buffer.isActive(ShaderType::Geometry));
             break;
         case GL_REFERENCED_BY_TESS_CONTROL_SHADER_EXT:
-            params[(*outputPosition)++] =
+            ANGLE_UNSAFE_TODO(params[(*outputPosition)++]) =
                 static_cast<GLint>(buffer.isActive(ShaderType::TessControl));
             break;
         case GL_REFERENCED_BY_TESS_EVALUATION_SHADER_EXT:
-            params[(*outputPosition)++] =
+            ANGLE_UNSAFE_TODO(params[(*outputPosition)++]) =
                 static_cast<GLint>(buffer.isActive(ShaderType::TessEvaluation));
             break;
         default:
@@ -1102,7 +1113,8 @@ void GetInterfaceBlockResourceProperty(const InterfaceBlock &block,
 {
     if (pname == GL_NAME_LENGTH)
     {
-        params[(*outputPosition)++] = clampCast<GLint>(block.nameWithArrayIndex().size() + 1);
+        ANGLE_UNSAFE_TODO(params[(*outputPosition)++]) =
+            clampCast<GLint>(block.nameWithArrayIndex().size() + 1);
         return;
     }
     GetShaderVariableBufferResourceProperty(block, pname, params, count, outputPosition);
@@ -1120,7 +1132,8 @@ void GetUniformBlockResourceProperty(const Program *program,
 
     if (pname == GL_BUFFER_BINDING)
     {
-        params[(*outputPosition)++] = program->getExecutable().getUniformBlockBinding(blockIndex);
+        ANGLE_UNSAFE_TODO(params[(*outputPosition)++]) =
+            program->getExecutable().getUniformBlockBinding(blockIndex);
         return;
     }
 
@@ -1140,7 +1153,7 @@ void GetShaderStorageBlockResourceProperty(const Program *program,
 
     if (pname == GL_BUFFER_BINDING)
     {
-        params[(*outputPosition)++] =
+        ANGLE_UNSAFE_TODO(params[(*outputPosition)++]) =
             program->getExecutable().getShaderStorageBlockBinding(blockIndex);
         return;
     }
@@ -1161,7 +1174,8 @@ void GetAtomicCounterBufferResourceProperty(const Program *program,
 
     if (pname == GL_BUFFER_BINDING)
     {
-        params[(*outputPosition)++] = program->getExecutable().getAtomicCounterBufferBinding(index);
+        ANGLE_UNSAFE_TODO(params[(*outputPosition)++]) =
+            program->getExecutable().getAtomicCounterBufferBinding(index);
         return;
     }
 
@@ -1439,8 +1453,8 @@ void QueryProgramiv(Context *context, Program *program, GLenum pname, GLint *par
             const sh::WorkGroupSize &localSize =
                 program->getExecutable().getComputeShaderLocalSize();
             params[0] = localSize[0];
-            params[1] = localSize[1];
-            params[2] = localSize[2];
+            ANGLE_UNSAFE_TODO(params[1]) = localSize[1];
+            ANGLE_UNSAFE_TODO(params[2]) = localSize[2];
         }
         break;
         case GL_ACTIVE_ATOMIC_COUNTER_BUFFERS:
@@ -1754,7 +1768,7 @@ void QueryInternalFormativ(const Context *context,
             auto sampleReverseIt = sampleCounts.rbegin();
             for (size_t sampleIndex = 0; sampleIndex < returnCount; ++sampleIndex)
             {
-                params[sampleIndex] = *sampleReverseIt++;
+                ANGLE_UNSAFE_TODO(params[sampleIndex]) = *sampleReverseIt++;
             }
         }
         break;
@@ -1841,9 +1855,9 @@ void QueryFramebufferPixelLocalStorageParameterBase(Context *context,
             GLfloat p[4];
             planeObject.getClearValuef(p);
             params[0] = clampCast<ParamType>(p[0]);
-            params[1] = clampCast<ParamType>(p[1]);
-            params[2] = clampCast<ParamType>(p[2]);
-            params[3] = clampCast<ParamType>(p[3]);
+            ANGLE_UNSAFE_TODO(params[1]) = clampCast<ParamType>(p[1]);
+            ANGLE_UNSAFE_TODO(params[2]) = clampCast<ParamType>(p[2]);
+            ANGLE_UNSAFE_TODO(params[3]) = clampCast<ParamType>(p[3]);
             break;
         }
         case PlaneParameter::ClearValueInt:
@@ -1851,9 +1865,9 @@ void QueryFramebufferPixelLocalStorageParameterBase(Context *context,
             GLint p[4];
             planeObject.getClearValuei(p);
             params[0] = clampCast<ParamType>(p[0]);
-            params[1] = clampCast<ParamType>(p[1]);
-            params[2] = clampCast<ParamType>(p[2]);
-            params[3] = clampCast<ParamType>(p[3]);
+            ANGLE_UNSAFE_TODO(params[1]) = clampCast<ParamType>(p[1]);
+            ANGLE_UNSAFE_TODO(params[2]) = clampCast<ParamType>(p[2]);
+            ANGLE_UNSAFE_TODO(params[3]) = clampCast<ParamType>(p[3]);
             break;
         }
         case PlaneParameter::ClearValueUnsignedInt:
@@ -1861,9 +1875,9 @@ void QueryFramebufferPixelLocalStorageParameterBase(Context *context,
             GLuint p[4];
             planeObject.getClearValueui(p);
             params[0] = clampCast<ParamType>(p[0]);
-            params[1] = clampCast<ParamType>(p[1]);
-            params[2] = clampCast<ParamType>(p[2]);
-            params[3] = clampCast<ParamType>(p[3]);
+            ANGLE_UNSAFE_TODO(params[1]) = clampCast<ParamType>(p[1]);
+            ANGLE_UNSAFE_TODO(params[2]) = clampCast<ParamType>(p[2]);
+            ANGLE_UNSAFE_TODO(params[3]) = clampCast<ParamType>(p[3]);
             break;
         }
         default:
@@ -2344,49 +2358,53 @@ void QueryProgramResourceiv(const Program *program,
         switch (programInterface)
         {
             case GL_PROGRAM_INPUT:
-                params[i] = GetInputResourceProperty(program, index.value, props[i]);
+                ANGLE_UNSAFE_TODO(params[i]) =
+                    GetInputResourceProperty(program, index.value, ANGLE_UNSAFE_TODO(props[i]));
                 ++pos;
                 break;
 
             case GL_PROGRAM_OUTPUT:
-                params[i] = GetOutputResourceProperty(program, index.value, props[i]);
+                ANGLE_UNSAFE_TODO(params[i]) =
+                    GetOutputResourceProperty(program, index.value, ANGLE_UNSAFE_TODO(props[i]));
                 ++pos;
                 break;
 
             case GL_UNIFORM:
-                params[i] = GetUniformResourceProperty(program, index.value, props[i]);
+                ANGLE_UNSAFE_TODO(params[i]) =
+                    GetUniformResourceProperty(program, index.value, ANGLE_UNSAFE_TODO(props[i]));
                 ++pos;
                 break;
 
             case GL_BUFFER_VARIABLE:
-                params[i] = GetBufferVariableResourceProperty(program, index.value, props[i]);
+                ANGLE_UNSAFE_TODO(params[i]) = GetBufferVariableResourceProperty(
+                    program, index.value, ANGLE_UNSAFE_TODO(props[i]));
                 ++pos;
                 break;
 
             case GL_UNIFORM_BLOCK:
-                GetUniformBlockResourceProperty(program, index.value, props[i], params, count,
-                                                &pos);
+                GetUniformBlockResourceProperty(program, index.value, ANGLE_UNSAFE_TODO(props[i]),
+                                                params, count, &pos);
                 break;
 
             case GL_SHADER_STORAGE_BLOCK:
-                GetShaderStorageBlockResourceProperty(program, index.value, props[i], params, count,
-                                                      &pos);
+                GetShaderStorageBlockResourceProperty(
+                    program, index.value, ANGLE_UNSAFE_TODO(props[i]), params, count, &pos);
                 break;
 
             case GL_ATOMIC_COUNTER_BUFFER:
-                GetAtomicCounterBufferResourceProperty(program, index.value, props[i], params,
-                                                       count, &pos);
+                GetAtomicCounterBufferResourceProperty(
+                    program, index.value, ANGLE_UNSAFE_TODO(props[i]), params, count, &pos);
                 break;
 
             case GL_TRANSFORM_FEEDBACK_VARYING:
-                params[i] =
-                    GetTransformFeedbackVaryingResourceProperty(program, index.value, props[i]);
+                ANGLE_UNSAFE_TODO(params[i]) = GetTransformFeedbackVaryingResourceProperty(
+                    program, index.value, ANGLE_UNSAFE_TODO(props[i]));
                 ++pos;
                 break;
 
             default:
                 UNREACHABLE();
-                params[i] = GL_INVALID_VALUE;
+                ANGLE_UNSAFE_TODO(params[i]) = GL_INVALID_VALUE;
         }
         if (pos == count)
         {
@@ -2570,8 +2588,9 @@ void SetLightParameters(GLES1State *state,
         case LightParameter::Position:
         {
             angle::Mat4 mv = state->getModelviewMatrix();
-            angle::Vector4 transformedPos =
-                mv.product(angle::Vector4(params[0], params[1], params[2], params[3]));
+            angle::Vector4 transformedPos = mv.product(
+                angle::Vector4(params[0], ANGLE_UNSAFE_TODO(params[1]),
+                               ANGLE_UNSAFE_TODO(params[2]), ANGLE_UNSAFE_TODO(params[3])));
             lightParams.position[0] = transformedPos[0];
             lightParams.position[1] = transformedPos[1];
             lightParams.position[2] = transformedPos[2];
@@ -2581,8 +2600,8 @@ void SetLightParameters(GLES1State *state,
         case LightParameter::SpotDirection:
         {
             angle::Mat4 mv = state->getModelviewMatrix();
-            angle::Vector4 transformedPos =
-                mv.product(angle::Vector4(params[0], params[1], params[2], 0.0f));
+            angle::Vector4 transformedPos = mv.product(angle::Vector4(
+                params[0], ANGLE_UNSAFE_TODO(params[1]), ANGLE_UNSAFE_TODO(params[2]), 0.0f));
             lightParams.direction[0] = transformedPos[0];
             lightParams.direction[1] = transformedPos[1];
             lightParams.direction[2] = transformedPos[2];
@@ -2628,10 +2647,10 @@ void GetLightParameters(const GLES1State *state,
             lightParams.specular.writeData(params);
             break;
         case LightParameter::Position:
-            memcpy(params, lightParams.position.data(), 4 * sizeof(GLfloat));
+            ANGLE_UNSAFE_TODO(memcpy(params, lightParams.position.data(), 4 * sizeof(GLfloat)));
             break;
         case LightParameter::SpotDirection:
-            memcpy(params, lightParams.direction.data(), 3 * sizeof(GLfloat));
+            ANGLE_UNSAFE_TODO(memcpy(params, lightParams.direction.data(), 3 * sizeof(GLfloat)));
             break;
         case LightParameter::SpotExponent:
             *params = lightParams.spotlightExponent;
@@ -2917,7 +2936,7 @@ void ConvertTextureEnvFromInt(TextureEnvParameter pname, const GLint *input, GLf
         case TextureEnvParameter::Color:
             for (int i = 0; i < 4; i++)
             {
-                output[i] = input[i] / 255.0f;
+                ANGLE_UNSAFE_TODO(output[i]) = ANGLE_UNSAFE_TODO(input[i]) / 255.0f;
             }
             break;
         default:
@@ -2944,7 +2963,7 @@ void ConvertTextureEnvFromFixed(TextureEnvParameter pname, const GLfixed *input,
         case TextureEnvParameter::Color:
             for (int i = 0; i < 4; i++)
             {
-                output[i] = ConvertFixedToFloat(input[i]);
+                ANGLE_UNSAFE_TODO(output[i]) = ConvertFixedToFloat(ANGLE_UNSAFE_TODO(input[i]));
             }
             break;
         default:
@@ -2971,7 +2990,8 @@ void ConvertTextureEnvToInt(TextureEnvParameter pname, const GLfloat *input, GLi
         case TextureEnvParameter::Color:
             for (int i = 0; i < 4; i++)
             {
-                output[i] = static_cast<GLint>(input[i] * 255.0f);
+                ANGLE_UNSAFE_TODO(output[i]) =
+                    static_cast<GLint>(ANGLE_UNSAFE_TODO(input[i]) * 255.0f);
             }
             break;
         default:
@@ -2998,7 +3018,7 @@ void ConvertTextureEnvToFixed(TextureEnvParameter pname, const GLfloat *input, G
         case TextureEnvParameter::Color:
             for (int i = 0; i < 4; i++)
             {
-                output[i] = ConvertFloatToFixed(input[i]);
+                ANGLE_UNSAFE_TODO(output[i]) = ConvertFloatToFixed(ANGLE_UNSAFE_TODO(input[i]));
             }
             break;
         default:
@@ -3242,7 +3262,7 @@ void SetPointParameter(GLES1State *state, PointParameter pname, const GLfloat *p
         case PointParameter::PointDistanceAttenuation:
             for (unsigned int i = 0; i < 3; i++)
             {
-                pointParams.pointDistanceAttenuation[i] = params[i];
+                pointParams.pointDistanceAttenuation[i] = ANGLE_UNSAFE_TODO(params[i]);
             }
             break;
         default:
@@ -3268,7 +3288,7 @@ void GetPointParameter(const GLES1State *state, PointParameter pname, GLfloat *p
         case PointParameter::PointDistanceAttenuation:
             for (unsigned int i = 0; i < 3; i++)
             {
-                params[i] = pointParams.pointDistanceAttenuation[i];
+                ANGLE_UNSAFE_TODO(params[i]) = pointParams.pointDistanceAttenuation[i];
             }
             break;
         default:
@@ -4760,7 +4780,7 @@ void QueryContextAttrib(const gl::Context *context, EGLint attribute, EGLint *va
         {
             uint64_t memory = context->getMemoryUsage();
             value[0]        = static_cast<GLint>(memory & 0xffffffff);
-            value[1]        = static_cast<GLint>(memory >> 32);
+            ANGLE_UNSAFE_TODO(value[1]) = static_cast<GLint>(memory >> 32);
         }
         break;
         default:
