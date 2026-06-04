@@ -1626,6 +1626,60 @@ void Context::bindDrawFramebuffer(FramebufferID framebufferHandle)
     mStateCache.onDrawFramebufferChange(this);
 }
 
+void Context::dumpTextureToPPM(Texture *texture, const std::string &filename)
+{
+    if (texture == nullptr)
+    {
+        return;
+    }
+
+    TextureTarget target = NonCubeTextureTypeToTarget(texture->getType());
+    size_t width         = texture->getWidth(target, 0);
+    size_t height        = texture->getHeight(target, 0);
+
+    if (width <= 0 || height <= 0)
+    {
+        return;
+    }
+
+    std::vector<uint8_t> rgbaData(width * height * 4);
+    PixelPackState packState;
+    packState.alignment = 1;
+
+    angle::Result result = texture->getTexImage(this, packState, nullptr, target, 0, GL_RGBA,
+                                                GL_UNSIGNED_BYTE, rgbaData.data());
+    if (result != angle::Result::Continue)
+    {
+        INFO() << "Failed to get image data for texture ID " << texture->id().value;
+        return;
+    }
+
+    std::ofstream file(filename, std::ios::binary);
+    if (!file.is_open())
+    {
+        INFO() << "Failed to open file for dumping texture: " << filename;
+        return;
+    }
+
+    file << "P6\n" << width << " " << height << "\n255\n";
+
+    INFO() << "Start dumping texture ID " << texture->id().value << " (" << width << "x" << height
+           << ")";
+    for (int y = static_cast<int>(height) - 1; y >= 0; --y)
+    {
+        for (int x = 0; x < static_cast<int>(width); ++x)
+        {
+            size_t rgbaIndex = (static_cast<size_t>(y) * width + static_cast<size_t>(x)) * 4;
+            file.put(rgbaData[rgbaIndex]);      // R
+            file.put(rgbaData[rgbaIndex + 1]);  // G
+            file.put(rgbaData[rgbaIndex + 2]);  // B
+        }
+    }
+    file.close();
+    INFO() << "Successfully dumped texture ID " << texture->id().value << " (" << width << "x"
+           << height << ") to " << filename;
+}
+
 void Context::bindVertexArray(VertexArrayID vertexArrayHandle)
 {
     VertexArray *vertexArray = checkVertexArrayAllocation(vertexArrayHandle);

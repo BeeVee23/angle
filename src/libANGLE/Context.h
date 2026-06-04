@@ -644,6 +644,7 @@ class Context final : public egl::LabeledObject, angle::NonCopyable, public angl
 
     void bindReadFramebuffer(FramebufferID framebufferHandle);
     void bindDrawFramebuffer(FramebufferID framebufferHandle);
+    void dumpTextureToPPM(Texture *texture, const std::string &filename);
 
     Buffer *getBuffer(BufferID handle) const;
     FenceNV *getFenceNV(FenceNVID handle) const;
