@@ -7,10 +7,7 @@
 //   Tests the correctness of eglImage.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
+#include "common/unsafe_buffers.h"
 #include "test_utils/ANGLETest.h"
 #include "test_utils/MultiThreadSteps.h"
 #include "test_utils/gl_raii.h"
@@ -568,8 +565,9 @@ void main()
     bool attribListHasSrgbColorspace(const EGLint *attribs,
                                      const int colorspaceAttributeIndex) const
     {
-        return (attribs[colorspaceAttributeIndex] == EGL_GL_COLORSPACE &&
-                attribs[colorspaceAttributeIndex + 1] == EGL_GL_COLORSPACE_SRGB_KHR);
+        return (ANGLE_UNSAFE_TODO(attribs[colorspaceAttributeIndex]) == EGL_GL_COLORSPACE &&
+                ANGLE_UNSAFE_TODO(attribs[colorspaceAttributeIndex + 1]) ==
+                    EGL_GL_COLORSPACE_SRGB_KHR);
     }
 
     GLubyte *getExpected2DColorForAttribList(const EGLint *attribs,
@@ -681,7 +679,7 @@ void main()
         {
             glTexImage2D(faceIdx + GL_TEXTURE_CUBE_MAP_POSITIVE_X, 0, format,
                          static_cast<GLsizei>(width), static_cast<GLsizei>(height), 0, format, type,
-                         data + (faceIdx * dataStride));
+                         ANGLE_UNSAFE_TODO(data + (faceIdx * dataStride)));
         }
 
         // Disable mipmapping
@@ -868,7 +866,7 @@ void main()
         for (size_t planeIdx = 0; planeIdx < data.size(); planeIdx++)
         {
             const AHBPlaneData &planeData      = data[planeIdx];
-            const AHardwareBuffer_Plane &plane = planeInfo.planes[planeIdx];
+            const AHardwareBuffer_Plane &plane = ANGLE_UNSAFE_TODO(planeInfo.planes[planeIdx]);
 
             size_t planeHeight = (isYUV && planeIdx > 0) ? (height / 2) : height;
             size_t planeWidth  = (isYUV && planeIdx > 0) ? (width / 2) : width;
@@ -877,20 +875,22 @@ void main()
             for (size_t z = 0; z < depth; z++)
             {
                 const uint8_t *srcDepthSlice =
-                    reinterpret_cast<const uint8_t *>(planeData.data) +
-                    z * planeHeight * planeWidth * planeData.bytesPerPixel;
+                    ANGLE_UNSAFE_TODO(reinterpret_cast<const uint8_t *>(planeData.data) +
+                                      z * planeHeight * planeWidth * planeData.bytesPerPixel);
 
                 for (size_t y = 0; y < planeHeight; y++)
                 {
                     const uint8_t *srcRow =
-                        srcDepthSlice + y * planeWidth * planeData.bytesPerPixel;
+                        ANGLE_UNSAFE_TODO(srcDepthSlice + y * planeWidth * planeData.bytesPerPixel);
 
                     for (size_t x = 0; x < planeWidth; x++)
                     {
-                        const uint8_t *src = srcRow + x * planeData.bytesPerPixel;
-                        uint8_t *dst = reinterpret_cast<uint8_t *>(plane.data) + z * layerPitch +
-                                       y * plane.rowStride + x * plane.pixelStride;
-                        memcpy(dst, src, planeData.bytesPerPixel);
+                        const uint8_t *src =
+                            ANGLE_UNSAFE_TODO(srcRow + x * planeData.bytesPerPixel);
+                        uint8_t *dst = ANGLE_UNSAFE_TODO(reinterpret_cast<uint8_t *>(plane.data) +
+                                                         z * layerPitch + y * plane.rowStride +
+                                                         x * plane.pixelStride);
+                        ANGLE_UNSAFE_TODO(memcpy(dst, src, planeData.bytesPerPixel));
                     }
                 }
             }
@@ -1306,8 +1306,8 @@ void main()
 
         // Expect that the rendered quad's color is the same as the reference color with a tolerance
         // of 2
-        EXPECT_PIXEL_NEAR(0, 0, referenceColor[0], referenceColor[1], referenceColor[2],
-                          referenceColor[3], 2);
+        ANGLE_UNSAFE_TODO(EXPECT_PIXEL_NEAR(0, 0, referenceColor[0], referenceColor[1],
+                                            referenceColor[2], referenceColor[3], 2));
     }
 
     void verifyResultsTextureLeftAndRight(GLuint texture,
@@ -1320,8 +1320,8 @@ void main()
         verifyResultsTexture(texture, leftColor, textureTarget, program, textureUniform);
 
         // verifyResultsTexture only verifies top-left. Here also verifies top-right.
-        EXPECT_PIXEL_NEAR(getWindowWidth() - 1, 0, rightColor[0], rightColor[1], rightColor[2],
-                          rightColor[3], 1);
+        ANGLE_UNSAFE_TODO(EXPECT_PIXEL_NEAR(getWindowWidth() - 1, 0, rightColor[0], rightColor[1],
+                                            rightColor[2], rightColor[3], 1));
     }
 
     void verifyResults2D(GLuint texture, const GLubyte data[4])
@@ -1362,8 +1362,9 @@ void main()
     void verifyResultsCube(GLuint texture, const GLubyte data[4], uint32_t faceIndex = 0)
     {
         glUseProgram(mCubeTextureProgram);
-        glUniform3f(mCubeTextureFaceCoordUniformLocation, kCubeFaceX[faceIndex],
-                    kCubeFaceY[faceIndex], kCubeFaceZ[faceIndex]);
+        glUniform3f(mCubeTextureFaceCoordUniformLocation, ANGLE_UNSAFE_TODO(kCubeFaceX[faceIndex]),
+                    ANGLE_UNSAFE_TODO(kCubeFaceY[faceIndex]),
+                    ANGLE_UNSAFE_TODO(kCubeFaceZ[faceIndex]));
 
         verifyResultsTexture(texture, data, GL_TEXTURE_CUBE_MAP, mCubeTextureProgram,
                              mCubeTextureUniformLocation);
@@ -1376,8 +1377,9 @@ void main()
     {
         glUseProgram(mCubeArrayTextureProgram);
         glUniform1ui(mCubeArrayTextureLayerUniformLocation, layerIndex);
-        glUniform3f(mCubeArrayTextureFaceCoordUniformLocation, kCubeFaceX[faceIndex],
-                    kCubeFaceY[faceIndex], kCubeFaceZ[faceIndex]);
+        glUniform3f(
+            mCubeArrayTextureFaceCoordUniformLocation, ANGLE_UNSAFE_TODO(kCubeFaceX[faceIndex]),
+            ANGLE_UNSAFE_TODO(kCubeFaceY[faceIndex]), ANGLE_UNSAFE_TODO(kCubeFaceZ[faceIndex]));
 
         verifyResultsTexture(texture, data, GL_TEXTURE_CUBE_MAP_ARRAY, mCubeArrayTextureProgram,
                              mCubeArrayTextureUniformLocation);
@@ -1428,8 +1430,8 @@ void main()
                                   renderbuffer);
 
         // Expect renderbuffer to match referenceColor with a tolerance of 1.
-        EXPECT_PIXEL_NEAR(0, 0, referenceColor[0], referenceColor[1], referenceColor[2],
-                          referenceColor[3], 1);
+        ANGLE_UNSAFE_TODO(EXPECT_PIXEL_NEAR(0, 0, referenceColor[0], referenceColor[1],
+                                            referenceColor[2], referenceColor[3], 1));
     }
 
     void verifyResultsRenderbufferWithClearAndDraw(GLuint texture,
@@ -1444,13 +1446,14 @@ void main()
                                   renderbuffer);
 
         // Clear the renderbuffer with the clear color
-        glClearColor(clearColor[0] / 255.0f, clearColor[1] / 255.0f, clearColor[2] / 255.0f,
-                     clearColor[3] / 255.0f);
+        glClearColor(clearColor[0] / 255.0f, ANGLE_UNSAFE_TODO(clearColor[1]) / 255.0f,
+                     ANGLE_UNSAFE_TODO(clearColor[2]) / 255.0f,
+                     ANGLE_UNSAFE_TODO(clearColor[3]) / 255.0f);
         glClear(GL_COLOR_BUFFER_BIT);
 
         // Expect renderbuffer to match referenceColor with a tolerance of 1.
-        EXPECT_PIXEL_NEAR(0, 0, referenceColor[0], referenceColor[1], referenceColor[2],
-                          referenceColor[3], 1);
+        ANGLE_UNSAFE_TODO(EXPECT_PIXEL_NEAR(0, 0, referenceColor[0], referenceColor[1],
+                                            referenceColor[2], referenceColor[3], 1));
 
         // Sample source texture and draw onto renderbuffer and expect rendered quad's color
         // is the same as the reference color with a tolerance of 1
@@ -1486,7 +1489,7 @@ void main()
         for (size_t planeIdx = 0; planeIdx < data.size(); planeIdx++)
         {
             const AHBPlaneData &planeData      = data[planeIdx];
-            const AHardwareBuffer_Plane &plane = planeInfo.planes[planeIdx];
+            const AHardwareBuffer_Plane &plane = ANGLE_UNSAFE_TODO(planeInfo.planes[planeIdx]);
 
             const size_t planeHeight = (isYUV && planeIdx > 0) ? (height / 2) : height;
             const size_t planeWidth  = (isYUV && planeIdx > 0) ? (width / 2) : width;
@@ -1510,23 +1513,25 @@ void main()
             for (size_t z = 0; z < depth; z++)
             {
                 const uint8_t *referenceDepthSlice =
-                    reinterpret_cast<const uint8_t *>(planeData.data) +
-                    z * planeHeight * (xEnd - xStart) * planeData.bytesPerPixel;
+                    ANGLE_UNSAFE_TODO(reinterpret_cast<const uint8_t *>(planeData.data) +
+                                      z * planeHeight * (xEnd - xStart) * planeData.bytesPerPixel);
                 for (size_t y = 0; y < planeHeight; y++)
                 {
-                    const uint8_t *referenceRow =
-                        referenceDepthSlice + y * (xEnd - xStart) * planeData.bytesPerPixel;
+                    const uint8_t *referenceRow = ANGLE_UNSAFE_TODO(
+                        referenceDepthSlice + y * (xEnd - xStart) * planeData.bytesPerPixel);
                     for (size_t x = xStart; x < xEnd; x++)
                     {
-                        const uint8_t *referenceData =
-                            referenceRow + (x - xStart) * planeData.bytesPerPixel;
-                        std::vector<uint8_t> reference(referenceData,
-                                                       referenceData + planeData.bytesPerPixel);
+                        const uint8_t *referenceData = ANGLE_UNSAFE_TODO(
+                            referenceRow + (x - xStart) * planeData.bytesPerPixel);
+                        std::vector<uint8_t> reference(
+                            referenceData,
+                            ANGLE_UNSAFE_TODO(referenceData + planeData.bytesPerPixel));
 
-                        const uint8_t *ahbData = reinterpret_cast<uint8_t *>(plane.data) +
-                                                 z * layerPitch + y * plane.rowStride +
-                                                 x * plane.pixelStride;
-                        std::vector<uint8_t> ahb(ahbData, ahbData + planeData.bytesPerPixel);
+                        const uint8_t *ahbData = ANGLE_UNSAFE_TODO(
+                            reinterpret_cast<uint8_t *>(plane.data) + z * layerPitch +
+                            y * plane.rowStride + x * plane.pixelStride);
+                        std::vector<uint8_t> ahb(
+                            ahbData, ANGLE_UNSAFE_TODO(ahbData + planeData.bytesPerPixel));
 
                         EXPECT_EQ(reference, ahb)
                             << "at (" << x << ", " << y << ") on plane " << planeIdx;
@@ -2726,8 +2731,8 @@ void ImageTest::verifyImageStorageMipmap(const EGLint *attribs,
     glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, targetTexture,
                            mipLevelCount - 1);
     ASSERT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
-    EXPECT_PIXEL_NEAR(0, 0, expectedColor[0], expectedColor[1], expectedColor[2], expectedColor[3],
-                      1);
+    ANGLE_UNSAFE_TODO(EXPECT_PIXEL_NEAR(0, 0, expectedColor[0], expectedColor[1], expectedColor[2],
+                                        expectedColor[3], 1));
 
     // Verify that the target texture generates linear color when sampled
     glActiveTexture(GL_TEXTURE0);
@@ -3221,7 +3226,7 @@ TEST_P(ImageTestES3, Source3DTarget3DStorageOrphan)
     for (size_t layer = 0; layer < depth; layer++)
     {
         // Expect that the target texture has the same color as the source texture
-        verifyResults3D(target, &kLinearColor3D[layer * 4], layer, depth);
+        verifyResults3D(target, &ANGLE_UNSAFE_TODO(kLinearColor3D[layer * 4]), layer, depth);
     }
 
     // Try to orphan this target texture
@@ -3506,9 +3511,9 @@ TEST_P(ImageTest, SourceAHBCorrupt)
     AHardwareBuffer *aHardwareBuffer = nullptr;
     EXPECT_EQ(0, AHardwareBuffer_allocate(&aHardwareBufferDescription, &aHardwareBuffer));
 
-    std::memset(
+    ANGLE_UNSAFE_TODO(std::memset(
         reinterpret_cast<void *>(angle::android::AHardwareBufferToClientBuffer(aHardwareBuffer)), 0,
-        sizeof(int));
+        sizeof(int)));
     EGLImageKHR ahbImage = eglCreateImageKHR(
         window->getDisplay(), EGL_NO_CONTEXT, EGL_NATIVE_BUFFER_ANDROID,
         angle::android::AHardwareBufferToClientBuffer(aHardwareBuffer), kDefaultAttribs);
@@ -5507,7 +5512,7 @@ TEST_P(ImageTestES3, RenderToYUVAHBThenReadPixels)
 
     const GLColor *mapped = reinterpret_cast<const GLColor *>(
         glMapBufferRange(GL_PIXEL_PACK_BUFFER, 0, sizeof(readback), GL_MAP_READ_BIT));
-    memcpy(readback.data(), mapped, sizeof(readback));
+    ANGLE_UNSAFE_TODO(memcpy(readback.data(), mapped, sizeof(readback)));
     glUnmapBuffer(GL_PIXEL_PACK_BUFFER);
 
     for (uint32_t r = 0; r < kHeight; ++r)
@@ -6242,13 +6247,15 @@ TEST_P(ImageTestES3, RGBXAHBUploadDownload)
 
     for (size_t y = 0; y < kHeight; y++)
     {
-        const GLubyte *actualRowData = readback.data() + (y * kWidth * 4);
+        const GLubyte *actualRowData = ANGLE_UNSAFE_TODO(readback.data() + (y * kWidth * 4));
         for (size_t x = 0; x < kWidth; x++)
         {
-            const GLubyte *actualPixelData = actualRowData + (x * 4);
+            const GLubyte *actualPixelData = ANGLE_UNSAFE_TODO(actualRowData + (x * 4));
             EXPECT_EQ(actualPixelData[0], kCyan[0]) << "at (" << x << ", " << y << ")";
-            EXPECT_EQ(actualPixelData[1], kCyan[1]) << "at (" << x << ", " << y << ")";
-            EXPECT_EQ(actualPixelData[2], kCyan[2]) << "at (" << x << ", " << y << ")";
+            ANGLE_UNSAFE_TODO(EXPECT_EQ(actualPixelData[1], kCyan[1]))
+                << "at (" << x << ", " << y << ")";
+            ANGLE_UNSAFE_TODO(EXPECT_EQ(actualPixelData[2], kCyan[2]))
+                << "at (" << x << ", " << y << ")";
         }
     }
 
@@ -6543,7 +6550,8 @@ TEST_P(ImageTestES3, RGBXAHBImportMultipleLayers)
     };
     for (uint32_t layerIndex = 0; layerIndex < kLayerCount; ++layerIndex)
     {
-        verifyResults2DArray(ahbTexture, kExpectedColor + 4 * layerIndex, layerIndex);
+        verifyResults2DArray(ahbTexture, ANGLE_UNSAFE_TODO(kExpectedColor + 4 * layerIndex),
+                             layerIndex);
     }
     verifyResultAHB(ahb, {{kExpectedColor, 4}});
 
@@ -7079,7 +7087,7 @@ TEST_P(ImageTestES3, SourceAHBArrayTarget2DArray)
     for (size_t layer = 0; layer < kDepth; layer++)
     {
         // Expect that the target texture has the same color as the source texture
-        verifyResults2DArray(target, &kLinearColor3D[layer * 4], layer);
+        verifyResults2DArray(target, &ANGLE_UNSAFE_TODO(kLinearColor3D[layer * 4]), layer);
     }
 
     // Clean up
@@ -7114,7 +7122,7 @@ TEST_P(ImageTestES3, SourceAHBCubeTargetCube)
     for (size_t faceIdx = 0; faceIdx < kCubeFaceCount; faceIdx++)
     {
         glTexSubImage2D(GL_TEXTURE_CUBE_MAP_POSITIVE_X + faceIdx, 0, 0, 0, 1, 1, GL_RGBA,
-                        GL_UNSIGNED_BYTE, &kLinearColorCube[faceIdx * 4]);
+                        GL_UNSIGNED_BYTE, &ANGLE_UNSAFE_TODO(kLinearColorCube[faceIdx * 4]));
         ASSERT_GL_NO_ERROR();
     }
 
@@ -7122,7 +7130,7 @@ TEST_P(ImageTestES3, SourceAHBCubeTargetCube)
     for (size_t faceIdx = 0; faceIdx < kCubeFaceCount; faceIdx++)
     {
         // Expect that the target texture has the same color as the source texture
-        verifyResultsCube(target, &kLinearColorCube[faceIdx * 4], faceIdx);
+        verifyResultsCube(target, &ANGLE_UNSAFE_TODO(kLinearColorCube[faceIdx * 4]), faceIdx);
     }
 
     // Clean up
@@ -7160,9 +7168,9 @@ TEST_P(ImageTestES31, SourceAHBCubeArrayTargetCubeArray)
     for (size_t faceIdx = 0; faceIdx < kCubeFaceCount; faceIdx++)
     {
         glTexSubImage3D(GL_TEXTURE_CUBE_MAP_ARRAY, 0, 0, 0, faceIdx, 1, 1, 1, GL_RGBA,
-                        GL_UNSIGNED_BYTE, &kLinearColorCube[faceIdx * 4]);
+                        GL_UNSIGNED_BYTE, &ANGLE_UNSAFE_TODO(kLinearColorCube[faceIdx * 4]));
         glTexSubImage3D(GL_TEXTURE_CUBE_MAP_ARRAY, 0, 0, 0, 11 - faceIdx, 1, 1, 1, GL_RGBA,
-                        GL_UNSIGNED_BYTE, &kLinearColorCube[faceIdx * 4]);
+                        GL_UNSIGNED_BYTE, &ANGLE_UNSAFE_TODO(kLinearColorCube[faceIdx * 4]));
         ASSERT_GL_NO_ERROR();
     }
 
@@ -7170,8 +7178,10 @@ TEST_P(ImageTestES31, SourceAHBCubeArrayTargetCubeArray)
     for (size_t faceIdx = 0; faceIdx < kCubeFaceCount; faceIdx++)
     {
         // Expect that the target texture has the same color as the source texture
-        verifyResultsCubeArray(target, &kLinearColorCube[faceIdx * 4], faceIdx, 0);
-        verifyResultsCubeArray(target, &kLinearColorCube[(5 - faceIdx) * 4], faceIdx, 1);
+        verifyResultsCubeArray(target, &ANGLE_UNSAFE_TODO(kLinearColorCube[faceIdx * 4]), faceIdx,
+                               0);
+        verifyResultsCubeArray(target, &ANGLE_UNSAFE_TODO(kLinearColorCube[(5 - faceIdx) * 4]),
+                               faceIdx, 1);
     }
 
     // Clean up
@@ -7591,7 +7601,8 @@ void ImageTest::SourceCubeTarget2D_helper(const EGLint *attribs)
         createEGLImageTargetTexture2D(image, target);
 
         // Verify that the target texture has the expected color
-        verifyResults2D(target, &getExpectedCubeColorForAttribList(attribs)[faceIdx * 4]);
+        verifyResults2D(
+            target, &ANGLE_UNSAFE_TODO(getExpectedCubeColorForAttribList(attribs)[faceIdx * 4]));
 
         // Clean up
         eglDestroyImageKHR(window->getDisplay(), image);
@@ -7635,15 +7646,16 @@ void ImageTest::SourceCubeTargetRenderbuffer_helper(const EGLint *attribs)
         GLFramebuffer framebuffer;
         glBindFramebuffer(GL_FRAMEBUFFER, framebuffer);
         glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER, target);
-        glClearColor(
-            kLinearColorCube[faceIdx * 4 + 0] / 255.0f, kLinearColorCube[faceIdx * 4 + 1] / 255.0f,
-            kLinearColorCube[faceIdx * 4 + 2] / 255.0f, kLinearColorCube[faceIdx * 4 + 3] / 255.0f);
+        glClearColor(ANGLE_UNSAFE_TODO(kLinearColorCube[faceIdx * 4 + 0]) / 255.0f,
+                     ANGLE_UNSAFE_TODO(kLinearColorCube[faceIdx * 4 + 1]) / 255.0f,
+                     ANGLE_UNSAFE_TODO(kLinearColorCube[faceIdx * 4 + 2]) / 255.0f,
+                     ANGLE_UNSAFE_TODO(kLinearColorCube[faceIdx * 4 + 3]) / 255.0f);
         glClear(GL_COLOR_BUFFER_BIT);
         ASSERT_GL_NO_ERROR();
 
         // Verify that the render buffer has the expected color
-        verifyResultsRenderbuffer(target, &getExpectedCubeColorForAttribList(
-                                              attribs, EglImageUsage::Rendering)[faceIdx * 4]);
+        verifyResultsRenderbuffer(target, &ANGLE_UNSAFE_TODO(getExpectedCubeColorForAttribList(
+                                              attribs, EglImageUsage::Rendering)[faceIdx * 4]));
 
         // Clean up
         eglDestroyImageKHR(window->getDisplay(), image);
@@ -7686,7 +7698,8 @@ void ImageTest::SourceCubeTargetExternal_helper(const EGLint *attribs)
         createEGLImageTargetTextureExternal(image, target);
 
         // Verify that the target texture has the expected color
-        verifyResultsExternal(target, &getExpectedCubeColorForAttribList(attribs)[faceIdx * 4]);
+        verifyResultsExternal(
+            target, &ANGLE_UNSAFE_TODO(getExpectedCubeColorForAttribList(attribs)[faceIdx * 4]));
 
         // Clean up
         eglDestroyImageKHR(window->getDisplay(), image);
@@ -7726,8 +7739,8 @@ void ImageTest::SourceCubeTargetExternalESSL3_helper(const EGLint *attribs)
         createEGLImageTargetTextureExternal(image, target);
 
         // Verify that the target texture has the expected color
-        verifyResultsExternalESSL3(target,
-                                   &getExpectedCubeColorForAttribList(attribs)[faceIdx * 4]);
+        verifyResultsExternalESSL3(
+            target, &ANGLE_UNSAFE_TODO(getExpectedCubeColorForAttribList(attribs)[faceIdx * 4]));
 
         // Clean up
         eglDestroyImageKHR(window->getDisplay(), image);
@@ -7761,7 +7774,7 @@ void ImageTest::Source3DTargetTexture_helper(EGLint *attribs)
         GLTexture source;
         EGLImageKHR image;
         // Upload sRGB color so that it is converted to linear when sampling.
-        attribs[kTextureZOffsetAttributeIndex] = static_cast<EGLint>(layer);
+        ANGLE_UNSAFE_TODO(attribs[kTextureZOffsetAttributeIndex]) = static_cast<EGLint>(layer);
         createEGLImage3DTextureSource(1, 1, depth, GL_RGBA, GL_UNSIGNED_BYTE, attribs, kSrgbColor3D,
                                       source, &image);
 
@@ -7770,7 +7783,8 @@ void ImageTest::Source3DTargetTexture_helper(EGLint *attribs)
         createEGLImageTargetTexture2D(image, target);
 
         // Verify that the target texture has the expected color
-        verifyResults2D(target, &getExpected3DColorForAttribList(attribs)[layer * 4]);
+        verifyResults2D(target,
+                        &ANGLE_UNSAFE_TODO(getExpected3DColorForAttribList(attribs)[layer * 4]));
 
         // Clean up
         eglDestroyImageKHR(window->getDisplay(), image);
@@ -7809,7 +7823,7 @@ void ImageTest::Source3DTargetRenderbuffer_helper(EGLint *attribs)
         GLTexture source;
         EGLImageKHR image;
 
-        attribs[kTextureZOffsetAttributeIndex] = static_cast<EGLint>(layer);
+        ANGLE_UNSAFE_TODO(attribs[kTextureZOffsetAttributeIndex]) = static_cast<EGLint>(layer);
         createEGLImage3DTextureSource(1, 1, depth, GL_RGBA, GL_UNSIGNED_BYTE, attribs, kSrgbColor3D,
                                       source, &image);
 
@@ -7821,15 +7835,16 @@ void ImageTest::Source3DTargetRenderbuffer_helper(EGLint *attribs)
         GLFramebuffer framebuffer;
         glBindFramebuffer(GL_FRAMEBUFFER, framebuffer);
         glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER, target);
-        glClearColor(kLinearColor3D[layer * 4 + 0] / 255.0f, kLinearColor3D[layer * 4 + 1] / 255.0f,
-                     kLinearColor3D[layer * 4 + 2] / 255.0f,
-                     kLinearColor3D[layer * 4 + 3] / 255.0f);
+        glClearColor(ANGLE_UNSAFE_TODO(kLinearColor3D[layer * 4 + 0]) / 255.0f,
+                     ANGLE_UNSAFE_TODO(kLinearColor3D[layer * 4 + 1]) / 255.0f,
+                     ANGLE_UNSAFE_TODO(kLinearColor3D[layer * 4 + 2]) / 255.0f,
+                     ANGLE_UNSAFE_TODO(kLinearColor3D[layer * 4 + 3]) / 255.0f);
         glClear(GL_COLOR_BUFFER_BIT);
         ASSERT_GL_NO_ERROR();
 
         // Verify that the render buffer has the expected color
-        verifyResultsRenderbuffer(
-            target, &getExpected3DColorForAttribList(attribs, EglImageUsage::Rendering)[layer * 4]);
+        verifyResultsRenderbuffer(target, &ANGLE_UNSAFE_TODO(getExpected3DColorForAttribList(
+                                              attribs, EglImageUsage::Rendering)[layer * 4]));
 
         // Clean up
         eglDestroyImageKHR(window->getDisplay(), image);
@@ -7867,7 +7882,7 @@ void ImageTest::Source3DTargetExternal_helper(EGLint *attribs)
         GLTexture source;
         EGLImageKHR image;
         // Upload sRGB color so that it is converted to linear when sampling.
-        attribs[kTextureZOffsetAttributeIndex] = static_cast<EGLint>(layer);
+        ANGLE_UNSAFE_TODO(attribs[kTextureZOffsetAttributeIndex]) = static_cast<EGLint>(layer);
         createEGLImage3DTextureSource(1, 1, depth, GL_RGBA, GL_UNSIGNED_BYTE, attribs, kSrgbColor3D,
                                       source, &image);
 
@@ -7876,7 +7891,8 @@ void ImageTest::Source3DTargetExternal_helper(EGLint *attribs)
         createEGLImageTargetTextureExternal(image, target);
 
         // Verify that the target texture has the expected color
-        verifyResultsExternal(target, &getExpected3DColorForAttribList(attribs)[layer * 4]);
+        verifyResultsExternal(
+            target, &ANGLE_UNSAFE_TODO(getExpected3DColorForAttribList(attribs)[layer * 4]));
 
         // Clean up
         eglDestroyImageKHR(window->getDisplay(), image);
@@ -7912,7 +7928,7 @@ void ImageTest::Source3DTargetExternalESSL3_helper(EGLint *attribs)
         GLTexture source;
         EGLImageKHR image;
         // Upload sRGB color so that it is converted to linear when sampling.
-        attribs[kTextureZOffsetAttributeIndex] = static_cast<EGLint>(layer);
+        ANGLE_UNSAFE_TODO(attribs[kTextureZOffsetAttributeIndex]) = static_cast<EGLint>(layer);
         createEGLImage3DTextureSource(1, 1, depth, GL_RGBA, GL_UNSIGNED_BYTE, attribs, kSrgbColor3D,
                                       source, &image);
 
@@ -7921,7 +7937,8 @@ void ImageTest::Source3DTargetExternalESSL3_helper(EGLint *attribs)
         createEGLImageTargetTextureExternal(image, target);
 
         // Verify that the target texture has the expected color
-        verifyResultsExternalESSL3(target, &getExpected3DColorForAttribList(attribs)[layer * 4]);
+        verifyResultsExternalESSL3(
+            target, &ANGLE_UNSAFE_TODO(getExpected3DColorForAttribList(attribs)[layer * 4]));
 
         // Clean up
         eglDestroyImageKHR(window->getDisplay(), image);
@@ -8198,7 +8215,7 @@ TEST_P(ImageTest, FixedRatedCompressionMixedAttrib)
         for (const GLint *attribs : imageAttribList)
         {
             if (isFixRatedCompressed && attribs[0] == GL_SURFACE_COMPRESSION_EXT &&
-                attribs[1] == GL_SURFACE_COMPRESSION_FIXED_RATE_NONE_EXT)
+                ANGLE_UNSAFE_TODO(attribs[1]) == GL_SURFACE_COMPRESSION_FIXED_RATE_NONE_EXT)
             {
                 FixedRatedCompressionImageAttribCheck(image, attribs, GL_INVALID_OPERATION);
             }
@@ -8301,7 +8318,8 @@ TEST_P(ImageTest, MipLevels)
     for (size_t level = 0; level < mipLevels; level++)
     {
         glTexImage2D(GL_TEXTURE_2D, static_cast<GLint>(level), GL_RGBA, textureSize >> level,
-                     textureSize >> level, 0, GL_RGBA, GL_UNSIGNED_BYTE, data[level]);
+                     textureSize >> level, 0, GL_RGBA, GL_UNSIGNED_BYTE,
+                     ANGLE_UNSAFE_TODO(data[level]));
     }
 
     ASSERT_GL_NO_ERROR();
@@ -8332,8 +8350,8 @@ TEST_P(ImageTest, MipLevels)
         createEGLImageTargetRenderbuffer(image, renderbufferTarget);
 
         // Expect that the targets have the same color as the source texture
-        verifyResults2D(textureTarget, data[level]);
-        verifyResultsRenderbuffer(renderbufferTarget, data[level]);
+        verifyResults2D(textureTarget, ANGLE_UNSAFE_TODO(data[level]));
+        verifyResultsRenderbuffer(renderbufferTarget, ANGLE_UNSAFE_TODO(data[level]));
 
         // Update the data by uploading data to the texture
         std::vector<GLuint> textureUpdateData(textureSize * textureSize, level);
@@ -8785,7 +8803,7 @@ TEST_P(ImageTest, SourceCubeAndSameTargetTextureWithEachCubeFace)
     for (GLenum faceIdx = 0; faceIdx < 6; faceIdx++)
     {
         glTexImage2D(faceIdx + GL_TEXTURE_CUBE_MAP_POSITIVE_X, 0, GL_RGBA, 1, 1, 0, GL_RGBA,
-                     GL_UNSIGNED_BYTE, data + (faceIdx * dataStride));
+                     GL_UNSIGNED_BYTE, ANGLE_UNSAFE_TODO(data + (faceIdx * dataStride)));
     }
     glTexParameteri(GL_TEXTURE_CUBE_MAP, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
     glTexParameteri(GL_TEXTURE_CUBE_MAP, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
@@ -8798,24 +8816,24 @@ TEST_P(ImageTest, SourceCubeAndSameTargetTextureWithEachCubeFace)
     for (GLenum faceIdx = 0; faceIdx < 6; faceIdx++)
     {
         // Create the Image with EGL_GL_TEXTURE_CUBE_MAP_POSITIVE_X_KHR
-        images[faceIdx] =
+        ANGLE_UNSAFE_TODO(images[faceIdx]) =
             eglCreateImageKHR(window->getDisplay(), window->getContext(),
                               EGL_GL_TEXTURE_CUBE_MAP_POSITIVE_X_KHR + faceIdx,
                               reinterpretHelper<EGLClientBuffer>(sourceTexture), kDefaultAttribs);
 
         // Create a target texture from the image
-        glEGLImageTargetTexture2DOES(GL_TEXTURE_2D, images[faceIdx]);
+        glEGLImageTargetTexture2DOES(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(images[faceIdx]));
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
         ASSERT_GL_NO_ERROR();
         // Expect that the target texture has the same color as the source texture
-        verifyResults2D(targetTexture, &kLinearColorCube[faceIdx * 4]);
+        verifyResults2D(targetTexture, &ANGLE_UNSAFE_TODO(kLinearColorCube[faceIdx * 4]));
     }
 
     // Clean up
     for (GLenum faceIdx = 0; faceIdx < 6; faceIdx++)
     {
-        eglDestroyImageKHR(window->getDisplay(), images[faceIdx]);
+        eglDestroyImageKHR(window->getDisplay(), ANGLE_UNSAFE_TODO(images[faceIdx]));
     }
 }
 
@@ -10509,7 +10527,7 @@ TEST_P(ImageTestES3, DmaBufNegativeValidation)
     for (size_t i = 0; i < 4; i++)
     {
         image = eglCreateImageKHR(window->getDisplay(), EGL_NO_CONTEXT, EGL_LINUX_DMA_BUF_EXT, NULL,
-                                  invalidImageAttributeList[i]);
+                                  ANGLE_UNSAFE_TODO(invalidImageAttributeList[i]));
         ASSERT_EGL_ERROR(EGL_BAD_ATTRIBUTE);
         ASSERT_EQ(image, EGL_NO_IMAGE_KHR);
     }
