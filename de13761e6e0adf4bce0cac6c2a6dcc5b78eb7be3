@@ -16,6 +16,24 @@
       "message": "Add Amirali to reviewer list since he added preferBGR565ToRGB565, make sure this does not regress on qualcomm.",
       "revId": "de13761e6e0adf4bce0cac6c2a6dcc5b78eb7be3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14a62f74_6d3e4a51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-06-04T20:18:36Z",
+      "side": 1,
+      "message": "Thanks.\nNo regression seen on QCOM",
+      "parentUuid": "c0fc002b_5e3235eb",
+      "revId": "de13761e6e0adf4bce0cac6c2a6dcc5b78eb7be3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
