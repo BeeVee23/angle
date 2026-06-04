@@ -33,6 +33,177 @@
       "message": "Suppressing failing Vulkan test in https://crrev.com/c/7901562 .",
       "revId": "7f3cb7ff5da5c80aaab3b7f649ee49110ac2f892",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fd55513_2854e571",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 8419,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-06-04T20:58:30Z",
+      "side": 1,
+      "message": "spelling: `IsTextureBoundToFramebuffer`",
+      "range": {
+        "startLine": 8419,
+        "startChar": 12,
+        "endLine": 8419,
+        "endChar": 39
+      },
+      "revId": "7f3cb7ff5da5c80aaab3b7f649ee49110ac2f892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "470dff4e_2ca2fdba",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 8423,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-06-04T20:58:30Z",
+      "side": 1,
+      "message": "Per style guide, please use `framebuffer \u003d\u003d nullptr`.",
+      "revId": "7f3cb7ff5da5c80aaab3b7f649ee49110ac2f892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8888904_033af4c2",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 8437,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-06-04T20:58:30Z",
+      "side": 1,
+      "message": "Per style guide, please use `depth !\u003d nullptr`.",
+      "revId": "7f3cb7ff5da5c80aaab3b7f649ee49110ac2f892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3973053d_58c61674",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 8443,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-06-04T20:58:30Z",
+      "side": 1,
+      "message": "Per style guide, please use `stencil !\u003d nullptr`.",
+      "revId": "7f3cb7ff5da5c80aaab3b7f649ee49110ac2f892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52240a22_b1563021",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 8451,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-06-04T20:58:30Z",
+      "side": 1,
+      "message": "spelling: `IsRenderbufferBoundToFramebuffer`",
+      "range": {
+        "startLine": 8451,
+        "startChar": 12,
+        "endLine": 8451,
+        "endChar": 44
+      },
+      "revId": "7f3cb7ff5da5c80aaab3b7f649ee49110ac2f892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28608fec_48e9781c",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 8455,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-06-04T20:58:30Z",
+      "side": 1,
+      "message": "Per style guide, please use `framebuffer \u003d\u003d nullptr`.",
+      "revId": "7f3cb7ff5da5c80aaab3b7f649ee49110ac2f892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8e83047_b7a69bcc",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 8469,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-06-04T20:58:30Z",
+      "side": 1,
+      "message": "Per style guide, please use `depth !\u003d nullptr`.",
+      "revId": "7f3cb7ff5da5c80aaab3b7f649ee49110ac2f892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0b387be_54503616",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 8475,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-06-04T20:58:30Z",
+      "side": 1,
+      "message": "Per style guide, please use `stencil !\u003d nullptr`.",
+      "revId": "7f3cb7ff5da5c80aaab3b7f649ee49110ac2f892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59b71279_6674718d",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 4889,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-06-04T20:58:30Z",
+      "side": 1,
+      "message": "There\u0027s no memoryless plane here, please remove this part.",
+      "range": {
+        "startLine": 4889,
+        "startChar": 59,
+        "endLine": 4889,
+        "endChar": 73
+      },
+      "revId": "7f3cb7ff5da5c80aaab3b7f649ee49110ac2f892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
