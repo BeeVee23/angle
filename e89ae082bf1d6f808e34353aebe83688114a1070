@@ -154,6 +154,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4650cc36_cadff8aa",
+        "filename": "src/libANGLE/validationES3.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1435,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-06-04T18:59:12Z",
+      "side": 1,
+      "message": "The check is still needed. A mutable texture attached to the current framebuffer can be redefined as an immutable texture with a different size while PLS is active.",
+      "parentUuid": "619e1c48_619ac91e",
+      "revId": "e89ae082bf1d6f808e34353aebe83688114a1070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdc3483a_2be802ce",
