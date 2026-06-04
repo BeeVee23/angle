@@ -16,6 +16,29 @@
       "message": "nit: You can replace `clientBuffer` with `gl::EGLClientBufferUsed` now so the front-end knows the backend doesn\u0027t use it.",
       "revId": "57b96fb96dbe6f780bbaa8e1a3a2ca8f4ce4788d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fea1b10d_c6a681b9",
+        "filename": "src/libANGLE/renderer/d3d/d3d11/Buffer11.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-06-04T17:29:17Z",
+      "side": 1,
+      "message": "This logic is now duplicated across all backend, why not keep this logic in front end and turn it into something like `ZeroFillRequired::Yes`/`ZeroFillRequired::No` and pass down to backend in place of `gl::EGLClientBufferUsed clientBufferUsed`?",
+      "range": {
+        "startLine": 362,
+        "startChar": 4,
+        "endLine": 363,
+        "endChar": 87
+      },
+      "revId": "57b96fb96dbe6f780bbaa8e1a3a2ca8f4ce4788d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
