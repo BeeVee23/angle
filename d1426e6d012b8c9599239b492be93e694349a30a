@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f508b07c_0067394d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-04T14:46:02Z",
+      "side": 1,
+      "message": "Ah, `padding` would have been clearer. I read this as \"let\u0027s clear the buffer more slowly (with more overhead)\" 😄",
+      "parentUuid": "059ccb61_461da14c",
+      "revId": "d1426e6d012b8c9599239b492be93e694349a30a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4291f763_4ba24ea3",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 7
@@ -155,6 +173,24 @@
       "side": 1,
       "message": "(Draft: CL:7897546)",
       "parentUuid": "2473a598_301f8d91",
+      "revId": "d1426e6d012b8c9599239b492be93e694349a30a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d2687ac_d47eed8e",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 4892,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-04T14:46:02Z",
+      "side": 1,
+      "message": "Thanks for checking!",
+      "parentUuid": "0f9bd3de_00f06e48",
       "revId": "d1426e6d012b8c9599239b492be93e694349a30a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
