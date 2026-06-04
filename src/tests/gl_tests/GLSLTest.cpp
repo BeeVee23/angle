@@ -4,10 +4,7 @@
 // found in the LICENSE file.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
+#include "common/unsafe_buffers.h"
 #include "test_utils/ANGLETest.h"
 
 #include "test_utils/angle_test_configs.h"
@@ -1113,7 +1110,7 @@ TEST_P(GLSLTest_ES3, FragmentShaderOutputArray)
 
     for (size_t texIndex = 0; texIndex < ArraySize(textures); texIndex++)
     {
-        glBindTexture(GL_TEXTURE_2D, textures[texIndex]);
+        glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(textures[texIndex]));
         glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, getWindowWidth(), getWindowHeight(), 0, GL_RGBA,
                      GL_UNSIGNED_BYTE, nullptr);
     }
@@ -1150,11 +1147,11 @@ void main()
     // Enable all draw buffers.
     for (GLuint texIndex = 0; texIndex < kMaxBuffers; texIndex++)
     {
-        glBindTexture(GL_TEXTURE_2D, textures[texIndex]);
+        glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(textures[texIndex]));
         glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0 + texIndex, GL_TEXTURE_2D,
-                               textures[texIndex], 0);
+                               ANGLE_UNSAFE_TODO(textures[texIndex]), 0);
         glFramebufferTexture2D(GL_READ_FRAMEBUFFER, GL_COLOR_ATTACHMENT0 + texIndex, GL_TEXTURE_2D,
-                               textures[texIndex], 0);
+                               ANGLE_UNSAFE_TODO(textures[texIndex]), 0);
     }
     glDrawBuffers(kMaxBuffers, allBufs);
 
@@ -1199,7 +1196,7 @@ void main()
 
     for (GLint texIndex = 0; texIndex < kDrawBufferCount; ++texIndex)
     {
-        glBindTexture(GL_TEXTURE_2D, textures[texIndex]);
+        glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(textures[texIndex]));
         glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, getWindowWidth(), getWindowHeight(), 0, GL_RGBA,
                      GL_UNSIGNED_BYTE, nullptr);
     }
@@ -1212,9 +1209,9 @@ void main()
     // Enable all draw buffers.
     for (GLint texIndex = 0; texIndex < kDrawBufferCount; ++texIndex)
     {
-        glBindTexture(GL_TEXTURE_2D, textures[texIndex]);
+        glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(textures[texIndex]));
         glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0 + texIndex, GL_TEXTURE_2D,
-                               textures[texIndex], 0);
+                               ANGLE_UNSAFE_TODO(textures[texIndex]), 0);
     }
     glDrawBuffers(kDrawBufferCount, allBufs);
 
@@ -1553,7 +1550,7 @@ TEST_P(GLSLTest_ES3, GLVertexIDIntegerTextureDrawElements)
         {
             glDrawElements(GL_POINTS, count, GL_UNSIGNED_SHORT,
                            reinterpret_cast<const void *>(first * 2u));
-            GLint expected = indexData[first + count - 1];
+            GLint expected = ANGLE_UNSAFE_TODO(indexData[first + count - 1]);
             GLint actual   = GetFirstIntPixelRedValue();
             EXPECT_EQ(expected, actual);
         }
@@ -1608,7 +1605,7 @@ TEST_P(GLSLTest_ES3, GLVertexIDIntegerTextureDrawElementsU8)
         {
             glDrawElements(GL_POINTS, count, GL_UNSIGNED_BYTE,
                            reinterpret_cast<const void *>(first));
-            GLint expected = indexData[first + count - 1];
+            GLint expected = ANGLE_UNSAFE_TODO(indexData[first + count - 1]);
             GLint actual   = GetFirstIntPixelRedValue();
             EXPECT_EQ(expected, actual);
         }
@@ -1623,7 +1620,7 @@ void GLVertexIDIntegerTextureDrawElementsU8Line_Helper(size_t first, const GLuby
     GLint pixels[8];
     glReadPixels(0, 0, 2, 1, GL_RGBA_INTEGER, GL_INT, pixels);
 
-    GLint expected = indices[first + 1];
+    GLint expected = ANGLE_UNSAFE_TODO(indices[first + 1]);
     EXPECT_EQ(expected, pixels[0]);
     EXPECT_EQ(expected, pixels[4]);
 }
@@ -1764,8 +1761,8 @@ TEST_P(GLSLTest_ES3, GLVertexIDIntegerTextureDrawElementsU8LineIds)
 
     for (size_t i = 0; i < kNumIndices; ++i)
     {
-        const int expected = i % 2 ? kDefaultValue : indexData[i + 1];
-        const int actual   = pixels[i * 4];
+        const int expected = i % 2 ? kDefaultValue : ANGLE_UNSAFE_TODO(indexData[i + 1]);
+        const int actual   = ANGLE_UNSAFE_TODO(pixels[i * 4]);
         EXPECT_EQ(expected, actual);
     }
 
@@ -2957,15 +2954,16 @@ TEST_P(GLSLTest, ArrayOfStructContainingArrayOfSamplers)
     GLTexture textures[4];
     GLColor expected = MakeGLColor(32, 64, 96, 255);
     GLubyte data[8]  = {};  // 4 bytes of padding, so that texture can be initialized with 4 bytes
-    memcpy(data, expected.data(), sizeof(expected));
+    ANGLE_UNSAFE_TODO(memcpy(data, expected.data(), sizeof(expected)));
     for (int i = 0; i < 4; i++)
     {
         int outerIdx = i % 2;
         int innerIdx = i / 2;
         glActiveTexture(GL_TEXTURE0 + i);
-        glBindTexture(GL_TEXTURE_2D, textures[i]);
+        glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(textures[i]));
         // Each element provides two components.
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, 1, 1, 0, GL_RGBA, GL_UNSIGNED_BYTE, data + i);
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, 1, 1, 0, GL_RGBA, GL_UNSIGNED_BYTE,
+                     ANGLE_UNSAFE_TODO(data + i));
         std::stringstream uniformName;
         uniformName << "test[" << innerIdx << "].data[" << outerIdx << "]";
         // Then send it as a uniform
@@ -3906,7 +3904,7 @@ void main()
     std::array<uint32_t, 12> readback = {};
     void *mapped =
         glMapBufferRange(GL_SHADER_STORAGE_BUFFER, 0, sizeof(kInitialData), GL_MAP_READ_BIT);
-    memcpy(readback.data(), mapped, sizeof(kInitialData));
+    ANGLE_UNSAFE_TODO(memcpy(readback.data(), mapped, sizeof(kInitialData)));
     glUnmapBuffer(GL_SHADER_STORAGE_BUFFER);
     ASSERT_GL_NO_ERROR();
 
@@ -4127,10 +4125,10 @@ void main() {
     const GLuint *ptr = reinterpret_cast<const GLuint *>(
         glMapBufferRange(GL_SHADER_STORAGE_BUFFER, 0, sizeof(kOutputInitData), GL_MAP_READ_BIT));
     EXPECT_FALSE(ptr[0]);
-    EXPECT_TRUE(ptr[1]);
-    EXPECT_FALSE(ptr[2]);
-    EXPECT_TRUE(ptr[3]);
-    EXPECT_TRUE(ptr[4]);
+    ANGLE_UNSAFE_TODO(EXPECT_TRUE(ptr[1]));
+    ANGLE_UNSAFE_TODO(EXPECT_FALSE(ptr[2]));
+    ANGLE_UNSAFE_TODO(EXPECT_TRUE(ptr[3]));
+    ANGLE_UNSAFE_TODO(EXPECT_TRUE(ptr[4]));
     glUnmapBuffer(GL_SHADER_STORAGE_BUFFER);
 }
 
@@ -5130,7 +5128,7 @@ TEST_P(GLSLTest_ES31, ArraysOfArraysSampler)
             // First generate the texture
             int textureUnit = i * 2 + j;
             glActiveTexture(GL_TEXTURE0 + textureUnit);
-            glBindTexture(GL_TEXTURE_2D, textures[i][j]);
+            glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(textures[i][j]));
             GLint texData[2] = {i + 1, j + 1};
             glTexImage2D(GL_TEXTURE_2D, 0, GL_RG32I, 1, 1, 0, GL_RG_INTEGER, GL_INT, &texData[0]);
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
@@ -5203,12 +5201,12 @@ TEST_P(GLSLTest_ES31, ArraysOfArraysImage)
         {
             for (int k = 0; k < 3; k++)
             {
-                glBindTexture(GL_TEXTURE_2D, images[i][j][k]);
+                glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(images[i][j][k]));
                 glTexStorage2D(GL_TEXTURE_2D, 1, GL_R32UI, 1, 1);
                 glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, 1, 1, GL_RED_INTEGER, GL_UNSIGNED_INT,
                                 &imageData);
-                glBindImageTexture(i * 6 + j * 3 + k, images[i][j][k], 0, GL_FALSE, 0, GL_READ_ONLY,
-                                   GL_R32UI);
+                glBindImageTexture(i * 6 + j * 3 + k, ANGLE_UNSAFE_TODO(images[i][j][k]), 0,
+                                   GL_FALSE, 0, GL_READ_ONLY, GL_R32UI);
                 EXPECT_GL_NO_ERROR();
             }
         }
@@ -5222,7 +5220,7 @@ TEST_P(GLSLTest_ES31, ArraysOfArraysImage)
     // read back
     const GLuint *ptr = reinterpret_cast<const GLuint *>(
         glMapBufferRange(GL_SHADER_STORAGE_BUFFER, 0, sizeof(outputInitData), GL_MAP_READ_BIT));
-    memcpy(outputInitData, ptr, sizeof(outputInitData));
+    ANGLE_UNSAFE_TODO(memcpy(outputInitData, ptr, sizeof(outputInitData)));
     EXPECT_EQ(outputInitData[0], imageData * 1 * 2 * 3);
     glUnmapBuffer(GL_SHADER_STORAGE_BUFFER);
 }
@@ -5310,13 +5308,13 @@ TEST_P(GLSLTest_ES31, ConsecutiveArraysOfArraysImage)
         {
             for (int col = 0; col < kImage1Cols; col++)
             {
-                glBindTexture(GL_TEXTURE_2D, images1[layer][row][col]);
+                glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(images1[layer][row][col]));
                 glTexStorage2D(GL_TEXTURE_2D, 1, GL_R32UI, 1, 1);
                 glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, 1, 1, GL_RED_INTEGER, GL_UNSIGNED_INT,
                                 &kImage1Data);
                 glBindImageTexture(kImage1Binding + (layer * kImage1Rows + row) * kImage1Cols + col,
-                                   images1[layer][row][col], 0, GL_FALSE, 0, GL_READ_ONLY,
-                                   GL_R32UI);
+                                   ANGLE_UNSAFE_TODO(images1[layer][row][col]), 0, GL_FALSE, 0,
+                                   GL_READ_ONLY, GL_R32UI);
                 EXPECT_GL_NO_ERROR();
             }
         }
@@ -5328,12 +5326,13 @@ TEST_P(GLSLTest_ES31, ConsecutiveArraysOfArraysImage)
     {
         for (int col = 0; col < kImage2Cols; col++)
         {
-            glBindTexture(GL_TEXTURE_2D, images2[row][col]);
+            glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(images2[row][col]));
             glTexStorage2D(GL_TEXTURE_2D, 1, GL_R32UI, 1, 1);
             glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, 1, 1, GL_RED_INTEGER, GL_UNSIGNED_INT,
                             &kImage2Data);
-            glBindImageTexture(kImage2Binding + row * kImage2Cols + col, images2[row][col], 0,
-                               GL_FALSE, 0, GL_READ_ONLY, GL_R32UI);
+            glBindImageTexture(kImage2Binding + row * kImage2Cols + col,
+                               ANGLE_UNSAFE_TODO(images2[row][col]), 0, GL_FALSE, 0, GL_READ_ONLY,
+                               GL_R32UI);
             EXPECT_GL_NO_ERROR();
         }
     }
@@ -5439,11 +5438,11 @@ void main(void)
     {
         for (size_t col = 0; col < kImageCols; col++)
         {
-            glBindTexture(GL_TEXTURE_2D, images[row][col]);
+            glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(images[row][col]));
             glTexStorage2D(GL_TEXTURE_2D, 1, GL_R32F, 1, 1);
             glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, 1, 1, GL_RED, GL_FLOAT, &kImageData);
-            glBindImageTexture(row * kImageCols + col, images[row][col], 0, GL_FALSE, 0,
-                               GL_READ_WRITE, GL_R32F);
+            glBindImageTexture(row * kImageCols + col, ANGLE_UNSAFE_TODO(images[row][col]), 0,
+                               GL_FALSE, 0, GL_READ_WRITE, GL_R32F);
             EXPECT_GL_NO_ERROR();
         }
     }
@@ -5513,16 +5512,16 @@ void main(void)
         glMapBufferRange(GL_SHADER_STORAGE_BUFFER, 0, sizeof(kOutputInitData), GL_MAP_READ_BIT));
 
     EXPECT_EQ(ptr[0], kImage2Data[0]);
-    EXPECT_EQ(ptr[1], kImage2Data[1]);
-    EXPECT_NEAR(ptr[2], 135.0f, 0.0001f);
-    EXPECT_EQ(ptr[3], kImage2Data[3]);
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(ptr[1], kImage2Data[1]));
+    ANGLE_UNSAFE_TODO(EXPECT_NEAR(ptr[2], 135.0f, 0.0001f));
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(ptr[3], kImage2Data[3]));
 
-    EXPECT_NEAR(ptr[4], 1234.5f, 0.0001f);
-    EXPECT_NEAR(ptr[5], kImage2Data[0], 0.0001f);
-    EXPECT_NEAR(ptr[6], kImage2Size, 0.0001f);
-    EXPECT_NEAR(ptr[7], 678.0f, 0.0001f);
-    EXPECT_NEAR(ptr[8], kImage2Data[2], 0.0001f);
-    EXPECT_NEAR(ptr[9], kImage2Data[3], 0.0001f);
+    ANGLE_UNSAFE_TODO(EXPECT_NEAR(ptr[4], 1234.5f, 0.0001f));
+    ANGLE_UNSAFE_TODO(EXPECT_NEAR(ptr[5], kImage2Data[0], 0.0001f));
+    ANGLE_UNSAFE_TODO(EXPECT_NEAR(ptr[6], kImage2Size, 0.0001f));
+    ANGLE_UNSAFE_TODO(EXPECT_NEAR(ptr[7], 678.0f, 0.0001f));
+    ANGLE_UNSAFE_TODO(EXPECT_NEAR(ptr[8], kImage2Data[2], 0.0001f));
+    ANGLE_UNSAFE_TODO(EXPECT_NEAR(ptr[9], kImage2Data[3], 0.0001f));
 
     glUnmapBuffer(GL_SHADER_STORAGE_BUFFER);
 }
@@ -5793,13 +5792,14 @@ void main() {
     GLTexture textures[2];
     GLColor expected = MakeGLColor(32, 64, 96, 255);
     GLubyte data[6]  = {};  // Two bytes of padding, so that texture can be initialized with 4 bytes
-    memcpy(data, expected.data(), sizeof(expected));
+    ANGLE_UNSAFE_TODO(memcpy(data, expected.data(), sizeof(expected)));
     for (int i = 0; i < 2; i++)
     {
         glActiveTexture(GL_TEXTURE0 + i);
-        glBindTexture(GL_TEXTURE_2D, textures[i]);
+        glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(textures[i]));
         // Each element provides two components.
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, 1, 1, 0, GL_RGBA, GL_UNSIGNED_BYTE, data + 2 * i);
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, 1, 1, 0, GL_RGBA, GL_UNSIGNED_BYTE,
+                     ANGLE_UNSAFE_TODO(data + 2 * i));
         std::stringstream uniformName;
         uniformName << "test.data[" << i << "]";
         // Then send it as a uniform
@@ -5849,13 +5849,14 @@ void main() {
     GLTexture textures[2];
     GLColor expected = MakeGLColor(32, 64, 96, 255);
     GLubyte data[6]  = {};  // Two bytes of padding, so that texture can be initialized with 4 bytes
-    memcpy(data, expected.data(), sizeof(expected));
+    ANGLE_UNSAFE_TODO(memcpy(data, expected.data(), sizeof(expected)));
     for (int i = 0; i < 2; i++)
     {
         glActiveTexture(GL_TEXTURE0 + i);
-        glBindTexture(GL_TEXTURE_2D, textures[i]);
+        glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(textures[i]));
         // Each element provides two components.
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, 1, 1, 0, GL_RGBA, GL_UNSIGNED_BYTE, data + 2 * i);
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, 1, 1, 0, GL_RGBA, GL_UNSIGNED_BYTE,
+                     ANGLE_UNSAFE_TODO(data + 2 * i));
         std::stringstream uniformName;
         uniformName << "test[" << i << "].data";
         // Then send it as a uniform
@@ -5899,7 +5900,7 @@ void main() {
             // First generate the texture
             int textureUnit = i * 2 + j;
             glActiveTexture(GL_TEXTURE0 + textureUnit);
-            glBindTexture(GL_TEXTURE_2D, textures[i][j]);
+            glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(textures[i][j]));
             GLint texData[2] = {i + 1, j + 1};
             glTexImage2D(GL_TEXTURE_2D, 0, GL_RG32I, 1, 1, 0, GL_RG_INTEGER, GL_INT, &texData[0]);
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
@@ -5962,7 +5963,7 @@ void main() {
                     // First generate the texture
                     int textureUnit = l + 2 * (k + 2 * (j + 2 * i));
                     glActiveTexture(GL_TEXTURE0 + textureUnit);
-                    glBindTexture(GL_TEXTURE_2D, textures[i][j][k][l]);
+                    glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(textures[i][j][k][l]));
                     GLint texData[4] = {i + 1, j + 1, k + 1, l + 1};
                     glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA32I, 1, 1, 0, GL_RGBA_INTEGER, GL_INT,
                                  &texData[0]);
@@ -6033,21 +6034,22 @@ void main() {
     {
         for (int j = 0; j < 3; j++)
         {
-            GLTexture *arrays[]     = {&textures[i][j].data1[0], &textures[i][j].data2[0]};
+            GLTexture *arrays[]     = {&ANGLE_UNSAFE_TODO(textures[i][j]).data1[0],
+                                       &ANGLE_UNSAFE_TODO(textures[i][j]).data2[0]};
             size_t arrayLengths[]   = {2, 3};
             size_t arrayOffsets[]   = {0, 2};
             size_t totalArrayLength = 5;
             for (int k = 0; k < 2; k++)
             {
-                GLTexture *array   = arrays[k];
-                size_t arrayLength = arrayLengths[k];
-                size_t arrayOffset = arrayOffsets[k];
+                GLTexture *array   = ANGLE_UNSAFE_TODO(arrays[k]);
+                size_t arrayLength = ANGLE_UNSAFE_TODO(arrayLengths[k]);
+                size_t arrayOffset = ANGLE_UNSAFE_TODO(arrayOffsets[k]);
                 for (int l = 0; l < static_cast<int>(arrayLength); l++)
                 {
                     // First generate the texture
                     int textureUnit = arrayOffset + l + totalArrayLength * (j + 3 * i);
                     glActiveTexture(GL_TEXTURE0 + textureUnit);
-                    glBindTexture(GL_TEXTURE_2D, array[l]);
+                    glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(array[l]));
                     GLint texData[4] = {i + 1, j + 1, k + 1, l + 1};
                     glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA32I, 1, 1, 0, GL_RGBA_INTEGER, GL_INT,
                                  &texData[0]);
@@ -6110,7 +6112,7 @@ void main() {
                 // First generate the texture
                 int textureUnit = k + 2 * (j + 2 * i);
                 glActiveTexture(GL_TEXTURE0 + textureUnit);
-                glBindTexture(GL_TEXTURE_2D, textures[i][j][k]);
+                glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(textures[i][j][k]));
                 GLint texData[4]        = {i + 1, j + 1, k + 1, 1};
                 GLubyte texDataFloat[4] = {static_cast<GLubyte>((i + 1) * 64 - 1),
                                            static_cast<GLubyte>((j + 1) * 64 - 1),
@@ -6182,7 +6184,7 @@ void main() {
             // First generate the texture
             int textureUnit = i * 3 + j;
             glActiveTexture(GL_TEXTURE0 + textureUnit);
-            glBindTexture(GL_TEXTURE_2D, textures[i][j]);
+            glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(textures[i][j]));
             GLint texData[2] = {i + 1, j + 1};
             glTexImage2D(GL_TEXTURE_2D, 0, GL_RG32I, 1, 1, 0, GL_RG_INTEGER, GL_INT, &texData[0]);
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
@@ -6241,7 +6243,7 @@ void main() {
             // First generate the texture
             int textureUnit = i * 3 + j;
             glActiveTexture(GL_TEXTURE0 + textureUnit);
-            glBindTexture(GL_TEXTURE_2D, textures[i][j]);
+            glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(textures[i][j]));
             GLint texData[2] = {i + 1, j + 1};
             glTexImage2D(GL_TEXTURE_2D, 0, GL_RG32I, 1, 1, 0, GL_RG_INTEGER, GL_INT, &texData[0]);
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
@@ -6313,7 +6315,7 @@ void main() {
                     // First generate the texture
                     int textureUnit = l + 2 * (k + 2 * (j + 2 * i));
                     glActiveTexture(GL_TEXTURE0 + textureUnit);
-                    glBindTexture(GL_TEXTURE_2D, textures[i][j][k][l]);
+                    glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(textures[i][j][k][l]));
                     GLint texData[4] = {i + 1, j + 1, k + 1, l + 1};
                     glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA32I, 1, 1, 0, GL_RGBA_INTEGER, GL_INT,
                                  &texData[0]);
@@ -6391,7 +6393,7 @@ void main() {
                 // First generate the texture
                 int textureUnit = k + 4 * (j + 3 * i);
                 glActiveTexture(GL_TEXTURE0 + textureUnit);
-                glBindTexture(GL_TEXTURE_2D, textures1[i][j][k]);
+                glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(textures1[i][j][k]));
                 GLint texData[3] = {i + 1, j + 1, k + 1};
                 glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB32I, 1, 1, 0, GL_RGB_INTEGER, GL_INT,
                              &texData[0]);
@@ -6412,7 +6414,7 @@ void main() {
         // First generate the texture
         int textureUnit = 2 * 3 * 4 + k;
         glActiveTexture(GL_TEXTURE0 + textureUnit);
-        glBindTexture(GL_TEXTURE_2D, textures2[k]);
+        glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(textures2[k]));
         GLint texData[3] = {7 + 1, 8 + 1, k + 1};
         glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB32I, 1, 1, 0, GL_RGB_INTEGER, GL_INT, &texData[0]);
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
@@ -11735,9 +11737,9 @@ uint32_t FillBuffer(const std::pair<uint32_t, uint32_t> matrixDims[],
     size_t offset = 0;
     for (size_t m = 0; m < matrixCount; ++m)
     {
-        uint32_t cols   = matrixDims[m].first;
-        uint32_t rows   = matrixDims[m].second;
-        bool isColMajor = matrixIsColMajor[m] != isTransposed;
+        uint32_t cols   = ANGLE_UNSAFE_TODO(matrixDims[m]).first;
+        uint32_t rows   = ANGLE_UNSAFE_TODO(matrixDims[m]).second;
+        bool isColMajor = ANGLE_UNSAFE_TODO(matrixIsColMajor[m]) != isTransposed;
 
         uint32_t arraySize              = isColMajor ? cols : rows;
         uint32_t arrayElementComponents = isColMajor ? rows : cols;
@@ -11755,7 +11757,7 @@ uint32_t FillBuffer(const std::pair<uint32_t, uint32_t> matrixDims[],
                 uint32_t row = isColMajor ? c : i;
                 uint32_t col = isColMajor ? i : c;
 
-                data[offset + i * stride + c] = col * 4 + row;
+                ANGLE_UNSAFE_TODO(data[offset + i * stride + c]) = col * 4 + row;
             }
         }
 
@@ -11799,7 +11801,7 @@ bool VerifyBuffer(GLuint buffer, const T data[], uint32_t dataSize)
     const T *ptr = reinterpret_cast<const T *>(
         glMapBufferRange(GL_SHADER_STORAGE_BUFFER, 0, sizeInBytes, GL_MAP_READ_BIT));
 
-    bool isCorrect = memcmp(ptr, data, sizeInBytes) == 0;
+    bool isCorrect = ANGLE_UNSAFE_TODO(memcmp(ptr, data, sizeInBytes)) == 0;
     glUnmapBuffer(GL_SHADER_STORAGE_BUFFER);
 
     return isCorrect;
@@ -13422,10 +13424,10 @@ void main(void)
     const GLuint *ptr = reinterpret_cast<const GLuint *>(
         glMapBufferRange(GL_SHADER_STORAGE_BUFFER, 0, sizeof(outputInitData), GL_MAP_READ_BIT));
     EXPECT_EQ(ptr[0], inputData);
-    EXPECT_EQ(ptr[1], uniformData);
-    EXPECT_NEAR(ptr[2], textureData.R, 1.0);
-    EXPECT_EQ(ptr[3], acData);
-    EXPECT_EQ(ptr[4], imageData);
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(ptr[1], uniformData));
+    ANGLE_UNSAFE_TODO(EXPECT_NEAR(ptr[2], textureData.R, 1.0));
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(ptr[3], acData));
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(ptr[4], imageData));
 
     glUnmapBuffer(GL_SHADER_STORAGE_BUFFER);
 }
@@ -13508,7 +13510,7 @@ void main(void)
         {
             int textureUnit = dim1 * 3 + dim2;
             glActiveTexture(GL_TEXTURE0 + textureUnit);
-            glBindTexture(GL_TEXTURE_2D, textures[dim1][dim2]);
+            glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(textures[dim1][dim2]));
             glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, 1, 1, 0, GL_RGBA, GL_UNSIGNED_BYTE,
                          &kTextureData[textureUnit]);
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
@@ -13617,7 +13619,7 @@ void main(void)
         {
             int textureUnit = dim1 * 3 + dim2;
             glActiveTexture(GL_TEXTURE0 + textureUnit);
-            glBindTexture(GL_TEXTURE_2D, textures[dim1][dim2]);
+            glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(textures[dim1][dim2]));
             glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, 1, 1, 0, GL_RGBA, GL_UNSIGNED_BYTE,
                          &kTextureData[textureUnit]);
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
@@ -13768,7 +13770,7 @@ outbuf.success = uint(sampler3DAndAtomicCounter(smplr, 0u, ac));
             {
                 int textureUnit = (dim1 * 3 + dim2) * 4 + dim3;
                 glActiveTexture(GL_TEXTURE0 + textureUnit);
-                glBindTexture(GL_TEXTURE_2D, textures[dim1][dim2][dim3]);
+                glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(textures[dim1][dim2][dim3]));
                 glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, 1, 1, 0, GL_RGBA, GL_UNSIGNED_BYTE,
                              &kTextureData[textureUnit]);
                 glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
@@ -13981,7 +13983,7 @@ void main(void)
             {
                 int textureUnit = (dim1 * 3 + dim2) * 4 + dim3;
                 glActiveTexture(GL_TEXTURE0 + textureUnit);
-                glBindTexture(GL_TEXTURE_2D, textures[dim1][dim2][dim3]);
+                glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(textures[dim1][dim2][dim3]));
                 glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, 1, 1, 0, GL_RGBA, GL_UNSIGNED_BYTE,
                              &kTextureData[textureUnit]);
                 glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
@@ -14109,7 +14111,7 @@ void main(void)
         {
             int textureUnit = dim1 * 3 + dim2;
             glActiveTexture(GL_TEXTURE0 + textureUnit);
-            glBindTexture(GL_TEXTURE_2D, textures[dim1][dim2]);
+            glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(textures[dim1][dim2]));
             glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, 1, 1, 0, GL_RGBA, GL_UNSIGNED_BYTE,
                          &kTextureData[textureUnit]);
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
@@ -19503,7 +19505,7 @@ void main() {
         GL_SHADER_STORAGE_BUFFER, 0, sizeof(GLuint) * kOutputInitData.size(), GL_MAP_READ_BIT));
     for (int i = 0; i < static_cast<int>(kInputUniform.size()); ++i)
     {
-        EXPECT_EQ(kInputUniform[i], outputData[i]);
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(kInputUniform[i], outputData[i]));
     }
 }
 
@@ -19585,7 +19587,7 @@ void main() {
                                              kInput2Data, kInput2Data, kInput2Data};
     for (int i = 0; i < static_cast<int>(kWant.size()); ++i)
     {
-        EXPECT_EQ(kWant[i], outputData[i]);
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(kWant[i], outputData[i]));
     }
 }
 
@@ -21735,7 +21737,7 @@ TEST_P(GLSLTest_ES3, UnderscoresWorkWithOutArrays)
 
     for (size_t texIndex = 0; texIndex < ArraySize(textures); texIndex++)
     {
-        glBindTexture(GL_TEXTURE_2D, textures[texIndex]);
+        glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(textures[texIndex]));
         glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, getWindowWidth(), getWindowHeight(), 0, GL_RGBA,
                      GL_UNSIGNED_BYTE, nullptr);
     }
@@ -21766,11 +21768,11 @@ void main()
     // Enable all draw buffers.
     for (GLuint texIndex = 0; texIndex < kMaxBuffers; texIndex++)
     {
-        glBindTexture(GL_TEXTURE_2D, textures[texIndex]);
+        glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(textures[texIndex]));
         glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0 + texIndex, GL_TEXTURE_2D,
-                               textures[texIndex], 0);
+                               ANGLE_UNSAFE_TODO(textures[texIndex]), 0);
         glFramebufferTexture2D(GL_READ_FRAMEBUFFER, GL_COLOR_ATTACHMENT0 + texIndex, GL_TEXTURE_2D,
-                               textures[texIndex], 0);
+                               ANGLE_UNSAFE_TODO(textures[texIndex]), 0);
     }
     glDrawBuffers(kMaxBuffers, allBufs);
 

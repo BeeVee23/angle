@@ -4,10 +4,7 @@
 // found in the LICENSE file.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
+#include "common/unsafe_buffers.h"
 #include "test_utils/ANGLETest.h"
 #include "test_utils/gl_raii.h"
 
@@ -538,7 +535,7 @@ TEST_P(BufferDataTestES3, BufferResizing)
     uint8_t srcBytes[numBytes];
     for (size_t i = 0; i < numBytes; ++i)
     {
-        srcBytes[i] = static_cast<uint8_t>(i);
+        ANGLE_UNSAFE_TODO(srcBytes[i]) = static_cast<uint8_t>(i);
     }
 
     void *dest = glMapBufferRange(GL_ARRAY_BUFFER, 0, numBytes,
@@ -546,7 +543,7 @@ TEST_P(BufferDataTestES3, BufferResizing)
 
     ASSERT_GL_NO_ERROR();
 
-    memcpy(dest, srcBytes, numBytes);
+    ANGLE_UNSAFE_TODO(memcpy(dest, srcBytes, numBytes));
     glUnmapBuffer(GL_ARRAY_BUFFER);
 
     EXPECT_GL_NO_ERROR();
@@ -558,7 +555,7 @@ TEST_P(BufferDataTestES3, BufferResizing)
     uint8_t zeros[numBytes];
     for (size_t i = 0; i < numBytes; ++i)
     {
-        zeros[i] = 0;
+        ANGLE_UNSAFE_TODO(zeros[i]) = 0;
     }
     glBufferData(GL_COPY_WRITE_BUFFER, numBytes, zeros, GL_STATIC_DRAW);
     glCopyBufferSubData(GL_ARRAY_BUFFER, GL_COPY_WRITE_BUFFER, 0, 0, numBytes);
@@ -573,7 +570,7 @@ TEST_P(BufferDataTestES3, BufferResizing)
 
     for (size_t i = 0; i < numBytes; ++i)
     {
-        EXPECT_EQ(srcBytes[i], data[i]);
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(srcBytes[i], data[i]));
     }
     glUnmapBuffer(GL_COPY_WRITE_BUFFER);
 
@@ -650,7 +647,7 @@ void main()
     EXPECT_GL_NO_ERROR();
     for (size_t i = 0; i < numElements; ++i)
     {
-        EXPECT_EQ(srcData[i], data[i]);
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(srcData[i], data[i]));
     }
     glUnmapBuffer(GL_PIXEL_UNPACK_BUFFER);
     EXPECT_GL_NO_ERROR();
@@ -726,7 +723,7 @@ void main()
     uint8_t *data = reinterpret_cast<uint8_t *>(glMapBufferRange(
         GL_PIXEL_UNPACK_BUFFER, 0, numElements, GL_MAP_WRITE_BIT | GL_MAP_UNSYNCHRONIZED_BIT));
     EXPECT_GL_NO_ERROR();
-    memcpy(data, srcData.data(), srcData.size());
+    ANGLE_UNSAFE_TODO(memcpy(data, srcData.data(), srcData.size()));
     glUnmapBuffer(GL_PIXEL_UNPACK_BUFFER);
     EXPECT_GL_NO_ERROR();
 
@@ -736,7 +733,7 @@ void main()
     EXPECT_GL_NO_ERROR();
     for (size_t i = 0; i < numElements; ++i)
     {
-        EXPECT_EQ(srcData[i], data[i]);
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(srcData[i], data[i]));
     }
     glUnmapBuffer(GL_PIXEL_UNPACK_BUFFER);
     EXPECT_GL_NO_ERROR();
@@ -788,9 +785,9 @@ TEST_P(BufferDataTestES3, MapBufferRangeUnsynchronizedBit)
     for (size_t i = 0; i < numElements; ++i)
     {
         // Allow for the possibility that data matches either "dstData" or "srcData"
-        if (dstData[i] != data[i])
+        if (dstData[i] != ANGLE_UNSAFE_TODO(data[i]))
         {
-            EXPECT_EQ(srcData[i], data[i]);
+            ANGLE_UNSAFE_TODO(EXPECT_EQ(srcData[i], data[i]));
         }
     }
     glUnmapBuffer(GL_COPY_WRITE_BUFFER);
@@ -802,7 +799,7 @@ TEST_P(BufferDataTestES3, MapBufferRangeUnsynchronizedBit)
     EXPECT_GL_NO_ERROR();
     for (size_t i = 0; i < numElements; ++i)
     {
-        EXPECT_EQ(srcData[i], data[i]);
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(srcData[i], data[i]));
     }
     glUnmapBuffer(GL_COPY_WRITE_BUFFER);
     EXPECT_GL_NO_ERROR();
@@ -842,7 +839,7 @@ TEST_P(BufferDataTest, MapBufferOES)
     void *mapPtr = glMapBufferOES(GL_ARRAY_BUFFER, GL_WRITE_ONLY_OES);
     ASSERT_NE(nullptr, mapPtr);
     ASSERT_GL_NO_ERROR();
-    memcpy(mapPtr, data.data(), data.size());
+    ANGLE_UNSAFE_TODO(memcpy(mapPtr, data.data(), data.size()));
     glUnmapBufferOES(GL_ARRAY_BUFFER);
 
     // Validate data with EXT_map_buffer_range
@@ -850,7 +847,7 @@ TEST_P(BufferDataTest, MapBufferOES)
     ASSERT_NE(nullptr, readMapPtr);
     ASSERT_GL_NO_ERROR();
     std::vector<uint8_t> actualData(data.size());
-    memcpy(actualData.data(), readMapPtr, data.size());
+    ANGLE_UNSAFE_TODO(memcpy(actualData.data(), readMapPtr, data.size()));
     glUnmapBufferOES(GL_ARRAY_BUFFER);
 
     EXPECT_EQ(data, actualData);
@@ -911,10 +908,10 @@ void main()
     EXPECT_GL_NO_ERROR();
     for (int i = 0; i < kNumVertices; ++i)
     {
-        data[4 * i]     = 0;
-        data[4 * i + 1] = 255;
-        data[4 * i + 2] = 0;
-        data[4 * i + 3] = 255;
+        ANGLE_UNSAFE_TODO(data[4 * i])     = 0;
+        ANGLE_UNSAFE_TODO(data[4 * i + 1]) = 255;
+        ANGLE_UNSAFE_TODO(data[4 * i + 2]) = 0;
+        ANGLE_UNSAFE_TODO(data[4 * i + 3]) = 255;
     }
     glUnmapBufferOES(GL_ARRAY_BUFFER);
     EXPECT_GL_NO_ERROR();
@@ -967,7 +964,7 @@ TEST_P(BufferDataTest, MapWriteArrayBufferDataDrawQuad)
     void *mapPtr = glMapBufferOES(GL_ARRAY_BUFFER, GL_WRITE_ONLY_OES);
     ASSERT_NE(nullptr, mapPtr);
     ASSERT_GL_NO_ERROR();
-    memcpy(mapPtr, data2.data(), sizeof(GLfloat) * data2.size());
+    ANGLE_UNSAFE_TODO(memcpy(mapPtr, data2.data(), sizeof(GLfloat) * data2.size()));
     glUnmapBufferOES(GL_ARRAY_BUFFER);
 
     drawQuad(mProgram, "position", 0.5f);
@@ -1014,7 +1011,7 @@ TEST_P(BufferDataTest, MapWriteArrayBufferDataDrawArrays)
     void *mapPtr = glMapBufferOES(GL_ARRAY_BUFFER, GL_WRITE_ONLY_OES);
     ASSERT_NE(nullptr, mapPtr);
     ASSERT_GL_NO_ERROR();
-    memcpy(mapPtr, data2.data(), sizeof(GLfloat) * data2.size());
+    ANGLE_UNSAFE_TODO(memcpy(mapPtr, data2.data(), sizeof(GLfloat) * data2.size()));
     glUnmapBufferOES(GL_ARRAY_BUFFER);
 
     glDrawArrays(GL_TRIANGLES, 0, 6);
@@ -1348,7 +1345,7 @@ void main()
     void *mappedBuffer = glMapBufferRange(GL_UNIFORM_BUFFER, 0, sizeof(kInitialData),
                                           GL_MAP_WRITE_BIT | GL_MAP_INVALIDATE_BUFFER_BIT);
 
-    memcpy(mappedBuffer, kUpdateData1.data(), sizeof(kInitialData));
+    ANGLE_UNSAFE_TODO(memcpy(mappedBuffer, kUpdateData1.data(), sizeof(kInitialData)));
 
     glUnmapBuffer(GL_UNIFORM_BUFFER);
     EXPECT_GL_NO_ERROR();
@@ -1424,8 +1421,9 @@ TEST_P(BufferDataTest, UnalignedVertexAttribPointer)
     std::vector<uint8_t> updateData(stride * 6);
     for (int vertexIndex = 0; vertexIndex < 6; vertexIndex++)
     {
-        memcpy(updateData.data() + stride * vertexIndex, quadVertices[vertexIndex].data(),
-               quadVertices[vertexIndex].size() * sizeof(float));
+        ANGLE_UNSAFE_TODO(memcpy(updateData.data() + stride * vertexIndex,
+                                 quadVertices[vertexIndex].data(),
+                                 quadVertices[vertexIndex].size() * sizeof(float)));
     }
     GLintptr lastQuadVertexStartPtr = offset + (vertexCount - 6) * stride;
     glBufferSubData(GL_ARRAY_BUFFER, lastQuadVertexStartPtr, updateData.size(), updateData.data());
@@ -1476,7 +1474,7 @@ TEST_P(BufferDataTestES3, BufferDataWithNullFollowedByMap)
                          GL_MAP_WRITE_BIT | GL_MAP_UNSYNCHRONIZED_BIT));
     ASSERT_NE(nullptr, mapPtr);
     ASSERT_GL_NO_ERROR();
-    memcpy(mapPtr, kZeros.data(), sizeof(GLfloat) * kZeros.size());
+    ANGLE_UNSAFE_TODO(memcpy(mapPtr, kZeros.data(), sizeof(GLfloat) * kZeros.size()));
     glUnmapBuffer(GL_ARRAY_BUFFER);
     ASSERT_GL_NO_ERROR();
 
@@ -1656,9 +1654,9 @@ TEST_P(BufferStorageTestES3, BufferStorageClobber)
         ASSERT_GL_NO_ERROR();
         for (size_t i = 0; i < readBackSize; i++)
         {
-            EXPECT_EQ(mapped[i], data0[i])
+            ANGLE_UNSAFE_TODO(EXPECT_EQ(mapped[i], data0[i]))
                 << "Expected " << static_cast<int>(data0[i]) << " at index " << i << ", got "
-                << static_cast<int>(mapped[i]);
+                << static_cast<int>(ANGLE_UNSAFE_TODO(mapped[i]));
         }
     }
 }
@@ -1715,7 +1713,7 @@ TEST_P(BufferStorageTestES3, StorageBufferMapBufferOES)
     void *mapPtr = glMapBufferOES(GL_ARRAY_BUFFER, GL_WRITE_ONLY_OES);
     ASSERT_NE(nullptr, mapPtr);
     ASSERT_GL_NO_ERROR();
-    memcpy(mapPtr, data.data(), data.size());
+    ANGLE_UNSAFE_TODO(memcpy(mapPtr, data.data(), data.size()));
     glUnmapBufferOES(GL_ARRAY_BUFFER);
 
     // Validate data with EXT_map_buffer_range
@@ -1723,7 +1721,7 @@ TEST_P(BufferStorageTestES3, StorageBufferMapBufferOES)
     ASSERT_NE(nullptr, readMapPtr);
     ASSERT_GL_NO_ERROR();
     std::vector<uint8_t> actualData(data.size());
-    memcpy(actualData.data(), readMapPtr, data.size());
+    ANGLE_UNSAFE_TODO(memcpy(actualData.data(), readMapPtr, data.size()));
     glUnmapBufferOES(GL_ARRAY_BUFFER);
 
     EXPECT_EQ(data, actualData);
@@ -1765,7 +1763,8 @@ TEST_P(BufferStorageTestES3, StorageCopyBufferSubDataMapped)
 
     // Check the contents
     std::array<GLColor, 4> resultingData;
-    memcpy(resultingData.data(), readMapPtr, resultingData.size() * sizeof(GLColor));
+    ANGLE_UNSAFE_TODO(
+        memcpy(resultingData.data(), readMapPtr, resultingData.size() * sizeof(GLColor)));
     glUnmapBuffer(GL_COPY_WRITE_BUFFER);
     EXPECT_EQ(kInitialData, resultingData);
     ASSERT_GL_NO_ERROR();
@@ -1815,11 +1814,11 @@ TEST_P(BufferStorageTestES3, DrawElementsElementArrayBufferMapped)
     ASSERT_GL_NO_ERROR();
 
     mappedPtr[0] = 0;
-    mappedPtr[1] = 1;
-    mappedPtr[2] = 2;
-    mappedPtr[3] = 2;
-    mappedPtr[4] = 1;
-    mappedPtr[5] = 3;
+    ANGLE_UNSAFE_TODO(mappedPtr[1]) = 1;
+    ANGLE_UNSAFE_TODO(mappedPtr[2]) = 2;
+    ANGLE_UNSAFE_TODO(mappedPtr[3]) = 2;
+    ANGLE_UNSAFE_TODO(mappedPtr[4]) = 1;
+    ANGLE_UNSAFE_TODO(mappedPtr[5]) = 3;
     glDrawElements(GL_TRIANGLE_STRIP, 4, GL_UNSIGNED_SHORT, 0);
 
     glUnmapBuffer(GL_ELEMENT_ARRAY_BUFFER);
@@ -1916,7 +1915,8 @@ TEST_P(BufferStorageTestES3, StorageBufferSubDataMapped)
 
     // Check the contents
     std::array<GLColor, 4> persistentData1;
-    memcpy(persistentData1.data(), readMapPtr, persistentData1.size() * sizeof(GLColor));
+    ANGLE_UNSAFE_TODO(
+        memcpy(persistentData1.data(), readMapPtr, persistentData1.size() * sizeof(GLColor)));
     EXPECT_EQ(kUpdateData1, persistentData1);
     glUnmapBuffer(GL_ARRAY_BUFFER);
     ASSERT_GL_NO_ERROR();
@@ -1968,9 +1968,9 @@ void main()
     glUniformBlockBinding(program, uniformBufferIndex, 0);
 
     mapPtr[0] = 0.5f;
-    mapPtr[1] = 0.75f;
-    mapPtr[2] = 0.25f;
-    mapPtr[3] = 1.0f;
+    ANGLE_UNSAFE_TODO(mapPtr[1]) = 0.75f;
+    ANGLE_UNSAFE_TODO(mapPtr[2]) = 0.25f;
+    ANGLE_UNSAFE_TODO(mapPtr[3]) = 1.0f;
 
     drawQuad(program, essl3_shaders::PositionAttrib(), 0.5f);
 
@@ -2016,7 +2016,7 @@ TEST_P(BufferStorageTestES3, VertexBufferMapped)
                          GL_MAP_WRITE_BIT | GL_MAP_PERSISTENT_BIT_EXT | GL_MAP_COHERENT_BIT_EXT);
     ASSERT_NE(nullptr, mappedPtr);
 
-    memcpy(mappedPtr, reinterpret_cast<void *>(quadVertices.data()), bufferSize);
+    ANGLE_UNSAFE_TODO(memcpy(mappedPtr, reinterpret_cast<void *>(quadVertices.data()), bufferSize));
 
     glDrawArrays(GL_TRIANGLES, 0, quadVertices.size());
     EXPECT_PIXEL_COLOR_EQ(8, 8, GLColor::red);
@@ -2053,7 +2053,7 @@ TEST_P(BufferStorageTestES3, ReadPixelsPersistentBuffer)
     glFinish();
 
     GLColor actual;
-    memcpy(&actual, mapPtr, sizeof(actual));
+    ANGLE_UNSAFE_TODO(memcpy(&actual, mapPtr, sizeof(actual)));
 
     glUnmapBuffer(GL_PIXEL_PACK_BUFFER);
     ASSERT_GL_NO_ERROR();
@@ -2098,13 +2098,14 @@ void TestPageSharingBuffers(std::function<void(void)> swapCallback,
     // Write, draw and unmap
     for (uint32_t i = 0; i < bufferCount; i++)
     {
-        memcpy(mapPointers[i], reinterpret_cast<const void *>(quadVertices.data()), dataSize);
+        ANGLE_UNSAFE_TODO(
+            memcpy(mapPointers[i], reinterpret_cast<const void *>(quadVertices.data()), dataSize));
 
         // Write something to last float
         if (bufferSize > dataSize + sizeof(GLfloat))
         {
             size_t lastPosition = bufferSize / sizeof(GLfloat) - 1;
-            reinterpret_cast<float *>(mapPointers[i])[lastPosition] = 1.0f;
+            ANGLE_UNSAFE_TODO(reinterpret_cast<float *>(mapPointers[i])[lastPosition]) = 1.0f;
         }
 
         glBindBuffer(GL_ARRAY_BUFFER, buffers[i]);
@@ -2206,10 +2207,10 @@ void main()
     void updateColors(int i, int offset, const GLColor &color)
     {
         Vector4 colorVec               = color.toNormalizedVector();
-        mMappedPtr[offset + i * 4 + 0] = colorVec.x();
-        mMappedPtr[offset + i * 4 + 1] = colorVec.y();
-        mMappedPtr[offset + i * 4 + 2] = colorVec.z();
-        mMappedPtr[offset + i * 4 + 3] = colorVec.w();
+        ANGLE_UNSAFE_TODO(mMappedPtr[offset + i * 4 + 0]) = colorVec.x();
+        ANGLE_UNSAFE_TODO(mMappedPtr[offset + i * 4 + 1]) = colorVec.y();
+        ANGLE_UNSAFE_TODO(mMappedPtr[offset + i * 4 + 2]) = colorVec.z();
+        ANGLE_UNSAFE_TODO(mMappedPtr[offset + i * 4 + 3]) = colorVec.w();
     }
 
     void updateThreadedAndDraw(int offset, const GLColor &color)

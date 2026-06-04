@@ -7,11 +7,8 @@
 //   ANGLE Frame capture GL implementation.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include "libANGLE/capture/FrameCapture.h"
+#include "common/unsafe_buffers.h"
 
 #include <cerrno>
 #include <cstring>
@@ -256,10 +253,11 @@ void WriteResourceIDPointerParamReplay(ReplayWriter &replayWriter,
     {
         ASSERT(param.data.size() == 1);
 
-        const ParamT *returnedIDs = reinterpret_cast<const ParamT *>(param.data[0].data());
+        const ParamT *returnedIDs =
+            ANGLE_UNSAFE_TODO(reinterpret_cast<const ParamT *>(param.data[0].data()));
         for (GLsizei resIndex = 0; resIndex < param.dataNElements; ++resIndex)
         {
-            ParamT id = returnedIDs[resIndex];
+            ParamT id = ANGLE_UNSAFE_TODO(returnedIDs[resIndex]);
             UpdateResourceIDBuffer(header, Indent::NoIdent, resIndex, resourceIDType,
                                    call.contextID, id.value);
         }
@@ -1812,14 +1810,15 @@ void CaptureUpdateResourceIDs(const gl::Context *context,
     }
     std::string updateFuncName = updateFuncNameStr.str();
 
-    const IDType *returnedIDs = reinterpret_cast<const IDType *>(param.data[0].data());
+    const IDType *returnedIDs =
+        ANGLE_UNSAFE_TODO(reinterpret_cast<const IDType *>(param.data[0].data()));
 
     ResourceSet &startingSet =
         resourceTracker->getTrackedResource(context->id(), resourceIDType).getStartingResources();
 
     for (GLsizei idIndex = 0; idIndex < n; ++idIndex)
     {
-        IDType id                = returnedIDs[idIndex];
+        IDType id                = ANGLE_UNSAFE_TODO(returnedIDs[idIndex]);
         GLsizei readBufferOffset = idIndex * sizeof(gl::RenderbufferID);
         ParamBuffer params;
         if (trackedPerContext)
@@ -2500,8 +2499,9 @@ void CaptureUpdateUniformValues(const gl::State &replayState,
             std::vector<GLint> uniformBuffer(uniformSize);
             for (int index = 0; index < uniformCount; index++, readLoc.value++)
             {
-                executable.getUniformiv(context, readLoc,
-                                        uniformBuffer.data() + index * componentCount);
+                executable.getUniformiv(
+                    context, readLoc,
+                    ANGLE_UNSAFE_TODO(uniformBuffer.data() + index * componentCount));
                 resourceTracker->setDefaultUniformBaseLocation(program->id(), readLoc, uniformLoc);
             }
 
@@ -2521,8 +2521,9 @@ void CaptureUpdateUniformValues(const gl::State &replayState,
                 std::vector<GLfloat> uniformBuffer(uniformSize);
                 for (int index = 0; index < uniformCount; index++, readLoc.value++)
                 {
-                    executable.getUniformfv(context, readLoc,
-                                            uniformBuffer.data() + index * componentCount);
+                    executable.getUniformfv(
+                        context, readLoc,
+                        ANGLE_UNSAFE_TODO(uniformBuffer.data() + index * componentCount));
                     resourceTracker->setDefaultUniformBaseLocation(program->id(), readLoc,
                                                                    uniformLoc);
                 }
@@ -2640,8 +2641,9 @@ void CaptureUpdateUniformValues(const gl::State &replayState,
                 std::vector<GLint> uniformBuffer(uniformSize);
                 for (int index = 0; index < uniformCount; index++, readLoc.value++)
                 {
-                    executable.getUniformiv(context, readLoc,
-                                            uniformBuffer.data() + index * componentCount);
+                    executable.getUniformiv(
+                        context, readLoc,
+                        ANGLE_UNSAFE_TODO(uniformBuffer.data() + index * componentCount));
                     resourceTracker->setDefaultUniformBaseLocation(program->id(), readLoc,
                                                                    uniformLoc);
                 }
@@ -2687,8 +2689,9 @@ void CaptureUpdateUniformValues(const gl::State &replayState,
                 std::vector<GLuint> uniformBuffer(uniformSize);
                 for (int index = 0; index < uniformCount; index++, readLoc.value++)
                 {
-                    executable.getUniformuiv(context, readLoc,
-                                             uniformBuffer.data() + index * componentCount);
+                    executable.getUniformuiv(
+                        context, readLoc,
+                        ANGLE_UNSAFE_TODO(uniformBuffer.data() + index * componentCount));
                     resourceTracker->setDefaultUniformBaseLocation(program->id(), readLoc,
                                                                    uniformLoc);
                 }
@@ -6231,14 +6234,14 @@ void CoherentBuffer::protectAll()
 
 void CoherentBuffer::updateBufferMemory()
 {
-    memcpy(reinterpret_cast<void *>(mBufferStart), reinterpret_cast<void *>(mRange.start),
-           mRange.size);
+    ANGLE_UNSAFE_TODO(memcpy(reinterpret_cast<void *>(mBufferStart),
+                             reinterpret_cast<void *>(mRange.start), mRange.size));
 }
 
 void CoherentBuffer::updateShadowMemory()
 {
-    memcpy(reinterpret_cast<void *>(mRange.start), reinterpret_cast<void *>(mBufferStart),
-           mRange.size);
+    ANGLE_UNSAFE_TODO(memcpy(reinterpret_cast<void *>(mRange.start),
+                             reinterpret_cast<void *>(mBufferStart), mRange.size));
     mShadowDirty = false;
 }
 
@@ -6893,18 +6896,19 @@ void FrameCaptureShared::trackFramebufferAttachmentUpdate(const gl::Context *con
                         .value.GLenumConstPointerVal;
                 for (GLsizei i = 0; i < numAttachments; ++i)
                 {
-                    if (attachments[i] == GL_DEPTH_ATTACHMENT ||
-                        attachments[i] == GL_DEPTH_STENCIL_ATTACHMENT)
+                    if (ANGLE_UNSAFE_TODO(attachments[i]) == GL_DEPTH_ATTACHMENT ||
+                        ANGLE_UNSAFE_TODO(attachments[i]) == GL_DEPTH_STENCIL_ATTACHMENT)
                     {
                         depthModified = true;
                     }
-                    if (attachments[i] == GL_STENCIL_ATTACHMENT ||
-                        attachments[i] == GL_DEPTH_STENCIL_ATTACHMENT)
+                    if (ANGLE_UNSAFE_TODO(attachments[i]) == GL_STENCIL_ATTACHMENT ||
+                        ANGLE_UNSAFE_TODO(attachments[i]) == GL_DEPTH_STENCIL_ATTACHMENT)
                     {
                         stencilModified = true;
                     }
-                    if (attachments[i] == GL_COLOR || (attachments[i] >= GL_COLOR_ATTACHMENT0 &&
-                                                       attachments[i] <= GL_COLOR_ATTACHMENT31))
+                    if (ANGLE_UNSAFE_TODO(attachments[i]) == GL_COLOR ||
+                        (ANGLE_UNSAFE_TODO(attachments[i]) >= GL_COLOR_ATTACHMENT0 &&
+                         ANGLE_UNSAFE_TODO(attachments[i]) <= GL_COLOR_ATTACHMENT31))
                     {
                         colorModified = true;
                     }
@@ -7437,7 +7441,9 @@ void CreateEGLImagePreCallUpdate(const CallCapture &call,
     EGLImage image            = call.params.getReturnValue().value.EGLImageVal;
     const ParamCapture &param = call.params.getParam("attrib_list", paramType, 4);
     const AttribT *attribs =
-        param.data.empty() ? nullptr : reinterpret_cast<const AttribT *>(param.data[0].data());
+        param.data.empty()
+            ? nullptr
+            : ANGLE_UNSAFE_TODO(reinterpret_cast<const AttribT *>(param.data[0].data()));
     egl::AttributeMap attributeMap = factory(attribs);
     attributeMap.initializeWithoutValidation();
     resourceTracker.getImageToAttribTable().insert(
@@ -7513,7 +7519,7 @@ void FrameCaptureShared::maybeCapturePreCallUpdates(
                     .value.FramebufferIDPointerVal;
             for (GLsizei i = 0; i < count; i++)
             {
-                handleGennedResource(context, framebufferIDs[i]);
+                handleGennedResource(context, ANGLE_UNSAFE_TODO(framebufferIDs[i]));
             }
             break;
         }
@@ -7532,7 +7538,7 @@ void FrameCaptureShared::maybeCapturePreCallUpdates(
                     .value.RenderbufferIDPointerVal;
             for (GLsizei i = 0; i < count; i++)
             {
-                handleGennedResource(context, renderbufferIDs[i]);
+                handleGennedResource(context, ANGLE_UNSAFE_TODO(renderbufferIDs[i]));
             }
             break;
         }
@@ -7558,7 +7564,7 @@ void FrameCaptureShared::maybeCapturePreCallUpdates(
             for (int32_t i = 0; i < n; ++i)
             {
                 // If we're capturing, track what renderbuffers have been deleted
-                handleDeletedResource(context, renderbufferIDs[i]);
+                handleDeletedResource(context, ANGLE_UNSAFE_TODO(renderbufferIDs[i]));
             }
             break;
         }
@@ -7572,7 +7578,7 @@ void FrameCaptureShared::maybeCapturePreCallUpdates(
             for (GLsizei i = 0; i < count; i++)
             {
                 // If we're capturing, track what new textures have been genned
-                handleGennedResource(context, textureIDs[i]);
+                handleGennedResource(context, ANGLE_UNSAFE_TODO(textureIDs[i]));
             }
             break;
         }
@@ -7598,13 +7604,13 @@ void FrameCaptureShared::maybeCapturePreCallUpdates(
             for (GLsizei i = 0; i < count; i++)
             {
                 // For each buffer being deleted, check our backup of data and remove it
-                const auto &bufferDataInfo = mBufferDataMap.find(bufferIDs[i]);
+                const auto &bufferDataInfo = mBufferDataMap.find(ANGLE_UNSAFE_TODO(bufferIDs[i]));
                 if (bufferDataInfo != mBufferDataMap.end())
                 {
                     mBufferDataMap.erase(bufferDataInfo);
                 }
                 // If we're capturing, track what buffers have been deleted
-                handleDeletedResource(context, bufferIDs[i]);
+                handleDeletedResource(context, ANGLE_UNSAFE_TODO(bufferIDs[i]));
             }
             break;
         }
@@ -7617,7 +7623,7 @@ void FrameCaptureShared::maybeCapturePreCallUpdates(
                     .value.BufferIDPointerVal;
             for (GLsizei i = 0; i < count; i++)
             {
-                handleGennedResource(context, bufferIDs[i]);
+                handleGennedResource(context, ANGLE_UNSAFE_TODO(bufferIDs[i]));
             }
             break;
         }
@@ -7653,7 +7659,7 @@ void FrameCaptureShared::maybeCapturePreCallUpdates(
                     .value.ProgramPipelineIDPointerVal;
             for (GLsizei i = 0; i < count; i++)
             {
-                handleDeletedResource(context, pipelineIDs[i]);
+                handleDeletedResource(context, ANGLE_UNSAFE_TODO(pipelineIDs[i]));
             }
             break;
         }
@@ -7667,7 +7673,7 @@ void FrameCaptureShared::maybeCapturePreCallUpdates(
                     .value.ProgramPipelineIDPointerVal;
             for (GLsizei i = 0; i < count; i++)
             {
-                handleGennedResource(context, pipelineIDs[i]);
+                handleGennedResource(context, ANGLE_UNSAFE_TODO(pipelineIDs[i]));
             }
             break;
         }
@@ -7742,7 +7748,7 @@ void FrameCaptureShared::maybeCapturePreCallUpdates(
             std::ostringstream sourceString;
             for (int i = 0; i < lineCount.value.GLsizeiVal; ++i)
             {
-                sourceString << strings.value.GLcharConstPointerPointerVal[i];
+                sourceString << ANGLE_UNSAFE_TODO(strings.value.GLcharConstPointerPointerVal[i]);
             }
 
             gl::ShaderType shaderType = paramCapture.value.ShaderTypeVal;
@@ -7859,7 +7865,7 @@ void FrameCaptureShared::maybeCapturePreCallUpdates(
             for (int32_t i = 0; i < n; ++i)
             {
                 // If we're capturing, track what textures have been deleted
-                handleDeletedResource(context, textureIDs[i]);
+                handleDeletedResource(context, ANGLE_UNSAFE_TODO(textureIDs[i]));
             }
             break;
         }
@@ -7960,7 +7966,7 @@ void FrameCaptureShared::maybeCapturePreCallUpdates(
             for (int32_t i = 0; i < n; ++i)
             {
                 // If we're capturing, track what framebuffers have been deleted
-                handleDeletedResource(context, framebufferIDs[i]);
+                handleDeletedResource(context, ANGLE_UNSAFE_TODO(framebufferIDs[i]));
             }
             break;
         }
@@ -7984,7 +7990,7 @@ void FrameCaptureShared::maybeCapturePreCallUpdates(
                     .value.VertexArrayIDPointerVal;
             for (GLsizei i = 0; i < count; i++)
             {
-                handleGennedResource(context, arrayIDs[i]);
+                handleGennedResource(context, ANGLE_UNSAFE_TODO(arrayIDs[i]));
             }
             break;
         }
@@ -7999,7 +8005,7 @@ void FrameCaptureShared::maybeCapturePreCallUpdates(
             for (GLsizei i = 0; i < count; i++)
             {
                 // If we're capturing, track which vertex arrays have been deleted
-                handleDeletedResource(context, arrayIDs[i]);
+                handleDeletedResource(context, ANGLE_UNSAFE_TODO(arrayIDs[i]));
             }
             break;
         }
@@ -8285,20 +8291,21 @@ void FrameCaptureShared::updateResourceCountsFromParamCapture(const ParamCapture
         };
 
         // Capture resource IDs for non-pointer types.
-        if (strcmp(ParamTypeToString(param.type), "GLuint") == 0)
+        if (ANGLE_UNSAFE_TODO(strcmp(ParamTypeToString(param.type), "GLuint")) == 0)
         {
             updateMaxAccessedID(param.value.GLuintVal);
         }
         // Capture resource IDs for pointer types.
-        if (strstr(ParamTypeToString(param.type), "GLuint *") != nullptr)
+        if (ANGLE_UNSAFE_TODO(strstr(ParamTypeToString(param.type), "GLuint *")) != nullptr)
         {
             if (param.data.size() == 1u)
             {
-                const GLuint *dataPtr = reinterpret_cast<const GLuint *>(param.data[0].data());
+                const GLuint *dataPtr =
+                    ANGLE_UNSAFE_TODO(reinterpret_cast<const GLuint *>(param.data[0].data()));
                 size_t numHandles     = param.data[0].size() / sizeof(GLuint);
                 for (size_t handleIndex = 0; handleIndex < numHandles; ++handleIndex)
                 {
-                    updateMaxAccessedID(dataPtr[handleIndex]);
+                    updateMaxAccessedID(ANGLE_UNSAFE_TODO(dataPtr[handleIndex]));
                 }
             }
         }
@@ -10043,11 +10050,13 @@ void CaptureShaderStrings(GLsizei count,
     size_t offset = 0;
     for (GLsizei index = 0; index < count; ++index)
     {
-        size_t len = ((length && length[index] >= 0) ? length[index] : strlen(strings[index]));
+        size_t len = ((length && ANGLE_UNSAFE_TODO(length[index]) >= 0)
+                          ? ANGLE_UNSAFE_TODO(length[index])
+                          : strlen(ANGLE_UNSAFE_TODO(strings[index])));
 
         // Count trailing zeros
         uint32_t i = 1;
-        while (i < len && strings[index][len - i] == 0)
+        while (i < len && ANGLE_UNSAFE_TODO(strings[index][len - i]) == 0)
         {
             i++;
         }
@@ -10056,7 +10065,8 @@ void CaptureShaderStrings(GLsizei count,
         len -= (i - 1);
 
         data.resize(offset + len);
-        std::copy(strings[index], strings[index] + len, data.begin() + offset);
+        std::copy(ANGLE_UNSAFE_TODO(strings[index]), ANGLE_UNSAFE_TODO(strings[index] + len),
+                  data.begin() + offset);
         offset += len;
     }
 

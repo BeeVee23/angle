@@ -6,10 +6,6 @@
 // CLProgramVk.cpp: Implements the class methods for CLProgramVk.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include "libANGLE/renderer/vulkan/CLProgramVk.h"
 #include "libANGLE/CLBuffer.h"
 #include "libANGLE/renderer/vulkan/CLContextVk.h"

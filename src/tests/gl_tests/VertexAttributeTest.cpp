@@ -4,13 +4,10 @@
 // found in the LICENSE file.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include <cmath>
 #include "anglebase/numerics/safe_conversions.h"
 #include "common/mathutil.h"
+#include "common/unsafe_buffers.h"
 #include "test_utils/ANGLETest.h"
 #include "test_utils/gl_raii.h"
 #include "util/random_utils.h"
@@ -967,17 +964,17 @@ void main() {
         for (size_t col = 0; col < 4; ++col)
         {
             GLfloat v[4] = {0.0, 0.0, 0.0, 0.0};
-            v[col]       = col == i ? 0.0 : 1.0;
+            ANGLE_UNSAFE_TODO(v[col]) = col == i ? 0.0 : 1.0;
             glVertexAttrib4fv(1 + col, v);
             glDisableVertexAttribArray(1 + col);
         }
 
         // Setup vertex array data for the i-th column
         GLfloat data[16]{};
-        data[0 * 4 + i] = 1.0;
-        data[1 * 4 + i] = 1.0;
-        data[2 * 4 + i] = 1.0;
-        data[3 * 4 + i] = 1.0;
+        ANGLE_UNSAFE_TODO(data[0 * 4 + i]) = 1.0;
+        ANGLE_UNSAFE_TODO(data[1 * 4 + i]) = 1.0;
+        ANGLE_UNSAFE_TODO(data[2 * 4 + i]) = 1.0;
+        ANGLE_UNSAFE_TODO(data[3 * 4 + i]) = 1.0;
         glBindBuffer(GL_ARRAY_BUFFER, buffer);
         glBufferData(GL_ARRAY_BUFFER, sizeof(data), data, GL_STATIC_DRAW);
         glVertexAttribPointer(1 + i, 4, GL_FLOAT, GL_FALSE, 0, reinterpret_cast<void *>(0));
@@ -1596,9 +1593,9 @@ TEST_P(VertexAttributeTest, DrawArraysWith2FloatAtOffsetNotDivisbleBy8)
         expectedData[2 * i]     = 2 * i;
         expectedData[2 * i + 1] = 2 * i + 1;
 
-        GLubyte *input = inputData.data() + 36 * i;
-        memcpy(input, &expectedData[2 * i], sizeof(float));
-        memcpy(input + sizeof(float), &expectedData[2 * i + 1], sizeof(float));
+        GLubyte *input = ANGLE_UNSAFE_TODO(inputData.data() + 36 * i);
+        ANGLE_UNSAFE_TODO(memcpy(input, &expectedData[2 * i], sizeof(float)));
+        ANGLE_UNSAFE_TODO(memcpy(input + sizeof(float), &expectedData[2 * i + 1], sizeof(float)));
     }
 
     GLBuffer quadBuffer;
@@ -2074,7 +2071,7 @@ TEST_P(VertexAttributeTest, DrawArraysWithNonOverlapBufferSubData)
     glBindBuffer(GL_ARRAY_BUFFER, mBuffer);
     glBufferSubData(GL_ARRAY_BUFFER, 0, halfDataSize, inputData.data());
     glBufferSubData(GL_ARRAY_BUFFER, halfDataSize, fullDataSize - halfDataSize,
-                    inputData.data() + halfDataSize);
+                    ANGLE_UNSAFE_TODO(inputData.data() + halfDataSize));
     glBindBuffer(GL_ARRAY_BUFFER, 0);
     glVertexAttribPointer(mExpectedAttrib, 3, GL_FLOAT, GL_FALSE, 0, expectedData.data());
 
@@ -2165,7 +2162,7 @@ TEST_P(VertexAttributeTest, DrawArraysWithOverlapBufferSubData)
         inputData[4 * i + 2] = 3 * (i + vertexCount) + 2;
     }
     glBufferSubData(GL_ARRAY_BUFFER, halfDataSize, fullDataSize - halfDataSize,
-                    inputData.data() + halfDataSize);
+                    ANGLE_UNSAFE_TODO(inputData.data() + halfDataSize));
     glBindBuffer(GL_ARRAY_BUFFER, 0);
     glVertexAttribPointer(mExpectedAttrib, 3, GL_FLOAT, GL_FALSE, 0, expectedData.data());
 
@@ -2228,7 +2225,7 @@ TEST_P(VertexAttributeTest, DrawArraysWithLargerBindingOffset)
                           reinterpret_cast<const void *>(4 * vertexCount));
     glBindBuffer(GL_ARRAY_BUFFER, 0);
     glVertexAttribPointer(mExpectedAttrib, 3, GL_FLOAT, GL_FALSE, 0,
-                          expectedData.data() + 3 * vertexCount);
+                          ANGLE_UNSAFE_TODO(expectedData.data() + 3 * vertexCount));
     // Draw quad and verify data
     glDrawArrays(GL_TRIANGLES, 0, vertexCount);
     checkPixels();
@@ -2275,7 +2272,7 @@ TEST_P(VertexAttributeTest, DrawArraysWithSmallerBindingOffset)
 
     glBindBuffer(GL_ARRAY_BUFFER, 0);
     glVertexAttribPointer(mExpectedAttrib, 3, GL_FLOAT, GL_FALSE, 0,
-                          expectedData.data() + 3 * vertexCount);
+                          ANGLE_UNSAFE_TODO(expectedData.data() + 3 * vertexCount));
     glEnableVertexAttribArray(mExpectedAttrib);
 
     // Draw quad and verify data
@@ -2343,16 +2340,16 @@ void main() {
         {
             if (dataIndex % sizeof(GLuint) == sizeof(GLuint) - 1)
             {
-                colorTestData[dataIndex + offset] = 1;
+                ANGLE_UNSAFE_TODO(colorTestData[dataIndex + offset]) = 1;
             }
             else
             {
 
-                colorTestData[dataIndex + offset] = 0;
+                ANGLE_UNSAFE_TODO(colorTestData[dataIndex + offset]) = 0;
             }
         }
 
-        GLubyte *offsetPtr = &colorTestData[offset];
+        GLubyte *offsetPtr = &ANGLE_UNSAFE_TODO(colorTestData[offset]);
         glVertexAttribPointer(1, 2, GL_INT, GL_TRUE, sizeof(GLuint), offsetPtr);
 
         glBindBuffer(GL_ARRAY_BUFFER, 0);
@@ -2491,7 +2488,7 @@ void main() {
     GLuint kColorTestData[kDataSize];
     for (size_t dataIndex = 0; dataIndex < kDataSize; dataIndex++)
     {
-        kColorTestData[dataIndex] = 1u;
+        ANGLE_UNSAFE_TODO(kColorTestData[dataIndex]) = 1u;
     }
 
     GLBuffer buffer;
@@ -2562,7 +2559,7 @@ void main() {
     GLuint kColorTestData[kDataSize];
     for (size_t dataIndex = 0; dataIndex < kDataSize; dataIndex++)
     {
-        kColorTestData[dataIndex] = 1u;
+        ANGLE_UNSAFE_TODO(kColorTestData[dataIndex]) = 1u;
     }
 
     GLBuffer buffer;
@@ -2905,14 +2902,14 @@ void main() {
     GLVertexArray vao[2];
     for (size_t i = 0u; i < 2u; ++i)
     {
-        glBindVertexArray(vao[i]);
+        glBindVertexArray(ANGLE_UNSAFE_TODO(vao[i]));
 
         glBindBuffer(GL_ARRAY_BUFFER, offsetBuffer);
         glEnableVertexAttribArray(2);
         glVertexAttribPointer(2, 2, GL_FLOAT, false, 0, 0);
         glVertexAttribDivisor(2, 1);
 
-        glBindBuffer(GL_ARRAY_BUFFER, colorBuffers[i]);
+        glBindBuffer(GL_ARRAY_BUFFER, ANGLE_UNSAFE_TODO(colorBuffers[i]));
         glEnableVertexAttribArray(3);
         glVertexAttribPointer(3, 4, GL_FLOAT, false, 0, 0);
         glVertexAttribDivisor(3, 1);
@@ -3393,21 +3390,21 @@ std::vector<GLfloat> VertexAttributeCachingTest::GetExpectedData(
 {
     std::vector<GLfloat> expectedData;
 
-    const DestT *typedSrcPtr = reinterpret_cast<const DestT *>(srcData.data());
+    const DestT *typedSrcPtr = ANGLE_UNSAFE_TODO(reinterpret_cast<const DestT *>(srcData.data()));
     size_t iterations        = srcData.size() / TypeStride(attribType);
 
     if (normalized)
     {
         for (size_t index = 0; index < iterations; ++index)
         {
-            expectedData.push_back(Normalize(typedSrcPtr[index]));
+            expectedData.push_back(Normalize(ANGLE_UNSAFE_TODO(typedSrcPtr[index])));
         }
     }
     else
     {
         for (size_t index = 0; index < iterations; ++index)
         {
-            expectedData.push_back(static_cast<GLfloat>(typedSrcPtr[index]));
+            expectedData.push_back(static_cast<GLfloat>(ANGLE_UNSAFE_TODO(typedSrcPtr[index])));
         }
     }
 
@@ -4066,7 +4063,8 @@ void main() {
 
     constexpr size_t kBufferSize = 1 * 1024 * 1024;
     std::vector<uint8_t> bufferData(kBufferSize, 0);
-    memcpy(bufferData.data() + kOffset, kVertexData.data(), kVertexData.size() * sizeof(float));
+    ANGLE_UNSAFE_TODO(memcpy(bufferData.data() + kOffset, kVertexData.data(),
+                             kVertexData.size() * sizeof(float)));
 
     GLBuffer buffer;
     glBindBuffer(GL_ARRAY_BUFFER, buffer);
@@ -4364,10 +4362,10 @@ TEST_P(VertexAttributeTestES31, MismatchingSignsChangingAttributeType)
         for (GLuint j = 0; j < 4; ++j)
         {
             // Match the expectation in the shader
-            data[i][j][0] = i;
-            data[i][j][1] = i * 2;
-            data[i][j][2] = i + 1;
-            data[i][j][3] = i + 0x12345;
+            ANGLE_UNSAFE_TODO(data[i][j])[0] = i;
+            ANGLE_UNSAFE_TODO(data[i][j])[1] = i * 2;
+            ANGLE_UNSAFE_TODO(data[i][j])[2] = i + 1;
+            ANGLE_UNSAFE_TODO(data[i][j])[3] = i + 0x12345;
         }
     }
 
@@ -4426,18 +4424,20 @@ TEST_P(VertexAttributeTestES31, MismatchingSignsChangingProgramType)
     for (uint32_t progIndex = 0; progIndex < 4; ++progIndex)
     {
         const std::string vs =
-            makeMismatchingSignsTestVS(kAttribCount[progIndex], kAttribSignedMask[progIndex]);
-        const std::string fs = makeMismatchingSignsTestFS(kAttribCount[progIndex]);
+            makeMismatchingSignsTestVS(ANGLE_UNSAFE_TODO(kAttribCount[progIndex]),
+                                       ANGLE_UNSAFE_TODO(kAttribSignedMask[progIndex]));
+        const std::string fs =
+            makeMismatchingSignsTestFS(ANGLE_UNSAFE_TODO(kAttribCount[progIndex]));
 
-        programs[progIndex].makeRaster(vs.c_str(), fs.c_str());
-        for (uint32_t i = 0; i < kAttribCount[progIndex]; ++i)
+        ANGLE_UNSAFE_TODO(programs[progIndex]).makeRaster(vs.c_str(), fs.c_str());
+        for (uint32_t i = 0; i < ANGLE_UNSAFE_TODO(kAttribCount[progIndex]); ++i)
         {
             char attribName[20];
             snprintf(attribName, sizeof(attribName), "attrib%u\n", i);
-            glBindAttribLocation(programs[progIndex], i, attribName);
+            glBindAttribLocation(ANGLE_UNSAFE_TODO(programs[progIndex]), i, attribName);
         }
-        glLinkProgram(programs[progIndex]);
-        glUseProgram(programs[progIndex]);
+        glLinkProgram(ANGLE_UNSAFE_TODO(programs[progIndex]));
+        glUseProgram(ANGLE_UNSAFE_TODO(programs[progIndex]));
         ASSERT_GL_NO_ERROR();
     }
 
@@ -4447,10 +4447,10 @@ TEST_P(VertexAttributeTestES31, MismatchingSignsChangingProgramType)
         for (GLuint j = 0; j < 4; ++j)
         {
             // Match the expectation in the shader
-            data[i][j][0] = i;
-            data[i][j][1] = i * 2;
-            data[i][j][2] = i + 1;
-            data[i][j][3] = i + 0x12345;
+            ANGLE_UNSAFE_TODO(data[i][j])[0] = i;
+            ANGLE_UNSAFE_TODO(data[i][j])[1] = i * 2;
+            ANGLE_UNSAFE_TODO(data[i][j])[2] = i + 1;
+            ANGLE_UNSAFE_TODO(data[i][j])[3] = i + 0x12345;
         }
     }
 
@@ -5160,8 +5160,8 @@ void main(void) {
 
     for (int i = 0; i < 6; i++)
     {
-        memcpy(&data[i * (3 + 4)], &quadVerts[i], sizeof(Vector3));
-        memcpy(&data[i * (3 + 4) + 3], &kYellow, 4 * sizeof(float));
+        ANGLE_UNSAFE_TODO(memcpy(&data[i * (3 + 4)], &quadVerts[i], sizeof(Vector3)));
+        ANGLE_UNSAFE_TODO(memcpy(&data[i * (3 + 4) + 3], &kYellow, 4 * sizeof(float)));
     }
 
     {
@@ -5185,7 +5185,7 @@ void main(void) {
     // Modify color to green.
     for (int i = 0; i < 6; i++)
     {
-        memcpy(&data[i * (3 + 4) + 3], &kGreen, 4 * sizeof(float));
+        ANGLE_UNSAFE_TODO(memcpy(&data[i * (3 + 4) + 3], &kGreen, 4 * sizeof(float)));
     }
 
     // Provide client pointer.
@@ -5341,13 +5341,14 @@ TEST_P(VertexAttributeTestES3, fullClientBuffersSwitchToMixed)
         GLint location = glGetAttribLocation(program, attribStream.str().c_str());
         ASSERT_NE(-1, location);
         glVertexAttribPointer(location, 1, GL_FLOAT, GL_FALSE, stride,
-                              vertexData.data() + attribIndex);
+                              ANGLE_UNSAFE_TODO(vertexData.data() + attribIndex));
         glEnableVertexAttribArray(location);
     }
     GLint posLoc = glGetAttribLocation(program, "position");
     ASSERT_NE(-1, posLoc);
     glEnableVertexAttribArray(posLoc);
-    glVertexAttribPointer(posLoc, 2, GL_FLOAT, GL_FALSE, stride, vertexData.data() + drawAttribs);
+    glVertexAttribPointer(posLoc, 2, GL_FLOAT, GL_FALSE, stride,
+                          ANGLE_UNSAFE_TODO(vertexData.data() + drawAttribs));
     glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_SHORT, nullptr);
 
     // the result color should be (0 + 1 + 2 + ... + 14)/256 * 255;
@@ -5394,7 +5395,7 @@ TEST_P(VertexAttributeTestES3, fullClientBuffersSwitchToMixed)
         GLint location = glGetAttribLocation(program, attribStream.str().c_str());
         ASSERT_NE(-1, location);
         glVertexAttribPointer(location, 1, GL_FLOAT, GL_FALSE, stride,
-                              vertexData.data() + attribIndex);
+                              ANGLE_UNSAFE_TODO(vertexData.data() + attribIndex));
         glEnableVertexAttribArray(location);
     }
     glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_SHORT, nullptr);

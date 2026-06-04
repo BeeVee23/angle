@@ -6,10 +6,6 @@
 // CLCommandQueueVk.cpp: Implements the class methods for CLCommandQueueVk.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include "common/PackedCLEnums_autogen.h"
 #include "common/SimpleMutex.h"
 #include "common/log_utils.h"

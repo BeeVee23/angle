@@ -6,10 +6,6 @@
 //   Contains native implementation for com.android.angle.test.AngleNativeTest.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include <jni.h>
 #include <vector>
 
