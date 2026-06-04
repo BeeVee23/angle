@@ -4,11 +4,8 @@
 // found in the LICENSE file.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include "common/mathutil.h"
+#include "common/unsafe_buffers.h"
 #include "test_utils/ANGLETest.h"
 #include "test_utils/gl_raii.h"
 
@@ -309,10 +306,11 @@ void main()
 
         GLTexture textures[2];
 
-        GLfloat *imageData         = sourceImageData[sourceImageChannels - 1];
-        GLenum sourceImageFormat   = imageFormats[sourceImageChannels - 1];
-        GLenum sourceUnsizedFormat = sourceUnsizedFormats[sourceImageChannels - 1];
-        GLenum destImageFormat     = imageFormats[destImageChannels - 1];
+        GLfloat *imageData       = ANGLE_UNSAFE_TODO(sourceImageData[sourceImageChannels - 1]);
+        GLenum sourceImageFormat = ANGLE_UNSAFE_TODO(imageFormats[sourceImageChannels - 1]);
+        GLenum sourceUnsizedFormat =
+            ANGLE_UNSAFE_TODO(sourceUnsizedFormats[sourceImageChannels - 1]);
+        GLenum destImageFormat = ANGLE_UNSAFE_TODO(imageFormats[destImageChannels - 1]);
 
         glBindTexture(GL_TEXTURE_2D, textures[0]);
         if (getClientMajorVersion() >= 3)
@@ -488,8 +486,8 @@ void main()
 
         // Expect that the rendered quad's color is the same as the reference color with a tolerance
         // of 1
-        EXPECT_PIXEL_NEAR(0, 0, referenceColor[0], referenceColor[1], referenceColor[2],
-                          referenceColor[3], 1);
+        ANGLE_UNSAFE_TODO(EXPECT_PIXEL_NEAR(0, 0, referenceColor[0], referenceColor[1],
+                                            referenceColor[2], referenceColor[3], 1));
     }
 
     void testCopyImage(const APIExtensionVersion usedExtension);
@@ -609,7 +607,8 @@ class Texture2DBaseMaxTestES3 : public ANGLETest<>
         {
             size_t offset = getMipDataOffset(mip0Size, mip);
             size_t size   = getMipDataSize(mip0Size, mip);
-            std::fill(data + offset, data + offset + size, mipColors[mip]);
+            std::fill(ANGLE_UNSAFE_TODO(data + offset), ANGLE_UNSAFE_TODO(data + offset + size),
+                      ANGLE_UNSAFE_TODO(mipColors[mip]));
         }
     }
 
@@ -639,9 +638,10 @@ class Texture2DBaseMaxTestES3 : public ANGLETest<>
             glTexStorage2D(GL_TEXTURE_2D, kMipCount, GL_RGBA8, kMip0Size, kMip0Size);
             for (size_t mip = 0; mip < kMipCount; ++mip)
             {
-                glTexSubImage2D(GL_TEXTURE_2D, mip, 0, 0, kMip0Size >> mip, kMip0Size >> mip,
-                                GL_RGBA, GL_UNSIGNED_BYTE,
-                                mipData.data() + getMipDataOffset(kMip0Size, mip));
+                glTexSubImage2D(
+                    GL_TEXTURE_2D, mip, 0, 0, kMip0Size >> mip, kMip0Size >> mip, GL_RGBA,
+                    GL_UNSIGNED_BYTE,
+                    ANGLE_UNSAFE_TODO(mipData.data() + getMipDataOffset(kMip0Size, mip)));
             }
         }
         else
@@ -650,7 +650,7 @@ class Texture2DBaseMaxTestES3 : public ANGLETest<>
             {
                 glTexImage2D(GL_TEXTURE_2D, mip, GL_RGBA8, kMip0Size >> mip, kMip0Size >> mip, 0,
                              GL_RGBA, GL_UNSIGNED_BYTE,
-                             mipData.data() + getMipDataOffset(kMip0Size, mip));
+                             ANGLE_UNSAFE_TODO(mipData.data() + getMipDataOffset(kMip0Size, mip)));
             }
         }
 
@@ -3365,7 +3365,7 @@ TEST_P(Texture2DTestES3, TexImageWithStencilData)
         GLubyte pixels[kSize * kSize * 8] = {};
         for (size_t pixelId = 0; pixelId < kSize * kSize; ++pixelId)
         {
-            pixels[pixelId * typeLength + typeOffset] = 0xD5;
+            ANGLE_UNSAFE_TODO(pixels[pixelId * typeLength + typeOffset]) = 0xD5;
         }
         glTexImage2D(GL_TEXTURE_2D, 0, format, kSize, kSize, 0,
                      format == GL_STENCIL_INDEX8 ? GL_STENCIL_INDEX : GL_DEPTH_STENCIL, type,
@@ -4420,7 +4420,7 @@ TEST_P(Texture2DTestES3, RGB565RenderAndReadIntoRGB565PBO)
         glMapBufferRange(GL_PIXEL_PACK_BUFFER, 0, 2 * kWidth * kHeight, GL_MAP_READ_BIT));
     for (uint32_t i = 0; i < kWidth * kHeight; i++)
     {
-        EXPECT_EQ(pixels[i], 0xF800);
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(pixels[i], 0xF800));
     }
 }
 
@@ -4457,10 +4457,10 @@ TEST_P(Texture2DTestES3, RGB565RenderAndReadIntoRGBA8PBO)
         glMapBufferRange(GL_PIXEL_PACK_BUFFER, 0, 4 * kWidth * kHeight, GL_MAP_READ_BIT));
     for (uint32_t i = 0; i < 4 * kWidth * kHeight; i += 4)
     {
-        EXPECT_EQ(pixels[i + 0], 0);
-        EXPECT_EQ(pixels[i + 1], 0);
-        EXPECT_EQ(pixels[i + 2], 255);
-        EXPECT_EQ(pixels[i + 3], 255);
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(pixels[i + 0], 0));
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(pixels[i + 1], 0));
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(pixels[i + 2], 255));
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(pixels[i + 3], 255));
     }
 }
 
@@ -4922,7 +4922,8 @@ TEST_P(Texture2DTestES3, TexStorage2DLargeYuvTextureCount)
     for (uint32_t i = 0; i < kTextureCount; i++)
     {
         // Create 2 plane YCbCr 420 texture
-        createImmutableTexture2D(yuvTexture[i], 2, 2, GL_G8_B8R8_2PLANE_420_UNORM_ANGLE,
+        createImmutableTexture2D(ANGLE_UNSAFE_TODO(yuvTexture[i]), 2, 2,
+                                 GL_G8_B8R8_2PLANE_420_UNORM_ANGLE,
                                  GL_G8_B8R8_2PLANE_420_UNORM_ANGLE, GL_UNSIGNED_BYTE, 1, nullptr);
     }
 
@@ -4932,7 +4933,7 @@ TEST_P(Texture2DTestES3, TexStorage2DLargeYuvTextureCount)
 
     for (uint32_t i = 0; i < kTextureCount; i++)
     {
-        glBindTexture(GL_TEXTURE_2D, yuvTexture[i]);
+        glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(yuvTexture[i]));
         drawQuad(mProgram, "position", 0.5f);
         ASSERT_GL_NO_ERROR();
     }
@@ -6295,7 +6296,8 @@ TEST_P(Texture2DBaseMaxTestES3, ExtendMipChainAfterRedefine)
     for (size_t mip = 1; mip < kMipCount; ++mip)
     {
         glTexImage2D(GL_TEXTURE_2D, mip, GL_RGBA8, kMip0Size >> mip, kMip0Size >> mip, 0, GL_RGBA,
-                     GL_UNSIGNED_BYTE, mipData.data() + getMipDataOffset(kMip0Size, mip));
+                     GL_UNSIGNED_BYTE,
+                     ANGLE_UNSAFE_TODO(mipData.data() + getMipDataOffset(kMip0Size, mip)));
     }
 
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_BASE_LEVEL, 1);
@@ -6310,7 +6312,7 @@ TEST_P(Texture2DBaseMaxTestES3, ExtendMipChainAfterRedefine)
 
     // Add mip 0 and rebase the mip chain.
     glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, kMip0Size, kMip0Size, 0, GL_RGBA, GL_UNSIGNED_BYTE,
-                 mipData.data() + getMipDataOffset(kMip0Size, 0));
+                 ANGLE_UNSAFE_TODO(mipData.data() + getMipDataOffset(kMip0Size, 0)));
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_BASE_LEVEL, 0);
 
     // Mip 1 should still be green.
@@ -6364,7 +6366,7 @@ void Texture2DBaseMaxTestES3::testPingPongBaseLevel(bool immutable)
             {
                 setLodUniform(lod);
                 drawQuad(mProgram, essl3_shaders::PositionAttrib(), 0.5f);
-                EXPECT_PIXEL_COLOR_EQ(0, 0, kMipColors[base + lod]);
+                ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(0, 0, kMipColors[base + lod]));
             }
         }
 
@@ -6376,7 +6378,7 @@ void Texture2DBaseMaxTestES3::testPingPongBaseLevel(bool immutable)
             {
                 setLodUniform(lod);
                 drawQuad(mProgram, essl3_shaders::PositionAttrib(), 0.5f);
-                EXPECT_PIXEL_COLOR_EQ(0, 0, kMipColors[base + lod]);
+                ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(0, 0, kMipColors[base + lod]));
             }
         }
     }
@@ -6394,7 +6396,7 @@ TEST_P(Texture2DBaseMaxTestES3, SubImageAfterRedefine)
     {
         setLodUniform(lod);
         drawQuad(mProgram, essl3_shaders::PositionAttrib(), 0.5f);
-        EXPECT_PIXEL_COLOR_EQ(0, 0, kMipColors[lod]);
+        ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(0, 0, kMipColors[lod]));
     }
 
     // Redefine every level, followed by a glTexSubImage2D
@@ -6421,12 +6423,13 @@ TEST_P(Texture2DBaseMaxTestES3, SubImageAfterRedefine)
         // Redefine the level.
         size_t newMipSize = (kMip0Size * 2) >> mip;
         glTexImage2D(GL_TEXTURE_2D, mip, GL_RGBA8, newMipSize, newMipSize, 0, GL_RGBA,
-                     GL_UNSIGNED_BYTE, newMipData.data() + getMipDataOffset(kMip0Size * 2, mip));
+                     GL_UNSIGNED_BYTE,
+                     ANGLE_UNSAFE_TODO(newMipData.data() + getMipDataOffset(kMip0Size * 2, mip)));
 
         // Immediately follow that with a subimage update.
-        glTexSubImage2D(GL_TEXTURE_2D, mip, 0, 0, kMip0Size >> mip, kMip0Size >> mip, GL_RGBA,
-                        GL_UNSIGNED_BYTE,
-                        subImageMipData.data() + getMipDataOffset(kMip0Size, mip));
+        glTexSubImage2D(
+            GL_TEXTURE_2D, mip, 0, 0, kMip0Size >> mip, kMip0Size >> mip, GL_RGBA, GL_UNSIGNED_BYTE,
+            ANGLE_UNSAFE_TODO(subImageMipData.data() + getMipDataOffset(kMip0Size, mip)));
     }
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAX_LEVEL, kMipCount - 1);
 
@@ -6437,10 +6440,10 @@ TEST_P(Texture2DBaseMaxTestES3, SubImageAfterRedefine)
     {
         setLodUniform(lod);
         drawQuad(mProgram, essl3_shaders::PositionAttrib(), 0.5f);
-        EXPECT_PIXEL_COLOR_EQ(0, 0, kSubImageMipColors[lod]);
-        EXPECT_PIXEL_COLOR_EQ(w, 0, kNewMipColors[lod]);
-        EXPECT_PIXEL_COLOR_EQ(0, h, kNewMipColors[lod]);
-        EXPECT_PIXEL_COLOR_EQ(w, h, kNewMipColors[lod]);
+        ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(0, 0, kSubImageMipColors[lod]));
+        ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(w, 0, kNewMipColors[lod]));
+        ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(0, h, kNewMipColors[lod]));
+        ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(w, h, kNewMipColors[lod]));
     }
 }
 
@@ -6455,13 +6458,14 @@ TEST_P(Texture2DBaseMaxTestES3, IncompatiblyRedefineLevelThenRevert)
     {
         setLodUniform(lod);
         drawQuad(mProgram, essl3_shaders::PositionAttrib(), 0.5f);
-        EXPECT_PIXEL_COLOR_EQ(0, 0, kMipColors[lod]);
+        ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(0, 0, kMipColors[lod]));
     }
 
     // Redefine Mip 1 to be larger.
     constexpr size_t kLargeMip1Size = getMipDataSize(kMip0Size * 2, 1);
     std::array<GLColor, kLargeMip1Size> interimMipData;
-    std::fill(interimMipData.data(), interimMipData.data() + kLargeMip1Size, GLColor::yellow);
+    std::fill(interimMipData.data(), ANGLE_UNSAFE_TODO(interimMipData.data() + kLargeMip1Size),
+              GLColor::yellow);
 
     glTexImage2D(GL_TEXTURE_2D, 1, GL_RGBA8, kMip0Size, kMip0Size, 0, GL_RGBA, GL_UNSIGNED_BYTE,
                  interimMipData.data());
@@ -6469,7 +6473,8 @@ TEST_P(Texture2DBaseMaxTestES3, IncompatiblyRedefineLevelThenRevert)
     // Redefine Mip 1 back to its original size.
     constexpr size_t kNormalMip1Size = getMipDataSize(kMip0Size, 1);
     std::array<GLColor, kLargeMip1Size> newMipData;
-    std::fill(newMipData.data(), newMipData.data() + kNormalMip1Size, GLColor::cyan);
+    std::fill(newMipData.data(), ANGLE_UNSAFE_TODO(newMipData.data() + kNormalMip1Size),
+              GLColor::cyan);
 
     glTexImage2D(GL_TEXTURE_2D, 1, GL_RGBA8, kMip0Size / 2, kMip0Size / 2, 0, GL_RGBA,
                  GL_UNSIGNED_BYTE, newMipData.data());
@@ -6479,7 +6484,7 @@ TEST_P(Texture2DBaseMaxTestES3, IncompatiblyRedefineLevelThenRevert)
     {
         setLodUniform(lod);
         drawQuad(mProgram, essl3_shaders::PositionAttrib(), 0.5f);
-        EXPECT_PIXEL_COLOR_EQ(0, 0, lod == 1 ? GLColor::cyan : kMipColors[lod]);
+        ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(0, 0, lod == 1 ? GLColor::cyan : kMipColors[lod]));
     }
 }
 
@@ -6495,7 +6500,7 @@ TEST_P(Texture2DBaseMaxTestES3, RedefineEveryLevelToAnotherFormat)
     {
         setLodUniform(lod);
         drawQuad(mProgram, essl3_shaders::PositionAttrib(), 0.5f);
-        EXPECT_PIXEL_COLOR_EQ(0, 0, kMipColors[lod]);
+        ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(0, 0, kMipColors[lod]));
     }
 
     const GLColor32F kNewMipColors[kMipCount] = {
@@ -6512,7 +6517,8 @@ TEST_P(Texture2DBaseMaxTestES3, RedefineEveryLevelToAnotherFormat)
     for (size_t mip = 0; mip < kMipCount; ++mip)
     {
         glTexImage2D(GL_TEXTURE_2D, mip, GL_RGBA32F, kMip0Size >> mip, kMip0Size >> mip, 0, GL_RGBA,
-                     GL_FLOAT, newMipData.data() + getMipDataOffset(kMip0Size, mip));
+                     GL_FLOAT,
+                     ANGLE_UNSAFE_TODO(newMipData.data() + getMipDataOffset(kMip0Size, mip)));
     }
 
     // Verify texture colors.
@@ -6521,7 +6527,7 @@ TEST_P(Texture2DBaseMaxTestES3, RedefineEveryLevelToAnotherFormat)
         setLodUniform(lod);
         drawQuad(mProgram, essl3_shaders::PositionAttrib(), 0.5f);
 
-        GLColor32F mipColor32F = kNewMipColors[lod];
+        GLColor32F mipColor32F = ANGLE_UNSAFE_TODO(kNewMipColors[lod]);
         GLColor mipColor(static_cast<GLubyte>(std::roundf(mipColor32F.R * 255)),
                          static_cast<GLubyte>(std::roundf(mipColor32F.G * 255)),
                          static_cast<GLubyte>(std::roundf(mipColor32F.B * 255)),
@@ -6562,7 +6568,7 @@ void Texture2DBaseMaxTestES3::testGenerateMipmapAfterRebase(bool immutable)
     {
         setLodUniform(lod);
         drawQuad(mProgram, essl3_shaders::PositionAttrib(), 0.5f);
-        EXPECT_PIXEL_COLOR_EQ(0, 0, kMipColors[lod]);
+        ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(0, 0, kMipColors[lod]));
     }
 
     // Update level 1 (any level would do other than 0) with new data
@@ -6590,17 +6596,17 @@ void Texture2DBaseMaxTestES3::testGenerateMipmapAfterRebase(bool immutable)
         drawQuad(mProgram, essl3_shaders::PositionAttrib(), 0.5f);
         if (lod == 0)
         {
-            EXPECT_PIXEL_COLOR_EQ(0, 0, kMipColors[lod]) << "lod " << lod;
-            EXPECT_PIXEL_COLOR_EQ(w, 0, kMipColors[lod]) << "lod " << lod;
-            EXPECT_PIXEL_COLOR_EQ(0, h, kMipColors[lod]) << "lod " << lod;
-            EXPECT_PIXEL_COLOR_EQ(w, h, kMipColors[lod]) << "lod " << lod;
+            ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(0, 0, kMipColors[lod])) << "lod " << lod;
+            ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(w, 0, kMipColors[lod])) << "lod " << lod;
+            ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(0, h, kMipColors[lod])) << "lod " << lod;
+            ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(w, h, kMipColors[lod])) << "lod " << lod;
         }
         else if (lod == kMipCount - 1)
         {
-            EXPECT_PIXEL_COLOR_EQ(0, 0, kMipColors[lod]) << "lod " << lod;
-            EXPECT_PIXEL_COLOR_EQ(w, 0, kMipColors[lod]) << "lod " << lod;
-            EXPECT_PIXEL_COLOR_EQ(0, h, kMipColors[lod]) << "lod " << lod;
-            EXPECT_PIXEL_COLOR_EQ(w, h, kMipColors[lod]) << "lod " << lod;
+            ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(0, 0, kMipColors[lod])) << "lod " << lod;
+            ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(w, 0, kMipColors[lod])) << "lod " << lod;
+            ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(0, h, kMipColors[lod])) << "lod " << lod;
+            ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(w, h, kMipColors[lod])) << "lod " << lod;
         }
         else
         {
@@ -6623,7 +6629,7 @@ TEST_P(Texture2DBaseMaxTestES3, GenerateMipmapAfterRedefine)
     {
         setLodUniform(lod);
         drawQuad(mProgram, essl3_shaders::PositionAttrib(), 0.5f);
-        EXPECT_PIXEL_COLOR_EQ(0, 0, kMipColors[lod]);
+        ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(0, 0, kMipColors[lod]));
     }
 
     // Redefine level 1 (any level would do other than 0) to an incompatible size, say the same size
@@ -6672,7 +6678,7 @@ TEST_P(Texture2DBaseMaxTestES3, GenerateMipmapAfterRedefineAndRebase)
     {
         setLodUniform(lod);
         drawQuad(mProgram, essl3_shaders::PositionAttrib(), 0.5f);
-        EXPECT_PIXEL_COLOR_EQ(0, 0, kMipColors[lod]) << lod;
+        ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(0, 0, kMipColors[lod])) << lod;
     }
 
     // Redefine level 2 to an incompatible size, say the same size as level 0.
@@ -6733,7 +6739,7 @@ TEST_P(Texture2DBaseMaxTestES3, GenerateMipmapAfterRedefiningBase)
     {
         setLodUniform(lod);
         drawQuad(mProgram, essl3_shaders::PositionAttrib(), 0.5f);
-        EXPECT_PIXEL_COLOR_EQ(0, 0, kMipColors[lod]);
+        ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(0, 0, kMipColors[lod]));
     }
 
     // Redefine level 0 to an incompatible size.
@@ -6773,7 +6779,7 @@ TEST_P(Texture2DBaseMaxTestES3, GenerateMipmapAfterRedefiningBaseAndChangingMax)
     {
         setLodUniform(lod);
         drawQuad(mProgram, essl3_shaders::PositionAttrib(), 0.5f);
-        EXPECT_PIXEL_COLOR_EQ(0, 0, kMipColors[lod]);
+        ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(0, 0, kMipColors[lod]));
     }
 
     // Redefine level 0 to an incompatible size.
@@ -6841,10 +6847,10 @@ TEST_P(Texture2DBaseMaxTestES3, StageInvalidLevels)
     {
         setLodUniform(lod);
         drawQuad(mProgram, essl3_shaders::PositionAttrib(), 0.5f);
-        EXPECT_PIXEL_COLOR_EQ(0, 0, kMipColor[lod]);
-        EXPECT_PIXEL_COLOR_EQ(w, 0, kMipColor[lod]);
-        EXPECT_PIXEL_COLOR_EQ(0, h, kMipColor[lod]);
-        EXPECT_PIXEL_COLOR_EQ(w, h, kMipColor[lod]);
+        ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(0, 0, kMipColor[lod]));
+        ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(w, 0, kMipColor[lod]));
+        ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(0, h, kMipColor[lod]));
+        ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(w, h, kMipColor[lod]));
     }
 }
 
@@ -6874,7 +6880,7 @@ TEST_P(Texture2DBaseMaxTestES3, RedefineMutableToImmutable)
     {
         setLodUniform(lod - kBaseLevel);
         drawQuad(mProgram, essl3_shaders::PositionAttrib(), 0.5f);
-        EXPECT_PIXEL_COLOR_EQ(0, 0, kMipColors[lod]);
+        ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(0, 0, kMipColors[lod]));
     }
 
     glTexStorage2D(GL_TEXTURE_2D, kMipCount, GL_RGBA8, kMip0Size, kMip0Size);
@@ -6883,7 +6889,8 @@ TEST_P(Texture2DBaseMaxTestES3, RedefineMutableToImmutable)
     for (size_t mip = 0; mip < kMipCount; ++mip)
     {
         glTexSubImage2D(GL_TEXTURE_2D, mip, 0, 0, kMip0Size >> mip, kMip0Size >> mip, GL_RGBA,
-                        GL_UNSIGNED_BYTE, mipData.data() + getMipDataOffset(kMip0Size, mip));
+                        GL_UNSIGNED_BYTE,
+                        ANGLE_UNSAFE_TODO(mipData.data() + getMipDataOffset(kMip0Size, mip)));
     }
 
     // Test that all enabled mips have the expected data
@@ -6891,7 +6898,7 @@ TEST_P(Texture2DBaseMaxTestES3, RedefineMutableToImmutable)
     {
         setLodUniform(lod - kBaseLevel);
         drawQuad(mProgram, essl3_shaders::PositionAttrib(), 0.5f);
-        EXPECT_PIXEL_COLOR_EQ(0, 0, kNewMipColors[lod]);
+        ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(0, 0, kNewMipColors[lod]));
     }
 
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_BASE_LEVEL, 0);
@@ -6899,7 +6906,7 @@ TEST_P(Texture2DBaseMaxTestES3, RedefineMutableToImmutable)
     {
         setLodUniform(lod);
         drawQuad(mProgram, essl3_shaders::PositionAttrib(), 0.5f);
-        EXPECT_PIXEL_COLOR_EQ(0, 0, kNewMipColors[lod]);
+        ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(0, 0, kNewMipColors[lod]));
     }
 }
 
@@ -6914,7 +6921,7 @@ TEST_P(Texture2DBaseMaxTestES3, RedefineIncompatibleLevelBeyondMaxLevel)
     {
         setLodUniform(lod);
         drawQuad(mProgram, essl3_shaders::PositionAttrib(), 0.5f);
-        EXPECT_PIXEL_COLOR_EQ(0, 0, kMipColors[lod]);
+        ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(0, 0, kMipColors[lod]));
     }
 
     uint32_t maxLevel = 1;
@@ -6948,10 +6955,10 @@ TEST_P(Texture2DBaseMaxTestES3, RedefineIncompatibleLevelBeyondMaxLevel)
         }
         else
         {
-            EXPECT_PIXEL_COLOR_EQ(0, 0, kMipColors[lod]);
-            EXPECT_PIXEL_COLOR_EQ(w, 0, kMipColors[lod]);
-            EXPECT_PIXEL_COLOR_EQ(0, h, kMipColors[lod]);
-            EXPECT_PIXEL_COLOR_EQ(w, h, kMipColors[lod]);
+            ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(0, 0, kMipColors[lod]));
+            ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(w, 0, kMipColors[lod]));
+            ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(0, h, kMipColors[lod]));
+            ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(w, h, kMipColors[lod]));
         }
     }
 }
@@ -8880,7 +8887,7 @@ TEST_P(Texture3DTestES3, PixelUnpackReloadTexImage)
     constexpr GLsizei kTexDepth  = 2;
 
     float in_fp[kTexWidth * kTexHeight * kTexDepth * 3];
-    std::fill(in_fp, in_fp + kTexWidth * kTexHeight * kTexDepth * 3, 0.2f);
+    std::fill(in_fp, ANGLE_UNSAFE_TODO(in_fp + kTexWidth * kTexHeight * kTexDepth * 3), 0.2f);
 
     GLTexture tex;
     glActiveTexture(GL_TEXTURE0);
@@ -9106,7 +9113,7 @@ TEST_P(Texture2DTestES3, TextureBaseLevelGreaterThanMaxLevel3Levels)
         {
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAX_LEVEL, max);
             drawQuad(mProgram, "position", 0.5f);
-            EXPECT_PIXEL_COLOR_EQ(0, 0, expectedColor[base <= max ? base : 3]);
+            ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(0, 0, expectedColor[base <= max ? base : 3]));
         }
     }
 
@@ -9117,7 +9124,7 @@ TEST_P(Texture2DTestES3, TextureBaseLevelGreaterThanMaxLevel3Levels)
         {
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_BASE_LEVEL, base);
             drawQuad(mProgram, "position", 0.5f);
-            EXPECT_PIXEL_COLOR_EQ(0, 0, expectedColor[base <= max ? base : 3]);
+            ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(0, 0, expectedColor[base <= max ? base : 3]));
         }
     }
 
@@ -9129,7 +9136,7 @@ TEST_P(Texture2DTestES3, TextureBaseLevelGreaterThanMaxLevel3Levels)
         {
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAX_LEVEL, max);
             drawQuad(mProgram, "position", 0.5f);
-            EXPECT_PIXEL_COLOR_EQ(0, 0, expectedColor[base]);
+            ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(0, 0, expectedColor[base]));
         }
     }
 
@@ -9140,7 +9147,7 @@ TEST_P(Texture2DTestES3, TextureBaseLevelGreaterThanMaxLevel3Levels)
         {
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_BASE_LEVEL, base);
             drawQuad(mProgram, "position", 0.5f);
-            EXPECT_PIXEL_COLOR_EQ(0, 0, expectedColor[base]);
+            ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(0, 0, expectedColor[base]));
         }
     }
 }
@@ -9814,7 +9821,7 @@ TEST_P(Texture2DTestES3, TextureRGBXReadPBO)
     const GLColor *colors = reinterpret_cast<const GLColor *>(ptr);
     for (int i = 0; i < kWidth * kHeight; i++)
     {
-        EXPECT_EQ(colors[i], expectedColor) << "at index " << i;
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(colors[i], expectedColor)) << "at index " << i;
     }
     glUnmapBuffer(GL_PIXEL_PACK_BUFFER);
 
@@ -9827,7 +9834,7 @@ TEST_P(Texture2DTestES3, TextureRGBXReadPBO)
     colors = reinterpret_cast<const GLColor *>(ptr);
     for (int i = 0; i < kWidth * kHeight; i++)
     {
-        EXPECT_EQ(colors[i], expectedColor) << "at index " << i;
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(colors[i], expectedColor)) << "at index " << i;
     }
     glUnmapBuffer(GL_PIXEL_PACK_BUFFER);
 }
@@ -10580,8 +10587,8 @@ TEST_P(Texture2DTestES3, SampleThenFullUpdateThenSampleAgainCompressed)
     std::vector<uint8_t> texData2(kWidth * kHeight);
     for (uint32_t i = 0; i < kWidth * kHeight / 16; ++i)
     {
-        memcpy(texData1.data() + i * 16, block1, 16);
-        memcpy(texData2.data() + i * 16, block2, 16);
+        ANGLE_UNSAFE_TODO(memcpy(texData1.data() + i * 16, block1, 16));
+        ANGLE_UNSAFE_TODO(memcpy(texData2.data() + i * 16, block2, 16));
     }
 
     glBindTexture(GL_TEXTURE_2D, tex);
@@ -10734,7 +10741,7 @@ TEST_P(Texture2DTestES3, ASTCDecodeModeDrawTexture)
     constexpr uint8_t block[16] = {0xFC, 0xFD, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
                                    0x7F, 0x7F, 0x3F, 0x3F, 0xBF, 0xBF, 0xFF, 0xFF};
     std::vector<uint8_t> texData(kWidth * kHeight);
-    memcpy(texData.data(), block, 16);
+    ANGLE_UNSAFE_TODO(memcpy(texData.data(), block, 16));
     glBindTexture(GL_TEXTURE_2D, tex);
     glCompressedTexImage2D(GL_TEXTURE_2D, 0, GL_COMPRESSED_RGBA_ASTC_4x4_KHR, kWidth, kHeight, 0,
                            kWidth * kHeight, texData.data());
@@ -12695,7 +12702,7 @@ class Texture2DNorm16TestES3 : public Texture2DTestES3
 
         for (size_t textureIndex = 0; textureIndex < 3; textureIndex++)
         {
-            glBindTexture(GL_TEXTURE_2D, mTextures[textureIndex]);
+            glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(mTextures[textureIndex]));
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
         }
@@ -12795,7 +12802,7 @@ class Texture2DNorm16TestES3 : public Texture2DTestES3
         EXPECT_GL_NO_ERROR();
 
         GLushort *pixelRowStart = pixels.data();
-        pixelRowStart += n * packSkipPixels + k * packSkipRows;
+        ANGLE_UNSAFE_TODO(pixelRowStart += n * packSkipPixels + k * packSkipRows);
 
         std::vector<bool> modifiedPixels(componentCount, false);
 
@@ -12813,9 +12820,9 @@ class Texture2DNorm16TestES3 : public Texture2DTestES3
                          width, height, col, row, packRowLength, packAlignment, packSkipPixels,
                          packSkipRows);
                 EXPECT_EQ(color.R, curPixel[0]) << errorInfo;
-                EXPECT_EQ(color.G, curPixel[1]) << errorInfo;
-                EXPECT_EQ(color.B, curPixel[2]) << errorInfo;
-                EXPECT_EQ(color.A, curPixel[3]) << errorInfo;
+                ANGLE_UNSAFE_TODO(EXPECT_EQ(color.G, curPixel[1])) << errorInfo;
+                ANGLE_UNSAFE_TODO(EXPECT_EQ(color.B, curPixel[2])) << errorInfo;
+                ANGLE_UNSAFE_TODO(EXPECT_EQ(color.A, curPixel[3])) << errorInfo;
 
                 std::ptrdiff_t diff      = curPixel - pixels.data();
                 modifiedPixels[diff + 0] = true;
@@ -12823,9 +12830,9 @@ class Texture2DNorm16TestES3 : public Texture2DTestES3
                 modifiedPixels[diff + 2] = true;
                 modifiedPixels[diff + 3] = true;
 
-                curPixel += n;
+                ANGLE_UNSAFE_TODO(curPixel += n);
             }
-            pixelRowStart += k;
+            ANGLE_UNSAFE_TODO(pixelRowStart += k);
         }
 
         for (std::size_t i = 0; i < modifiedPixels.size(); ++i)
@@ -13264,7 +13271,7 @@ class Texture2DFloatTest : public Texture2DTest
         GLColor expectedValue;
         for (int i = 0; i < 4; i++)
         {
-            expectedValue[i] = static_cast<GLubyte>(imageDataFloat[i] * 255.0f);
+            expectedValue[i] = static_cast<GLubyte>(ANGLE_UNSAFE_TODO(imageDataFloat[i]) * 255.0f);
         }
 
         const GLvoid *imageData;
@@ -13327,8 +13334,10 @@ class Texture2DFloatTest : public Texture2DTest
         {
             for (int c = 0; c < numComponents; c++)
             {
-                imageDataFloat[i * numComponents + c] = pixelIntensitiesFloat[i];
-                imageDataHalf[i * numComponents + c]  = pixelIntensitiesHalf[i];
+                ANGLE_UNSAFE_TODO(imageDataFloat[i * numComponents + c]) =
+                    ANGLE_UNSAFE_TODO(pixelIntensitiesFloat[i]);
+                ANGLE_UNSAFE_TODO(imageDataHalf[i * numComponents + c]) =
+                    ANGLE_UNSAFE_TODO(pixelIntensitiesHalf[i]);
             }
         }
 
@@ -15016,7 +15025,7 @@ void TextureCubeTestES3::incompatibleCubeFacesThenSingleFaceCompatibleUploadAndI
         drawQuad(mProgram, "position", 0.5f);
 
         GLColor expect0, expect1;
-        getExpectedColor((*redefines[i])[0], &expect0, &expect1);
+        getExpectedColor((*ANGLE_UNSAFE_TODO(redefines[i]))[0], &expect0, &expect1);
 
         // How the texture is projected depends on the face
         if (i != 0 && i != 5)
@@ -16667,10 +16676,11 @@ void main()
     GLTexture color[2];
     for (uint32_t i = 0; i < 2; ++i)
     {
-        glBindFramebuffer(GL_FRAMEBUFFER, fbo[i]);
-        glBindTexture(GL_TEXTURE_2D, color[i]);
+        glBindFramebuffer(GL_FRAMEBUFFER, ANGLE_UNSAFE_TODO(fbo[i]));
+        glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(color[i]));
         glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, 1, 1, 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
-        glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, color[i], 0);
+        glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D,
+                               ANGLE_UNSAFE_TODO(color[i]), 0);
     }
 
     const GLColor kImageColor(63, 31, 0, 255);
@@ -16702,13 +16712,13 @@ void main()
         drawQuad(program, essl1_shaders::PositionAttrib(), 0.5);
         ASSERT_GL_NO_ERROR();
 
-        ++fboDrawCount[curFboIndex];
+        ANGLE_UNSAFE_TODO(++fboDrawCount[curFboIndex]);
 
         if (use.closeRenderPassAfterUse)
         {
             // Close the render pass without accidentally incurring additional barriers.
             curFboIndex = 1 - curFboIndex;
-            glBindFramebuffer(GL_FRAMEBUFFER, fbo[curFboIndex]);
+            glBindFramebuffer(GL_FRAMEBUFFER, ANGLE_UNSAFE_TODO(fbo[curFboIndex]));
         }
     }
 
@@ -16718,10 +16728,10 @@ void main()
 
     for (uint32_t i = 0; i < 2; ++i)
     {
-        const GLColor kExpectedColor(63 * std::min(4u, fboDrawCount[i]),
-                                     31 * std::min(8u, fboDrawCount[i]), 0, 255);
+        const GLColor kExpectedColor(63 * std::min(4u, ANGLE_UNSAFE_TODO(fboDrawCount[i])),
+                                     31 * std::min(8u, ANGLE_UNSAFE_TODO(fboDrawCount[i])), 0, 255);
 
-        glBindFramebuffer(GL_FRAMEBUFFER, fbo[i]);
+        glBindFramebuffer(GL_FRAMEBUFFER, ANGLE_UNSAFE_TODO(fbo[i]));
         EXPECT_PIXEL_COLOR_EQ(0, 0, kExpectedColor);
     }
 }
@@ -17142,7 +17152,7 @@ TEST_P(TextureCubeIntegerEdgeTestES3, IntegerCubeTextureCorner)
         {
             int levelWidth  = (2 * width) >> level;
             int levelHeight = (2 * height) >> level;
-            std::vector<GLColor> pixels(levelWidth * levelHeight, color[level]);
+            std::vector<GLColor> pixels(levelWidth * levelHeight, ANGLE_UNSAFE_TODO(color[level]));
             glTexImage2D(GL_TEXTURE_CUBE_MAP_POSITIVE_X + faceIndex, level, GL_RGBA8UI, levelWidth,
                          levelHeight, 0, GL_RGBA_INTEGER, GL_UNSIGNED_BYTE, pixels.data());
             EXPECT_GL_NO_ERROR();
@@ -18133,7 +18143,7 @@ void main() {
     const auto *bytes = static_cast<const uint8_t *>(ptr);
 
     std::array<uint32_t, kBufferBytes / sizeof(uint32_t)> values;
-    memcpy(values.data(), bytes, kBufferBytes);
+    ANGLE_UNSAFE_TODO(memcpy(values.data(), bytes, kBufferBytes));
     glUnmapBuffer(GL_TEXTURE_BUFFER);
 
     EXPECT_EQ(values[4], 5u) << "values[16] is " << values[16];
@@ -18254,7 +18264,7 @@ void main()
     // Map the buffer and update it.
     void *mappedBuffer = glMapBufferRange(GL_TEXTURE_BUFFER, 0, sizeof(kInitialData),
                                           GL_MAP_WRITE_BIT | GL_MAP_INVALIDATE_BUFFER_BIT);
-    memcpy(mappedBuffer, kUpdateData.data(), sizeof(kInitialData));
+    ANGLE_UNSAFE_TODO(memcpy(mappedBuffer, kUpdateData.data(), sizeof(kInitialData)));
 
     glUnmapBuffer(GL_TEXTURE_BUFFER);
 
@@ -18580,7 +18590,7 @@ TEST_P(Texture2DTestES3, PackPixels3DAnd2DArrayTypeConfusion)
     // Verify the data was read correctly
     void *mapPointer = glMapBufferRange(GL_PIXEL_PACK_BUFFER, 0, 64 * 64 * 4, GL_MAP_READ_BIT);
     ASSERT_NE(nullptr, mapPointer);
-    EXPECT_EQ(0, memcmp(mapPointer, expectData.data(), 64 * 64 * 4));
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(0, memcmp(mapPointer, expectData.data(), 64 * 64 * 4)));
     glUnmapBuffer(GL_PIXEL_PACK_BUFFER);
 }
 
@@ -18662,8 +18672,8 @@ TEST_P(CopyImageTestES31, InvalidTarget)
     {
         for (uint32_t j = 0; j < invalidTargetsSize; ++j)
         {
-            glCopyImageSubDataEXT(texSrc, invalidTargets[i], 0, 0, 0, 0, texDest, invalidTargets[j],
-                                  0, 0, 0, 0, 1, 1, 1);
+            glCopyImageSubDataEXT(texSrc, ANGLE_UNSAFE_TODO(invalidTargets[i]), 0, 0, 0, 0, texDest,
+                                  ANGLE_UNSAFE_TODO(invalidTargets[j]), 0, 0, 0, 0, 1, 1, 1);
             EXPECT_GL_ERROR(GL_INVALID_ENUM);
         }
     }
@@ -18746,11 +18756,11 @@ void main()
         glMapBufferRange(GL_SHADER_STORAGE_BUFFER, 0, kBufferSize, GL_MAP_READ_BIT));
 
     EXPECT_EQ(ptr[0], kInitColor.R);
-    EXPECT_EQ(ptr[1], kInitColor.G);
-    EXPECT_EQ(ptr[2], kInitColor.B);
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(ptr[1], kInitColor.G));
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(ptr[2], kInitColor.B));
 
     // Expect alpha to be 1, even if the RGB format is emulated with RGBA.
-    EXPECT_EQ(ptr[3], 1u);
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(ptr[3], 1u));
 
     glUnmapBuffer(GL_SHADER_STORAGE_BUFFER);
 }
@@ -19273,7 +19283,8 @@ void CopyImageCompressedWithNorm16(bool isCompressedToNorm16)
                 ASSERT_GL_NO_ERROR();
 
                 // Raw memory comparison
-                EXPECT_EQ(memcmp(readback.data(), compressedInitColor.data(), norm16Size), 0);
+                ANGLE_UNSAFE_TODO(
+                    EXPECT_EQ(memcmp(readback.data(), compressedInitColor.data(), norm16Size), 0));
             }
             else
             {
@@ -19289,8 +19300,8 @@ void CopyImageCompressedWithNorm16(bool isCompressedToNorm16)
                 ASSERT_GL_NO_ERROR();
 
                 // Raw memory comparison
-                EXPECT_EQ(memcmp(readback.data(), norm16InitColor.data(), compressedFormat.size),
-                          0);
+                ANGLE_UNSAFE_TODO(EXPECT_EQ(
+                    memcmp(readback.data(), norm16InitColor.data(), compressedFormat.size), 0));
             }
         }
     }
@@ -19563,7 +19574,7 @@ void RGBTextureBufferTestES31::TestInt(GLuint format)
     GLuint texDataUpd2[] = {0, 0, 0, colUpd2.R, colUpd2.G, colUpd2.B};  // second texel(1) colUpd2
     void *mappedBuffer =
         glMapBufferRange(GL_TEXTURE_BUFFER, byteOffset, sizeof(texDataUpd2), GL_MAP_WRITE_BIT);
-    memcpy(mappedBuffer, texDataUpd2, sizeof(texDataUpd2));
+    ANGLE_UNSAFE_TODO(memcpy(mappedBuffer, texDataUpd2, sizeof(texDataUpd2)));
     glUnmapBuffer(GL_TEXTURE_BUFFER);
     ASSERT_GL_NO_ERROR();
     drawQuad(program, "inputAttribute", 0.5f);
@@ -19634,7 +19645,7 @@ TEST_P(RGBTextureBufferTestES31, Float)
     texDataUpd2[5] = colUpd2.B;
     void *mappedBuffer =
         glMapBufferRange(GL_TEXTURE_BUFFER, 0, sizeof(texDataUpd2), GL_MAP_WRITE_BIT);
-    memcpy(mappedBuffer, texDataUpd2, sizeof(texDataUpd2));
+    ANGLE_UNSAFE_TODO(memcpy(mappedBuffer, texDataUpd2, sizeof(texDataUpd2)));
     glUnmapBuffer(GL_TEXTURE_BUFFER);
     ASSERT_GL_NO_ERROR();
     drawQuad(program, "inputAttribute", 0.5f);

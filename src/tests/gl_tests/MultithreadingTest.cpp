@@ -6,10 +6,7 @@
 // MulithreadingTest.cpp : Tests of multithreaded rendering
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
+#include "common/unsafe_buffers.h"
 #include "test_utils/ANGLETest.h"
 #include "test_utils/MultiThreadSteps.h"
 #include "test_utils/gl_raii.h"
@@ -2224,19 +2221,21 @@ TEST_P(MultithreadingTestES3, RenderThenSampleDifferentContextPriority)
     if (!IsEGLDisplayExtensionEnabled(dpy, "EGL_IMG_context_priority"))
     {
         // Run tests with single priority anyway.
-        extraAttributes += 2;
+        ANGLE_UNSAFE_TODO(extraAttributes += 2);
     }
 
     for (size_t t = 0; t < kThreadCount; ++t)
     {
-        surface[t] = eglCreatePbufferSurface(dpy, config, pbufferAttributes[t]);
+        ANGLE_UNSAFE_TODO(surface[t]) =
+            eglCreatePbufferSurface(dpy, config, ANGLE_UNSAFE_TODO(pbufferAttributes[t]));
         EXPECT_EGL_SUCCESS();
 
-        attributes[1] = priorities[t];
+        attributes[1] = ANGLE_UNSAFE_TODO(priorities[t]);
         attributes[3] = mVirtualizationGroup++;
 
-        ctx[t] = window->createContext(t == 0 ? EGL_NO_CONTEXT : ctx[0], extraAttributes);
-        EXPECT_NE(EGL_NO_CONTEXT, ctx[t]);
+        ANGLE_UNSAFE_TODO(ctx[t]) =
+            window->createContext(t == 0 ? EGL_NO_CONTEXT : ctx[0], extraAttributes);
+        ANGLE_UNSAFE_TODO(EXPECT_NE(EGL_NO_CONTEXT, ctx[t]));
     }
 
     // Synchronization tools to ensure the two threads are interleaved as designed by this test.
@@ -2382,8 +2381,8 @@ TEST_P(MultithreadingTestES3, RenderThenSampleDifferentContextPriority)
     // Clean up
     for (size_t t = 0; t < kThreadCount; ++t)
     {
-        eglDestroySurface(dpy, surface[t]);
-        eglDestroyContext(dpy, ctx[t]);
+        eglDestroySurface(dpy, ANGLE_UNSAFE_TODO(surface[t]));
+        eglDestroyContext(dpy, ANGLE_UNSAFE_TODO(ctx[t]));
     }
 }
 
@@ -2424,22 +2423,24 @@ TEST_P(MultithreadingTestES3, RenderThenSampleInNewContextWithDifferentPriority)
     if (!IsEGLDisplayExtensionEnabled(dpy, "EGL_IMG_context_priority"))
     {
         // Run tests with single priority anyway.
-        extraAttributes += 2;
+        ANGLE_UNSAFE_TODO(extraAttributes += 2);
     }
 
     for (size_t t = 0; t < kThreadCount; ++t)
     {
-        surface[t] = eglCreatePbufferSurface(dpy, config, pbufferAttributes[t]);
+        ANGLE_UNSAFE_TODO(surface[t]) =
+            eglCreatePbufferSurface(dpy, config, ANGLE_UNSAFE_TODO(pbufferAttributes[t]));
         EXPECT_EGL_SUCCESS();
 
-        attributes[1] = priorities[t];
+        attributes[1] = ANGLE_UNSAFE_TODO(priorities[t]);
         attributes[3] = mVirtualizationGroup++;
 
         // Second context will be created in a thread 1
         if (t == 0)
         {
-            ctx[t] = window->createContext(t == 0 ? EGL_NO_CONTEXT : ctx[0], extraAttributes);
-            EXPECT_NE(EGL_NO_CONTEXT, ctx[t]);
+            ANGLE_UNSAFE_TODO(ctx[t]) =
+                window->createContext(t == 0 ? EGL_NO_CONTEXT : ctx[0], extraAttributes);
+            ANGLE_UNSAFE_TODO(EXPECT_NE(EGL_NO_CONTEXT, ctx[t]));
         }
     }
 
@@ -2585,8 +2586,8 @@ TEST_P(MultithreadingTestES3, RenderThenSampleInNewContextWithDifferentPriority)
     // Clean up
     for (size_t t = 0; t < kThreadCount; ++t)
     {
-        eglDestroySurface(dpy, surface[t]);
-        eglDestroyContext(dpy, ctx[t]);
+        eglDestroySurface(dpy, ANGLE_UNSAFE_TODO(surface[t]));
+        eglDestroyContext(dpy, ANGLE_UNSAFE_TODO(ctx[t]));
     }
 }
 
@@ -2632,20 +2633,21 @@ TEST_P(MultithreadingTestES3, RenderThenSampleDifferentContextPriorityUsingEGLIm
     if (!IsEGLDisplayExtensionEnabled(dpy, "EGL_IMG_context_priority"))
     {
         // Run tests with single priority anyway.
-        extraAttributes += 2;
+        ANGLE_UNSAFE_TODO(extraAttributes += 2);
     }
 
     for (size_t t = 0; t < kThreadCount; ++t)
     {
-        surface[t] = eglCreatePbufferSurface(dpy, config, pbufferAttributes[t]);
+        ANGLE_UNSAFE_TODO(surface[t]) =
+            eglCreatePbufferSurface(dpy, config, ANGLE_UNSAFE_TODO(pbufferAttributes[t]));
         EXPECT_EGL_SUCCESS();
 
-        attributes[1] = priorities[t];
+        attributes[1] = ANGLE_UNSAFE_TODO(priorities[t]);
         attributes[3] = mVirtualizationGroup++;
 
         // Contexts not shared
-        ctx[t] = window->createContext(EGL_NO_CONTEXT, extraAttributes);
-        EXPECT_NE(EGL_NO_CONTEXT, ctx[t]);
+        ANGLE_UNSAFE_TODO(ctx[t]) = window->createContext(EGL_NO_CONTEXT, extraAttributes);
+        ANGLE_UNSAFE_TODO(EXPECT_NE(EGL_NO_CONTEXT, ctx[t]));
     }
 
     // Synchronization tools to ensure the two threads are interleaved as designed by this test.
@@ -2803,8 +2805,8 @@ TEST_P(MultithreadingTestES3, RenderThenSampleDifferentContextPriorityUsingEGLIm
     // Clean up
     for (size_t t = 0; t < kThreadCount; ++t)
     {
-        eglDestroySurface(dpy, surface[t]);
-        eglDestroyContext(dpy, ctx[t]);
+        eglDestroySurface(dpy, ANGLE_UNSAFE_TODO(surface[t]));
+        eglDestroyContext(dpy, ANGLE_UNSAFE_TODO(ctx[t]));
     }
 }
 
@@ -2847,20 +2849,21 @@ TEST_P(MultithreadingTestES3, ContextPriorityMixing)
     if (!IsEGLDisplayExtensionEnabled(dpy, "EGL_IMG_context_priority"))
     {
         // Run tests with single priority anyway.
-        extraAttributes += 2;
+        ANGLE_UNSAFE_TODO(extraAttributes += 2);
     }
 
     for (size_t t = 0; t < kThreadCount; ++t)
     {
-        surface[t] = eglCreatePbufferSurface(dpy, config, pbufferAttributes[t]);
+        ANGLE_UNSAFE_TODO(surface[t]) =
+            eglCreatePbufferSurface(dpy, config, ANGLE_UNSAFE_TODO(pbufferAttributes[t]));
         EXPECT_EGL_SUCCESS();
 
-        attributes[1] = priorities[t];
+        attributes[1] = ANGLE_UNSAFE_TODO(priorities[t]);
         attributes[3] = mVirtualizationGroup++;
 
         // Contexts not shared
-        ctx[t] = window->createContext(EGL_NO_CONTEXT, extraAttributes);
-        EXPECT_NE(EGL_NO_CONTEXT, ctx[t]);
+        ANGLE_UNSAFE_TODO(ctx[t]) = window->createContext(EGL_NO_CONTEXT, extraAttributes);
+        ANGLE_UNSAFE_TODO(EXPECT_NE(EGL_NO_CONTEXT, ctx[t]));
     }
 
     // Synchronization tools to ensure the two threads are interleaved as designed by this test.
@@ -3006,8 +3009,8 @@ TEST_P(MultithreadingTestES3, ContextPriorityMixing)
     // Clean up
     for (size_t t = 0; t < kThreadCount; ++t)
     {
-        eglDestroySurface(dpy, surface[t]);
-        eglDestroyContext(dpy, ctx[t]);
+        eglDestroySurface(dpy, ANGLE_UNSAFE_TODO(surface[t]));
+        eglDestroyContext(dpy, ANGLE_UNSAFE_TODO(ctx[t]));
     }
 }
 
@@ -3386,10 +3389,11 @@ void main()
         // Perform uploads while the other thread does draws
         for (uint32_t i = 0; i < kTextureCount; ++i)
         {
-            glBindTexture(GL_TEXTURE_2D, textures[i]);
-            glCompressedTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, kTexSize, kTexSize, compressedFormat,
-                                      static_cast<GLsizei>(textureData[i].size()),
-                                      textureData[i].data());
+            glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(textures[i]));
+            glCompressedTexSubImage2D(
+                GL_TEXTURE_2D, 0, 0, 0, kTexSize, kTexSize, compressedFormat,
+                static_cast<GLsizei>(ANGLE_UNSAFE_TODO(textureData[i]).size()),
+                ANGLE_UNSAFE_TODO(textureData[i]).data());
         }
         ASSERT_GL_NO_ERROR();
 
@@ -3432,19 +3436,20 @@ void main()
             std::ostringstream name;
             name << "s" << i;
 
-            textureDrawSamplerLoc[i] = glGetUniformLocation(textureDrawProgram, name.str().c_str());
+            ANGLE_UNSAFE_TODO(textureDrawSamplerLoc[i]) =
+                glGetUniformLocation(textureDrawProgram, name.str().c_str());
 
-            glBindTexture(GL_TEXTURE_2D, textures[i]);
+            glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(textures[i]));
             glTexStorage2D(GL_TEXTURE_2D, 1, compressedFormat, kTexSize, kTexSize);
 
             // Both ASTC 4x4 and BPTC have 1 byte per pixel.  The textures' contents are arbitrary
             // but distinct.
-            textureData[i].resize(kTexSize * kTexSize);
+            ANGLE_UNSAFE_TODO(textureData[i]).resize(kTexSize * kTexSize);
             for (int y = 0; y < kTexSize; ++y)
             {
                 for (int x = 0; x < kTexSize; ++x)
                 {
-                    textureData[i][y * kTexSize + x] = (i * 50 + y + x) % 255;
+                    ANGLE_UNSAFE_TODO(textureData[i])[y * kTexSize + x] = (i * 50 + y + x) % 255;
                 }
             }
         }
@@ -3491,8 +3496,8 @@ void main()
         for (uint32_t i = 0; i < kTextureCount; ++i)
         {
             glActiveTexture(GL_TEXTURE0 + i);
-            glBindTexture(GL_TEXTURE_2D, textures[i]);
-            glUniform1i(textureDrawSamplerLoc[i], i);
+            glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(textures[i]));
+            glUniform1i(ANGLE_UNSAFE_TODO(textureDrawSamplerLoc[i]), i);
         }
         glViewport(0, 0, w, h / 2);
         glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
