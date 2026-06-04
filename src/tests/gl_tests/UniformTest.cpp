@@ -4,10 +4,7 @@
 // found in the LICENSE file.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
+#include "common/unsafe_buffers.h"
 #include "test_utils/ANGLETest.h"
 
 #include "test_utils/angle_test_configs.h"
@@ -1700,13 +1697,13 @@ void main(void)
 
     for (size_t i = 0; i < 4; i++)
     {
-        EXPECT_NE(-1, positionLocations[i]);
-        EXPECT_NE(-1, colorLocations[i]);
+        ANGLE_UNSAFE_TODO(EXPECT_NE(-1, positionLocations[i]));
+        ANGLE_UNSAFE_TODO(EXPECT_NE(-1, colorLocations[i]));
 
         for (size_t j = i + 1; j < 4; j++)
         {
-            EXPECT_NE(positionLocations[i], positionLocations[j]);
-            EXPECT_NE(colorLocations[i], colorLocations[j]);
+            ANGLE_UNSAFE_TODO(EXPECT_NE(positionLocations[i], positionLocations[j]));
+            ANGLE_UNSAFE_TODO(EXPECT_NE(colorLocations[i], colorLocations[j]));
         }
     }
 
@@ -1978,7 +1975,7 @@ TEST_P(UniformTest, BooleanArrayUniformStateQuery)
 
     for (int i = 0; i < 4; ++i)
     {
-        ASSERT_NE(-1, locations[i]) << " with i=" << i;
+        ANGLE_UNSAFE_TODO(ASSERT_NE(-1, locations[i])) << " with i=" << i;
     }
 
     // Calling Uniform1iv
@@ -1987,15 +1984,17 @@ TEST_P(UniformTest, BooleanArrayUniformStateQuery)
     for (unsigned int idx = 0; idx < 4; ++idx)
     {
         int value = -1;
-        glGetUniformiv(mProgram, locations[idx], &value);
-        EXPECT_EQ(boolValuesi[idx], value) << " with Uniform1iv/GetUniformiv at " << idx;
+        glGetUniformiv(mProgram, ANGLE_UNSAFE_TODO(locations[idx]), &value);
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(boolValuesi[idx], value))
+            << " with Uniform1iv/GetUniformiv at " << idx;
     }
 
     for (unsigned int idx = 0; idx < 4; ++idx)
     {
         float value = -1.0f;
-        glGetUniformfv(mProgram, locations[idx], &value);
-        EXPECT_EQ(boolValuesf[idx], value) << " with Uniform1iv/GetUniformfv at " << idx;
+        glGetUniformfv(mProgram, ANGLE_UNSAFE_TODO(locations[idx]), &value);
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(boolValuesf[idx], value))
+            << " with Uniform1iv/GetUniformfv at " << idx;
     }
 
     // Calling Uniform1fv
@@ -2004,15 +2003,17 @@ TEST_P(UniformTest, BooleanArrayUniformStateQuery)
     for (unsigned int idx = 0; idx < 4; ++idx)
     {
         int value = -1;
-        glGetUniformiv(mProgram, locations[idx], &value);
-        EXPECT_EQ(boolValuesi[idx], value) << " with Uniform1fv/GetUniformiv at " << idx;
+        glGetUniformiv(mProgram, ANGLE_UNSAFE_TODO(locations[idx]), &value);
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(boolValuesi[idx], value))
+            << " with Uniform1fv/GetUniformiv at " << idx;
     }
 
     for (unsigned int idx = 0; idx < 4; ++idx)
     {
         float value = -1.0f;
-        glGetUniformfv(mProgram, locations[idx], &value);
-        EXPECT_EQ(boolValuesf[idx], value) << " with Uniform1fv/GetUniformfv at " << idx;
+        glGetUniformfv(mProgram, ANGLE_UNSAFE_TODO(locations[idx]), &value);
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(boolValuesf[idx], value))
+            << " with Uniform1fv/GetUniformfv at " << idx;
     }
 
     ASSERT_GL_NO_ERROR();
@@ -2084,8 +2085,9 @@ TEST_P(UniformTestES3, MatrixArrayUniformStateQuery)
 
         for (size_t compIdx = 0; compIdx < kMatrixStride; compIdx++)
         {
-            EXPECT_NEAR(results[compIdx], expected[i][compIdx],
-                        std::abs(expected[i][compIdx]) * kMediumpFloatRelativePrecisionFactor);
+            ANGLE_UNSAFE_TODO(
+                EXPECT_NEAR(results[compIdx], expected[i][compIdx],
+                            std::abs(expected[i][compIdx]) * kMediumpFloatRelativePrecisionFactor));
         }
     }
 }
@@ -2738,37 +2740,37 @@ void main() {
     ASSERT(ptr);
     float *data = static_cast<float *>(ptr);
     ASSERT_EQ(data[0], 1);
-    ASSERT_EQ(data[1], 131072);
-    ASSERT_EQ(data[2], 33);
-    ASSERT_EQ(data[3], 1);
-    ASSERT_EQ(data[4], 10);
-    ASSERT_EQ(data[5], 26);
-    ASSERT_EQ(data[6], 42);
-    ASSERT_EQ(data[7], 58);
-    ASSERT_EQ(data[8], 524294);
-    ASSERT_EQ(data[9], 524310);
-    ASSERT_EQ(data[10], 524326);
-    ASSERT_EQ(data[11], 524342);
-    ASSERT_EQ(data[12], 17);
-    ASSERT_EQ(data[13], 18);
-    ASSERT_EQ(data[14], 19);
-    ASSERT_EQ(data[15], 20);
-    ASSERT_EQ(data[16], 131088);
-    ASSERT_EQ(data[17], 131089);
-    ASSERT_EQ(data[18], 131090);
-    ASSERT_EQ(data[19], 131091);
-    ASSERT_EQ(data[20], 43);
-    ASSERT_EQ(data[21], 47);
-    ASSERT_EQ(data[22], 51);
-    ASSERT_EQ(data[23], 1);
-    ASSERT_EQ(data[24], 262185);
-    ASSERT_EQ(data[25], 262189);
-    ASSERT_EQ(data[26], 262193);
-    ASSERT_EQ(data[27], 1);
-    ASSERT_EQ(data[28], 84);
-    ASSERT_EQ(data[29], 93);
-    ASSERT_EQ(data[30], 393297);
-    ASSERT_EQ(data[31], 393306);
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[1], 131072));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[2], 33));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[3], 1));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[4], 10));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[5], 26));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[6], 42));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[7], 58));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[8], 524294));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[9], 524310));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[10], 524326));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[11], 524342));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[12], 17));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[13], 18));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[14], 19));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[15], 20));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[16], 131088));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[17], 131089));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[18], 131090));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[19], 131091));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[20], 43));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[21], 47));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[22], 51));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[23], 1));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[24], 262185));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[25], 262189));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[26], 262193));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[27], 1));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[28], 84));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[29], 93));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[30], 393297));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[31], 393306));
     glUnmapBuffer(GL_SHADER_STORAGE_BUFFER);
     glBindBuffer(GL_SHADER_STORAGE_BUFFER, 0);
 
@@ -2841,9 +2843,9 @@ layout(std140, binding=0) buffer debugBlock {
     ASSERT(ptr);
     unsigned int *data = static_cast<unsigned int *>(ptr);
     ASSERT_EQ(*reinterpret_cast<float *>(&data[0]), 1.0);
-    ASSERT_EQ(*reinterpret_cast<float *>(&data[1]), 131072.0);
-    ASSERT_EQ(data[2], 10u);
-    ASSERT_EQ(*reinterpret_cast<float *>(&data[3]), 1.0);
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(*reinterpret_cast<float *>(&data[1]), 131072.0));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[2], 10u));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(*reinterpret_cast<float *>(&data[3]), 1.0));
     ASSERT_GL_NO_ERROR();
 
     glDeleteProgram(program);
@@ -2941,21 +2943,21 @@ TEST_P(UniformTestES31, PackedEncoderDoesNotApplyToStructNamedDefaultUniforms)
     float *data = static_cast<float *>(ptr);
 
     ASSERT_EQ(data[0], 1);
-    ASSERT_EQ(data[1], 2);
-    ASSERT_EQ(data[2], 3);
-    ASSERT_EQ(data[3], 1);
-    ASSERT_EQ(data[4], 4);
-    ASSERT_EQ(data[5], 5);
-    ASSERT_EQ(data[6], 6);
-    ASSERT_EQ(data[7], 1);
-    ASSERT_EQ(data[8], 11);
-    ASSERT_EQ(data[9], 12);
-    ASSERT_EQ(data[10], 13);
-    ASSERT_EQ(data[11], 1);
-    ASSERT_EQ(data[12], 14);
-    ASSERT_EQ(data[13], 15);
-    ASSERT_EQ(data[14], 16);
-    ASSERT_EQ(data[15], 1);
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[1], 2));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[2], 3));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[3], 1));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[4], 4));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[5], 5));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[6], 6));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[7], 1));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[8], 11));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[9], 12));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[10], 13));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[11], 1));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[12], 14));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[13], 15));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[14], 16));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[15], 1));
 
     glUnmapBuffer(GL_SHADER_STORAGE_BUFFER);
     glBindBuffer(GL_SHADER_STORAGE_BUFFER, 0);
@@ -3036,21 +3038,21 @@ TEST_P(UniformTestES31, PackedEncoderDoesNotApplyToCustomizedUBONamedDefaultUnif
     float *data = static_cast<float *>(ptr);
 
     ASSERT_EQ(data[0], 1);
-    ASSERT_EQ(data[1], 2);
-    ASSERT_EQ(data[2], 3);
-    ASSERT_EQ(data[3], 1);
-    ASSERT_EQ(data[4], 4);
-    ASSERT_EQ(data[5], 5);
-    ASSERT_EQ(data[6], 6);
-    ASSERT_EQ(data[7], 1);
-    ASSERT_EQ(data[8], 11);
-    ASSERT_EQ(data[9], 12);
-    ASSERT_EQ(data[10], 13);
-    ASSERT_EQ(data[11], 1);
-    ASSERT_EQ(data[12], 14);
-    ASSERT_EQ(data[13], 15);
-    ASSERT_EQ(data[14], 16);
-    ASSERT_EQ(data[15], 1);
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[1], 2));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[2], 3));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[3], 1));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[4], 4));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[5], 5));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[6], 6));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[7], 1));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[8], 11));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[9], 12));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[10], 13));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[11], 1));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[12], 14));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[13], 15));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[14], 16));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[15], 1));
 
     glUnmapBuffer(GL_SHADER_STORAGE_BUFFER);
     glBindBuffer(GL_SHADER_STORAGE_BUFFER, 0);
@@ -3130,21 +3132,21 @@ TEST_P(UniformTestES31, PackedEncoderDoesNotApplyToCustomizedUBONamedDefaultUnif
     float *data = static_cast<float *>(ptr);
 
     ASSERT_EQ(data[0], 1);
-    ASSERT_EQ(data[1], 2);
-    ASSERT_EQ(data[2], 3);
-    ASSERT_EQ(data[3], 1);
-    ASSERT_EQ(data[4], 4);
-    ASSERT_EQ(data[5], 5);
-    ASSERT_EQ(data[6], 6);
-    ASSERT_EQ(data[7], 1);
-    ASSERT_EQ(data[8], 11);
-    ASSERT_EQ(data[9], 12);
-    ASSERT_EQ(data[10], 13);
-    ASSERT_EQ(data[11], 1);
-    ASSERT_EQ(data[12], 14);
-    ASSERT_EQ(data[13], 15);
-    ASSERT_EQ(data[14], 16);
-    ASSERT_EQ(data[15], 1);
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[1], 2));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[2], 3));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[3], 1));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[4], 4));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[5], 5));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[6], 6));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[7], 1));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[8], 11));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[9], 12));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[10], 13));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[11], 1));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[12], 14));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[13], 15));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[14], 16));
+    ANGLE_UNSAFE_TODO(ASSERT_EQ(data[15], 1));
 
     glUnmapBuffer(GL_SHADER_STORAGE_BUFFER);
     glBindBuffer(GL_SHADER_STORAGE_BUFFER, 0);
@@ -3200,24 +3202,28 @@ TEST_P(UniformTestES31, PackedEncoderWorksForArrayOfStructs)
         std::string base = "uniformStructArray[" + std::to_string(i) + "].";
         int indexOffset  = i * 12;
 
-        GLfloat floatVal          = expectedData[indexOffset];
+        GLfloat floatVal          = ANGLE_UNSAFE_TODO(expectedData[indexOffset]);
         GLint floatMemberLocation = glGetUniformLocation(program, (base + "floatMember").c_str());
         ASSERT_NE(floatMemberLocation, -1);
         glUniform1f(floatMemberLocation, floatVal);
 
-        GLfloat vec2Val[2]       = {expectedData[indexOffset + 1], expectedData[indexOffset + 2]};
+        GLfloat vec2Val[2]       = {ANGLE_UNSAFE_TODO(expectedData[indexOffset + 1]),
+                                    ANGLE_UNSAFE_TODO(expectedData[indexOffset + 2])};
         GLint vec2MemberLocation = glGetUniformLocation(program, (base + "vec2Member").c_str());
         ASSERT_NE(vec2MemberLocation, -1);
         glUniform2fv(vec2MemberLocation, 1, vec2Val);
 
-        GLfloat vec3Val[3]       = {expectedData[indexOffset + 4], expectedData[indexOffset + 5],
-                                    expectedData[indexOffset + 6]};
+        GLfloat vec3Val[3]       = {ANGLE_UNSAFE_TODO(expectedData[indexOffset + 4]),
+                                    ANGLE_UNSAFE_TODO(expectedData[indexOffset + 5]),
+                                    ANGLE_UNSAFE_TODO(expectedData[indexOffset + 6])};
         GLint vec3MemberLocation = glGetUniformLocation(program, (base + "vec3Member").c_str());
         ASSERT_NE(vec3MemberLocation, -1);
         glUniform3fv(vec3MemberLocation, 1, vec3Val);
 
-        GLfloat vec4Val[4]       = {expectedData[indexOffset + 8], expectedData[indexOffset + 9],
-                                    expectedData[indexOffset + 10], expectedData[indexOffset + 11]};
+        GLfloat vec4Val[4]       = {ANGLE_UNSAFE_TODO(expectedData[indexOffset + 8]),
+                                    ANGLE_UNSAFE_TODO(expectedData[indexOffset + 9]),
+                                    ANGLE_UNSAFE_TODO(expectedData[indexOffset + 10]),
+                                    ANGLE_UNSAFE_TODO(expectedData[indexOffset + 11])};
         GLint vec4MemberLocation = glGetUniformLocation(program, (base + "vec4Member").c_str());
         glUniform4fv(vec4MemberLocation, 1, vec4Val);
     }
@@ -3241,7 +3247,7 @@ TEST_P(UniformTestES31, PackedEncoderWorksForArrayOfStructs)
 
     for (int i = 0; i < 36; ++i)
     {
-        ASSERT_EQ(data[i], expectedData[i]);
+        ANGLE_UNSAFE_TODO(ASSERT_EQ(data[i], expectedData[i]));
     }
 
     glUnmapBuffer(GL_SHADER_STORAGE_BUFFER);
@@ -3315,56 +3321,61 @@ TEST_P(UniformTestES31, PackedEncoderWorksForArrayOfNestedStructs)
         std::string base = "uniformNestedStructArray[" + std::to_string(i) + "].";
         int indexOffset  = i * 24;
 
-        GLfloat innerStructFloatVal = expectedData[indexOffset];
+        GLfloat innerStructFloatVal = ANGLE_UNSAFE_TODO(expectedData[indexOffset]);
         GLint innerStructFloatLocation =
             glGetUniformLocation(program, (base + "innerStructMember.innerFloatMember").c_str());
         ASSERT_NE(innerStructFloatLocation, -1);
         glUniform1f(innerStructFloatLocation, innerStructFloatVal);
 
-        GLfloat innerStructVec2Val[2] = {expectedData[indexOffset + 1],
-                                         expectedData[indexOffset + 2]};
+        GLfloat innerStructVec2Val[2] = {ANGLE_UNSAFE_TODO(expectedData[indexOffset + 1]),
+                                         ANGLE_UNSAFE_TODO(expectedData[indexOffset + 2])};
         GLint innerStructVec2Location =
             glGetUniformLocation(program, (base + "innerStructMember.innerVec2Member").c_str());
         ASSERT_NE(innerStructVec2Location, -1);
         glUniform2fv(innerStructVec2Location, 1, innerStructVec2Val);
 
-        GLfloat innerStructVec3Val[3] = {expectedData[indexOffset + 4],
-                                         expectedData[indexOffset + 5],
-                                         expectedData[indexOffset + 6]};
+        GLfloat innerStructVec3Val[3] = {ANGLE_UNSAFE_TODO(expectedData[indexOffset + 4]),
+                                         ANGLE_UNSAFE_TODO(expectedData[indexOffset + 5]),
+                                         ANGLE_UNSAFE_TODO(expectedData[indexOffset + 6])};
         GLint innerStructVec3Location =
             glGetUniformLocation(program, (base + "innerStructMember.innerVec3Member").c_str());
         ASSERT_NE(innerStructVec3Location, -1);
         glUniform3fv(innerStructVec3Location, 1, innerStructVec3Val);
 
-        GLfloat innerStructVec4Val[4] = {
-            expectedData[indexOffset + 8], expectedData[indexOffset + 9],
-            expectedData[indexOffset + 10], expectedData[indexOffset + 11]};
+        GLfloat innerStructVec4Val[4] = {ANGLE_UNSAFE_TODO(expectedData[indexOffset + 8]),
+                                         ANGLE_UNSAFE_TODO(expectedData[indexOffset + 9]),
+                                         ANGLE_UNSAFE_TODO(expectedData[indexOffset + 10]),
+                                         ANGLE_UNSAFE_TODO(expectedData[indexOffset + 11])};
         GLint innerStructVec4Location =
             glGetUniformLocation(program, (base + "innerStructMember.innerVec4Member").c_str());
         ASSERT_NE(innerStructVec4Location, -1);
         glUniform4fv(innerStructVec4Location, 1, innerStructVec4Val);
 
-        GLfloat floatVal = expectedData[indexOffset + 12];
+        GLfloat floatVal = ANGLE_UNSAFE_TODO(expectedData[indexOffset + 12]);
         GLint floatMemberLocation =
             glGetUniformLocation(program, (base + "outerFloatMember").c_str());
         ASSERT_NE(floatMemberLocation, -1);
         glUniform1f(floatMemberLocation, floatVal);
 
-        GLfloat vec2Val[2] = {expectedData[indexOffset + 13], expectedData[indexOffset + 14]};
+        GLfloat vec2Val[2] = {ANGLE_UNSAFE_TODO(expectedData[indexOffset + 13]),
+                              ANGLE_UNSAFE_TODO(expectedData[indexOffset + 14])};
         GLint vec2MemberLocation =
             glGetUniformLocation(program, (base + "outerVec2Member").c_str());
         ASSERT_NE(vec2MemberLocation, -1);
         glUniform2fv(vec2MemberLocation, 1, vec2Val);
 
-        GLfloat vec3Val[3] = {expectedData[indexOffset + 16], expectedData[indexOffset + 17],
-                              expectedData[indexOffset + 18]};
+        GLfloat vec3Val[3] = {ANGLE_UNSAFE_TODO(expectedData[indexOffset + 16]),
+                              ANGLE_UNSAFE_TODO(expectedData[indexOffset + 17]),
+                              ANGLE_UNSAFE_TODO(expectedData[indexOffset + 18])};
         GLint vec3MemberLocation =
             glGetUniformLocation(program, (base + "outerVec3Member").c_str());
         ASSERT_NE(vec3MemberLocation, -1);
         glUniform3fv(vec3MemberLocation, 1, vec3Val);
 
-        GLfloat vec4Val[4] = {expectedData[indexOffset + 20], expectedData[indexOffset + 21],
-                              expectedData[indexOffset + 22], expectedData[indexOffset + 23]};
+        GLfloat vec4Val[4] = {ANGLE_UNSAFE_TODO(expectedData[indexOffset + 20]),
+                              ANGLE_UNSAFE_TODO(expectedData[indexOffset + 21]),
+                              ANGLE_UNSAFE_TODO(expectedData[indexOffset + 22]),
+                              ANGLE_UNSAFE_TODO(expectedData[indexOffset + 23])};
         GLint vec4MemberLocation =
             glGetUniformLocation(program, (base + "outerVec4Member").c_str());
         glUniform4fv(vec4MemberLocation, 1, vec4Val);
@@ -3389,7 +3400,7 @@ TEST_P(UniformTestES31, PackedEncoderWorksForArrayOfNestedStructs)
 
     for (int i = 0; i < 36; ++i)
     {
-        ASSERT_EQ(data[i], expectedData[i]);
+        ANGLE_UNSAFE_TODO(ASSERT_EQ(data[i], expectedData[i]));
     }
 
     glUnmapBuffer(GL_SHADER_STORAGE_BUFFER);
@@ -3441,7 +3452,7 @@ TEST_P(UniformTestES3, MatrixUniformUpload)
 
     for (size_t i = 0; i < kMaxDims * kMaxDims; ++i)
     {
-        matrixValues[i] = static_cast<GLfloat>(i);
+        ANGLE_UNSAFE_TODO(matrixValues[i]) = static_cast<GLfloat>(i);
     }
 
     using UniformMatrixCxRfv = decltype(glUniformMatrix2fv);
@@ -3508,7 +3519,8 @@ TEST_P(UniformTestES3, MatrixUniformUpload)
                 GLint location = glGetUniformLocation(program, "m");
                 ASSERT_NE(-1, location);
 
-                uniformMatrixCxRfv[cols][rows](location, 1, transpose != 0, matrixValues);
+                ANGLE_UNSAFE_TODO(uniformMatrixCxRfv[cols][rows])(location, 1, transpose != 0,
+                                                                  matrixValues);
                 ASSERT_GL_NO_ERROR();
 
                 drawQuad(program, essl3_shaders::PositionAttrib(), 0.0f);
