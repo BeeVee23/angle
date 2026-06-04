@@ -8290,12 +8290,12 @@ void ImageHelper::copy(Renderer *renderer,
     ASSERT(dst->getCurrentImageAccess() == ImageAccess::TransferDst ||
            dst->getCurrentImageAccess() == ImageAccess::SharedPresent);
     // Source image must be up-to-date.
-    ASSERT(verifyNoStagedUpdates());
+    ASSERT(!hasStagedUpdates());
     // Dest image might have clears staged due to robustness or format emulation, which can be
     // dropped.  Note that this function is only used with swapchain images, so there is no need to
     // be specific about which subresource updates to drop.
     ASSERT(dst->getLevelCount() == 1 && dst->getLayerCount() == 1);
-    ASSERT(dst->verifyNoStagedUpdates() || dst->areStagedUpdatesClearOnly());
+    ASSERT(!dst->hasStagedUpdates() || dst->areStagedUpdatesClearOnly());
     dst->mSubresourceUpdates.clear();
     commandBuffer->copyImage(getImage(), getCurrentLayout(renderer), dst->getImage(),
                              dst->getCurrentLayout(renderer), 1, &region);
@@ -9752,16 +9752,16 @@ void ImageHelper::stageClearIfEmulatedFormat(bool isRobustResourceInitEnabled, b
     }
 }
 
-bool ImageHelper::verifyNoStagedUpdates() const
+bool ImageHelper::hasStagedUpdates() const
 {
     for (const SubresourceUpdates &updates : mSubresourceUpdates)
     {
         if (!updates.empty())
         {
-            return false;
+            return true;
         }
     }
-    return true;
+    return false;
 }
 
 bool ImageHelper::verifyEmulatedClearsAreBeforeOtherUpdates(const SubresourceUpdates &updates)

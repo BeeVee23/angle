@@ -8332,6 +8332,7 @@ angle::Result ContextVk::flushAndSubmitOutsideRenderPassCommands(QueueSubmitReas
     }
     ASSERT(QueueSerialsHaveDifferentIndexOrSmaller(mLastSubmittedQueueSerial,
                                                    mLastFlushedQueueSerial));
+    finalizeAllForeignImages();
     return submitCommands(nullptr, nullptr, reason);
 }
 

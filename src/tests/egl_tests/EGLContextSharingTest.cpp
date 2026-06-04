@@ -1917,9 +1917,7 @@ ANGLE_INSTANTIATE_TEST(EGLContextSharingTestNoFixture,
                        WithNoFixture(ES3_VULKAN()));
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(EGLContextSharingTestNoSyncTextureUploads);
-ANGLE_INSTANTIATE_TEST(EGLContextSharingTestNoSyncTextureUploads,
-                       ES2_VULKAN().enable(Feature::ForceSubmitImmutableTextureUpdates),
-                       ES3_VULKAN().enable(Feature::ForceSubmitImmutableTextureUpdates));
+ANGLE_INSTANTIATE_TEST(EGLContextSharingTestNoSyncTextureUploads, ES2_VULKAN(), ES3_VULKAN());
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(EGLPriorityContextSharingTestNoFixture);
 ANGLE_INSTANTIATE_TEST(EGLPriorityContextSharingTestNoFixture, WithNoFixture(ES3_VULKAN()));
