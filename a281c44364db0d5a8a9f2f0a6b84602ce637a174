@@ -63,6 +63,24 @@
       "message": "These need to be more specific. Other than the swiftshader one, the others are covering multiple backends. If the test fails in all of them, it\u0027s best to be specific about them all (i.e. split by backend) since the fixes for them are going to be separate.",
       "revId": "a281c44364db0d5a8a9f2f0a6b84602ce637a174",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3480c51_2a7f868a",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 2764,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-06-04T12:10:07Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fd1c7a68_8f4fd2c5",
+      "revId": "a281c44364db0d5a8a9f2f0a6b84602ce637a174",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

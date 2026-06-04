@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2319f479_68aeb256",
+        "filename": "src/libANGLE/validationES.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-06-04T12:10:07Z",
+      "side": 1,
+      "message": "To make progress, removed likely",
+      "parentUuid": "eddb696a_71aa115d",
+      "revId": "aa0a6a6039069ac8e286de516a640a97422ae9f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bc97b7c_8d527a97",
@@ -84,6 +102,24 @@
       "writtenOn": "2026-05-11T15:46:52Z",
       "side": 1,
       "message": "ANGLE may generate `INVALID_OPERATION` here if exceeding an implementation-specific limit.",
+      "revId": "aa0a6a6039069ac8e286de516a640a97422ae9f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de6314c0_2089afa0",
+        "filename": "src/tests/gl_tests/BaseInstanceOverflowTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-06-04T12:10:07Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7bc97b7c_8d527a97",
       "revId": "aa0a6a6039069ac8e286de516a640a97422ae9f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
