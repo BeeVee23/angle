@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "920d43c1_40f76879",
+        "filename": "src/libANGLE/CLKernel.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-06-04T17:51:38Z",
+      "side": 1,
+      "message": "nit: I\u0027d change this to `valueHelper` to make sure the right type is used.",
+      "range": {
+        "startLine": 135,
+        "startChar": 31,
+        "endLine": 135,
+        "endChar": 48
+      },
+      "revId": "b6d167b0b94879cd077c82198f065ed2f0d1a955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
