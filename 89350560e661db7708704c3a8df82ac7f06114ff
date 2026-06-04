@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fde3ec4_dfeb5398",
+        "filename": "src/tests/gl_tests/BlitFramebufferANGLETest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 4462,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-06-04T15:59:23Z",
+      "side": 1,
+      "message": "This has to be removed too.",
+      "range": {
+        "startLine": 4451,
+        "startChar": 0,
+        "endLine": 4462,
+        "endChar": 45
+      },
+      "revId": "89350560e661db7708704c3a8df82ac7f06114ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
