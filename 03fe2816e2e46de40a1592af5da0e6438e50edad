@@ -88,6 +88,24 @@
       "parentUuid": "a1a92620_7585f353",
       "revId": "03fe2816e2e46de40a1592af5da0e6438e50edad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba76fb60_e2f62cb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359667
+      },
+      "writtenOn": "2026-06-04T17:27:05Z",
+      "side": 1,
+      "message": "These are validation tests making sure that usage of gl_PointSize can only be used when the extension is supported and enabled. Currently Angle does not support this extension but we can still have a test to validate that it should be outputting the proper error messages (that is what the test is checking). This test is not verifying functionality of gl_PointSize correct render output, only validation.",
+      "parentUuid": "df4ffd5c_4b00ebf1",
+      "revId": "03fe2816e2e46de40a1592af5da0e6438e50edad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
