@@ -6,10 +6,6 @@
 // CLImage.cpp: Implements the cl::Image class.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include "CL/cl_half.h"
 
 #include "libANGLE/CLContext.h"
