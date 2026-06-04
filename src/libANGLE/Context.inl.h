@@ -183,6 +183,122 @@ ANGLE_INLINE void Context::drawElements(PrimitiveMode mode,
 
     ANGLE_CONTEXT_TRY(prepareForDraw(mode));
     ANGLE_CONTEXT_TRY(mImplementation->drawElements(this, mode, count, type, indices));
+
+    // Example debug code on how to dump out the input textures used by a glDrawElements call.
+    // If the render target is framebuffer color attachment 0 and it is texture,
+    // dump the render result in destTexture, too.
+    // Replace <apk_name> with the actual apk name.
+    // if (mState.getDrawFramebuffer()->id().value != 0)
+    // {
+    //     Texture *destTexture = nullptr;
+    //     const FramebufferAttachment *colorAttachment =
+    //         mState.getDrawFramebuffer()->getColorAttachment(0);
+    //     if (colorAttachment != nullptr)
+    //     {
+    //         if (colorAttachment->type() == GL_TEXTURE)
+    //         {
+    //             destTexture = colorAttachment->getTexture();
+    //         }
+    //     }
+    //     if (destTexture != nullptr)
+    //     {
+    //         static std::atomic<int> gDrawCounter(0);
+    //         int stepIndex = gDrawCounter.fetch_add(1);
+    //         if (stepIndex == 5)
+    //         {
+    //             INFO() << "========================================";
+    //             INFO() << "  CRITICAL DIAGNOSTIC: DRAW CALL STEP 5";
+    //             INFO() << "========================================";
+    //             Program *program = mState.getProgram();
+    //             if (program != nullptr)
+    //             {
+    //                 INFO() << "  Active Shader Program ID: " << program->id().value;
+    //                 Shader *vertexShader   = program->getAttachedShader(ShaderType::Vertex);
+    //                 Shader *fragmentShader = program->getAttachedShader(ShaderType::Fragment);
+    //                 if (vertexShader != nullptr)
+    //                 {
+    //                     INFO() << "  --- VERTEX SHADER SOURCE ---";
+    //                     INFO() << vertexShader->getSourceString();
+    //                 }
+    //                 if (fragmentShader != nullptr)
+    //                 {
+    //                     INFO() << "  --- FRAGMENT SHADER SOURCE ---";
+    //                     INFO() << fragmentShader->getSourceString();
+    //                 }
+    //             }
+
+    //             // Log Viewport and Scissor
+    //             const Rectangle &viewport = mState.getViewport();
+    //             const Rectangle &scissor  = mState.getScissor();
+    //             INFO() << "  Active Viewport: x=" << viewport.x << " y=" << viewport.y
+    //                    << " w=" << viewport.width << " h=" << viewport.height;
+    //             INFO() << "  Active Scissor: x=" << scissor.x << " y=" << scissor.y
+    //                    << " w=" << scissor.width << " h=" << scissor.height;
+
+    //             INFO() << "  Draw elements count: " << count
+    //                    << " | Type: " << static_cast<int>(type);
+
+    //             // Log Destination Texture Details
+    //             TextureTarget destTarget = NonCubeTextureTypeToTarget(destTexture->getType());
+    //             INFO() << "  Destination Texture ID: " << destTexture->id().value
+    //                    << " | Target: " << static_cast<int>(destTexture->getType())
+    //                    << " | Size: " << destTexture->getWidth(destTarget, 0) << "x"
+    //                    << destTexture->getHeight(destTarget, 0);
+
+    //             // Log all Sampled Source Textures Details
+    //             const ActiveTexturesCache &texturesCache = mState.getActiveTexturesCache();
+    //             for (size_t i = 0; i < texturesCache.size(); ++i)
+    //             {
+    //                 Texture *src = texturesCache[i];
+    //                 if (src != nullptr)
+    //                 {
+    //                     TextureTarget srcTarget = NonCubeTextureTypeToTarget(src->getType());
+    //                     INFO() << "  Sampled Texture Unit " << i
+    //                            << " -> Texture ID: " << src->id().value
+    //                            << " | Target: " << static_cast<int>(src->getType())
+    //                            << " | Size: " << src->getWidth(srcTarget, 0) << "x"
+    //                            << src->getHeight(srcTarget, 0);
+
+    //                     INFO() << "Dumping draw call step " << stepIndex << " src texture ID "
+    //                            << src->id().value;
+    //                     std::string filename =
+    //                         "/sdcard/Android/data/<apk_name>/debug_texture/"
+    //                         "angle_dump_draw_step_" +
+    //                         std::to_string(stepIndex) + "_src_" + std::to_string(src->id().value)
+    //                         +
+    //                         ".ppm";
+    //                     dumpTextureToPPM(src, filename);
+    //                 }
+    //             }
+    //             INFO() << "========================================";
+
+    //             INFO() << "Dumping draw call step " << stepIndex << " writing to dest texture ID
+    //             "
+    //                    << destTexture->id().value;
+    //             std::string filename =
+    //                 "/sdcard/Android/data/<apk_name>/debug_texture/"
+    //                 "angle_dump_draw_step_" +
+    //                 std::to_string(stepIndex) + "_dest_" +
+    //                 std::to_string(destTexture->id().value) +
+    //                 ".ppm";
+    //             dumpTextureToPPM(destTexture, filename);
+    //         }
+
+    //         if (stepIndex < 100 && stepIndex != 5)
+    //         {
+    //             INFO() << "Dumping draw call step " << stepIndex << " writing to dest texture ID
+    //             "
+    //                    << destTexture->id().value;
+    //             std::string filename =
+    //                 "/sdcard/Android/data/<apk_name>/debug_texture/"
+    //                 "angle_dump_draw_step_" +
+    //                 std::to_string(stepIndex) + "_dest_" +
+    //                 std::to_string(destTexture->id().value) +
+    //                 ".ppm";
+    //             dumpTextureToPPM(destTexture, filename);
+    //         }
+    //     }
+    // }
 }
 
 ANGLE_INLINE void Context::bindBuffer(BufferBinding target, BufferID buffer)
