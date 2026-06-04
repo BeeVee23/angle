@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a27aa0ca_f25bb610",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-04T14:49:00Z",
+      "side": 1,
+      "message": "How about we squash the two CLs since this one is mostly reverting the other one?",
+      "revId": "9b1fe84a0dc0290c6615fb1a0599ada944fdb493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e7ee505_0b8d5f79",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 7646,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-04T14:49:00Z",
+      "side": 1,
+      "message": "We call the EXT version unconditionally, if a caller needs it for maint5 reasons and imageCompressionControl isn\u0027t supported, it will get tripped up.\n\n```suggestion\n    if (mFeatures.supportsMaintenance5.enabled)\n    {\n        InitGetImageSubresourceLayoutEXTFunctionFromKHR();\n    }\n```",
+      "range": {
+        "startLine": 7643,
+        "startChar": 1,
+        "endLine": 7646,
+        "endChar": 5
+      },
+      "revId": "9b1fe84a0dc0290c6615fb1a0599ada944fdb493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
