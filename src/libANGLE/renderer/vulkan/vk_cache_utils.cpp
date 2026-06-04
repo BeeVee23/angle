@@ -8,11 +8,8 @@
 //    Also contains the structures for the packed descriptions for the RenderPass and Pipeline.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include "libANGLE/renderer/vulkan/vk_cache_utils.h"
+#include "common/unsafe_buffers.h"
 
 #include "common/aligned_memory.h"
 #include "common/span.h"
@@ -337,7 +334,7 @@ void DeriveRenderingInfo(Renderer *renderer,
 #if defined(ANGLE_ENABLE_ASSERTS)
     // Try to catch errors if the entire struct is not filled but uninitialized data is
     // retrieved later.
-    memset(infoOut, 0xab, sizeof(*infoOut));
+    ANGLE_UNSAFE_TODO(memset(infoOut, 0xab, sizeof(*infoOut)));
 #endif
 
     const bool hasDitheringThroughExtension = desc.isLegacyDitherEnabled();
@@ -1360,7 +1357,8 @@ angle::Result CreateRenderPass1(ErrorContext *context,
     FramebufferAttachmentArray<VkAttachmentDescription> attachmentDescs;
     for (uint32_t index = 0; index < createInfo.attachmentCount; ++index)
     {
-        ToAttachmentDesciption1(createInfo.pAttachments[index], &attachmentDescs[index]);
+        ToAttachmentDesciption1(ANGLE_UNSAFE_TODO(createInfo.pAttachments[index]),
+                                &attachmentDescs[index]);
     }
 
     // Convert subpass attachments to VkAttachmentReference and the subpass description to
@@ -1375,7 +1373,7 @@ angle::Result CreateRenderPass1(ErrorContext *context,
     SubpassVector<VkSubpassDescription> subpassDescriptions(createInfo.subpassCount);
     for (uint32_t subpass = 0; subpass < createInfo.subpassCount; ++subpass)
     {
-        const VkSubpassDescription2 &desc = createInfo.pSubpasses[subpass];
+        const VkSubpassDescription2 &desc = ANGLE_UNSAFE_TODO(createInfo.pSubpasses[subpass]);
         FramebufferAttachmentsVector<VkAttachmentReference> &inputRefs =
             subpassInputAttachmentRefs[subpass];
         gl::DrawBuffersVector<VkAttachmentReference> &colorRefs =
@@ -1389,19 +1387,22 @@ angle::Result CreateRenderPass1(ErrorContext *context,
 
         for (uint32_t index = 0; index < desc.inputAttachmentCount; ++index)
         {
-            ToAttachmentReference1(desc.pInputAttachments[index], &inputRefs[index]);
+            ToAttachmentReference1(ANGLE_UNSAFE_TODO(desc.pInputAttachments[index]),
+                                   &inputRefs[index]);
         }
 
         for (uint32_t index = 0; index < desc.colorAttachmentCount; ++index)
         {
-            ToAttachmentReference1(desc.pColorAttachments[index], &colorRefs[index]);
+            ToAttachmentReference1(ANGLE_UNSAFE_TODO(desc.pColorAttachments[index]),
+                                   &colorRefs[index]);
         }
         if (desc.pResolveAttachments)
         {
             resolveRefs.resize(desc.colorAttachmentCount);
             for (uint32_t index = 0; index < desc.colorAttachmentCount; ++index)
             {
-                ToAttachmentReference1(desc.pResolveAttachments[index], &resolveRefs[index]);
+                ToAttachmentReference1(ANGLE_UNSAFE_TODO(desc.pResolveAttachments[index]),
+                                       &resolveRefs[index]);
             }
         }
         if (desc.pDepthStencilAttachment)
@@ -1418,7 +1419,8 @@ angle::Result CreateRenderPass1(ErrorContext *context,
     std::vector<VkSubpassDependency> subpassDependencies(createInfo.dependencyCount);
     for (uint32_t index = 0; index < createInfo.dependencyCount; ++index)
     {
-        ToSubpassDependency1(createInfo.pDependencies[index], &subpassDependencies[index]);
+        ToSubpassDependency1(ANGLE_UNSAFE_TODO(createInfo.pDependencies[index]),
+                             &subpassDependencies[index]);
     }
 
     // Convert CreateInfo itself
@@ -1456,8 +1458,8 @@ void UpdateRenderPassColorPerfCounters(const VkRenderPassCreateInfo2 &createInfo
             continue;
         }
 
-        VkAttachmentLoadOp loadOp   = createInfo.pAttachments[index].loadOp;
-        VkAttachmentStoreOp storeOp = createInfo.pAttachments[index].storeOp;
+        VkAttachmentLoadOp loadOp   = ANGLE_UNSAFE_TODO(createInfo.pAttachments[index]).loadOp;
+        VkAttachmentStoreOp storeOp = ANGLE_UNSAFE_TODO(createInfo.pAttachments[index]).storeOp;
         countersOut->colorLoadOpClears += loadOp == VK_ATTACHMENT_LOAD_OP_CLEAR ? 1 : 0;
         countersOut->colorLoadOpLoads += loadOp == VK_ATTACHMENT_LOAD_OP_LOAD ? 1 : 0;
         countersOut->colorLoadOpNones += loadOp == VK_ATTACHMENT_LOAD_OP_NONE_EXT ? 1 : 0;
@@ -1479,7 +1481,8 @@ void UpdateSubpassColorPerfCounters(const VkRenderPassCreateInfo2 &createInfo,
     for (uint32_t colorSubpassIndex = 0; colorSubpassIndex < subpass.colorAttachmentCount;
          ++colorSubpassIndex)
     {
-        uint32_t resolveRenderPassIndex = subpass.pResolveAttachments[colorSubpassIndex].attachment;
+        uint32_t resolveRenderPassIndex =
+            ANGLE_UNSAFE_TODO(subpass.pResolveAttachments[colorSubpassIndex]).attachment;
 
         if (resolveRenderPassIndex == VK_ATTACHMENT_UNUSED)
         {
@@ -1498,7 +1501,8 @@ void UpdateRenderPassDepthStencilPerfCounters(const VkRenderPassCreateInfo2 &cre
     ASSERT(renderPassIndex != VK_ATTACHMENT_UNUSED);
 
     // Depth/stencil ops counters.
-    const VkAttachmentDescription2 &ds = createInfo.pAttachments[renderPassIndex];
+    const VkAttachmentDescription2 &ds =
+        ANGLE_UNSAFE_TODO(createInfo.pAttachments[renderPassIndex]);
 
     countersOut->depthLoadOpClears += ds.loadOp == VK_ATTACHMENT_LOAD_OP_CLEAR ? 1 : 0;
     countersOut->depthLoadOpLoads += ds.loadOp == VK_ATTACHMENT_LOAD_OP_LOAD ? 1 : 0;
@@ -1536,7 +1540,8 @@ void UpdateRenderPassDepthStencilResolvePerfCounters(
         return;
     }
 
-    const VkAttachmentDescription2 &dsResolve = createInfo.pAttachments[resolveRenderPassIndex];
+    const VkAttachmentDescription2 &dsResolve =
+        ANGLE_UNSAFE_TODO(createInfo.pAttachments[resolveRenderPassIndex]);
 
     // Resolve depth/stencil ops counters.
     countersOut->depthLoadOpClears += dsResolve.loadOp == VK_ATTACHMENT_LOAD_OP_CLEAR ? 1 : 0;
@@ -1571,7 +1576,8 @@ void UpdateRenderPassPerfCounters(
 
     for (uint32_t subpassIndex = 0; subpassIndex < createInfo.subpassCount; ++subpassIndex)
     {
-        const VkSubpassDescription2 &subpass = createInfo.pSubpasses[subpassIndex];
+        const VkSubpassDescription2 &subpass =
+            ANGLE_UNSAFE_TODO(createInfo.pSubpasses[subpassIndex]);
 
         // Color counters.
         // NOTE: For simplicity, this will accumulate counts for all subpasses in the renderpass.
@@ -1653,13 +1659,13 @@ void Int4Array_Set(uint8_t *arrayBytes, uint32_t arrayIndex, SrcT value)
 
     if ((arrayIndex & 1) == 0)
     {
-        arrayBytes[byteIndex] &= 0xF0;
-        arrayBytes[byteIndex] |= static_cast<uint8_t>(value);
+        ANGLE_UNSAFE_TODO(arrayBytes[byteIndex]) &= 0xF0;
+        ANGLE_UNSAFE_TODO(arrayBytes[byteIndex]) |= static_cast<uint8_t>(value);
     }
     else
     {
-        arrayBytes[byteIndex] &= 0x0F;
-        arrayBytes[byteIndex] |= static_cast<uint8_t>(value) << 4;
+        ANGLE_UNSAFE_TODO(arrayBytes[byteIndex]) &= 0x0F;
+        ANGLE_UNSAFE_TODO(arrayBytes[byteIndex]) |= static_cast<uint8_t>(value) << 4;
     }
 }
 
@@ -1671,11 +1677,11 @@ DestT Int4Array_Get(const uint8_t *arrayBytes, uint32_t arrayIndex)
 
     if ((arrayIndex & 1) == 0)
     {
-        return static_cast<DestT>(arrayBytes[byteIndex] & 0xF);
+        return static_cast<DestT>(ANGLE_UNSAFE_TODO(arrayBytes[byteIndex]) & 0xF);
     }
     else
     {
-        return static_cast<DestT>(arrayBytes[byteIndex] >> 4);
+        return static_cast<DestT>(ANGLE_UNSAFE_TODO(arrayBytes[byteIndex]) >> 4);
     }
 }
 
@@ -1811,16 +1817,21 @@ using PipelineStateBitSet   = angle::BitSetArray<angle::EnumSize<PipelineState>(
             &(*valuesOut)[PipelineState::VertexAttribShaderComponentType];
         for (uint32_t attribIndex = 0; attribIndex < gl::MAX_VERTEX_ATTRIBS; ++attribIndex)
         {
-            vaFormats[attribIndex]    = vertex.attribs[attribIndex].format;
-            vaDivisors[attribIndex]   = vertex.attribs[attribIndex].divisor;
-            vaOffsets[attribIndex]    = vertex.attribs[attribIndex].offset;
-            vaStrides[attribIndex]    = vertex.strides[attribIndex];
+            ANGLE_UNSAFE_TODO(vaFormats[attribIndex]) =
+                ANGLE_UNSAFE_TODO(vertex.attribs[attribIndex]).format;
+            ANGLE_UNSAFE_TODO(vaDivisors[attribIndex]) =
+                ANGLE_UNSAFE_TODO(vertex.attribs[attribIndex]).divisor;
+            ANGLE_UNSAFE_TODO(vaOffsets[attribIndex]) =
+                ANGLE_UNSAFE_TODO(vertex.attribs[attribIndex]).offset;
+            ANGLE_UNSAFE_TODO(vaStrides[attribIndex]) =
+                ANGLE_UNSAFE_TODO(vertex.strides[attribIndex]);
 
             gl::ComponentType componentType = gl::GetComponentTypeMask(
                 gl::ComponentTypeMask(vertex.shaderAttribComponentType), attribIndex);
-            vaShaderComponentType[attribIndex] = componentType == gl::ComponentType::InvalidEnum
-                                                     ? 0
-                                                     : static_cast<uint32_t>(componentType);
+            ANGLE_UNSAFE_TODO(vaShaderComponentType[attribIndex]) =
+                componentType == gl::ComponentType::InvalidEnum
+                    ? 0
+                    : static_cast<uint32_t>(componentType);
         }
 
         const PackedInputAssemblyState &inputAssembly = vertexInputState.inputAssembly;
@@ -1902,7 +1913,8 @@ using PipelineStateBitSet   = angle::BitSetArray<angle::EnumSize<PipelineState>(
         uint32_t *colorFormats = &(*valuesOut)[PipelineState::RenderPassColorFormat];
         for (uint32_t colorIndex = 0; colorIndex < renderPass.colorAttachmentRange(); ++colorIndex)
         {
-            colorFormats[colorIndex] = static_cast<uint32_t>(renderPass[colorIndex]);
+            ANGLE_UNSAFE_TODO(colorFormats[colorIndex]) =
+                static_cast<uint32_t>(renderPass[colorIndex]);
         }
         (*valuesOut)[PipelineState::RenderPassDepthStencilFormat] =
             static_cast<uint32_t>(renderPass[renderPass.depthStencilAttachmentIndex()]);
@@ -1924,15 +1936,21 @@ using PipelineStateBitSet   = angle::BitSetArray<angle::EnumSize<PipelineState>(
         for (uint32_t colorIndex = 0; colorIndex < gl::IMPLEMENTATION_MAX_DRAW_BUFFERS;
              ++colorIndex)
         {
-            colorWriteMasks[colorIndex] =
+            ANGLE_UNSAFE_TODO(colorWriteMasks[colorIndex]) =
                 Int4Array_Get<VkColorComponentFlags>(blend.colorWriteMaskBits, colorIndex);
 
-            srcColorBlendFactors[colorIndex] = blend.attachments[colorIndex].srcColorBlendFactor;
-            dstColorBlendFactors[colorIndex] = blend.attachments[colorIndex].dstColorBlendFactor;
-            colorBlendOps[colorIndex]        = blend.attachments[colorIndex].colorBlendOp;
-            srcAlphaBlendFactors[colorIndex] = blend.attachments[colorIndex].srcAlphaBlendFactor;
-            dstAlphaBlendFactors[colorIndex] = blend.attachments[colorIndex].dstAlphaBlendFactor;
-            alphaBlendOps[colorIndex]        = blend.attachments[colorIndex].alphaBlendOp;
+            ANGLE_UNSAFE_TODO(srcColorBlendFactors[colorIndex]) =
+                ANGLE_UNSAFE_TODO(blend.attachments[colorIndex]).srcColorBlendFactor;
+            ANGLE_UNSAFE_TODO(dstColorBlendFactors[colorIndex]) =
+                ANGLE_UNSAFE_TODO(blend.attachments[colorIndex]).dstColorBlendFactor;
+            ANGLE_UNSAFE_TODO(colorBlendOps[colorIndex]) =
+                ANGLE_UNSAFE_TODO(blend.attachments[colorIndex]).colorBlendOp;
+            ANGLE_UNSAFE_TODO(srcAlphaBlendFactors[colorIndex]) =
+                ANGLE_UNSAFE_TODO(blend.attachments[colorIndex]).srcAlphaBlendFactor;
+            ANGLE_UNSAFE_TODO(dstAlphaBlendFactors[colorIndex]) =
+                ANGLE_UNSAFE_TODO(blend.attachments[colorIndex]).dstAlphaBlendFactor;
+            ANGLE_UNSAFE_TODO(alphaBlendOps[colorIndex]) =
+                ANGLE_UNSAFE_TODO(blend.attachments[colorIndex]).alphaBlendOp;
         }
 
         const PackedBlendMaskAndLogicOpState &blendMaskAndLogic =
@@ -1957,7 +1975,8 @@ using PipelineStateBitSet   = angle::BitSetArray<angle::EnumSize<PipelineState>(
     {
         for (size_t stateIndex = 0; stateIndex < firstPipeline.size(); ++stateIndex)
         {
-            if (pipeline.data()[stateIndex] != firstPipeline.data()[stateIndex])
+            if (ANGLE_UNSAFE_TODO(pipeline.data()[stateIndex]) !=
+                ANGLE_UNSAFE_TODO(firstPipeline.data()[stateIndex]))
             {
                 commonState.reset(stateIndex);
             }
@@ -2560,7 +2579,7 @@ PipelineState GetPipelineState(size_t stateIndex, bool *isRangedOut, size_t *sub
         bool isRanged               = false;
         PipelineState pipelineState = GetPipelineState(stateIndex, &isRanged, &subIndex);
 
-        const uint32_t state = pipeline.data()[stateIndex];
+        const uint32_t state = ANGLE_UNSAFE_TODO(pipeline.data()[stateIndex]);
         if (state != kDefaultState[pipelineState])
         {
             OutputPipelineState(out, stateIndex, state);
@@ -2759,14 +2778,14 @@ GraphicsPipelineTransitionBits GetGraphicsPipelineTransitionBitsMask(GraphicsPip
 // RenderPassDesc implementation.
 RenderPassDesc::RenderPassDesc()
 {
-    memset(this, 0, sizeof(RenderPassDesc));
+    ANGLE_UNSAFE_TODO(memset(this, 0, sizeof(RenderPassDesc)));
 }
 
 RenderPassDesc::~RenderPassDesc() = default;
 
 RenderPassDesc::RenderPassDesc(const RenderPassDesc &other)
 {
-    memcpy(this, &other, sizeof(RenderPassDesc));
+    ANGLE_UNSAFE_TODO(memcpy(this, &other, sizeof(RenderPassDesc)));
 }
 
 void RenderPassDesc::packColorAttachment(size_t colorIndexGL, angle::FormatID formatID)
@@ -2889,7 +2908,7 @@ PackedAttachmentIndex RenderPassDesc::getPackedColorAttachmentIndex(size_t color
 
 RenderPassDesc &RenderPassDesc::operator=(const RenderPassDesc &other)
 {
-    memcpy(this, &other, sizeof(RenderPassDesc));
+    ANGLE_UNSAFE_TODO(memcpy(this, &other, sizeof(RenderPassDesc)));
     return *this;
 }
 
@@ -3048,7 +3067,8 @@ void RenderPassDesc::updatePerfCounters(
 
     for (uint32_t index = 0; index < info.renderingInfo.colorAttachmentCount; ++index)
     {
-        const VkRenderingAttachmentInfo &colorInfo = info.renderingInfo.pColorAttachments[index];
+        const VkRenderingAttachmentInfo &colorInfo =
+            ANGLE_UNSAFE_TODO(info.renderingInfo.pColorAttachments[index]);
         ASSERT(colorInfo.imageView != VK_NULL_HANDLE);
 
         countersOut->colorLoadOpClears += colorInfo.loadOp == VK_ATTACHMENT_LOAD_OP_CLEAR ? 1 : 0;
@@ -3115,7 +3135,7 @@ void RenderPassDesc::updatePerfCounters(
 
 bool operator==(const RenderPassDesc &lhs, const RenderPassDesc &rhs)
 {
-    return memcmp(&lhs, &rhs, sizeof(RenderPassDesc)) == 0;
+    return ANGLE_UNSAFE_TODO(memcmp(&lhs, &rhs, sizeof(RenderPassDesc))) == 0;
 }
 
 // Compute Pipeline Description implementation.
@@ -3133,7 +3153,8 @@ void ComputePipelineDesc::operator delete(void *ptr)
 ComputePipelineDesc::ComputePipelineDesc()
 {
     ASSERT(mPipelineOptions.permutationIndex == 0);
-    ASSERT(std::all_of(mPadding, mPadding + sizeof(mPadding), [](char c) { return c == 0; }));
+    ANGLE_UNSAFE_TODO(
+        ASSERT(std::all_of(mPadding, mPadding + sizeof(mPadding), [](char c) { return c == 0; })));
 }
 
 ComputePipelineDesc::ComputePipelineDesc(const ComputePipelineDesc &other)
@@ -3160,7 +3181,7 @@ ComputePipelineDesc::ComputePipelineDesc(VkSpecializationInfo *specializationInf
         const VkSpecializationMapEntry *mapEntries = specializationInfo->pMapEntries;
         mConstantIds.resize(specializationInfo->mapEntryCount);
         for (size_t mapEntryCount = 0; mapEntryCount < mConstantIds.size(); mapEntryCount++)
-            mConstantIds[mapEntryCount] = mapEntries[mapEntryCount].constantID;
+            mConstantIds[mapEntryCount] = ANGLE_UNSAFE_TODO(mapEntries[mapEntryCount]).constantID;
     }
     if (specializationInfo != nullptr && specializationInfo->pData &&
         specializationInfo->dataSize != 0)
@@ -3169,7 +3190,8 @@ ComputePipelineDesc::ComputePipelineDesc(VkSpecializationInfo *specializationInf
         mConstants.resize(specializationInfo->dataSize / sizeof(uint32_t));
         for (size_t constantEntryCount = 0; constantEntryCount < mConstants.size();
              constantEntryCount++)
-            mConstants[constantEntryCount] = constDataEntries[constantEntryCount];
+            mConstants[constantEntryCount] =
+                ANGLE_UNSAFE_TODO(constDataEntries[constantEntryCount]);
     }
 }
 
@@ -3218,7 +3240,7 @@ void GraphicsPipelineDesc::operator delete(void *ptr)
 
 GraphicsPipelineDesc::GraphicsPipelineDesc()
 {
-    memset(this, 0, sizeof(GraphicsPipelineDesc));
+    ANGLE_UNSAFE_TODO(memset(this, 0, sizeof(GraphicsPipelineDesc)));
 }
 
 GraphicsPipelineDesc::~GraphicsPipelineDesc() = default;
@@ -3230,7 +3252,7 @@ GraphicsPipelineDesc::GraphicsPipelineDesc(const GraphicsPipelineDesc &other)
 
 GraphicsPipelineDesc &GraphicsPipelineDesc::operator=(const GraphicsPipelineDesc &other)
 {
-    memcpy(this, &other, sizeof(*this));
+    ANGLE_UNSAFE_TODO(memcpy(this, &other, sizeof(*this)));
     return *this;
 }
 
@@ -3298,7 +3320,8 @@ size_t GraphicsPipelineDesc::hash(GraphicsPipelineSubset subset) const
     size_t keySize  = 0;
     const void *key = getPipelineSubsetMemory(subset, &keySize);
 
-    return angle::ComputeGenericHash(angle::Span(static_cast<const uint8_t *>(key), keySize));
+    return angle::ComputeGenericHash(
+        ANGLE_UNSAFE_TODO(angle::Span(static_cast<const uint8_t *>(key), keySize)));
 }
 
 bool GraphicsPipelineDesc::keyEqual(const GraphicsPipelineDesc &other,
@@ -3314,7 +3337,7 @@ bool GraphicsPipelineDesc::keyEqual(const GraphicsPipelineDesc &other,
     // useVertexInputBindingStrideDynamicState), |this| or |other| may produce different key sizes.
     // In that case, comparing the minimum of the two is sufficient; if the workarounds are
     // different, the comparison would fail anyway.
-    return memcmp(key, otherKey, std::min(keySize, otherKeySize)) == 0;
+    return ANGLE_UNSAFE_TODO(memcmp(key, otherKey, std::min(keySize, otherKeySize))) == 0;
 }
 
 // Initialize PSO states, it is consistent with initial value of gl::State.
@@ -3340,7 +3363,8 @@ void GraphicsPipelineDesc::initDefaults(const ErrorContext *context,
             SetBitField(packedAttrib.offset, 0);
         }
         mVertexInput.vertex.shaderAttribComponentType = 0;
-        memset(mVertexInput.vertex.strides, 0, sizeof(mVertexInput.vertex.strides));
+        ANGLE_UNSAFE_TODO(
+            memset(mVertexInput.vertex.strides, 0, sizeof(mVertexInput.vertex.strides)));
 
         SetBitField(mVertexInput.inputAssembly.bits.topology, VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST);
         mVertexInput.inputAssembly.bits.primitiveRestartEnable = 0;
@@ -3412,7 +3436,8 @@ void GraphicsPipelineDesc::initDefaults(const ErrorContext *context,
         SetBitField(blendAttachmentState.alphaBlendOp, VK_BLEND_OP_ADD);
 
         std::fill(&mFragmentOutput.blend.attachments[0],
-                  &mFragmentOutput.blend.attachments[gl::IMPLEMENTATION_MAX_DRAW_BUFFERS],
+                  &ANGLE_UNSAFE_TODO(
+                      mFragmentOutput.blend.attachments[gl::IMPLEMENTATION_MAX_DRAW_BUFFERS]),
                   blendAttachmentState);
 
         mFragmentOutput.blendMaskAndLogic.bits.blendEnableMask = 0;
@@ -3764,10 +3789,12 @@ void GraphicsPipelineDesc::initializePipelineVertexInputState(
                 stateOut->bindingDescs[vertexAttribCount];
             VkVertexInputAttributeDescription &attribDesc =
                 stateOut->attributeDescs[vertexAttribCount];
-            const PackedAttribDesc &packedAttrib = mVertexInput.vertex.attribs[attribIndex];
+            const PackedAttribDesc &packedAttrib =
+                ANGLE_UNSAFE_TODO(mVertexInput.vertex.attribs[attribIndex]);
 
             bindingDesc.binding = attribIndex;
-            bindingDesc.stride  = static_cast<uint32_t>(mVertexInput.vertex.strides[attribIndex]);
+            bindingDesc.stride =
+                static_cast<uint32_t>(ANGLE_UNSAFE_TODO(mVertexInput.vertex.strides[attribIndex]));
             if (packedAttrib.divisor != 0)
             {
                 bindingDesc.inputRate =
@@ -4178,7 +4205,7 @@ void GraphicsPipelineDesc::initializePipelineFragmentOutputState(
                 // when the Vulkan extension is present.  When emulating advanced blend in the
                 // shader, the blend fixed-function must be disabled.
                 const PackedColorBlendAttachmentState &packedBlendState =
-                    colorBlend.attachments[colorIndexGL];
+                    ANGLE_UNSAFE_TODO(colorBlend.attachments[colorIndexGL]);
                 if (packedBlendState.colorBlendOp <= static_cast<uint8_t>(VK_BLEND_OP_MAX) ||
                     context->getFeatures().supportsBlendOperationAdvanced.enabled)
                 {
@@ -4218,7 +4245,7 @@ void GraphicsPipelineDesc::updateVertexInputWithStride(ContextVk *contextVk,
                                                        uint32_t attribIndex,
                                                        GLuint stride)
 {
-    SetBitField(mVertexInput.vertex.strides[attribIndex], stride);
+    ANGLE_UNSAFE_TODO(SetBitField(mVertexInput.vertex.strides[attribIndex], stride));
     transition->set(
         ANGLE_GET_INDEXED_TRANSITION_BIT(mVertexInput.vertex.strides, attribIndex,
                                          sizeof(mVertexInput.vertex.strides[0]) * kBitsPerByte));
@@ -4232,7 +4259,7 @@ void GraphicsPipelineDesc::updateVertexInput(ContextVk *contextVk,
                                              angle::FormatID format,
                                              GLuint relativeOffset)
 {
-    PackedAttribDesc &packedAttrib = mVertexInput.vertex.attribs[attribIndex];
+    PackedAttribDesc &packedAttrib = ANGLE_UNSAFE_TODO(mVertexInput.vertex.attribs[attribIndex]);
 
     SetBitField(packedAttrib.divisor, divisor);
 
@@ -4423,7 +4450,7 @@ void GraphicsPipelineDesc::setSingleBlend(uint32_t colorIndexGL,
         static_cast<uint8_t>(1 << colorIndexGL);
 
     PackedColorBlendAttachmentState &blendAttachmentState =
-        mFragmentOutput.blend.attachments[colorIndexGL];
+        ANGLE_UNSAFE_TODO(mFragmentOutput.blend.attachments[colorIndexGL]);
 
     SetBitField(blendAttachmentState.colorBlendOp, op);
     SetBitField(blendAttachmentState.alphaBlendOp, op);
@@ -4450,7 +4477,7 @@ void GraphicsPipelineDesc::updateBlendEquations(GraphicsPipelineTransitionBits *
     for (size_t attachmentIndex : attachmentMask)
     {
         PackedColorBlendAttachmentState &blendAttachmentState =
-            mFragmentOutput.blend.attachments[attachmentIndex];
+            ANGLE_UNSAFE_TODO(mFragmentOutput.blend.attachments[attachmentIndex]);
         blendAttachmentState.colorBlendOp =
             PackGLBlendOp(blendStateExt.getEquationColorIndexed(attachmentIndex));
         blendAttachmentState.alphaBlendOp =
@@ -4468,7 +4495,7 @@ void GraphicsPipelineDesc::updateBlendFuncs(GraphicsPipelineTransitionBits *tran
     for (size_t attachmentIndex : attachmentMask)
     {
         PackedColorBlendAttachmentState &blendAttachmentState =
-            mFragmentOutput.blend.attachments[attachmentIndex];
+            ANGLE_UNSAFE_TODO(mFragmentOutput.blend.attachments[attachmentIndex]);
         blendAttachmentState.srcColorBlendFactor =
             PackGLBlendFactor(blendStateExt.getSrcColorIndexed(attachmentIndex));
         blendAttachmentState.dstColorBlendFactor =
@@ -4498,7 +4525,7 @@ void GraphicsPipelineDesc::resetBlendFuncsAndEquations(GraphicsPipelineTransitio
     for (size_t attachmentIndex : attachmentsToClear)
     {
         PackedColorBlendAttachmentState &blendAttachmentState =
-            mFragmentOutput.blend.attachments[attachmentIndex];
+            ANGLE_UNSAFE_TODO(mFragmentOutput.blend.attachments[attachmentIndex]);
 
         blendAttachmentState.colorBlendOp        = VK_BLEND_OP_ADD;
         blendAttachmentState.alphaBlendOp        = VK_BLEND_OP_ADD;
@@ -4835,19 +4862,19 @@ void GraphicsPipelineDesc::setRenderPassFoveation(bool isFoveated)
 // AttachmentOpsArray implementation.
 AttachmentOpsArray::AttachmentOpsArray()
 {
-    memset(&mOps, 0, sizeof(PackedAttachmentOpsDesc) * mOps.size());
+    ANGLE_UNSAFE_TODO(memset(&mOps, 0, sizeof(PackedAttachmentOpsDesc) * mOps.size()));
 }
 
 AttachmentOpsArray::~AttachmentOpsArray() = default;
 
 AttachmentOpsArray::AttachmentOpsArray(const AttachmentOpsArray &other)
 {
-    memcpy(&mOps, &other.mOps, sizeof(PackedAttachmentOpsDesc) * mOps.size());
+    ANGLE_UNSAFE_TODO(memcpy(&mOps, &other.mOps, sizeof(PackedAttachmentOpsDesc) * mOps.size()));
 }
 
 AttachmentOpsArray &AttachmentOpsArray::operator=(const AttachmentOpsArray &other)
 {
-    memcpy(&mOps, &other.mOps, sizeof(PackedAttachmentOpsDesc) * mOps.size());
+    ANGLE_UNSAFE_TODO(memcpy(&mOps, &other.mOps, sizeof(PackedAttachmentOpsDesc) * mOps.size()));
     return *this;
 }
 
@@ -4909,7 +4936,7 @@ size_t AttachmentOpsArray::hash() const
 
 bool operator==(const AttachmentOpsArray &lhs, const AttachmentOpsArray &rhs)
 {
-    return memcmp(&lhs, &rhs, sizeof(AttachmentOpsArray)) == 0;
+    return ANGLE_UNSAFE_TODO(memcmp(&lhs, &rhs, sizeof(AttachmentOpsArray))) == 0;
 }
 
 // DescriptorSetLayoutDesc implementation.
@@ -5366,7 +5393,7 @@ void FramebufferDesc::reset()
     // An empty FramebufferDesc is still a valid desc. It becomes invalid when it is explicitly
     // destroyed or released by SharedFramebufferCacheKey.
     mIsValid = 1;
-    memset(&mSerials, 0, sizeof(mSerials));
+    ANGLE_UNSAFE_TODO(memset(&mSerials, 0, sizeof(mSerials)));
 }
 
 bool FramebufferDesc::operator==(const FramebufferDesc &other) const
@@ -5381,7 +5408,7 @@ bool FramebufferDesc::operator==(const FramebufferDesc &other) const
     }
 
     size_t validRegionSize = sizeof(mSerials[0]) * mMaxIndex;
-    return memcmp(&mSerials, &other.mSerials, validRegionSize) == 0;
+    return ANGLE_UNSAFE_TODO(memcmp(&mSerials, &other.mSerials, validRegionSize)) == 0;
 }
 
 uint32_t FramebufferDesc::attachmentCount() const
@@ -5458,7 +5485,7 @@ size_t YcbcrConversionDesc::hash() const
 
 bool YcbcrConversionDesc::operator==(const YcbcrConversionDesc &other) const
 {
-    return memcmp(this, &other, sizeof(YcbcrConversionDesc)) == 0;
+    return ANGLE_UNSAFE_TODO(memcmp(this, &other, sizeof(YcbcrConversionDesc))) == 0;
 }
 
 bool YcbcrConversionDesc::operator!=(const YcbcrConversionDesc &other) const
@@ -5853,7 +5880,7 @@ size_t SamplerDesc::hash() const
 
 bool SamplerDesc::operator==(const SamplerDesc &other) const
 {
-    return memcmp(this, &other, sizeof(SamplerDesc)) == 0;
+    return ANGLE_UNSAFE_TODO(memcmp(this, &other, sizeof(SamplerDesc))) == 0;
 }
 
 SamplerHelper::SamplerHelper(SamplerHelper &&samplerHelper)
@@ -6175,7 +6202,7 @@ std::ostream &operator<<(std::ostream &os, const WriteDescriptorDescs &desc)
         const WriteDescriptorDesc &writeDesc = desc[index];
         os << static_cast<int>(writeDesc.binding) << ": "
            << static_cast<int>(writeDesc.descriptorCount) << ": "
-           << kDescriptorTypeNameMap[writeDesc.descriptorType] << ": "
+           << ANGLE_UNSAFE_TODO(kDescriptorTypeNameMap[writeDesc.descriptorType]) << ": "
            << writeDesc.descriptorInfoIndex;
     }
     return os;
@@ -6395,8 +6422,8 @@ void DescriptorSetDescBuilder::updatePreCacheActiveTextures(
                 infoDesc.imageViewSerialOrOffset = imageViewSerial.viewSerial.getValue();
                 infoDesc.samplerOrBufferSerialOrStorageFormat =
                     samplerHelper.getSamplerSerial().getValue();
-                memcpy(&infoDesc.imageSubresourceRange, &imageViewSerial.subresource,
-                       sizeof(uint32_t));
+                ANGLE_UNSAFE_TODO(memcpy(&infoDesc.imageSubresourceRange,
+                                         &imageViewSerial.subresource, sizeof(uint32_t)));
             }
         }
     }
@@ -6771,7 +6798,8 @@ angle::Result DescriptorSetDescBuilder::updateImages(
 
                 DescriptorInfoDesc &infoDesc = mDesc.getInfoDesc(infoIndex);
                 SetBitField(infoDesc.imageLayoutOrRange, image->getCurrentLayout(renderer));
-                memcpy(&infoDesc.imageSubresourceRange, &serial.subresource, sizeof(uint32_t));
+                ANGLE_UNSAFE_TODO(
+                    memcpy(&infoDesc.imageSubresourceRange, &serial.subresource, sizeof(uint32_t)));
                 infoDesc.imageViewSerialOrOffset = serial.viewSerial.getValue();
                 // special handling for storage images to store binding format here.
                 infoDesc.samplerOrBufferSerialOrStorageFormat =
@@ -6916,7 +6944,8 @@ void DescriptorSetDescBuilder::updateInputAttachment(
     // The serial is not totally precise.
     SetBitField(infoDesc.imageLayoutOrRange, layout);
     infoDesc.imageViewSerialOrOffset = serial.viewSerial.getValue();
-    memcpy(&infoDesc.imageSubresourceRange, &serial.subresource, sizeof(uint32_t));
+    ANGLE_UNSAFE_TODO(
+        memcpy(&infoDesc.imageSubresourceRange, &serial.subresource, sizeof(uint32_t)));
     infoDesc.samplerOrBufferSerialOrStorageFormat = 0;
 
     mHandles[infoIndex].imageView = imageView->getHandle();
@@ -7320,7 +7349,7 @@ void UpdateDescriptorSetsBuilder::updateWriteDescriptorSet(
             {
                 ASSERT(writeDesc.descriptorCount == 1);
                 VkBufferView &bufferView  = allocBufferView();
-                bufferView                = handles[infoDescIndex].bufferView;
+                bufferView                = ANGLE_UNSAFE_TODO(handles[infoDescIndex]).bufferView;
                 writeSet.pTexelBufferView = &bufferView;
                 break;
             }
@@ -7335,9 +7364,11 @@ void UpdateDescriptorSetsBuilder::updateWriteDescriptorSet(
                      ++arrayElement)
                 {
                     const vk::DescriptorInfoDesc &infoDesc =
-                        descriptorSetDescs[infoDescIndex + arrayElement];
-                    VkDescriptorBufferInfo &bufferInfo = writeBuffers[arrayElement];
-                    bufferInfo.buffer = handles[infoDescIndex + arrayElement].buffer;
+                        ANGLE_UNSAFE_TODO(descriptorSetDescs[infoDescIndex + arrayElement]);
+                    VkDescriptorBufferInfo &bufferInfo =
+                        ANGLE_UNSAFE_TODO(writeBuffers[arrayElement]);
+                    bufferInfo.buffer =
+                        ANGLE_UNSAFE_TODO(handles[infoDescIndex + arrayElement]).buffer;
                     bufferInfo.offset = infoDesc.imageViewSerialOrOffset;
                     bufferInfo.range  = infoDesc.imageLayoutOrRange;
                 }
@@ -7356,11 +7387,12 @@ void UpdateDescriptorSetsBuilder::updateWriteDescriptorSet(
                      ++arrayElement)
                 {
                     const vk::DescriptorInfoDesc &infoDesc =
-                        descriptorSetDescs[infoDescIndex + arrayElement];
-                    VkDescriptorImageInfo &imageInfo = writeImages[arrayElement];
+                        ANGLE_UNSAFE_TODO(descriptorSetDescs[infoDescIndex + arrayElement]);
+                    VkDescriptorImageInfo &imageInfo = ANGLE_UNSAFE_TODO(writeImages[arrayElement]);
 
                     imageInfo.imageLayout = static_cast<VkImageLayout>(infoDesc.imageLayoutOrRange);
-                    imageInfo.imageView   = handles[infoDescIndex + arrayElement].imageView;
+                    imageInfo.imageView =
+                        ANGLE_UNSAFE_TODO(handles[infoDescIndex + arrayElement]).imageView;
                 }
                 writeSet.pImageInfo = writeImages;
                 break;
