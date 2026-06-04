@@ -16,6 +16,23 @@
       "message": "Fixed syntax.",
       "revId": "b1a3e8fe3a3da0ce84f761c2e88691c7e330146f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f73e4054_40051f47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-04T19:12:49Z",
+      "side": 1,
+      "message": "Charlie FYI",
+      "revId": "b1a3e8fe3a3da0ce84f761c2e88691c7e330146f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
