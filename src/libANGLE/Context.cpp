@@ -8,9 +8,7 @@
 // rendering operations. It is the GLES2 specific implementation of EGLContext.
 
 #include "common/entry_points_enum_autogen.h"
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
+#include "common/unsafe_buffers.h"
 
 #include "libANGLE/Context.inl.h"
 
@@ -415,7 +413,7 @@ void GetObjectLabelBase(const std::string &objectLabel,
     {
         writeLength = std::min(static_cast<size_t>(bufSize) - 1, objectLabel.length());
         std::copy(objectLabel.begin(), objectLabel.begin() + writeLength, label);
-        label[writeLength] = '\0';
+        ANGLE_UNSAFE_TODO(label[writeLength]) = '\0';
     }
 
     if (length != nullptr)
@@ -497,7 +495,7 @@ void GetPerfMonitorString(const std::string &name,
 
     if (stringOut)
     {
-        memcpy(stringOut, name.c_str(), numCharsWritten);
+        ANGLE_UNSAFE_TODO(memcpy(stringOut, name.c_str(), numCharsWritten));
     }
 }
 
@@ -1219,12 +1217,12 @@ void Context::genFencesNV(GLsizei n, FenceNVID *fences)
 {
     for (int i = 0; i < n; i++)
     {
-        if (!mFenceNVHandleAllocator.allocate(&fences[i].value))
+        if (!mFenceNVHandleAllocator.allocate(&ANGLE_UNSAFE_TODO(fences[i]).value))
         {
             handleExhaustionError(angle::EntryPoint::GLGenFencesNV);
             return;
         }
-        mFenceNVMap.assign(fences[i], new FenceNV(mImplementation.get()));
+        mFenceNVMap.assign(ANGLE_UNSAFE_TODO(fences[i]), new FenceNV(mImplementation.get()));
     }
 }
 
@@ -1416,7 +1414,7 @@ void Context::deleteFencesNV(GLsizei n, const FenceNVID *fences)
 {
     for (int i = 0; i < n; i++)
     {
-        FenceNVID fence = fences[i];
+        FenceNVID fence = ANGLE_UNSAFE_TODO(fences[i]);
 
         FenceNV *fenceObject = nullptr;
         if (mFenceNVMap.erase(fence, &fenceObject))
@@ -1982,23 +1980,23 @@ void Context::getFloatvImpl(GLenum pname, GLfloat *params) const
     {
         case GL_ALIASED_LINE_WIDTH_RANGE:
             params[0] = mState.getCaps().minAliasedLineWidth;
-            params[1] = mState.getCaps().maxAliasedLineWidth;
+            ANGLE_UNSAFE_TODO(params[1]) = mState.getCaps().maxAliasedLineWidth;
             break;
         case GL_ALIASED_POINT_SIZE_RANGE:
             params[0] = mState.getCaps().minAliasedPointSize;
-            params[1] = mState.getCaps().maxAliasedPointSize;
+            ANGLE_UNSAFE_TODO(params[1]) = mState.getCaps().maxAliasedPointSize;
             break;
         case GL_SMOOTH_POINT_SIZE_RANGE:
             params[0] = mState.getCaps().minSmoothPointSize;
-            params[1] = mState.getCaps().maxSmoothPointSize;
+            ANGLE_UNSAFE_TODO(params[1]) = mState.getCaps().maxSmoothPointSize;
             break;
         case GL_SMOOTH_LINE_WIDTH_RANGE:
             params[0] = mState.getCaps().minSmoothLineWidth;
-            params[1] = mState.getCaps().maxSmoothLineWidth;
+            ANGLE_UNSAFE_TODO(params[1]) = mState.getCaps().maxSmoothLineWidth;
             break;
         case GL_MULTISAMPLE_LINE_WIDTH_RANGE:
             params[0] = mState.getCaps().minMultisampleLineWidth;
-            params[1] = mState.getCaps().maxMultisampleLineWidth;
+            ANGLE_UNSAFE_TODO(params[1]) = mState.getCaps().maxMultisampleLineWidth;
             break;
         case GL_MULTISAMPLE_LINE_WIDTH_GRANULARITY:
             *params = mState.getCaps().lineWidthGranularity;
@@ -2018,13 +2016,13 @@ void Context::getFloatvImpl(GLenum pname, GLfloat *params) const
             break;
         case GL_PRIMITIVE_BOUNDING_BOX:
             params[0] = mState.getBoundingBoxMinX();
-            params[1] = mState.getBoundingBoxMinY();
-            params[2] = mState.getBoundingBoxMinZ();
-            params[3] = mState.getBoundingBoxMinW();
-            params[4] = mState.getBoundingBoxMaxX();
-            params[5] = mState.getBoundingBoxMaxY();
-            params[6] = mState.getBoundingBoxMaxZ();
-            params[7] = mState.getBoundingBoxMaxW();
+            ANGLE_UNSAFE_TODO(params[1]) = mState.getBoundingBoxMinY();
+            ANGLE_UNSAFE_TODO(params[2]) = mState.getBoundingBoxMinZ();
+            ANGLE_UNSAFE_TODO(params[3]) = mState.getBoundingBoxMinW();
+            ANGLE_UNSAFE_TODO(params[4]) = mState.getBoundingBoxMaxX();
+            ANGLE_UNSAFE_TODO(params[5]) = mState.getBoundingBoxMaxY();
+            ANGLE_UNSAFE_TODO(params[6]) = mState.getBoundingBoxMaxZ();
+            ANGLE_UNSAFE_TODO(params[7]) = mState.getBoundingBoxMaxW();
             break;
         default:
             mState.getFloatv(pname, params);
@@ -2153,7 +2151,7 @@ void Context::getIntegervImpl(GLenum pname, GLint *params) const
         case GL_MAX_VIEWPORT_DIMS:
         {
             params[0] = mState.getCaps().maxViewportWidth;
-            params[1] = mState.getCaps().maxViewportHeight;
+            ANGLE_UNSAFE_TODO(params[1]) = mState.getCaps().maxViewportHeight;
         }
         break;
         case GL_COMPRESSED_TEXTURE_FORMATS:
@@ -3798,26 +3796,28 @@ void Context::requestExtension(const char *name)
 
     // Handle extension dependencies
     {
-        if (strcmp(name, "GL_OVR_multiview2") == 0)
+        if (ANGLE_UNSAFE_TODO(strcmp(name, "GL_OVR_multiview2")) == 0)
         {
             // OVR_multiview is implicitly enabled when OVR_multiview2 is enabled
             requestExtension("GL_OVR_multiview");
         }
-        else if (strcmp(name, "GL_OES_texture_storage_multisample_2d_array") == 0)
+        else if (ANGLE_UNSAFE_TODO(strcmp(name, "GL_OES_texture_storage_multisample_2d_array")) ==
+                 0)
         {
             // This extension implies that the context supports multisample 2D textures
             // so ANGLE_texture_multisample must be enabled implicitly here.
             requestExtension("GL_ANGLE_texture_multisample");
         }
-        else if (strcmp(name, "GL_ANGLE_shader_pixel_local_storage") == 0 ||
-                 strcmp(name, "GL_ANGLE_shader_pixel_local_storage_coherent") == 0)
+        else if (ANGLE_UNSAFE_TODO(strcmp(name, "GL_ANGLE_shader_pixel_local_storage")) == 0 ||
+                 ANGLE_UNSAFE_TODO(strcmp(name, "GL_ANGLE_shader_pixel_local_storage_coherent")) ==
+                     0)
         {
             // ANGLE_shader_pixel_local_storage/ANGLE_shader_pixel_local_storage_coherent have
             // various dependency extensions, including each other.
             const auto enableIfRequestable = [this](const char *extensionName) {
                 for (const char *requestableExtension : mRequestableExtensionStrings)
                 {
-                    if (strcmp(extensionName, requestableExtension) == 0)
+                    if (ANGLE_UNSAFE_TODO(strcmp(extensionName, requestableExtension)) == 0)
                     {
                         requestExtension(extensionName);
                         return;
@@ -6350,7 +6350,7 @@ void Context::debugMessageControl(GLenum source,
                                   const GLuint *ids,
                                   GLboolean enabled)
 {
-    std::vector<GLuint> idVector(ids, ids + count);
+    std::vector<GLuint> idVector(ids, ANGLE_UNSAFE_TODO(ids + count));
     mState.getDebug().setMessageControl(source, type, severity, std::move(idVector),
                                         ConvertToBool(enabled));
 }
@@ -6464,7 +6464,7 @@ void Context::getFragmentShadingRates(GLsizei samples,
             }
             else
             {
-                shadingRates[shadingRatesCounts++] = ToGLenum(shadingRate);
+                ANGLE_UNSAFE_TODO(shadingRates[shadingRatesCounts++]) = ToGLenum(shadingRate);
                 if (maxCount <= static_cast<GLsizei>(shadingRatesCounts))
                 {
                     break;
@@ -7131,7 +7131,7 @@ void Context::deleteBuffers(GLsizei n, const BufferID *buffers)
 {
     for (int i = 0; i < n; i++)
     {
-        deleteBuffer(buffers[i]);
+        deleteBuffer(ANGLE_UNSAFE_TODO(buffers[i]));
     }
 }
 
@@ -7139,9 +7139,9 @@ void Context::deleteFramebuffers(GLsizei n, const FramebufferID *framebuffers)
 {
     for (int i = 0; i < n; i++)
     {
-        if (framebuffers[i].value != 0)
+        if (ANGLE_UNSAFE_TODO(framebuffers[i]).value != 0)
         {
-            deleteFramebuffer(framebuffers[i]);
+            deleteFramebuffer(ANGLE_UNSAFE_TODO(framebuffers[i]));
         }
     }
 }
@@ -7150,7 +7150,7 @@ void Context::deleteRenderbuffers(GLsizei n, const RenderbufferID *renderbuffers
 {
     for (int i = 0; i < n; i++)
     {
-        deleteRenderbuffer(renderbuffers[i]);
+        deleteRenderbuffer(ANGLE_UNSAFE_TODO(renderbuffers[i]));
     }
 }
 
@@ -7158,9 +7158,9 @@ void Context::deleteTextures(GLsizei n, const TextureID *textures)
 {
     for (int i = 0; i < n; i++)
     {
-        if (textures[i].value != 0)
+        if (ANGLE_UNSAFE_TODO(textures[i]).value != 0)
         {
-            deleteTexture(textures[i]);
+            deleteTexture(ANGLE_UNSAFE_TODO(textures[i]));
         }
     }
 }
@@ -7180,7 +7180,7 @@ void Context::genBuffers(GLsizei n, BufferID *buffers)
 {
     for (int i = 0; i < n; i++)
     {
-        if (!createBuffer(&buffers[i]))
+        if (!createBuffer(&ANGLE_UNSAFE_TODO(buffers[i])))
         {
             handleExhaustionError(angle::EntryPoint::GLGenBuffers);
             return;
@@ -7192,7 +7192,7 @@ void Context::genFramebuffers(GLsizei n, FramebufferID *framebuffers)
 {
     for (int i = 0; i < n; i++)
     {
-        if (!createFramebuffer(&framebuffers[i]))
+        if (!createFramebuffer(&ANGLE_UNSAFE_TODO(framebuffers[i])))
         {
             handleExhaustionError(angle::EntryPoint::GLGenFramebuffers);
             return;
@@ -7204,7 +7204,7 @@ void Context::genRenderbuffers(GLsizei n, RenderbufferID *renderbuffers)
 {
     for (int i = 0; i < n; i++)
     {
-        if (!createRenderbuffer(&renderbuffers[i]))
+        if (!createRenderbuffer(&ANGLE_UNSAFE_TODO(renderbuffers[i])))
         {
             handleExhaustionError(angle::EntryPoint::GLGenRenderbuffers);
             return;
@@ -7216,7 +7216,7 @@ void Context::genTextures(GLsizei n, TextureID *textures)
 {
     for (int i = 0; i < n; i++)
     {
-        if (!createTexture(&textures[i]))
+        if (!createTexture(&ANGLE_UNSAFE_TODO(textures[i])))
         {
             handleExhaustionError(angle::EntryPoint::GLGenTextures);
             return;
@@ -7844,12 +7844,12 @@ void Context::genQueries(GLsizei n, QueryID *ids)
 {
     for (GLsizei i = 0; i < n; i++)
     {
-        if (!mQueryHandleAllocator.allocate(&ids[i].value))
+        if (!mQueryHandleAllocator.allocate(&ANGLE_UNSAFE_TODO(ids[i]).value))
         {
             handleExhaustionError(angle::EntryPoint::GLGenQueries);
             return;
         }
-        mQueryMap.assign(ids[i], nullptr);
+        mQueryMap.assign(ANGLE_UNSAFE_TODO(ids[i]), nullptr);
     }
 }
 
@@ -7857,7 +7857,7 @@ void Context::deleteQueries(GLsizei n, const QueryID *ids)
 {
     for (int i = 0; i < n; i++)
     {
-        QueryID query = ids[i];
+        QueryID query = ANGLE_UNSAFE_TODO(ids[i]);
 
         Query *queryObject = nullptr;
         if (mQueryMap.erase(query, &queryObject))
@@ -7885,9 +7885,9 @@ void Context::deleteVertexArrays(GLsizei n, const VertexArrayID *arrays)
 {
     for (int arrayIndex = 0; arrayIndex < n; arrayIndex++)
     {
-        VertexArrayID vertexArray = arrays[arrayIndex];
+        VertexArrayID vertexArray = ANGLE_UNSAFE_TODO(arrays[arrayIndex]);
 
-        if (arrays[arrayIndex].value != 0)
+        if (ANGLE_UNSAFE_TODO(arrays[arrayIndex]).value != 0)
         {
             VertexArray *vertexArrayObject = nullptr;
             getMutablePrivateState()->eraseVertexArray(vertexArray, &vertexArrayObject);
@@ -7935,7 +7935,7 @@ void Context::deleteTransformFeedbacks(GLsizei n, const TransformFeedbackID *ids
 {
     for (int i = 0; i < n; i++)
     {
-        TransformFeedbackID transformFeedback = ids[i];
+        TransformFeedbackID transformFeedback = ANGLE_UNSAFE_TODO(ids[i]);
         if (transformFeedback.value == 0)
         {
             continue;
@@ -7959,12 +7959,12 @@ void Context::genTransformFeedbacks(GLsizei n, TransformFeedbackID *ids)
 {
     for (int i = 0; i < n; i++)
     {
-        if (!mTransformFeedbackHandleAllocator.allocate(&ids[i].value))
+        if (!mTransformFeedbackHandleAllocator.allocate(&ANGLE_UNSAFE_TODO(ids[i]).value))
         {
             handleExhaustionError(angle::EntryPoint::GLGenTransformFeedbacks);
             return;
         }
-        mTransformFeedbackMap.assign(ids[i], nullptr);
+        mTransformFeedbackMap.assign(ANGLE_UNSAFE_TODO(ids[i]), nullptr);
     }
 }
 
@@ -7973,7 +7973,7 @@ void Context::genVertexArrays(GLsizei n, VertexArrayID *ids)
     PrivateState *privState = getMutablePrivateState();
     for (int i = 0; i < n; i++)
     {
-        if (!privState->allocateVertexID(&ids[i]))
+        if (!privState->allocateVertexID(&ANGLE_UNSAFE_TODO(ids[i])))
         {
             handleExhaustionError(angle::EntryPoint::GLGenVertexArrays);
             return;
@@ -8049,15 +8049,16 @@ void Context::getUniformIndices(ShaderProgramID program,
     {
         for (int uniformId = 0; uniformId < uniformCount; uniformId++)
         {
-            uniformIndices[uniformId] = GL_INVALID_INDEX;
+            ANGLE_UNSAFE_TODO(uniformIndices[uniformId]) = GL_INVALID_INDEX;
         }
     }
     else
     {
         for (int uniformId = 0; uniformId < uniformCount; uniformId++)
         {
-            uniformIndices[uniformId] =
-                programObject->getExecutable().getUniformIndex(uniformNames[uniformId]);
+            ANGLE_UNSAFE_TODO(uniformIndices[uniformId]) =
+                programObject->getExecutable().getUniformIndex(
+                    ANGLE_UNSAFE_TODO(uniformNames[uniformId]));
         }
     }
 }
@@ -8071,8 +8072,9 @@ void Context::getActiveUniformsiv(ShaderProgramID program,
     const Program *programObject = getProgramResolveLink(program);
     for (int uniformId = 0; uniformId < uniformCount; uniformId++)
     {
-        const GLuint index = uniformIndices[uniformId];
-        params[uniformId]  = GetUniformResourceProperty(programObject, index, pname);
+        const GLuint index = ANGLE_UNSAFE_TODO(uniformIndices[uniformId]);
+        ANGLE_UNSAFE_TODO(params[uniformId]) =
+            GetUniformResourceProperty(programObject, index, pname);
     }
 }
 
@@ -8217,7 +8219,7 @@ void Context::genSamplers(GLsizei count, SamplerID *samplers)
 {
     for (int i = 0; i < count; i++)
     {
-        if (!mState.mSamplerManager->createSampler(&samplers[i]))
+        if (!mState.mSamplerManager->createSampler(&ANGLE_UNSAFE_TODO(samplers[i])))
         {
             handleExhaustionError(angle::EntryPoint::GLGenSamplers);
             return;
@@ -8229,7 +8231,7 @@ void Context::deleteSamplers(GLsizei count, const SamplerID *samplers)
 {
     for (int i = 0; i < count; i++)
     {
-        SamplerID sampler = samplers[i];
+        SamplerID sampler = ANGLE_UNSAFE_TODO(samplers[i]);
 
         if (mState.mSamplerManager->getSampler(sampler))
         {
@@ -8612,7 +8614,7 @@ void Context::genProgramPipelines(GLsizei count, ProgramPipelineID *pipelines)
 {
     for (int i = 0; i < count; i++)
     {
-        if (!createProgramPipeline(&pipelines[i]))
+        if (!createProgramPipeline(&ANGLE_UNSAFE_TODO(pipelines[i])))
         {
             handleExhaustionError(angle::EntryPoint::GLGenProgramPipelines);
             return;
@@ -8624,9 +8626,9 @@ void Context::deleteProgramPipelines(GLsizei count, const ProgramPipelineID *pip
 {
     for (int i = 0; i < count; i++)
     {
-        if (pipelines[i].value != 0)
+        if (ANGLE_UNSAFE_TODO(pipelines[i]).value != 0)
         {
-            deleteProgramPipeline(pipelines[i]);
+            deleteProgramPipeline(ANGLE_UNSAFE_TODO(pipelines[i]));
         }
     }
 }
@@ -8778,7 +8780,7 @@ void Context::deleteMemoryObjects(GLsizei n, const MemoryObjectID *memoryObjects
 {
     for (int i = 0; i < n; i++)
     {
-        deleteMemoryObject(memoryObjects[i]);
+        deleteMemoryObject(ANGLE_UNSAFE_TODO(memoryObjects[i]));
     }
 }
 
@@ -8796,7 +8798,7 @@ void Context::createMemoryObjects(GLsizei n, MemoryObjectID *memoryObjects)
 {
     for (int i = 0; i < n; i++)
     {
-        if (!createMemoryObject(&memoryObjects[i]))
+        if (!createMemoryObject(&ANGLE_UNSAFE_TODO(memoryObjects[i])))
         {
             handleExhaustionError(angle::EntryPoint::GLCreateMemoryObjectsEXT);
             return;
@@ -8963,7 +8965,7 @@ void Context::genSemaphores(GLsizei n, SemaphoreID *semaphores)
 {
     for (int i = 0; i < n; i++)
     {
-        if (!createSemaphore(&semaphores[i]))
+        if (!createSemaphore(&ANGLE_UNSAFE_TODO(semaphores[i])))
         {
             handleExhaustionError(angle::EntryPoint::GLGenSemaphoresEXT);
             return;
@@ -8975,7 +8977,7 @@ void Context::deleteSemaphores(GLsizei n, const SemaphoreID *semaphores)
 {
     for (int i = 0; i < n; i++)
     {
-        deleteSemaphore(semaphores[i]);
+        deleteSemaphore(ANGLE_UNSAFE_TODO(semaphores[i]));
     }
 }
 
@@ -9006,8 +9008,8 @@ void Context::acquireTextures(GLuint numTextures,
     TextureBarrierVector textureBarriers(numTextures);
     for (size_t i = 0; i < numTextures; i++)
     {
-        textureBarriers[i].texture = getTexture(textureIds[i]);
-        textureBarriers[i].layout  = layouts[i];
+        textureBarriers[i].texture = getTexture(ANGLE_UNSAFE_TODO(textureIds[i]));
+        textureBarriers[i].layout  = ANGLE_UNSAFE_TODO(layouts[i]);
     }
     ANGLE_CONTEXT_TRY(mImplementation->acquireTextures(this, textureBarriers));
 }
@@ -9017,12 +9019,12 @@ void Context::releaseTextures(GLuint numTextures, const TextureID *textureIds, G
     TextureBarrierVector textureBarriers(numTextures);
     for (size_t i = 0; i < numTextures; i++)
     {
-        textureBarriers[i].texture = getTexture(textureIds[i]);
+        textureBarriers[i].texture = getTexture(ANGLE_UNSAFE_TODO(textureIds[i]));
     }
     ANGLE_CONTEXT_TRY(mImplementation->releaseTextures(this, &textureBarriers));
     for (size_t i = 0; i < numTextures; i++)
     {
-        layouts[i] = textureBarriers[i].layout;
+        ANGLE_UNSAFE_TODO(layouts[i]) = textureBarriers[i].layout;
     }
 }
 
@@ -9039,14 +9041,16 @@ void Context::waitSemaphore(SemaphoreID semaphoreHandle,
     BufferBarrierVector bufferBarriers(numBufferBarriers);
     for (GLuint bufferBarrierIdx = 0; bufferBarrierIdx < numBufferBarriers; bufferBarrierIdx++)
     {
-        bufferBarriers[bufferBarrierIdx] = getBuffer(buffers[bufferBarrierIdx]);
+        bufferBarriers[bufferBarrierIdx] = getBuffer(ANGLE_UNSAFE_TODO(buffers[bufferBarrierIdx]));
     }
 
     TextureBarrierVector textureBarriers(numTextureBarriers);
     for (GLuint textureBarrierIdx = 0; textureBarrierIdx < numTextureBarriers; textureBarrierIdx++)
     {
-        textureBarriers[textureBarrierIdx].texture = getTexture(textures[textureBarrierIdx]);
-        textureBarriers[textureBarrierIdx].layout  = srcLayouts[textureBarrierIdx];
+        textureBarriers[textureBarrierIdx].texture =
+            getTexture(ANGLE_UNSAFE_TODO(textures[textureBarrierIdx]));
+        textureBarriers[textureBarrierIdx].layout =
+            ANGLE_UNSAFE_TODO(srcLayouts[textureBarrierIdx]);
     }
 
     ANGLE_CONTEXT_TRY(semaphore->wait(this, bufferBarriers, textureBarriers));
@@ -9065,14 +9069,16 @@ void Context::signalSemaphore(SemaphoreID semaphoreHandle,
     BufferBarrierVector bufferBarriers(numBufferBarriers);
     for (GLuint bufferBarrierIdx = 0; bufferBarrierIdx < numBufferBarriers; bufferBarrierIdx++)
     {
-        bufferBarriers[bufferBarrierIdx] = getBuffer(buffers[bufferBarrierIdx]);
+        bufferBarriers[bufferBarrierIdx] = getBuffer(ANGLE_UNSAFE_TODO(buffers[bufferBarrierIdx]));
     }
 
     TextureBarrierVector textureBarriers(numTextureBarriers);
     for (GLuint textureBarrierIdx = 0; textureBarrierIdx < numTextureBarriers; textureBarrierIdx++)
     {
-        textureBarriers[textureBarrierIdx].texture = getTexture(textures[textureBarrierIdx]);
-        textureBarriers[textureBarrierIdx].layout  = dstLayouts[textureBarrierIdx];
+        textureBarriers[textureBarrierIdx].texture =
+            getTexture(ANGLE_UNSAFE_TODO(textures[textureBarrierIdx]));
+        textureBarriers[textureBarrierIdx].layout =
+            ANGLE_UNSAFE_TODO(dstLayouts[textureBarrierIdx]);
     }
 
     ANGLE_CONTEXT_TRY(semaphore->signal(this, bufferBarriers, textureBarriers));
@@ -9818,7 +9824,7 @@ void Context::genPerfMonitors(GLsizei n, GLuint *monitors)
 {
     for (GLsizei monitorIndex = 0; monitorIndex < n; ++monitorIndex)
     {
-        monitors[monitorIndex] = static_cast<GLuint>(monitorIndex);
+        ANGLE_UNSAFE_TODO(monitors[monitorIndex]) = static_cast<GLuint>(monitorIndex);
     }
 }
 
@@ -9867,7 +9873,7 @@ void Context::getPerfMonitorCounterData(GLuint monitor,
                      ++counterIndex)
                 {
                     const PerfMonitorCounter &counter = group.counters[counterIndex];
-                    PerfMonitorTriplet &triplet       = resultsOut[resultCount++];
+                    PerfMonitorTriplet &triplet = ANGLE_UNSAFE_TODO(resultsOut[resultCount++]);
                     triplet.counter                   = static_cast<GLuint>(counterIndex);
                     triplet.group                     = static_cast<GLuint>(groupIndex);
                     triplet.value                     = counter.value;
@@ -9907,7 +9913,7 @@ void Context::getPerfMonitorCounterInfo(GLuint group, GLuint counter, GLenum pna
         {
             GLuint *dataOut = reinterpret_cast<GLuint *>(data);
             dataOut[0]      = 0;
-            dataOut[1]      = std::numeric_limits<GLuint>::max();
+            ANGLE_UNSAFE_TODO(dataOut[1]) = std::numeric_limits<GLuint>::max();
             break;
         }
         default:
@@ -9957,7 +9963,7 @@ void Context::getPerfMonitorCounters(GLuint group,
         GLsizei maxCounterIndex = std::min(counterSize, static_cast<GLsizei>(groupCounters.size()));
         for (GLsizei counterIndex = 0; counterIndex < maxCounterIndex; ++counterIndex)
         {
-            counters[counterIndex] = static_cast<GLuint>(counterIndex);
+            ANGLE_UNSAFE_TODO(counters[counterIndex]) = static_cast<GLuint>(counterIndex);
         }
     }
 }
@@ -9989,7 +9995,7 @@ void Context::getPerfMonitorGroups(GLint *numGroups, GLsizei groupsSize, GLuint 
         std::min<GLuint>(groupsSize, static_cast<GLuint>(perfMonitorGroups.size()));
     for (GLuint groupIndex = 0; groupIndex < maxGroupIndex; ++groupIndex)
     {
-        groups[groupIndex] = groupIndex;
+        ANGLE_UNSAFE_TODO(groups[groupIndex]) = groupIndex;
     }
 }
 
@@ -10389,7 +10395,7 @@ void ErrorSet::validationErrorF(angle::EntryPoint entryPoint,
     va_start(vargs, format);
     constexpr size_t kMessageSize = 256;
     char message[kMessageSize];
-    int r = vsnprintf(message, kMessageSize, format, vargs);
+    int r = ANGLE_UNSAFE_TODO(vsnprintf(message, kMessageSize, format, vargs));
     va_end(vargs);
 
     if (r > 0)

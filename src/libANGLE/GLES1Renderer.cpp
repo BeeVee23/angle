@@ -6,11 +6,8 @@
 
 // GLES1Renderer.cpp: Implements the GLES1Renderer renderer.
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include "libANGLE/GLES1Renderer.h"
+#include "common/unsafe_buffers.h"
 
 #include <string.h>
 #include <iterator>
@@ -52,12 +49,12 @@ GLES1ShaderState::GLES1ShaderState()  = default;
 GLES1ShaderState::~GLES1ShaderState() = default;
 GLES1ShaderState::GLES1ShaderState(const GLES1ShaderState &other)
 {
-    memcpy(this, &other, sizeof(GLES1ShaderState));
+    ANGLE_UNSAFE_TODO(memcpy(this, &other, sizeof(GLES1ShaderState)));
 }
 
 bool operator==(const GLES1ShaderState &a, const GLES1ShaderState &b)
 {
-    return memcmp(&a, &b, sizeof(GLES1ShaderState)) == 0;
+    return ANGLE_UNSAFE_TODO(memcmp(&a, &b, sizeof(GLES1ShaderState))) == 0;
 }
 bool operator!=(const GLES1ShaderState &a, const GLES1ShaderState &b)
 {
@@ -119,19 +116,23 @@ angle::Result GLES1Renderer::prepareForDraw(PrimitiveMode mode,
         //      Otherwise, a texture value is found according to the parameter values of
         //      the currently bound texture image of the appropriate dimensionality.
 
-        texCubeEnables[i] = gles1State->isTextureTargetEnabled(i, TextureType::CubeMap);
-        tex2DEnables[i] =
-            !texCubeEnables[i] && gles1State->isTextureTargetEnabled(i, TextureType::_2D);
+        ANGLE_UNSAFE_TODO(texCubeEnables[i]) =
+            gles1State->isTextureTargetEnabled(i, TextureType::CubeMap);
+        ANGLE_UNSAFE_TODO(tex2DEnables[i]) =
+            !ANGLE_UNSAFE_TODO(texCubeEnables[i]) &&
+            gles1State->isTextureTargetEnabled(i, TextureType::_2D);
 
         Texture *curr2DTexture = glState->getSamplerTexture(i, TextureType::_2D);
         if (curr2DTexture)
         {
-            tex2DFormats[i] = static_cast<uint16_t>(gl::GetUnsizedFormat(
+            ANGLE_UNSAFE_TODO(tex2DFormats[i]) = static_cast<uint16_t>(gl::GetUnsizedFormat(
                 curr2DTexture->getFormat(TextureTarget::_2D, 0).info->internalFormat));
 
             // Handle GL_BGRA the same way we do GL_RGBA
-            if (tex2DFormats[i] == static_cast<uint16_t>(GL_BGRA_EXT))
-                tex2DFormats[i] = static_cast<uint16_t>(GL_RGBA);
+            if (ANGLE_UNSAFE_TODO(tex2DFormats[i]) == static_cast<uint16_t>(GL_BGRA_EXT))
+            {
+                ANGLE_UNSAFE_TODO(tex2DFormats[i]) = static_cast<uint16_t>(GL_RGBA);
+            }
         }
 
         Texture *currCubeTexture = glState->getSamplerTexture(i, TextureType::CubeMap);
@@ -140,14 +141,15 @@ angle::Result GLES1Renderer::prepareForDraw(PrimitiveMode mode,
         // > TEXTURE MIN FILTER is one that requires a mipmap, and if the texture image bound to the
         // > enabled texture target is not complete, then it is as if texture mapping were disabled
         // > for that texture unit.
-        if (tex2DEnables[i] && curr2DTexture && IsMipmapFiltered(curr2DTexture->getMinFilter()))
+        if (ANGLE_UNSAFE_TODO(tex2DEnables[i]) && curr2DTexture &&
+            IsMipmapFiltered(curr2DTexture->getMinFilter()))
         {
-            tex2DEnables[i] = curr2DTexture->isMipmapComplete();
+            ANGLE_UNSAFE_TODO(tex2DEnables[i]) = curr2DTexture->isMipmapComplete();
         }
-        if (texCubeEnables[i] && currCubeTexture &&
+        if (ANGLE_UNSAFE_TODO(texCubeEnables[i]) && currCubeTexture &&
             IsMipmapFiltered(currCubeTexture->getMinFilter()))
         {
-            texCubeEnables[i] = currCubeTexture->isMipmapComplete();
+            ANGLE_UNSAFE_TODO(texCubeEnables[i]) = currCubeTexture->isMipmapComplete();
         }
     }
 
@@ -155,8 +157,8 @@ angle::Result GLES1Renderer::prepareForDraw(PrimitiveMode mode,
     // However, if the zero texture is enabled on the currently active texture unit, we need to
     // update the vertex attribute array.
     unsigned int clientActiveTexture = gles1State->getClientTextureUnit();
-    bool isTextureEnabled =
-        tex2DEnables[clientActiveTexture] || texCubeEnables[clientActiveTexture];
+    bool isTextureEnabled            = ANGLE_UNSAFE_TODO(tex2DEnables[clientActiveTexture]) ||
+                            ANGLE_UNSAFE_TODO(texCubeEnables[clientActiveTexture]);
     const bool needToUpdateVertexAttribArray = !context->isZeroTextureBound(TextureType::_2D) ||
                                                !context->isZeroTextureBound(TextureType::CubeMap) ||
                                                isTextureEnabled;
@@ -195,21 +197,28 @@ angle::Result GLES1Renderer::prepareForDraw(PrimitiveMode mode,
         for (int i = 0; i < kTexUnitCount; i++)
         {
             const auto &env         = gles1State->textureEnvironment(i);
-            texEnvModes[i]          = static_cast<uint16_t>(ToGLenum(env.mode));
-            texCombineRgbs[i]       = static_cast<uint16_t>(ToGLenum(env.combineRgb));
-            texCombineAlphas[i]     = static_cast<uint16_t>(ToGLenum(env.combineAlpha));
-            texCombineSrc0Rgbs[i]   = static_cast<uint16_t>(ToGLenum(env.src0Rgb));
-            texCombineSrc0Alphas[i] = static_cast<uint16_t>(ToGLenum(env.src0Alpha));
-            texCombineSrc1Rgbs[i]   = static_cast<uint16_t>(ToGLenum(env.src1Rgb));
-            texCombineSrc1Alphas[i] = static_cast<uint16_t>(ToGLenum(env.src1Alpha));
-            texCombineSrc2Rgbs[i]   = static_cast<uint16_t>(ToGLenum(env.src2Rgb));
-            texCombineSrc2Alphas[i] = static_cast<uint16_t>(ToGLenum(env.src2Alpha));
-            texCombineOp0Rgbs[i]    = static_cast<uint16_t>(ToGLenum(env.op0Rgb));
-            texCombineOp0Alphas[i]  = static_cast<uint16_t>(ToGLenum(env.op0Alpha));
-            texCombineOp1Rgbs[i]    = static_cast<uint16_t>(ToGLenum(env.op1Rgb));
-            texCombineOp1Alphas[i]  = static_cast<uint16_t>(ToGLenum(env.op1Alpha));
-            texCombineOp2Rgbs[i]    = static_cast<uint16_t>(ToGLenum(env.op2Rgb));
-            texCombineOp2Alphas[i]  = static_cast<uint16_t>(ToGLenum(env.op2Alpha));
+            ANGLE_UNSAFE_TODO(texEnvModes[i])    = static_cast<uint16_t>(ToGLenum(env.mode));
+            ANGLE_UNSAFE_TODO(texCombineRgbs[i]) = static_cast<uint16_t>(ToGLenum(env.combineRgb));
+            ANGLE_UNSAFE_TODO(texCombineAlphas[i]) =
+                static_cast<uint16_t>(ToGLenum(env.combineAlpha));
+            ANGLE_UNSAFE_TODO(texCombineSrc0Rgbs[i]) = static_cast<uint16_t>(ToGLenum(env.src0Rgb));
+            ANGLE_UNSAFE_TODO(texCombineSrc0Alphas[i]) =
+                static_cast<uint16_t>(ToGLenum(env.src0Alpha));
+            ANGLE_UNSAFE_TODO(texCombineSrc1Rgbs[i]) = static_cast<uint16_t>(ToGLenum(env.src1Rgb));
+            ANGLE_UNSAFE_TODO(texCombineSrc1Alphas[i]) =
+                static_cast<uint16_t>(ToGLenum(env.src1Alpha));
+            ANGLE_UNSAFE_TODO(texCombineSrc2Rgbs[i]) = static_cast<uint16_t>(ToGLenum(env.src2Rgb));
+            ANGLE_UNSAFE_TODO(texCombineSrc2Alphas[i]) =
+                static_cast<uint16_t>(ToGLenum(env.src2Alpha));
+            ANGLE_UNSAFE_TODO(texCombineOp0Rgbs[i]) = static_cast<uint16_t>(ToGLenum(env.op0Rgb));
+            ANGLE_UNSAFE_TODO(texCombineOp0Alphas[i]) =
+                static_cast<uint16_t>(ToGLenum(env.op0Alpha));
+            ANGLE_UNSAFE_TODO(texCombineOp1Rgbs[i]) = static_cast<uint16_t>(ToGLenum(env.op1Rgb));
+            ANGLE_UNSAFE_TODO(texCombineOp1Alphas[i]) =
+                static_cast<uint16_t>(ToGLenum(env.op1Alpha));
+            ANGLE_UNSAFE_TODO(texCombineOp2Rgbs[i]) = static_cast<uint16_t>(ToGLenum(env.op2Rgb));
+            ANGLE_UNSAFE_TODO(texCombineOp2Alphas[i]) =
+                static_cast<uint16_t>(ToGLenum(env.op2Alpha));
         }
     }
 
@@ -217,8 +226,8 @@ angle::Result GLES1Renderer::prepareForDraw(PrimitiveMode mode,
     GLES1ShaderState::BoolClipPlaneArray &clipPlaneEnables = mShaderState.clipPlaneEnables;
     for (int i = 0; i < kClipPlaneCount; i++)
     {
-        clipPlaneEnables[i] = glState->getEnableFeature(GL_CLIP_PLANE0 + i);
-        enableClipPlanes    = enableClipPlanes || clipPlaneEnables[i];
+        ANGLE_UNSAFE_TODO(clipPlaneEnables[i]) = glState->getEnableFeature(GL_CLIP_PLANE0 + i);
+        enableClipPlanes = enableClipPlanes || ANGLE_UNSAFE_TODO(clipPlaneEnables[i]);
     }
 
     mShaderState.mGLES1StateEnabled[GLES1StateEnables::ClipPlanes]  = enableClipPlanes;
@@ -249,14 +258,14 @@ angle::Result GLES1Renderer::prepareForDraw(PrimitiveMode mode,
     for (int i = 0; i < kTexUnitCount; i++)
     {
         const auto &env             = gles1State->textureEnvironment(i);
-        pointSpriteCoordReplaces[i] = env.pointSpriteCoordReplace;
+        ANGLE_UNSAFE_TODO(pointSpriteCoordReplaces[i]) = env.pointSpriteCoordReplace;
     }
 
     GLES1ShaderState::BoolLightArray &lightEnables = mShaderState.lightEnables;
     for (int i = 0; i < kLightCount; i++)
     {
         const auto &light = gles1State->mLights[i];
-        lightEnables[i]   = light.enabled;
+        ANGLE_UNSAFE_TODO(lightEnables[i]) = light.enabled;
     }
 
     mShaderState.alphaTestFunc = gles1State->mAlphaTestParameters.func;
@@ -306,10 +315,10 @@ angle::Result GLES1Renderer::prepareForDraw(PrimitiveMode mode,
 
             if (textureWidth > 0.0f && textureHeight > 0.0f)
             {
-                cropRectBuffer[i][0] = cropRect.x / textureWidth;
-                cropRectBuffer[i][1] = cropRect.y / textureHeight;
-                cropRectBuffer[i][2] = cropRect.width / textureWidth;
-                cropRectBuffer[i][3] = cropRect.height / textureHeight;
+                ANGLE_UNSAFE_TODO(cropRectBuffer[i])[0] = cropRect.x / textureWidth;
+                ANGLE_UNSAFE_TODO(cropRectBuffer[i])[1] = cropRect.y / textureHeight;
+                ANGLE_UNSAFE_TODO(cropRectBuffer[i])[2] = cropRect.width / textureWidth;
+                ANGLE_UNSAFE_TODO(cropRectBuffer[i])[3] = cropRect.height / textureHeight;
             }
         }
     }
@@ -320,7 +329,7 @@ angle::Result GLES1Renderer::prepareForDraw(PrimitiveMode mode,
     {
         // To avoid GL_INVALID_OPERATION caused by samplers of different types pointing to the same
         // texture unit, the inactive sampler is shifted to a dummy unit (i + kTexUnitCount).
-        if (texCubeEnables[i])
+        if (ANGLE_UNSAFE_TODO(texCubeEnables[i]))
         {
             setUniform1i(context, &executable, programState.tex2DSamplerLocs[i], i + kTexUnitCount);
             setUniform1i(context, &executable, programState.texCubeSamplerLocs[i], i);
@@ -423,7 +432,8 @@ angle::Result GLES1Renderer::prepareForDraw(PrimitiveMode mode,
         for (int i = 0; i < kTexUnitCount; i++)
         {
             angle::Mat4 textureMatrix = gles1State->mTextureMatrices[i].back();
-            memcpy(textureMatrixBuffer + i, textureMatrix.data(), sizeof(Mat4Uniform));
+            ANGLE_UNSAFE_TODO(
+                memcpy(textureMatrixBuffer + i, textureMatrix.data(), sizeof(Mat4Uniform)));
         }
 
         setUniformMatrix4fv(&executable, programState.textureMatrixLoc, kTexUnitCount, GL_FALSE,
@@ -487,16 +497,16 @@ angle::Result GLES1Renderer::prepareForDraw(PrimitiveMode mode,
         for (int i = 0; i < kLightCount; i++)
         {
             const auto &light = gles1State->mLights[i];
-            memcpy(uniformBuffers.lightAmbients.data() + i, light.ambient.data(),
-                   sizeof(Vec4Uniform));
-            memcpy(uniformBuffers.lightDiffuses.data() + i, light.diffuse.data(),
-                   sizeof(Vec4Uniform));
-            memcpy(uniformBuffers.lightSpeculars.data() + i, light.specular.data(),
-                   sizeof(Vec4Uniform));
-            memcpy(uniformBuffers.lightPositions.data() + i, light.position.data(),
-                   sizeof(Vec4Uniform));
-            memcpy(uniformBuffers.lightDirections.data() + i, light.direction.data(),
-                   sizeof(Vec3Uniform));
+            ANGLE_UNSAFE_TODO(memcpy(uniformBuffers.lightAmbients.data() + i, light.ambient.data(),
+                                     sizeof(Vec4Uniform)));
+            ANGLE_UNSAFE_TODO(memcpy(uniformBuffers.lightDiffuses.data() + i, light.diffuse.data(),
+                                     sizeof(Vec4Uniform)));
+            ANGLE_UNSAFE_TODO(memcpy(uniformBuffers.lightSpeculars.data() + i,
+                                     light.specular.data(), sizeof(Vec4Uniform)));
+            ANGLE_UNSAFE_TODO(memcpy(uniformBuffers.lightPositions.data() + i,
+                                     light.position.data(), sizeof(Vec4Uniform)));
+            ANGLE_UNSAFE_TODO(memcpy(uniformBuffers.lightDirections.data() + i,
+                                     light.direction.data(), sizeof(Vec3Uniform)));
             uniformBuffers.spotlightExponents[i]    = light.spotlightExponent;
             uniformBuffers.spotlightCutoffAngles[i] = light.spotlightCutoffAngle;
             uniformBuffers.attenuationConsts[i]     = light.attenuationConst;
@@ -541,7 +551,8 @@ angle::Result GLES1Renderer::prepareForDraw(PrimitiveMode mode,
         for (int i = 0; i < kClipPlaneCount; i++)
         {
             gles1State->getClipPlane(
-                i, reinterpret_cast<float *>(uniformBuffers.clipPlanes.data() + i));
+                i,
+                reinterpret_cast<float *>(ANGLE_UNSAFE_TODO(uniformBuffers.clipPlanes.data() + i)));
         }
 
         setUniform4fv(&executable, programState.clipPlanesLoc, kClipPlaneCount,
@@ -797,7 +808,7 @@ void GLES1Renderer::addShaderUintTexArray(std::stringstream &outStream,
         {
             outStream << ", ";
         }
-        outStream << texState[i] << "u";
+        outStream << ANGLE_UNSAFE_TODO(texState[i]) << "u";
     }
     outStream << ");";
 }
@@ -815,7 +826,7 @@ void GLES1Renderer::addShaderBoolTexArray(std::stringstream &outStream,
         {
             outStream << ", ";
         }
-        outStream << value[i];
+        outStream << ANGLE_UNSAFE_TODO(value[i]);
     }
     outStream << ");";
 }
@@ -833,7 +844,7 @@ void GLES1Renderer::addShaderBoolLightArray(std::stringstream &outStream,
         {
             outStream << ", ";
         }
-        outStream << value[i];
+        outStream << ANGLE_UNSAFE_TODO(value[i]);
     }
     outStream << ");";
 }
@@ -851,7 +862,7 @@ void GLES1Renderer::addShaderBoolClipPlaneArray(std::stringstream &outStream,
         {
             outStream << ", ";
         }
-        outStream << value[i];
+        outStream << ANGLE_UNSAFE_TODO(value[i]);
     }
     outStream << ");";
 }
@@ -985,7 +996,8 @@ angle::Result GLES1Renderer::initializeRendererProgram(Context *context,
     uint32_t maxTexUnitsEnabled = 0;
     for (int i = 0; i < kTexUnitCount; i++)
     {
-        if (mShaderState.texCubeEnables[i] || mShaderState.tex2DEnables[i])
+        if (ANGLE_UNSAFE_TODO(mShaderState.texCubeEnables[i]) ||
+            ANGLE_UNSAFE_TODO(mShaderState.tex2DEnables[i]))
         {
             maxTexUnitsEnabled = i + 1;
         }

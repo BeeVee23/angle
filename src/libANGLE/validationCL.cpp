@@ -8,10 +8,7 @@
 // Each used CL error code is preceeded by a citation of the relevant rule in the spec.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
+#include "common/unsafe_buffers.h"
 #include "libANGLE/cl_utils.h"
 #include "libANGLE/validationCL_autogen.h"
 
@@ -68,7 +65,7 @@ cl_int ValidateContextProperties(const cl_context_properties *properties, const 
     {
         while (*properties != 0)
         {
-            switch (*properties++)
+            switch (*ANGLE_UNSAFE_TODO(properties++))
             {
                 case CL_CONTEXT_PLATFORM:
                 {
@@ -77,7 +74,8 @@ cl_int ValidateContextProperties(const cl_context_properties *properties, const 
                     {
                         return CL_INVALID_PROPERTY;
                     }
-                    cl_platform_id nativePlatform = reinterpret_cast<cl_platform_id>(*properties++);
+                    cl_platform_id nativePlatform =
+                        reinterpret_cast<cl_platform_id>(*ANGLE_UNSAFE_TODO(properties++));
                     // CL_INVALID_PLATFORM if platform value specified in properties
                     // is not a valid platform.
                     if (!Platform::IsValid(nativePlatform))
@@ -95,7 +93,7 @@ cl_int ValidateContextProperties(const cl_context_properties *properties, const 
                     {
                         return CL_INVALID_PROPERTY;
                     }
-                    ++properties;
+                    ANGLE_UNSAFE_TODO(++properties);
                     hasUserSync = true;
                     break;
                 }
@@ -190,7 +188,7 @@ cl_int ValidateMemoryProperties(cl_context context,
                 // name
                 return CL_INVALID_PROPERTY;
         }
-        propertiesIterator++;
+        ANGLE_UNSAFE_TODO(propertiesIterator++);
     }
 
     // next, get/validate the memory type/handle from properties (that we support)
@@ -213,7 +211,7 @@ cl_int ValidateMemoryProperties(cl_context context,
             default:
                 break;
         }
-        propertiesIterator++;
+        ANGLE_UNSAFE_TODO(propertiesIterator++);
     }
     if (!pMemoryHandle)
     {
@@ -275,10 +273,10 @@ cl_int ValidateMemoryProperties(cl_context context,
                     return CL_INVALID_DEVICE;
                 }
                 devices.push_back(&device->cast<Device>());
-                device++;
+                ANGLE_UNSAFE_TODO(device++);
             }
         }
-        propertiesIterator++;
+        ANGLE_UNSAFE_TODO(propertiesIterator++);
     }
     if (!devices.empty())
     {
@@ -362,7 +360,7 @@ cl_int ValidateCommandQueueAndEventWaitList(cl_command_queue commandQueue,
 
         // CL_INVALID_CONTEXT if the context associated with command_queue
         // and events in event_wait_list are not the same.
-        if (&queue.getContext() != &(*events++)->cast<Event>().getContext())
+        if (&queue.getContext() != &(*ANGLE_UNSAFE_TODO(events++))->cast<Event>().getContext())
         {
             return CL_INVALID_CONTEXT;
         }
@@ -428,7 +426,7 @@ cl_int ValidateBufferRect(const Buffer &buffer,
     }
 
     // CL_INVALID_VALUE if any region array element is 0.
-    if (region[0] == 0u || region[1] == 0u || region[2] == 0u)
+    if (region[0] == 0u || ANGLE_UNSAFE_TODO(region[1]) == 0u || ANGLE_UNSAFE_TODO(region[2]) == 0u)
     {
         return CL_INVALID_VALUE;
     }
@@ -447,18 +445,19 @@ cl_int ValidateBufferRect(const Buffer &buffer,
     // region[1] x row_pitch and not a multiple of row_pitch.
     if (slicePitch == 0u)
     {
-        slicePitch = region[1] * rowPitch;
+        slicePitch = ANGLE_UNSAFE_TODO(region[1]) * rowPitch;
     }
-    else if (slicePitch < region[1] * rowPitch || (slicePitch % rowPitch) != 0u)
+    else if (slicePitch < ANGLE_UNSAFE_TODO(region[1]) * rowPitch || (slicePitch % rowPitch) != 0u)
     {
         return CL_INVALID_VALUE;
     }
 
     // CL_INVALID_VALUE if the region being read or written specified
     // by (origin, region, row_pitch, slice_pitch) is out of bounds.
-    if (!buffer.isRegionValid(
-            origin[2] * slicePitch + origin[1] * rowPitch + origin[0],
-            (region[2] - 1u) * slicePitch + (region[1] - 1u) * rowPitch + region[0]))
+    if (!buffer.isRegionValid(ANGLE_UNSAFE_TODO(origin[2]) * slicePitch +
+                                  ANGLE_UNSAFE_TODO(origin[1]) * rowPitch + origin[0],
+                              (ANGLE_UNSAFE_TODO(region[2]) - 1u) * slicePitch +
+                                  (ANGLE_UNSAFE_TODO(region[1]) - 1u) * rowPitch + region[0]))
     {
         return CL_INVALID_VALUE;
     }
@@ -479,7 +478,7 @@ cl_int ValidateHostRect(const size_t *hostOrigin,
     }
 
     // CL_INVALID_VALUE if any region array element is 0.
-    if (region[0] == 0u || region[1] == 0u || region[2] == 0u)
+    if (region[0] == 0u || ANGLE_UNSAFE_TODO(region[1]) == 0u || ANGLE_UNSAFE_TODO(region[2]) == 0u)
     {
         return CL_INVALID_VALUE;
     }
@@ -496,8 +495,8 @@ cl_int ValidateHostRect(const size_t *hostOrigin,
 
     // CL_INVALID_VALUE if host_slice_pitch is not 0 and is less than
     // region[1] x host_row_pitch and not a multiple of host_row_pitch.
-    if (hostSlicePitch != 0u &&
-        (hostSlicePitch < region[1] * hostRowPitch || (hostSlicePitch % hostRowPitch) != 0u))
+    if (hostSlicePitch != 0u && (hostSlicePitch < ANGLE_UNSAFE_TODO(region[1]) * hostRowPitch ||
+                                 (hostSlicePitch % hostRowPitch) != 0u))
     {
         return CL_INVALID_VALUE;
     }
@@ -557,7 +556,7 @@ cl_int ValidateImageForDevice(const Image &image,
     // CL_INVALID_VALUE if values in origin and region do not follow rules
     // described in the argument description for origin and region.
     // The values in region cannot be 0.
-    if (region[0] == 0u || region[1] == 0u || region[2] == 0u)
+    if (region[0] == 0u || ANGLE_UNSAFE_TODO(region[1]) == 0u || ANGLE_UNSAFE_TODO(region[2]) == 0u)
     {
         return CL_INVALID_VALUE;
     }
@@ -567,7 +566,8 @@ cl_int ValidateImageForDevice(const Image &image,
         // origin[1] and origin[2] must be 0 and region[1] and region[2] must be 1.
         case MemObjectType::Image1D:
         case MemObjectType::Image1D_Buffer:
-            if (origin[1] != 0u || origin[2] != 0u || region[1] != 1u || region[2] != 1u)
+            if (ANGLE_UNSAFE_TODO(origin[1]) != 0u || ANGLE_UNSAFE_TODO(origin[2]) != 0u ||
+                ANGLE_UNSAFE_TODO(region[1]) != 1u || ANGLE_UNSAFE_TODO(region[2]) != 1u)
             {
                 return CL_INVALID_VALUE;
             }
@@ -576,7 +576,7 @@ cl_int ValidateImageForDevice(const Image &image,
         // origin[2] must be 0 and region[2] must be 1.
         case MemObjectType::Image2D:
         case MemObjectType::Image1D_Array:
-            if (origin[2] != 0u || region[2] != 1u)
+            if (ANGLE_UNSAFE_TODO(origin[2]) != 0u || ANGLE_UNSAFE_TODO(region[2]) != 1u)
             {
                 return CL_INVALID_VALUE;
             }
@@ -592,8 +592,9 @@ cl_int ValidateImageForDevice(const Image &image,
     // CL_INVALID_VALUE if the region being read or written
     // specified by origin and region is out of bounds.
 
-    if (!image.isRegionValid(cl::Offset{origin[0], origin[1], origin[2]},
-                             cl::Extents{region[0], region[1], region[2]}))
+    if (!image.isRegionValid(
+            cl::Offset{origin[0], ANGLE_UNSAFE_TODO(origin[1]), ANGLE_UNSAFE_TODO(origin[2])},
+            cl::Extents{region[0], ANGLE_UNSAFE_TODO(region[1]), ANGLE_UNSAFE_TODO(region[2])}))
     {
         return CL_INVALID_VALUE;
     }
@@ -641,7 +642,7 @@ cl_int ValidateHostRegionForImage(const Image &image,
         // CL_INVALID_VALUE if slice_pitch is not 0 and is less than row_pitch x height.
         else if (((image.getType() == MemObjectType::Image2D_Array) ||
                   (image.getType() == MemObjectType::Image3D)) &&
-                 (slicePitch < rowPitch * region[1]))
+                 (slicePitch < rowPitch * ANGLE_UNSAFE_TODO(region[1])))
         {
             return CL_INVALID_VALUE;
         }
@@ -881,7 +882,7 @@ cl_int ValidateCreateContext(const cl_context_properties *properties,
     // CL_INVALID_DEVICE if any device in devices is not a valid device.
     for (cl_uint i = 0; i < num_devices; ++i)
     {
-        if (!Device::IsValid(devices[i]))
+        if (!Device::IsValid(ANGLE_UNSAFE_TODO(devices[i])))
         {
             return CL_INVALID_DEVICE;
         }
@@ -902,7 +903,7 @@ cl_int ValidateCreateContext(const cl_context_properties *properties,
     // Ensure that each device in device list is derived from the same platform object
     for (cl_uint i = 0; i < num_devices; ++i)
     {
-        if (platform != &(devices[i])->cast<Device>().getPlatform())
+        if (platform != &(ANGLE_UNSAFE_TODO(devices[i]))->cast<Device>().getPlatform())
         {
             return CL_INVALID_PLATFORM;
         }
@@ -1256,7 +1257,7 @@ cl_int ValidateCreateProgramWithSource(cl_context context,
     }
     while (count-- != 0u)
     {
-        if (*strings++ == nullptr)
+        if (*ANGLE_UNSAFE_TODO(strings++) == nullptr)
         {
             return CL_INVALID_VALUE;
         }
@@ -1289,13 +1290,13 @@ cl_int ValidateCreateProgramWithBinary(cl_context context,
     {
         // CL_INVALID_DEVICE if any device in device_list
         // is not in the list of devices associated with context.
-        if (!ctx.hasDevice(*device_list++))
+        if (!ctx.hasDevice(*ANGLE_UNSAFE_TODO(device_list++)))
         {
             return CL_INVALID_DEVICE;
         }
 
         // CL_INVALID_VALUE if any entry in lengths[i] is zero or binaries[i] is NULL.
-        if (*lengths++ == 0u || *binaries++ == nullptr)
+        if (*ANGLE_UNSAFE_TODO(lengths++) == 0u || *ANGLE_UNSAFE_TODO(binaries++) == nullptr)
         {
             return CL_INVALID_VALUE;
         }
@@ -1341,7 +1342,7 @@ cl_int ValidateBuildProgram(cl_program program,
     // is not in the list of devices associated with program.
     while (num_devices-- != 0u)
     {
-        if (!prog.hasDevice(*device_list++))
+        if (!prog.hasDevice(*ANGLE_UNSAFE_TODO(device_list++)))
         {
             return CL_INVALID_DEVICE;
         }
@@ -1828,7 +1829,8 @@ cl_int ValidateWaitForEvents(cl_uint num_events, const cl_event *event_list)
         }
 
         // CL_INVALID_CONTEXT if events specified in event_list do not belong to the same context.
-        const Context *eventContext = &(*event_list++)->cast<Event>().getContext();
+        const Context *eventContext =
+            &(*ANGLE_UNSAFE_TODO(event_list++))->cast<Event>().getContext();
         if (context == nullptr)
         {
             context = eventContext;
@@ -2133,7 +2135,8 @@ cl_int ValidateEnqueueCopyImage(cl_command_queue command_queue,
             }
 
             // Check overlap in second dimension
-            if (OverlapRegions(src_origin[1], dst_origin[1], region[1]))
+            if (OverlapRegions(ANGLE_UNSAFE_TODO(src_origin[1]), ANGLE_UNSAFE_TODO(dst_origin[1]),
+                               ANGLE_UNSAFE_TODO(region[1])))
             {
                 if (type == MemObjectType::Image2D || type == MemObjectType::Image1D_Array)
                 {
@@ -2141,7 +2144,8 @@ cl_int ValidateEnqueueCopyImage(cl_command_queue command_queue,
                 }
 
                 // Check overlap in third dimension
-                if (OverlapRegions(src_origin[2], dst_origin[2], region[2]))
+                if (OverlapRegions(ANGLE_UNSAFE_TODO(src_origin[2]),
+                                   ANGLE_UNSAFE_TODO(dst_origin[2]), ANGLE_UNSAFE_TODO(region[2])))
                 {
                     return CL_MEM_COPY_OVERLAP;
                 }
@@ -2186,10 +2190,10 @@ cl_int ValidateEnqueueCopyImageToBuffer(cl_command_queue command_queue,
     size_t dst_cb            = src.getElementSize() * region[0];
     if (type != MemObjectType::Image1D && type != MemObjectType::Image1D_Buffer)
     {
-        dst_cb *= region[1];
+        dst_cb *= ANGLE_UNSAFE_TODO(region[1]);
         if (type != MemObjectType::Image2D && type != MemObjectType::Image1D_Array)
         {
-            dst_cb *= region[2];
+            dst_cb *= ANGLE_UNSAFE_TODO(region[2]);
         }
     }
     if (!dst.isRegionValid(dst_offset, dst_cb))
@@ -2234,10 +2238,10 @@ cl_int ValidateEnqueueCopyBufferToImage(cl_command_queue command_queue,
     size_t src_cb            = dst.getElementSize() * region[0];
     if (type != MemObjectType::Image1D && type != MemObjectType::Image1D_Buffer)
     {
-        src_cb *= region[1];
+        src_cb *= ANGLE_UNSAFE_TODO(region[1]);
         if (type != MemObjectType::Image2D && type != MemObjectType::Image1D_Array)
         {
-            src_cb *= region[2];
+            src_cb *= ANGLE_UNSAFE_TODO(region[2]);
         }
     }
     if (!src.isRegionValid(src_offset, src_cb))
@@ -2427,7 +2431,9 @@ cl_int ValidateEnqueueNDRangeKernel(cl_command_queue command_queue,
         {
             for (cl_uint i = 0; i < work_dim; ++i)
             {
-                if (global_work_size[i] % local_work_size[i] != 0)
+                if (ANGLE_UNSAFE_TODO(global_work_size[i]) %
+                        ANGLE_UNSAFE_TODO(local_work_size[i]) !=
+                    0)
                 {
                     return CL_INVALID_WORK_GROUP_SIZE;
                 }
@@ -2441,14 +2447,15 @@ cl_int ValidateEnqueueNDRangeKernel(cl_command_queue command_queue,
             // specified in global_work_size[0],..., global_work_size[work_dim - 1] must be
             // evenly divisible by the corresponding values specified in local_work_size[0],...,
             // local_work_size[work_dim-1].
-            if (local_work_size[i] == 0)
+            if (ANGLE_UNSAFE_TODO(local_work_size[i]) == 0)
             {
                 return CL_INVALID_WORK_GROUP_SIZE;
             }
 
             // CL_INVALID_WORK_GROUP_SIZE if local_work_size is specified and does not match the
             // required work-group size for kernel in the program source.
-            if (compileWorkGroupSize[i] != 0 && local_work_size[i] != compileWorkGroupSize[i])
+            if (ANGLE_UNSAFE_TODO(compileWorkGroupSize[i]) != 0 &&
+                ANGLE_UNSAFE_TODO(local_work_size[i]) != ANGLE_UNSAFE_TODO(compileWorkGroupSize[i]))
             {
                 return CL_INVALID_WORK_GROUP_SIZE;
             }
@@ -2466,7 +2473,7 @@ cl_int ValidateEnqueueNDRangeKernel(cl_command_queue command_queue,
         }
         for (cl_uint dim = 0u; dim < work_dim; ++dim)
         {
-            if (global_work_size[dim] == 0u)
+            if (ANGLE_UNSAFE_TODO(global_work_size[dim]) == 0u)
             {
                 return CL_INVALID_GLOBAL_WORK_SIZE;
             }
@@ -2480,7 +2487,7 @@ cl_int ValidateEnqueueNDRangeKernel(cl_command_queue command_queue,
     {
         for (cl_uint dim = 0u; dim < work_dim; ++dim)
         {
-            if (global_work_size[dim] > UINT32_MAX)
+            if (ANGLE_UNSAFE_TODO(global_work_size[dim]) > UINT32_MAX)
             {
                 // Set hard limit in ANGLE to 2^32 for all backends (regardless of device support).
                 return CL_INVALID_GLOBAL_WORK_SIZE;
@@ -2495,8 +2502,9 @@ cl_int ValidateEnqueueNDRangeKernel(cl_command_queue command_queue,
     {
         for (cl_uint dim = 0u; dim < work_dim; ++dim)
         {
-            if (static_cast<uint32_t>((global_work_offset[dim] + global_work_size[dim])) <
-                global_work_offset[dim])
+            if (static_cast<uint32_t>((ANGLE_UNSAFE_TODO(global_work_offset[dim]) +
+                                       ANGLE_UNSAFE_TODO(global_work_size[dim]))) <
+                ANGLE_UNSAFE_TODO(global_work_offset[dim]))
             {
                 // Set hard limit in ANGLE to 2^32 for all backends (regardless of device support).
                 return CL_INVALID_GLOBAL_OFFSET;
@@ -2514,11 +2522,11 @@ cl_int ValidateEnqueueNDRangeKernel(cl_command_queue command_queue,
         // CL_DEVICE_MAX_WORK_ITEM_SIZES[0] ... CL_DEVICE_MAX_WORK_ITEM_SIZES[work_dim - 1].
         for (cl_uint dim = 0u; dim < work_dim; ++dim)
         {
-            if (local_work_size[dim] > device.getInfo().maxWorkItemSizes[dim])
+            if (ANGLE_UNSAFE_TODO(local_work_size[dim]) > device.getInfo().maxWorkItemSizes[dim])
             {
                 return CL_INVALID_WORK_ITEM_SIZE;
             }
-            numWorkItems *= local_work_size[dim];
+            numWorkItems *= ANGLE_UNSAFE_TODO(local_work_size[dim]);
         }
 
         // CL_INVALID_WORK_GROUP_SIZE if local_work_size is specified
@@ -2611,7 +2619,7 @@ cl_int ValidateEnqueueNativeKernel(cl_command_queue command_queue,
         // specified in mem_list are not valid or are not buffer objects.
         while (num_mem_objects-- != 0u)
         {
-            if (!Buffer::IsValid(*mem_list++))
+            if (!Buffer::IsValid(*ANGLE_UNSAFE_TODO(mem_list++)))
             {
                 return CL_INVALID_MEM_OBJECT;
             }
@@ -2719,7 +2727,7 @@ cl_int ValidateEnqueueWaitForEvents(cl_command_queue command_queue,
 
         // CL_INVALID_CONTEXT if context associated with command_queue
         // and events in event_list are not the same.
-        if (&queue.getContext() != &(*event_list++)->cast<Event>().getContext())
+        if (&queue.getContext() != &(*ANGLE_UNSAFE_TODO(event_list++))->cast<Event>().getContext())
         {
             return CL_INVALID_CONTEXT;
         }
@@ -3415,7 +3423,7 @@ cl_int ValidateCreateProgramWithBuiltInKernels(cl_context context,
     // is not in the list of devices associated with context.
     for (size_t index = 0u; index < num_devices; ++index)
     {
-        if (!ctx.hasDevice(device_list[index]))
+        if (!ctx.hasDevice(ANGLE_UNSAFE_TODO(device_list[index])))
         {
             return CL_INVALID_DEVICE;
         }
@@ -3429,7 +3437,7 @@ cl_int ValidateCreateProgramWithBuiltInKernels(cl_context context,
         const char *end = start;
         while (*end != '\0' && *end != ';')
         {
-            ++end;
+            ANGLE_UNSAFE_TODO(++end);
         }
         const size_t length = end - start;
         if (length != 0u && !ctx.supportsBuiltInKernel(std::string(start, length)))
@@ -3437,7 +3445,7 @@ cl_int ValidateCreateProgramWithBuiltInKernels(cl_context context,
             return CL_INVALID_VALUE;
         }
         start = end;
-    } while (*start++ != '\0');
+    } while (*ANGLE_UNSAFE_TODO(start++) != '\0');
 
     return CL_SUCCESS;
 }
@@ -3481,7 +3489,7 @@ cl_int ValidateCompileProgram(cl_program program,
     // is not in the list of devices associated with program.
     while (num_devices-- != 0u)
     {
-        if (!prog.hasDevice(*device_list++))
+        if (!prog.hasDevice(*ANGLE_UNSAFE_TODO(device_list++)))
         {
             return CL_INVALID_DEVICE;
         }
@@ -3539,11 +3547,11 @@ cl_int ValidateLinkProgram(cl_context context,
     // program has not completed.
     for (size_t i = 0; i < num_devices; ++i)
     {
-        Device &device = device_list[i]->cast<Device>();
+        Device &device = ANGLE_UNSAFE_TODO(device_list[i])->cast<Device>();
         for (size_t j = 0; j < num_input_programs; ++j)
         {
             cl_build_status buildStatus = CL_BUILD_NONE;
-            Program &program            = input_programs[j]->cast<Program>();
+            Program &program            = ANGLE_UNSAFE_TODO(input_programs[j])->cast<Program>();
             if (IsError(program.getBuildInfo(device.getNative(), ProgramBuildInfo::Status,
                                              sizeof(cl_build_status), &buildStatus, nullptr)))
             {
@@ -3572,11 +3580,11 @@ cl_int ValidateLinkProgram(cl_context context,
     for (size_t i = 0; i < num_devices; ++i)
     {
         bool foundAnyLibraryOrObject = false;
-        Device &device               = device_list[i]->cast<Device>();
+        Device &device               = ANGLE_UNSAFE_TODO(device_list[i])->cast<Device>();
         for (size_t j = 0; j < num_input_programs; ++j)
         {
             cl_program_binary_type binaryType = CL_PROGRAM_BINARY_TYPE_NONE;
-            Program &program                  = input_programs[j]->cast<Program>();
+            Program &program = ANGLE_UNSAFE_TODO(input_programs[j])->cast<Program>();
             if (IsError(program.getBuildInfo(device.getNative(), ProgramBuildInfo::BinaryType,
                                              sizeof(cl_program_binary_type), &binaryType, nullptr)))
             {
@@ -3608,7 +3616,7 @@ cl_int ValidateLinkProgram(cl_context context,
     // is not in the list of devices associated with context.
     while (num_devices-- != 0u)
     {
-        if (!ctx.hasDevice(*device_list++))
+        if (!ctx.hasDevice(*ANGLE_UNSAFE_TODO(device_list++)))
         {
             return CL_INVALID_DEVICE;
         }
@@ -3623,7 +3631,7 @@ cl_int ValidateLinkProgram(cl_context context,
     // CL_INVALID_PROGRAM if programs specified in input_programs are not valid program objects.
     while (num_input_programs-- != 0u)
     {
-        if (!Program::IsValid(*input_programs++))
+        if (!Program::IsValid(*ANGLE_UNSAFE_TODO(input_programs++)))
         {
             return CL_INVALID_PROGRAM;
         }
@@ -3795,7 +3803,8 @@ cl_int ValidateEnqueueMigrateMemObjects(cl_command_queue command_queue,
 
         // CL_INVALID_CONTEXT if the context associated with command_queue
         // and memory objects in mem_objects are not the same.
-        if (&queue.getContext() != &(*mem_objects++)->cast<Memory>().getContext())
+        if (&queue.getContext() !=
+            &(*ANGLE_UNSAFE_TODO(mem_objects++))->cast<Memory>().getContext())
         {
             return CL_INVALID_CONTEXT;
         }
@@ -3882,11 +3891,11 @@ cl_int ValidateCreateCommandQueueWithProperties(cl_context context,
         bool hasQueuePriority = false;
         while (*properties != 0)
         {
-            switch (*properties++)
+            switch (*ANGLE_UNSAFE_TODO(properties++))
             {
                 case CL_QUEUE_PROPERTIES:
                 {
-                    const CommandQueueProperties props(*properties++);
+                    const CommandQueueProperties props(*ANGLE_UNSAFE_TODO(properties++));
                     const CommandQueueProperties validProps(
                         CL_QUEUE_OUT_OF_ORDER_EXEC_MODE_ENABLE | CL_QUEUE_PROFILING_ENABLE |
                         CL_QUEUE_ON_DEVICE | CL_QUEUE_ON_DEVICE_DEFAULT);
@@ -3915,7 +3924,8 @@ cl_int ValidateCreateCommandQueueWithProperties(cl_context context,
                 case CL_QUEUE_SIZE:
                 {
                     // CL_QUEUE_SIZE must be a value <= CL_DEVICE_QUEUE_ON_DEVICE_MAX_SIZE.
-                    if (*properties++ > device->cast<Device>().getInfo().queueOnDeviceMaxSize)
+                    if (*ANGLE_UNSAFE_TODO(properties++) >
+                        device->cast<Device>().getInfo().queueOnDeviceMaxSize)
                     {
                         return CL_INVALID_VALUE;
                     }
@@ -3931,7 +3941,7 @@ cl_int ValidateCreateCommandQueueWithProperties(cl_context context,
                         return CL_INVALID_VALUE;
                     }
                     hasQueuePriority = true;
-                    properties++;
+                    ANGLE_UNSAFE_TODO(properties++);
                     break;
                 }
                 default:
@@ -4005,7 +4015,7 @@ cl_int ValidateCreateSamplerWithProperties(cl_context context,
         const cl_sampler_properties *propIt = sampler_properties;
         while (*propIt != 0)
         {
-            switch (*propIt++)
+            switch (*ANGLE_UNSAFE_TODO(propIt++))
             {
                 case CL_SAMPLER_NORMALIZED_COORDS:
                     if (hasNormalizedCoords || (*propIt != CL_FALSE && *propIt != CL_TRUE))
@@ -4013,19 +4023,21 @@ cl_int ValidateCreateSamplerWithProperties(cl_context context,
                         return CL_INVALID_VALUE;
                     }
                     hasNormalizedCoords = true;
-                    ++propIt;
+                    ANGLE_UNSAFE_TODO(++propIt);
                     break;
                 case CL_SAMPLER_ADDRESSING_MODE:
-                    if (hasAddressingMode || FromCLenum<AddressingMode>(static_cast<CLenum>(
-                                                 *propIt++)) == AddressingMode::InvalidEnum)
+                    if (hasAddressingMode ||
+                        FromCLenum<AddressingMode>(static_cast<CLenum>(
+                            *ANGLE_UNSAFE_TODO(propIt++))) == AddressingMode::InvalidEnum)
                     {
                         return CL_INVALID_VALUE;
                     }
                     hasAddressingMode = true;
                     break;
                 case CL_SAMPLER_FILTER_MODE:
-                    if (hasFilterMode || FromCLenum<FilterMode>(static_cast<CLenum>(*propIt++)) ==
-                                             FilterMode::InvalidEnum)
+                    if (hasFilterMode ||
+                        FromCLenum<FilterMode>(static_cast<CLenum>(*ANGLE_UNSAFE_TODO(propIt++))) ==
+                            FilterMode::InvalidEnum)
                     {
                         return CL_INVALID_VALUE;
                     }
@@ -4381,7 +4393,7 @@ cl_int ValidateExternalMemObjectsKHR(cl_command_queue command_queue,
     {
         // CL_INVALID_MEM_OBJECT if any of the memory objects
         // in mem_objects is not a valid memory object.
-        if (!Memory::IsValid(mem_objects[i]))
+        if (!Memory::IsValid(ANGLE_UNSAFE_TODO(mem_objects[i])))
         {
             return CL_INVALID_MEM_OBJECT;
         }
@@ -4404,7 +4416,8 @@ cl_int ValidateExternalMemObjectsKHR(cl_command_queue command_queue,
     bool isDevHandleMentionedInProp        = false;
     for (cl_uint i = 0u; i < num_mem_objects; ++i)
     {
-        const cl_mem_properties *properties = mem_objects[i]->cast<Memory>().getProperties().data();
+        const cl_mem_properties *properties =
+            ANGLE_UNSAFE_TODO(mem_objects[i])->cast<Memory>().getProperties().data();
         const NameValueProperty *propertiesIterator =
             reinterpret_cast<const NameValueProperty *>(properties);
         // Process all NameValueProperty, [name, value] in properties
@@ -4421,7 +4434,7 @@ cl_int ValidateExternalMemObjectsKHR(cl_command_queue command_queue,
                     break;
                 }
             }
-            propertiesIterator++;
+            ANGLE_UNSAFE_TODO(propertiesIterator++);
         }
 
         if (isDevHandleMentionedInProp && !isCmdQueueDevAssociatedWithMemObj)
@@ -4434,7 +4447,7 @@ cl_int ValidateExternalMemObjectsKHR(cl_command_queue command_queue,
     // that does not contain a device associated with command_queue
     for (cl_uint i = 0u; i < num_mem_objects; ++i)
     {
-        const Context &ctx = mem_objects[i]->cast<Memory>().getContext();
+        const Context &ctx = ANGLE_UNSAFE_TODO(mem_objects[i])->cast<Memory>().getContext();
         if (!ctx.hasDevice(devFromQueue))
         {
             return CL_INVALID_COMMAND_QUEUE;
@@ -4463,7 +4476,7 @@ cl_int ValidateImportMemoryARM(cl_context context,
     bool foundImportType = false;
     if (propertiesIterator != nullptr)
     {
-        for (; propertiesIterator->name != 0; ++propertiesIterator)
+        for (; propertiesIterator->name != 0; ANGLE_UNSAFE_TODO(++propertiesIterator))
         {
             if (propertiesIterator->name == CL_IMPORT_TYPE_ARM)
             {

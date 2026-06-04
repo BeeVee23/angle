@@ -6,10 +6,7 @@
 
 // validationES2.cpp: Validation functions for OpenGL ES 2.0 entry point parameters
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
+#include "common/unsafe_buffers.h"
 #include "libANGLE/validationES2_autogen.h"
 
 #include <cstdint>
@@ -797,7 +794,7 @@ bool IsValidESSLString(const char *str, size_t len)
 {
     for (size_t i = 0; i < len; i++)
     {
-        if (!IsValidESSLCharacter(str[i]))
+        if (!IsValidESSLCharacter(ANGLE_UNSAFE_TODO(str[i])))
         {
             return false;
         }
@@ -2118,7 +2115,8 @@ bool ValidateDebugMessageInsertBase(const Context *context,
     }
 
     const GLuint maxMessageLength = context->getCaps().maxDebugMessageLength;
-    const size_t messageLength    = (length < 0) ? strnlen(buf, maxMessageLength) : length;
+    const size_t messageLength =
+        (length < 0) ? ANGLE_UNSAFE_TODO(strnlen(buf, maxMessageLength)) : length;
     if (messageLength >= maxMessageLength)
     {
         ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, kExceedsMaxDebugMessageLength);
@@ -2216,7 +2214,8 @@ bool ValidatePushDebugGroupBase(const Context *context,
     }
 
     const GLuint maxMessageLength = context->getCaps().maxDebugMessageLength;
-    const size_t messageLength    = (length < 0) ? strnlen(message, maxMessageLength) : length;
+    const size_t messageLength =
+        (length < 0) ? ANGLE_UNSAFE_TODO(strnlen(message, maxMessageLength)) : length;
     if (messageLength >= maxMessageLength)
     {
         ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, kExceedsMaxDebugMessageLength);
@@ -2373,7 +2372,7 @@ static bool ValidateLabelLength(const Context *context,
     {
         if (label != nullptr)
         {
-            labelLength = strnlen(label, maxLabelLength);
+            labelLength = ANGLE_UNSAFE_TODO(strnlen(label, maxLabelLength));
         }
     }
     else
@@ -2640,12 +2639,12 @@ bool ValidateBlitFramebufferANGLE(const Context *context,
     GLenum attachments[] = {GL_DEPTH_ATTACHMENT, GL_STENCIL_ATTACHMENT};
     for (size_t i = 0; i < 2; i++)
     {
-        if (mask & masks[i])
+        if (mask & ANGLE_UNSAFE_TODO(masks[i]))
         {
             const FramebufferAttachment *readBuffer =
-                readFramebuffer->getAttachment(context, attachments[i]);
+                readFramebuffer->getAttachment(context, ANGLE_UNSAFE_TODO(attachments[i]));
             const FramebufferAttachment *drawBuffer =
-                drawFramebuffer->getAttachment(context, attachments[i]);
+                drawFramebuffer->getAttachment(context, ANGLE_UNSAFE_TODO(attachments[i]));
 
             if (readBuffer && drawBuffer)
             {
@@ -4326,7 +4325,8 @@ bool ValidateDepthFunc(const PrivateState &state,
             break;
 
         default:
-            errors->validationErrorF(entryPoint, GL_INVALID_ENUM, kEnumNotSupported, func);
+            ANGLE_UNSAFE_TODO(
+                errors->validationErrorF(entryPoint, GL_INVALID_ENUM, kEnumNotSupported, func));
             return false;
     }
 
@@ -4419,7 +4419,8 @@ bool ValidateFrontFace(const PrivateState &state,
         case GL_CCW:
             break;
         default:
-            errors->validationErrorF(entryPoint, GL_INVALID_ENUM, kEnumNotSupported, mode);
+            ANGLE_UNSAFE_TODO(
+                errors->validationErrorF(entryPoint, GL_INVALID_ENUM, kEnumNotSupported, mode));
             return false;
     }
 
@@ -4747,7 +4748,8 @@ bool ValidateHint(const PrivateState &state,
             break;
 
         default:
-            errors->validationErrorF(entryPoint, GL_INVALID_ENUM, kEnumNotSupported, mode);
+            ANGLE_UNSAFE_TODO(
+                errors->validationErrorF(entryPoint, GL_INVALID_ENUM, kEnumNotSupported, mode));
             return false;
     }
 
@@ -4759,7 +4761,8 @@ bool ValidateHint(const PrivateState &state,
         case GL_FRAGMENT_SHADER_DERIVATIVE_HINT:
             if (state.getClientVersion() < ES_3_0 && !state.getExtensions().standardDerivativesOES)
             {
-                errors->validationErrorF(entryPoint, GL_INVALID_ENUM, kEnumNotSupported, target);
+                ANGLE_UNSAFE_TODO(errors->validationErrorF(entryPoint, GL_INVALID_ENUM,
+                                                           kEnumNotSupported, target));
                 return false;
             }
             break;
@@ -4770,13 +4773,15 @@ bool ValidateHint(const PrivateState &state,
         case GL_FOG_HINT:
             if (state.getClientVersion() >= ES_2_0)
             {
-                errors->validationErrorF(entryPoint, GL_INVALID_ENUM, kEnumNotSupported, target);
+                ANGLE_UNSAFE_TODO(errors->validationErrorF(entryPoint, GL_INVALID_ENUM,
+                                                           kEnumNotSupported, target));
                 return false;
             }
             break;
 
         default:
-            errors->validationErrorF(entryPoint, GL_INVALID_ENUM, kEnumNotSupported, target);
+            ANGLE_UNSAFE_TODO(
+                errors->validationErrorF(entryPoint, GL_INVALID_ENUM, kEnumNotSupported, target));
             return false;
     }
 
@@ -4883,7 +4888,8 @@ bool ValidatePixelStorei(const PrivateState &state,
         case GL_PACK_REVERSE_ROW_ORDER_ANGLE:
             if (!state.getExtensions().packReverseRowOrderANGLE)
             {
-                errors->validationErrorF(entryPoint, GL_INVALID_ENUM, kEnumNotSupported, pname);
+                ANGLE_UNSAFE_TODO(errors->validationErrorF(entryPoint, GL_INVALID_ENUM,
+                                                           kEnumNotSupported, pname));
                 return false;
             }
             break;
@@ -4899,7 +4905,8 @@ bool ValidatePixelStorei(const PrivateState &state,
             break;
 
         default:
-            errors->validationErrorF(entryPoint, GL_INVALID_ENUM, kEnumNotSupported, pname);
+            ANGLE_UNSAFE_TODO(
+                errors->validationErrorF(entryPoint, GL_INVALID_ENUM, kEnumNotSupported, pname));
             return false;
     }
 
@@ -4991,11 +4998,12 @@ bool ValidateShaderBinary(const Context *context,
     }
 
     // Check ANGLE version used to generate binary matches the current version.
-    BinaryInputStream stream(angle::Span(static_cast<const uint8_t *>(binary), length));
+    BinaryInputStream stream(
+        ANGLE_UNSAFE_TODO(angle::Span(static_cast<const uint8_t *>(binary), length)));
     std::vector<uint8_t> versionString(angle::GetANGLEShaderProgramVersionHashSize());
     stream.readBytes(versionString);
-    if (memcmp(versionString.data(), angle::GetANGLEShaderProgramVersion(), versionString.size()) !=
-        0)
+    if (ANGLE_UNSAFE_TODO(memcmp(versionString.data(), angle::GetANGLEShaderProgramVersion(),
+                                 versionString.size())) != 0)
     {
         ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, kInvalidShaderBinary);
         return false;
@@ -5293,7 +5301,8 @@ bool ValidateDisable(const PrivateState &state,
 {
     if (!ValidCap(state, errors, cap, false))
     {
-        errors->validationErrorF(entryPoint, GL_INVALID_ENUM, kEnumNotSupported, cap);
+        ANGLE_UNSAFE_TODO(
+            errors->validationErrorF(entryPoint, GL_INVALID_ENUM, kEnumNotSupported, cap));
         return false;
     }
 
@@ -5301,7 +5310,8 @@ bool ValidateDisable(const PrivateState &state,
     {
         if (IsCapBannedWithActivePLS(cap))
         {
-            errors->validationErrorF(entryPoint, GL_INVALID_OPERATION, kPLSCapNotAllowed, cap);
+            ANGLE_UNSAFE_TODO(
+                errors->validationErrorF(entryPoint, GL_INVALID_OPERATION, kPLSCapNotAllowed, cap));
             return false;
         }
     }
@@ -5316,7 +5326,8 @@ bool ValidateEnable(const PrivateState &state,
 {
     if (!ValidCap(state, errors, cap, false))
     {
-        errors->validationErrorF(entryPoint, GL_INVALID_ENUM, kEnumNotSupported, cap);
+        ANGLE_UNSAFE_TODO(
+            errors->validationErrorF(entryPoint, GL_INVALID_ENUM, kEnumNotSupported, cap));
         return false;
     }
 
@@ -5335,7 +5346,8 @@ bool ValidateEnable(const PrivateState &state,
     {
         if (IsCapBannedWithActivePLS(cap))
         {
-            errors->validationErrorF(entryPoint, GL_INVALID_OPERATION, kPLSCapNotAllowed, cap);
+            ANGLE_UNSAFE_TODO(
+                errors->validationErrorF(entryPoint, GL_INVALID_OPERATION, kPLSCapNotAllowed, cap));
             return false;
         }
     }
@@ -5561,7 +5573,8 @@ bool ValidateIsEnabled(const PrivateState &state,
 {
     if (!ValidCap(state, errors, cap, true))
     {
-        errors->validationErrorF(entryPoint, GL_INVALID_ENUM, kEnumNotSupported, cap);
+        ANGLE_UNSAFE_TODO(
+            errors->validationErrorF(entryPoint, GL_INVALID_ENUM, kEnumNotSupported, cap));
         return false;
     }
 
@@ -5906,7 +5919,8 @@ bool ValidateMultiDrawArraysANGLE(const Context *context,
     }
     for (GLsizei drawID = 0; drawID < drawcount; ++drawID)
     {
-        if (!ValidateDrawArraysCommon(context, entryPoint, mode, firsts[drawID], counts[drawID], 1))
+        if (!ValidateDrawArraysCommon(context, entryPoint, mode, ANGLE_UNSAFE_TODO(firsts[drawID]),
+                                      ANGLE_UNSAFE_TODO(counts[drawID]), 1))
         {
             return false;
         }
@@ -5936,7 +5950,8 @@ bool ValidateMultiDrawElementsANGLE(const Context *context,
     }
     for (GLsizei drawID = 0; drawID < drawcount; ++drawID)
     {
-        if (!ValidateDrawElements(context, entryPoint, mode, counts[drawID], type, indices[drawID]))
+        if (!ValidateDrawElements(context, entryPoint, mode, ANGLE_UNSAFE_TODO(counts[drawID]),
+                                  type, ANGLE_UNSAFE_TODO(indices[drawID])))
         {
             return false;
         }
