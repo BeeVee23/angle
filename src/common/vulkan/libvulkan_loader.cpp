@@ -48,6 +48,28 @@ void *OpenLibVulkan()
             {
                 return library;
             }
+#if defined(ANGLE_PLATFORM_MACOS)
+            if (searchType == SearchType::ModuleDir)
+            {
+                // When ANGLE is linked dynamically, GetModuleDirectory() points to
+                // the "Libraries/" directory within the app bundle where the ANGLE
+                // dylibs reside, which is also where libvulkan.dylib is located.
+                //
+                // When ANGLE is linked statically, GetModuleDirectory() points to the
+                // parent directory containing the host module (e.g., Chromium Framework
+                // at ".../Versions/A/"), but libvulkan.dylib is still placed in the
+                // "Libraries/" subdirectory.
+                //
+                // Attempt to load from the "Libraries/" subdirectory to support static
+                // builds.
+                std::string librariesName = std::string("Libraries/") + libraryName;
+                library = OpenSystemLibraryWithExtension(librariesName.c_str(), searchType);
+                if (library)
+                {
+                    return library;
+                }
+            }
+#endif
         }
     }
 
