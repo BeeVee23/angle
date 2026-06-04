@@ -9,10 +9,6 @@
 //    time.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_libc_calls
-#endif
-
 #include <errno.h>
 #include <fcntl.h>
 #include <stdio.h>
@@ -20,6 +16,8 @@
 #include <unistd.h>
 #include <iostream>
 #include <regex>
+
+#include "common/unsafe_buffers.h"
 
 namespace
 {
@@ -76,7 +74,7 @@ FILE *HookedFopen(const char *filename, const char *mode)
     }
 #endif
 
-    if (strstr(mode, "r"))
+    if (ANGLE_UNSAFE_TODO(strstr(mode, "r")))
     {
         // Treat as if the cache doesn't exist
         errno = ENOENT;

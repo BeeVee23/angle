@@ -6,10 +6,7 @@
 // validationESEXT.cpp: Validation functions for OpenGL ES extension entry points.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
+#include "common/unsafe_buffers.h"
 #include "libANGLE/validationESEXT_autogen.h"
 
 #include "libANGLE/Context.h"
@@ -1372,7 +1369,7 @@ bool ValidateSignalSemaphoreEXT(const Context *context,
 {
     for (GLuint i = 0; i < numBufferBarriers; ++i)
     {
-        if (!context->getBuffer(buffers[i]))
+        if (!context->getBuffer(ANGLE_UNSAFE_TODO(buffers[i])))
         {
             ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kInvalidBufferName);
             return false;
@@ -1381,12 +1378,12 @@ bool ValidateSignalSemaphoreEXT(const Context *context,
 
     for (GLuint i = 0; i < numTextureBarriers; ++i)
     {
-        if (!context->getTexture(textures[i]))
+        if (!context->getTexture(ANGLE_UNSAFE_TODO(textures[i])))
         {
             ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kInvalidTextureName);
             return false;
         }
-        if (!IsValidImageLayout(FromGLenum<ImageLayout>(dstLayouts[i])))
+        if (!IsValidImageLayout(FromGLenum<ImageLayout>(ANGLE_UNSAFE_TODO(dstLayouts[i]))))
         {
             ANGLE_VALIDATION_ERROR(GL_INVALID_ENUM, kInvalidImageLayout);
             return false;
@@ -1407,7 +1404,7 @@ bool ValidateWaitSemaphoreEXT(const Context *context,
 {
     for (GLuint i = 0; i < numBufferBarriers; ++i)
     {
-        if (!context->getBuffer(buffers[i]))
+        if (!context->getBuffer(ANGLE_UNSAFE_TODO(buffers[i])))
         {
             ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kInvalidBufferName);
             return false;
@@ -1416,12 +1413,12 @@ bool ValidateWaitSemaphoreEXT(const Context *context,
 
     for (GLuint i = 0; i < numTextureBarriers; ++i)
     {
-        if (!context->getTexture(textures[i]))
+        if (!context->getTexture(ANGLE_UNSAFE_TODO(textures[i])))
         {
             ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kInvalidTextureName);
             return false;
         }
-        if (!IsValidImageLayout(FromGLenum<ImageLayout>(srcLayouts[i])))
+        if (!IsValidImageLayout(FromGLenum<ImageLayout>(ANGLE_UNSAFE_TODO(srcLayouts[i]))))
         {
             ANGLE_VALIDATION_ERROR(GL_INVALID_ENUM, kInvalidImageLayout);
             return false;
@@ -2451,7 +2448,7 @@ bool ValidateBeginPixelLocalStorageANGLE(const Context *context,
     {
         // INVALID_ENUM is generated if <loadops>[0..<n>-1] is not one of the Load Operations
         // enumerated in Table X.1.
-        if (!ValidatePLSLoadOperation(context, entryPoint, loadops[i]))
+        if (!ValidatePLSLoadOperation(context, entryPoint, ANGLE_UNSAFE_TODO(loadops[i])))
         {
             return false;
         }
@@ -2460,7 +2457,7 @@ bool ValidateBeginPixelLocalStorageANGLE(const Context *context,
 
         // INVALID_OPERATION is generated if <loadops>[0..<n>-1] is LOAD_OP_LOAD_ANGLE and the
         // pixel local storage plane at that same index is memoryless.
-        if (plane.isMemoryless() && loadops[i] == GL_LOAD_OP_LOAD_ANGLE)
+        if (plane.isMemoryless() && ANGLE_UNSAFE_TODO(loadops[i]) == GL_LOAD_OP_LOAD_ANGLE)
         {
             ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kPLSKeepingMemorylessPlane);
             return false;
@@ -2492,7 +2489,7 @@ bool ValidateEndPixelLocalStorageANGLE(const Context *context,
     // one of the Store Operations enumerated in Table X.2.
     for (GLsizei i = 0; i < n; ++i)
     {
-        if (!ValidatePLSStoreOperation(context, entryPoint, storeops[i]))
+        if (!ValidatePLSStoreOperation(context, entryPoint, ANGLE_UNSAFE_TODO(storeops[i])))
         {
             return false;
         }
@@ -3669,12 +3666,13 @@ bool ValidateEGLImageTargetTexStorageEXT(const Context *context,
 
     if (attrib_list != nullptr)
     {
-        for (const GLint *attrib = attrib_list; attrib[0] != GL_NONE; attrib += 2)
+        for (const GLint *attrib = attrib_list; attrib[0] != GL_NONE;
+             ANGLE_UNSAFE_TODO(attrib += 2))
         {
             switch (attrib[0])
             {
                 case GL_SURFACE_COMPRESSION_EXT:
-                    switch (attrib[1])
+                    switch (ANGLE_UNSAFE_TODO(attrib[1]))
                     {
                         case GL_SURFACE_COMPRESSION_FIXED_RATE_NONE_EXT:
                             if (imageObject->isFixedRatedCompression(context))
@@ -3757,12 +3755,12 @@ bool ValidateAcquireTexturesANGLE(const Context *context,
 {
     for (GLuint i = 0; i < numTextures; ++i)
     {
-        if (!context->getTexture(textures[i]))
+        if (!context->getTexture(ANGLE_UNSAFE_TODO(textures[i])))
         {
             ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kInvalidTextureName);
             return false;
         }
-        if (!IsValidImageLayout(FromGLenum<ImageLayout>(layouts[i])))
+        if (!IsValidImageLayout(FromGLenum<ImageLayout>(ANGLE_UNSAFE_TODO(layouts[i]))))
         {
             ANGLE_VALIDATION_ERROR(GL_INVALID_ENUM, kInvalidImageLayout);
             return false;
@@ -3780,7 +3778,7 @@ bool ValidateReleaseTexturesANGLE(const Context *context,
 {
     for (GLuint i = 0; i < numTextures; ++i)
     {
-        if (!context->getTexture(textures[i]))
+        if (!context->getTexture(ANGLE_UNSAFE_TODO(textures[i])))
         {
             ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kInvalidTextureName);
             return false;
@@ -4220,7 +4218,7 @@ bool ValidateTexStorageAttribs(const GLint *attrib_list)
 {
     if (nullptr != attrib_list && GL_NONE != *attrib_list)
     {
-        attrib_list++;
+        ANGLE_UNSAFE_TODO(attrib_list++);
         if (nullptr == attrib_list)
         {
             return false;
