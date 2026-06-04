@@ -33,6 +33,24 @@
       "message": "Ditto here, please add tests in GLSLValidationTest.cpp.\n\nAlso, @lexa.knyazev@gmail.com would you please review this?",
       "revId": "6650cb5167f1a4011e8711045243c0a4b6f61fb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cfcda18_2280e450",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359667
+      },
+      "writtenOn": "2026-06-04T20:27:50Z",
+      "side": 1,
+      "message": "I don\u0027t think I can add link time validation here when the shaders don\u0027t compile individually. However in the next patch in the chain I do add these link time validation tests in `ClipCullDistanceTest`",
+      "parentUuid": "125adbb7_7d00ad9b",
+      "revId": "6650cb5167f1a4011e8711045243c0a4b6f61fb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
