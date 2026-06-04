@@ -9,10 +9,6 @@
 #ifndef LIBANGLE_CLTYPES_H_
 #define LIBANGLE_CLTYPES_H_
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #if defined(ANGLE_ENABLE_CL)
 #    include "libANGLE/CLBitField.h"
 #    include "libANGLE/CLRefPointer.h"
@@ -22,6 +18,7 @@
 #    include "common/PackedCLEnums_autogen.h"
 #    include "common/WorkerThread.h"
 #    include "common/angleutils.h"
+#    include "common/unsafe_buffers.h"
 
 // Include frequently used standard headers
 #    include <algorithm>
@@ -265,7 +262,8 @@ struct NDRange
         {
             if (globalWorkOffsetIn != nullptr)
             {
-                ASSERT(!(static_cast<uint32_t>((globalWorkOffsetIn[dim] + globalWorkSizeIn[dim])) <
+                ASSERT(!(static_cast<uint32_t>(ANGLE_UNSAFE_BUFFERS(
+                             (globalWorkOffsetIn[dim] + globalWorkSizeIn[dim]))) <
                          globalWorkOffsetIn[dim]));
                 globalWorkOffset[dim] = static_cast<uint32_t>(globalWorkOffsetIn[dim]);
             }

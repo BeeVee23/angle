@@ -6,10 +6,6 @@
 // CLDevice.cpp: Implements the cl::Device class.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include "libANGLE/CLDevice.h"
 
 #include "libANGLE/CLPlatform.h"

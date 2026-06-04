@@ -6,10 +6,6 @@
 // CLEvent.cpp: Implements the cl::Event class.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include "libANGLE/CLEvent.h"
 
 #include "libANGLE/CLCommandQueue.h"

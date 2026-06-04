@@ -1,3 +1,4 @@
+#include "common/unsafe_buffers.h"
 //
 // Copyright 2014 The ANGLE Project Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
@@ -5,10 +6,6 @@
 //
 
 // copyvertex.inc.h: Implementation of vertex buffer copying and conversion functions
-
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
 
 namespace rx
 {
@@ -40,13 +37,15 @@ inline const T *GetAlignedOffsetInput(const T *offsetInput, T *alignedElement)
         // byte-wise copy of unaligned portion
         for (size_t i = 0; i < unalignedBytesToCopy; i++)
         {
-            alignedBuffer[i] = reinterpret_cast<const uint8_t *>(&offsetInput[0])[i];
+            ANGLE_UNSAFE_TODO(alignedBuffer[i]) =
+                ANGLE_UNSAFE_TODO(reinterpret_cast<const uint8_t *>(&offsetInput[0])[i]);
         }
 
         // memcpy remaining buffer
-        memcpy(&alignedBuffer[unalignedBytesToCopy],
-               &reinterpret_cast<const uint8_t *>(&offsetInput[0])[unalignedBytesToCopy],
-               totalBytesToCopy - unalignedBytesToCopy);
+        ANGLE_UNSAFE_TODO(
+            memcpy(&alignedBuffer[unalignedBytesToCopy],
+                   &reinterpret_cast<const uint8_t *>(&offsetInput[0])[unalignedBytesToCopy],
+                   totalBytesToCopy - unalignedBytesToCopy));
 
         return alignedElement;
     }
@@ -66,7 +65,7 @@ inline void CopyNativeVertexData(const uint8_t *input, size_t stride, size_t cou
 
     if (attribSize == stride && inputComponentCount == outputComponentCount)
     {
-        memcpy(output, input, count * attribSize);
+        ANGLE_UNSAFE_TODO(memcpy(output, input, count * attribSize));
         return;
     }
 
@@ -74,14 +73,16 @@ inline void CopyNativeVertexData(const uint8_t *input, size_t stride, size_t cou
     {
         for (size_t i = 0; i < count; i++)
         {
-            const T *offsetInput = reinterpret_cast<const T *>(input + (i * stride));
+            const T *offsetInput =
+                reinterpret_cast<const T *>(ANGLE_UNSAFE_TODO(input + (i * stride)));
             T offsetInputAligned[inputComponentCount];
             offsetInput =
                 GetAlignedOffsetInput<T, inputComponentCount>(offsetInput, &offsetInputAligned[0]);
 
-            T *offsetOutput = reinterpret_cast<T *>(output) + i * outputComponentCount;
+            T *offsetOutput =
+                ANGLE_UNSAFE_TODO(reinterpret_cast<T *>(output) + i * outputComponentCount);
 
-            memcpy(offsetOutput, offsetInput, attribSize);
+            ANGLE_UNSAFE_TODO(memcpy(offsetOutput, offsetInput, attribSize));
         }
         return;
     }
@@ -91,27 +92,29 @@ inline void CopyNativeVertexData(const uint8_t *input, size_t stride, size_t cou
 
     for (size_t i = 0; i < count; i++)
     {
-        const T *offsetInput = reinterpret_cast<const T *>(input + (i * stride));
+        const T *offsetInput = reinterpret_cast<const T *>(ANGLE_UNSAFE_TODO(input + (i * stride)));
         T offsetInputAligned[inputComponentCount];
         ASSERT(sizeof(offsetInputAligned) == attribSize);
         offsetInput =
             GetAlignedOffsetInput<T, inputComponentCount>(offsetInput, &offsetInputAligned[0]);
 
-        T *offsetOutput = reinterpret_cast<T *>(output) + i * outputComponentCount;
+        T *offsetOutput =
+            ANGLE_UNSAFE_TODO(reinterpret_cast<T *>(output) + i * outputComponentCount);
 
-        memcpy(offsetOutput, offsetInput, attribSize);
+        ANGLE_UNSAFE_TODO(memcpy(offsetOutput, offsetInput, attribSize));
 
         if (inputComponentCount < lastNonAlphaOutputComponent)
         {
             // Set the remaining G/B channels to 0.
             size_t numComponents = (lastNonAlphaOutputComponent - inputComponentCount);
-            memset(&offsetOutput[inputComponentCount], 0, numComponents * sizeof(T));
+            ANGLE_UNSAFE_TODO(
+                memset(&offsetOutput[inputComponentCount], 0, numComponents * sizeof(T)));
         }
 
         if (inputComponentCount < outputComponentCount && outputComponentCount == 4)
         {
             // Set the remaining alpha channel to the defaultAlphaValue.
-            offsetOutput[3] = defaultAlphaValue;
+            ANGLE_UNSAFE_TODO(offsetOutput[3]) = defaultAlphaValue;
         }
     }
 }
@@ -126,24 +129,27 @@ inline void Copy8SintTo16SintVertexData(const uint8_t *input,
 
     for (size_t i = 0; i < count; i++)
     {
-        const GLbyte *offsetInput = reinterpret_cast<const GLbyte *>(input + i * stride);
-        GLshort *offsetOutput     = reinterpret_cast<GLshort *>(output) + i * outputComponentCount;
+        const GLbyte *offsetInput =
+            reinterpret_cast<const GLbyte *>(ANGLE_UNSAFE_TODO(input + i * stride));
+        GLshort *offsetOutput =
+            ANGLE_UNSAFE_TODO(reinterpret_cast<GLshort *>(output) + i * outputComponentCount);
 
         for (size_t j = 0; j < inputComponentCount; j++)
         {
-            offsetOutput[j] = static_cast<GLshort>(offsetInput[j]);
+            ANGLE_UNSAFE_TODO(offsetOutput[j]) =
+                static_cast<GLshort>(ANGLE_UNSAFE_TODO(offsetInput[j]));
         }
 
         for (size_t j = inputComponentCount; j < lastNonAlphaOutputComponent; j++)
         {
             // Set remaining G/B channels to 0.
-            offsetOutput[j] = 0;
+            ANGLE_UNSAFE_TODO(offsetOutput[j]) = 0;
         }
 
         if (inputComponentCount < outputComponentCount && outputComponentCount == 4)
         {
             // On integer formats, we must set the Alpha channel to 1 if it's unused.
-            offsetOutput[3] = 1;
+            ANGLE_UNSAFE_TODO(offsetOutput[3]) = 1;
         }
     }
 }
@@ -156,35 +162,39 @@ inline void Copy8SnormTo16SnormVertexData(const uint8_t *input,
 {
     for (size_t i = 0; i < count; i++)
     {
-        const GLbyte *offsetInput = reinterpret_cast<const GLbyte *>(input + i * stride);
-        GLshort *offsetOutput     = reinterpret_cast<GLshort *>(output) + i * outputComponentCount;
+        const GLbyte *offsetInput =
+            reinterpret_cast<const GLbyte *>(ANGLE_UNSAFE_TODO(input + i * stride));
+        GLshort *offsetOutput =
+            ANGLE_UNSAFE_TODO(reinterpret_cast<GLshort *>(output) + i * outputComponentCount);
 
         for (size_t j = 0; j < inputComponentCount; j++)
         {
             // The original GLbyte value ranges from -128 to +127 (INT8_MAX).
             // When converted to GLshort, the value must be scaled to between -32768 and +32767
             // (INT16_MAX).
-            if (offsetInput[j] > 0)
+            if (ANGLE_UNSAFE_TODO(offsetInput[j]) > 0)
             {
-                offsetOutput[j] =
-                    offsetInput[j] << 8 | offsetInput[j] << 1 | ((offsetInput[j] & 0x40) >> 6);
+                ANGLE_UNSAFE_TODO(offsetOutput[j]) =
+                    ANGLE_UNSAFE_TODO(offsetInput[j]) << 8 |
+                    ANGLE_UNSAFE_TODO(offsetInput[j]) << 1 |
+                    ((ANGLE_UNSAFE_TODO(offsetInput[j]) & 0x40) >> 6);
             }
             else
             {
-                offsetOutput[j] = offsetInput[j] << 8;
+                ANGLE_UNSAFE_TODO(offsetOutput[j]) = ANGLE_UNSAFE_TODO(offsetInput[j]) << 8;
             }
         }
 
         for (size_t j = inputComponentCount; j < std::min<size_t>(outputComponentCount, 3); j++)
         {
             // Set remaining G/B channels to 0.
-            offsetOutput[j] = 0;
+            ANGLE_UNSAFE_TODO(offsetOutput[j]) = 0;
         }
 
         if (inputComponentCount < outputComponentCount && outputComponentCount == 4)
         {
             // On normalized formats, we must set the Alpha channel to the max value if it's unused.
-            offsetOutput[3] = INT16_MAX;
+            ANGLE_UNSAFE_TODO(offsetOutput[3]) = INT16_MAX;
         }
     }
 }
@@ -199,16 +209,19 @@ inline void Copy32FixedTo32FVertexData(const uint8_t *input,
 
     for (size_t i = 0; i < count; i++)
     {
-        const uint8_t *offsetInput = input + i * stride;
-        float *offsetOutput        = reinterpret_cast<float *>(output) + i * outputComponentCount;
+        const uint8_t *offsetInput = ANGLE_UNSAFE_TODO(input + i * stride);
+        float *offsetOutput =
+            ANGLE_UNSAFE_TODO(reinterpret_cast<float *>(output) + i * outputComponentCount);
 
         // GLfixed access must be 4-byte aligned on arm32, input and stride sometimes are not
         if (reinterpret_cast<uintptr_t>(offsetInput) % sizeof(GLfixed) == 0)
         {
             for (size_t j = 0; j < inputComponentCount; j++)
             {
-                offsetOutput[j] =
-                    static_cast<float>(reinterpret_cast<const GLfixed *>(offsetInput)[j]) * divisor;
+                ANGLE_UNSAFE_TODO(offsetOutput[j]) =
+                    static_cast<float>(
+                        ANGLE_UNSAFE_TODO(reinterpret_cast<const GLfixed *>(offsetInput)[j])) *
+                    divisor;
             }
         }
         else
@@ -216,8 +229,9 @@ inline void Copy32FixedTo32FVertexData(const uint8_t *input,
             for (size_t j = 0; j < inputComponentCount; j++)
             {
                 GLfixed alignedInput;
-                memcpy(&alignedInput, offsetInput + j * sizeof(GLfixed), sizeof(GLfixed));
-                offsetOutput[j] = static_cast<float>(alignedInput) * divisor;
+                ANGLE_UNSAFE_TODO(
+                    memcpy(&alignedInput, offsetInput + j * sizeof(GLfixed), sizeof(GLfixed)));
+                ANGLE_UNSAFE_TODO(offsetOutput[j]) = static_cast<float>(alignedInput) * divisor;
             }
         }
 
@@ -228,7 +242,7 @@ inline void Copy32FixedTo32FVertexData(const uint8_t *input,
 
         for (size_t j = inputComponentCount; j < outputComponentCount; j++)
         {
-            offsetOutput[j] = 0.0f;
+            ANGLE_UNSAFE_TODO(offsetOutput[j]) = 0.0f;
         }
     }
 }
@@ -248,9 +262,9 @@ inline void CopyToFloatVertexData(const uint8_t *input,
 
     for (size_t i = 0; i < count; i++)
     {
-        const T *offsetInput = reinterpret_cast<const T *>(input + (stride * i));
+        const T *offsetInput = reinterpret_cast<const T *>(ANGLE_UNSAFE_TODO(input + (stride * i)));
         outputType *offsetOutput =
-            reinterpret_cast<outputType *>(output) + i * outputComponentCount;
+            ANGLE_UNSAFE_TODO(reinterpret_cast<outputType *>(output) + i * outputComponentCount);
 
         T offsetInputAligned[inputComponentCount];
         offsetInput =
@@ -264,43 +278,45 @@ inline void CopyToFloatVertexData(const uint8_t *input,
             {
                 if (NL::is_signed)
                 {
-                    result = static_cast<float>(offsetInput[j]) / static_cast<float>(NL::max());
+                    result = static_cast<float>(ANGLE_UNSAFE_TODO(offsetInput[j])) /
+                             static_cast<float>(NL::max());
                     result = result >= -1.0f ? result : -1.0f;
                 }
                 else
                 {
-                    result = static_cast<float>(offsetInput[j]) / static_cast<float>(NL::max());
+                    result = static_cast<float>(ANGLE_UNSAFE_TODO(offsetInput[j])) /
+                             static_cast<float>(NL::max());
                 }
             }
             else
             {
-                result = static_cast<float>(offsetInput[j]);
+                result = static_cast<float>(ANGLE_UNSAFE_TODO(offsetInput[j]));
             }
 
             if (toHalf)
             {
-                offsetOutput[j] = gl::float32ToFloat16(result);
+                ANGLE_UNSAFE_TODO(offsetOutput[j]) = gl::float32ToFloat16(result);
             }
             else
             {
-                offsetOutput[j] = static_cast<outputType>(result);
+                ANGLE_UNSAFE_TODO(offsetOutput[j]) = static_cast<outputType>(result);
             }
         }
 
         for (size_t j = inputComponentCount; j < outputComponentCount; j++)
         {
-            offsetOutput[j] = 0;
+            ANGLE_UNSAFE_TODO(offsetOutput[j]) = 0;
         }
 
         if (inputComponentCount < 4 && outputComponentCount == 4)
         {
             if (toHalf)
             {
-                offsetOutput[3] = gl::Float16One;
+                ANGLE_UNSAFE_TODO(offsetOutput[3]) = gl::Float16One;
             }
             else
             {
-                offsetOutput[3] = static_cast<outputType>(1.0f);
+                ANGLE_UNSAFE_TODO(offsetOutput[3]) = static_cast<outputType>(1.0f);
             }
         }
     }
@@ -334,10 +350,13 @@ inline void CopyXYZ32FToXYZ9E5(const uint8_t *input, size_t stride, size_t count
 {
     for (size_t i = 0; i < count; i++)
     {
-        const float *offsetInput   = reinterpret_cast<const float *>(input + (stride * i));
-        unsigned int *offsetOutput = reinterpret_cast<unsigned int *>(output) + i;
+        const float *offsetInput =
+            reinterpret_cast<const float *>(ANGLE_UNSAFE_TODO(input + (stride * i)));
+        unsigned int *offsetOutput =
+            ANGLE_UNSAFE_TODO(reinterpret_cast<unsigned int *>(output) + i);
 
-        *offsetOutput = gl::convertRGBFloatsTo999E5(offsetInput[0], offsetInput[1], offsetInput[2]);
+        *offsetOutput = gl::convertRGBFloatsTo999E5(
+            offsetInput[0], ANGLE_UNSAFE_TODO(offsetInput[1]), ANGLE_UNSAFE_TODO(offsetInput[2]));
     }
 }
 
@@ -348,12 +367,14 @@ inline void CopyXYZ32FToX11Y11B10F(const uint8_t *input,
 {
     for (size_t i = 0; i < count; i++)
     {
-        const float *offsetInput   = reinterpret_cast<const float *>(input + (stride * i));
-        unsigned int *offsetOutput = reinterpret_cast<unsigned int *>(output) + i;
+        const float *offsetInput =
+            reinterpret_cast<const float *>(ANGLE_UNSAFE_TODO(input + (stride * i)));
+        unsigned int *offsetOutput =
+            ANGLE_UNSAFE_TODO(reinterpret_cast<unsigned int *>(output) + i);
 
         *offsetOutput = gl::float32ToFloat11(offsetInput[0]) << 0 |
-                        gl::float32ToFloat11(offsetInput[1]) << 11 |
-                        gl::float32ToFloat10(offsetInput[2]) << 22;
+                        gl::float32ToFloat11(ANGLE_UNSAFE_TODO(offsetInput[1])) << 11 |
+                        gl::float32ToFloat10(ANGLE_UNSAFE_TODO(offsetInput[2])) << 22;
     }
 }
 
@@ -558,17 +579,23 @@ inline void CopyXYZ10W2ToXYZWFloatVertexData(const uint8_t *input,
 
     for (size_t i = 0; i < count; i++)
     {
-        GLuint packedValue    = *reinterpret_cast<const GLuint *>(input + (i * stride));
-        uint8_t *offsetOutput = output + (i * outputComponentSize * componentCount);
+        GLuint packedValue =
+            *reinterpret_cast<const GLuint *>(ANGLE_UNSAFE_TODO(input + (i * stride)));
+        uint8_t *offsetOutput =
+            ANGLE_UNSAFE_TODO(output + (i * outputComponentSize * componentCount));
 
         priv::CopyPackedRGB<isSigned, normalized, toFloat, toHalf>(
-            (packedValue >> redShift) & rgbMask, offsetOutput + (0 * outputComponentSize));
+            (packedValue >> redShift) & rgbMask,
+            ANGLE_UNSAFE_TODO(offsetOutput + (0 * outputComponentSize)));
         priv::CopyPackedRGB<isSigned, normalized, toFloat, toHalf>(
-            (packedValue >> greenShift) & rgbMask, offsetOutput + (1 * outputComponentSize));
+            (packedValue >> greenShift) & rgbMask,
+            ANGLE_UNSAFE_TODO(offsetOutput + (1 * outputComponentSize)));
         priv::CopyPackedRGB<isSigned, normalized, toFloat, toHalf>(
-            (packedValue >> blueShift) & rgbMask, offsetOutput + (2 * outputComponentSize));
+            (packedValue >> blueShift) & rgbMask,
+            ANGLE_UNSAFE_TODO(offsetOutput + (2 * outputComponentSize)));
         priv::CopyPackedAlpha<isSigned, normalized, toFloat, toHalf>(
-            (packedValue >> alphaShift) & alphaMask, offsetOutput + (3 * outputComponentSize));
+            (packedValue >> alphaShift) & alphaMask,
+            ANGLE_UNSAFE_TODO(offsetOutput + (3 * outputComponentSize)));
     }
 }
 
@@ -590,17 +617,22 @@ inline void CopyXYZ10ToXYZWFloatVertexData(const uint8_t *input,
 
     for (size_t i = 0; i < count; i++)
     {
-        GLuint packedValue    = *reinterpret_cast<const GLuint *>(input + (i * stride));
-        uint8_t *offsetOutput = output + (i * outputComponentSize * componentCount);
+        GLuint packedValue =
+            *reinterpret_cast<const GLuint *>(ANGLE_UNSAFE_TODO(input + (i * stride)));
+        uint8_t *offsetOutput =
+            ANGLE_UNSAFE_TODO(output + (i * outputComponentSize * componentCount));
 
         priv::CopyPackedRGB<isSigned, normalized, true, toHalf>(
-            (packedValue >> redShift) & rgbMask, offsetOutput + (0 * outputComponentSize));
+            (packedValue >> redShift) & rgbMask,
+            ANGLE_UNSAFE_TODO(offsetOutput + (0 * outputComponentSize)));
         priv::CopyPackedRGB<isSigned, normalized, true, toHalf>(
-            (packedValue >> greenShift) & rgbMask, offsetOutput + (1 * outputComponentSize));
+            (packedValue >> greenShift) & rgbMask,
+            ANGLE_UNSAFE_TODO(offsetOutput + (1 * outputComponentSize)));
         priv::CopyPackedRGB<isSigned, normalized, true, toHalf>(
-            (packedValue >> blueShift) & rgbMask, offsetOutput + (2 * outputComponentSize));
+            (packedValue >> blueShift) & rgbMask,
+            ANGLE_UNSAFE_TODO(offsetOutput + (2 * outputComponentSize)));
         priv::CopyPackedAlpha<isSigned, normalized, true, toHalf>(
-            alphaDefaultValueBits, offsetOutput + (3 * outputComponentSize));
+            alphaDefaultValueBits, ANGLE_UNSAFE_TODO(offsetOutput + (3 * outputComponentSize)));
     }
 }
 
@@ -623,17 +655,23 @@ inline void CopyW2XYZ10ToXYZWFloatVertexData(const uint8_t *input,
 
     for (size_t i = 0; i < count; i++)
     {
-        GLuint packedValue    = *reinterpret_cast<const GLuint *>(input + (i * stride));
-        uint8_t *offsetOutput = output + (i * outputComponentSize * componentCount);
+        GLuint packedValue =
+            *reinterpret_cast<const GLuint *>(ANGLE_UNSAFE_TODO(input + (i * stride)));
+        uint8_t *offsetOutput =
+            ANGLE_UNSAFE_TODO(output + (i * outputComponentSize * componentCount));
 
         priv::CopyPackedRGB<isSigned, normalized, true, toHalf>(
-            (packedValue >> redShift) & rgbMask, offsetOutput + (0 * outputComponentSize));
+            (packedValue >> redShift) & rgbMask,
+            ANGLE_UNSAFE_TODO(offsetOutput + (0 * outputComponentSize)));
         priv::CopyPackedRGB<isSigned, normalized, true, toHalf>(
-            (packedValue >> greenShift) & rgbMask, offsetOutput + (1 * outputComponentSize));
+            (packedValue >> greenShift) & rgbMask,
+            ANGLE_UNSAFE_TODO(offsetOutput + (1 * outputComponentSize)));
         priv::CopyPackedRGB<isSigned, normalized, true, toHalf>(
-            (packedValue >> blueShift) & rgbMask, offsetOutput + (2 * outputComponentSize));
+            (packedValue >> blueShift) & rgbMask,
+            ANGLE_UNSAFE_TODO(offsetOutput + (2 * outputComponentSize)));
         priv::CopyPackedAlpha<isSigned, normalized, true, toHalf>(
-            (packedValue >> alphaShift) & alphaMask, offsetOutput + (3 * outputComponentSize));
+            (packedValue >> alphaShift) & alphaMask,
+            ANGLE_UNSAFE_TODO(offsetOutput + (3 * outputComponentSize)));
     }
 }
 }  // namespace rx
