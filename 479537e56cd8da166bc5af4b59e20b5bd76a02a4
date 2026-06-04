@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92c0183b_c7874c10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-06-04T21:13:29Z",
+      "side": 1,
+      "message": "lgtm!\n\ncc @jisunnie.lee@samsung.com",
+      "revId": "479537e56cd8da166bc5af4b59e20b5bd76a02a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
