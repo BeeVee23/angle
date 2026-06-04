@@ -9849,7 +9849,17 @@ void ImageHelper::stageSelfAsSubresourceUpdates(
                                       << mFirstAllocatedLevel.get());
     const gl::TexLevelMask skipLevelsAllFaces = AggregateSkipLevels(skipLevels);
 
-    if ((~skipLevelsAllFaces & levelsMask).none())
+    // For cube maps, a level can only be skipped entirely if *every* face of
+    // that level is being redefined.
+    gl::TexLevelMask skipLevelsEveryFace = skipLevels[0];
+    if (textureType == gl::TextureType::CubeMap)
+    {
+        for (size_t face = 1; face < gl::kCubeFaceCount; ++face)
+        {
+            skipLevelsEveryFace &= skipLevels[face];
+        }
+    }
+    if ((~skipLevelsEveryFace & levelsMask).none())
     {
         return;
     }
