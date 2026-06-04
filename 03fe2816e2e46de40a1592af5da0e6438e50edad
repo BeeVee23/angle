@@ -52,6 +52,24 @@
       "parentUuid": "01a4193d_69585139",
       "revId": "03fe2816e2e46de40a1592af5da0e6438e50edad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1a92620_7585f353",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359667
+      },
+      "writtenOn": "2026-06-04T16:15:00Z",
+      "side": 1,
+      "message": "Should I add a `TODO` here for support to be added?",
+      "parentUuid": "ec0fc647_7330f80b",
+      "revId": "03fe2816e2e46de40a1592af5da0e6438e50edad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
