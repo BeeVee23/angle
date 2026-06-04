@@ -7,10 +7,6 @@
 //    Implements the class methods for TextureMtl.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include "libANGLE/renderer/metal/TextureMtl.h"
 
 #include <algorithm>
