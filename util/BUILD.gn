@@ -231,6 +231,7 @@ angle_source_set("angle_trace_fixture") {
     "$angle_root:angle_capture_common",
     "$angle_root:includes",
   ]
+  deps = [ "$angle_root:angle_common" ]
   if (is_ios) {
     # shared libraries are hidden inside ios_framework_bundle, but we include
     # headers from them
@@ -440,11 +441,15 @@ config("angle_png_utils_config") {
 }
 
 angle_source_set("angle_png_utils") {
-  deps = [ "$angle_libpng_dir" ]
+  deps = [
+    "$angle_libpng_dir",
+    "$angle_root:angle_common",
+  ]
   sources = [
     "png_utils.cpp",
     "png_utils.h",
   ]
+  public_deps = [ "$angle_root:angle_common" ]
   public_configs = [ ":angle_png_utils_config" ]
 }
 
