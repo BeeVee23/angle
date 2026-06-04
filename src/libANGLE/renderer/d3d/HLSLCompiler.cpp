@@ -4,11 +4,8 @@
 // found in the LICENSE file.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include "libANGLE/renderer/d3d/HLSLCompiler.h"
+#include "common/unsafe_buffers.h"
 
 #include <sstream>
 
@@ -131,7 +128,7 @@ angle::Result HLSLCompiler::ensureInitialized(d3d::Context *context)
 
     for (size_t i = 0; i < ArraySize(d3dCompilerNames); ++i)
     {
-        if (GetModuleHandleExA(0, d3dCompilerNames[i], &mD3DCompilerModule))
+        if (GetModuleHandleExA(0, ANGLE_UNSAFE_TODO(d3dCompilerNames[i]), &mD3DCompilerModule))
         {
             break;
         }
