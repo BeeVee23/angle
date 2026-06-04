@@ -7,13 +7,10 @@
 //    Implements the class methods for BufferMtl.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include "libANGLE/renderer/metal/BufferMtl.h"
 
 #include "common/debug.h"
+#include "common/unsafe_buffers.h"
 #include "common/utilities.h"
 #include "libANGLE/ErrorStrings.h"
 #include "libANGLE/renderer/metal/ContextMtl.h"
@@ -36,8 +33,8 @@ angle::Result GetFirstLastIndices(const IndexType *indices,
 {
     IndexType first, last;
     // Use memcpy to avoid unaligned memory access crash:
-    memcpy(&first, &indices[0], sizeof(first));
-    memcpy(&last, &indices[count - 1], sizeof(last));
+    ANGLE_UNSAFE_TODO(memcpy(&first, &indices[0], sizeof(first)));
+    ANGLE_UNSAFE_TODO(memcpy(&last, &indices[count - 1], sizeof(last)));
 
     outIndices->first  = first;
     outIndices->second = last;
@@ -485,7 +482,7 @@ static std::vector<IndexRange> CalculateRestartRanges(angle::Span<const uint8_t>
     constexpr T restartMarker     = std::numeric_limits<T>::max();
     const auto begin              = elements.cbegin();
     const auto end                = elements.cend();
-    for (auto it = begin; it != end; ++it)
+    for (auto it = begin; it != end; ANGLE_UNSAFE_TODO(++it))
     {
         // Find the start of the restart range, i.e. first index with value of restart marker.
         if (*it != restartMarker)
@@ -496,7 +493,7 @@ static std::vector<IndexRange> CalculateRestartRanges(angle::Span<const uint8_t>
         // Find the end of the restart range, i.e. last index with value of restart marker.
         do
         {
-            ++it;
+            ANGLE_UNSAFE_TODO(++it);
         } while (it != end && *it == restartMarker);
         result.emplace_back(restartBegin, static_cast<uint32_t>(std::distance(begin, it)) - 1);
         if (it == end)
@@ -738,7 +735,7 @@ angle::Result BufferMtl::updateShadowCopyThenCopyShadowToNewBuffer(ContextMtl *c
     ensureShadowCopySyncedFromGPU(contextMtl);
 
     // 2. Copy data from client to shadow copy.
-    std::copy(data.begin(), data.end(), mShadowCopy.data() + offset);
+    ANGLE_UNSAFE_TODO(std::copy(data.begin(), data.end(), mShadowCopy.data() + offset));
 
     // 3. Copy data from shadow copy to GPU.
     return commitShadowCopy(contextMtl, feedback);
