@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38c2993d_407e62a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4655997
+      },
+      "writtenOn": "2026-06-04T17:32:29Z",
+      "side": 1,
+      "message": "For some reasons, this CL caused an unrelated test to fail on OpenGL.\nI tried to skip running the newly added test, but the unrelated test still fails. Don\u0027t know what is going on.",
+      "revId": "9bd70c89fa106a38e6e319023e051b0da6041613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
