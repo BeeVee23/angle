@@ -7,13 +7,10 @@
 //   dEQP and GoogleTest integration logic. Calls through to the random
 //   order executor.
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include <stdint.h>
 #include <array>
 #include <fstream>
+#include "common/unsafe_buffers.h"
 
 #include <gtest/gtest.h>
 
@@ -283,12 +280,13 @@ Optional<std::string> FindFileFromPath(const char *dirPath, const char *filePath
 
 Optional<std::string> FindCaseListPath(size_t testModuleIndex)
 {
-    return FindFileFromPath(kCTSRootPath, gCaseListFiles[testModuleIndex]);
+    return FindFileFromPath(kCTSRootPath, ANGLE_UNSAFE_TODO(gCaseListFiles[testModuleIndex]));
 }
 
 Optional<std::string> FindTestExpectationsPath(size_t testModuleIndex)
 {
-    return FindFileFromPath(kSupportPath, gTestExpectationsFiles[testModuleIndex]);
+    return FindFileFromPath(kSupportPath,
+                            ANGLE_UNSAFE_TODO(gTestExpectationsFiles[testModuleIndex]));
 }
 
 size_t GetTestModuleIndex()
@@ -659,13 +657,14 @@ void dEQPTest::SetUpTestSuite()
         std::string(gdEQPEGLConfigNameString) + gEGLConfigNameFromCmdLine;
 
     // Add test config parameters
-    for (const char *configParam : gTestSuiteConfigParameters[GetTestModuleIndex()])
+    for (const char *configParam :
+         ANGLE_UNSAFE_TODO(gTestSuiteConfigParameters[GetTestModuleIndex()]))
     {
         // Check if we pass --deqp-gl-config-name from the command line, if yes, use the one from
         // command line
         if (std::strlen(gEGLConfigNameFromCmdLine) > 0 &&
-            std::strncmp(configParam, gdEQPEGLConfigNameString, strlen(gdEQPEGLConfigNameString)) ==
-                0)
+            ANGLE_UNSAFE_TODO(std::strncmp(configParam, gdEQPEGLConfigNameString,
+                                           strlen(gdEQPEGLConfigNameString))) == 0)
         {
             configParam = configNameFromCmdLineString.c_str();
         }
@@ -794,7 +793,7 @@ void HandleDisplayType(const char *displayTypeString)
     std::string arg = argStream.str();
     gInitAPI        = FindAPIInfo(arg);
 
-    if (!gInitAPI && strncmp(displayTypeString, "angle-", strlen("angle-")) != 0)
+    if (!gInitAPI && ANGLE_UNSAFE_TODO(strncmp(displayTypeString, "angle-", strlen("angle-"))) != 0)
     {
         std::stringstream argStream2;
         argStream2 << "angle-" << displayTypeString;
@@ -843,24 +842,25 @@ void HandleFilterArg(const char *filterString, int *argc, int argIndex, char **a
     gFilterStringBuffer->resize(googleTestFilter.size() + 3 + strlen(kGTestFilter), 0);
     std::fill(gFilterStringBuffer->begin(), gFilterStringBuffer->end(), 0);
 
-    int bytesWritten = snprintf(gFilterStringBuffer->data(), gFilterStringBuffer->size() - 1,
-                                "%s*%s", kGTestFilter, googleTestFilter.c_str());
+    int bytesWritten =
+        ANGLE_UNSAFE_TODO(snprintf(gFilterStringBuffer->data(), gFilterStringBuffer->size() - 1,
+                                   "%s*%s", kGTestFilter, googleTestFilter.c_str()));
     if (bytesWritten <= 0 || static_cast<size_t>(bytesWritten) >= gFilterStringBuffer->size() - 1)
     {
         std::cout << "Error parsing filter string: " << filterString;
         exit(1);
     }
 
-    argv[argIndex] = gFilterStringBuffer->data();
+    ANGLE_UNSAFE_TODO(argv[argIndex]) = gFilterStringBuffer->data();
 }
 
 void HandleLogImages(const char *logImagesString)
 {
-    if (strcmp(logImagesString, "enable") == 0)
+    if (ANGLE_UNSAFE_TODO(strcmp(logImagesString, "enable")) == 0)
     {
         gLogImages = true;
     }
-    else if (strcmp(logImagesString, "disable") == 0)
+    else if (ANGLE_UNSAFE_TODO(strcmp(logImagesString, "disable")) == 0)
     {
         gLogImages = false;
     }
@@ -906,63 +906,78 @@ int RunGLCTSTests(int *argc, char **argv)
     int argIndex = 0;
     while (argIndex < *argc)
     {
-        if (strncmp(argv[argIndex], kdEQPEGLString, strlen(kdEQPEGLString)) == 0)
+        if (ANGLE_UNSAFE_TODO(strncmp(argv[argIndex], kdEQPEGLString, strlen(kdEQPEGLString))) == 0)
         {
-            HandleDisplayType(argv[argIndex] + strlen(kdEQPEGLString));
+            HandleDisplayType(ANGLE_UNSAFE_TODO(argv[argIndex] + strlen(kdEQPEGLString)));
         }
-        else if (strncmp(argv[argIndex], kANGLEEGLString, strlen(kANGLEEGLString)) == 0)
+        else if (ANGLE_UNSAFE_TODO(
+                     strncmp(argv[argIndex], kANGLEEGLString, strlen(kANGLEEGLString))) == 0)
         {
-            HandleDisplayType(argv[argIndex] + strlen(kANGLEEGLString));
+            HandleDisplayType(ANGLE_UNSAFE_TODO(argv[argIndex] + strlen(kANGLEEGLString)));
         }
-        else if (strncmp(argv[argIndex], kANGLEPreRotation, strlen(kANGLEPreRotation)) == 0)
+        else if (ANGLE_UNSAFE_TODO(
+                     strncmp(argv[argIndex], kANGLEPreRotation, strlen(kANGLEPreRotation))) == 0)
         {
-            HandlePreRotation(argv[argIndex] + strlen(kANGLEPreRotation));
+            HandlePreRotation(ANGLE_UNSAFE_TODO(argv[argIndex] + strlen(kANGLEPreRotation)));
         }
-        else if (strncmp(argv[argIndex], gdEQPEGLConfigNameString,
-                         strlen(gdEQPEGLConfigNameString)) == 0)
+        else if (ANGLE_UNSAFE_TODO(strncmp(argv[argIndex], gdEQPEGLConfigNameString,
+                                           strlen(gdEQPEGLConfigNameString))) == 0)
         {
-            HandleEGLConfigName(argv[argIndex] + strlen(gdEQPEGLConfigNameString));
+            HandleEGLConfigName(
+                ANGLE_UNSAFE_TODO(argv[argIndex] + strlen(gdEQPEGLConfigNameString)));
         }
-        else if (strncmp(argv[argIndex], kdEQPCaseString, strlen(kdEQPCaseString)) == 0)
+        else if (ANGLE_UNSAFE_TODO(
+                     strncmp(argv[argIndex], kdEQPCaseString, strlen(kdEQPCaseString))) == 0)
         {
-            HandleFilterArg(argv[argIndex] + strlen(kdEQPCaseString), argc, argIndex, argv);
+            HandleFilterArg(ANGLE_UNSAFE_TODO(argv[argIndex] + strlen(kdEQPCaseString)), argc,
+                            argIndex, argv);
         }
-        else if (strncmp(argv[argIndex], kGTestFilter, strlen(kGTestFilter)) == 0)
+        else if (ANGLE_UNSAFE_TODO(strncmp(argv[argIndex], kGTestFilter, strlen(kGTestFilter))) ==
+                 0)
         {
-            HandleFilterArg(argv[argIndex] + strlen(kGTestFilter), argc, argIndex, argv);
+            HandleFilterArg(ANGLE_UNSAFE_TODO(argv[argIndex] + strlen(kGTestFilter)), argc,
+                            argIndex, argv);
         }
-        else if (strncmp(argv[argIndex], kVerboseString, strlen(kVerboseString)) == 0 ||
-                 strcmp(argv[argIndex], "-v") == 0)
+        else if (ANGLE_UNSAFE_TODO(
+                     strncmp(argv[argIndex], kVerboseString, strlen(kVerboseString))) == 0 ||
+                 ANGLE_UNSAFE_TODO(strcmp(argv[argIndex], "-v")) == 0)
         {
             gVerbose = true;
         }
-        else if (strncmp(argv[argIndex], gdEQPLogImagesString, strlen(gdEQPLogImagesString)) == 0)
+        else if (ANGLE_UNSAFE_TODO(strncmp(argv[argIndex], gdEQPLogImagesString,
+                                           strlen(gdEQPLogImagesString))) == 0)
         {
-            HandleLogImages(argv[argIndex] + strlen(gdEQPLogImagesString));
+            HandleLogImages(ANGLE_UNSAFE_TODO(argv[argIndex] + strlen(gdEQPLogImagesString)));
         }
-        else if (strncmp(argv[argIndex], kRenderDocString, strlen(kRenderDocString)) == 0)
+        else if (ANGLE_UNSAFE_TODO(
+                     strncmp(argv[argIndex], kRenderDocString, strlen(kRenderDocString))) == 0)
         {
             gOptions.enableRenderDocCapture = true;
         }
-        else if (strncmp(argv[argIndex], kNoRenderDocString, strlen(kNoRenderDocString)) == 0)
+        else if (ANGLE_UNSAFE_TODO(
+                     strncmp(argv[argIndex], kNoRenderDocString, strlen(kNoRenderDocString))) == 0)
         {
             gOptions.enableRenderDocCapture = false;
         }
-        else if (strncmp(argv[argIndex], kdEQPFlagsPrefix, strlen(kdEQPFlagsPrefix)) == 0)
+        else if (ANGLE_UNSAFE_TODO(
+                     strncmp(argv[argIndex], kdEQPFlagsPrefix, strlen(kdEQPFlagsPrefix))) == 0)
         {
-            gdEQPForwardFlags.push_back(argv[argIndex]);
+            gdEQPForwardFlags.push_back(ANGLE_UNSAFE_TODO(argv[argIndex]));
         }
-        else if (strncmp(argv[argIndex], kdEQPSurfaceWidth, strlen(kdEQPSurfaceWidth)) == 0)
+        else if (ANGLE_UNSAFE_TODO(
+                     strncmp(argv[argIndex], kdEQPSurfaceWidth, strlen(kdEQPSurfaceWidth))) == 0)
         {
-            gdEQPForwardFlags.push_back(argv[argIndex]);
+            gdEQPForwardFlags.push_back(ANGLE_UNSAFE_TODO(argv[argIndex]));
         }
-        else if (strncmp(argv[argIndex], kdEQPSurfaceHeight, strlen(kdEQPSurfaceHeight)) == 0)
+        else if (ANGLE_UNSAFE_TODO(
+                     strncmp(argv[argIndex], kdEQPSurfaceHeight, strlen(kdEQPSurfaceHeight))) == 0)
         {
-            gdEQPForwardFlags.push_back(argv[argIndex]);
+            gdEQPForwardFlags.push_back(ANGLE_UNSAFE_TODO(argv[argIndex]));
         }
-        else if (strncmp(argv[argIndex], kdEQPBaseSeed, strlen(kdEQPBaseSeed)) == 0)
+        else if (ANGLE_UNSAFE_TODO(strncmp(argv[argIndex], kdEQPBaseSeed, strlen(kdEQPBaseSeed))) ==
+                 0)
         {
-            gdEQPForwardFlags.push_back(argv[argIndex]);
+            gdEQPForwardFlags.push_back(ANGLE_UNSAFE_TODO(argv[argIndex]));
         }
         argIndex++;
     }

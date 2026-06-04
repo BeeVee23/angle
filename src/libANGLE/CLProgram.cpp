@@ -6,10 +6,6 @@
 // CLProgram.cpp: Implements the cl::Program class.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include "libANGLE/CLProgram.h"
 
 #include "libANGLE/CLContext.h"
