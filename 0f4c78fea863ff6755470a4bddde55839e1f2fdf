@@ -88,6 +88,24 @@
       "parentUuid": "11dd336f_27e4f8eb",
       "revId": "0f4c78fea863ff6755470a4bddde55839e1f2fdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ebedd34_b1139110",
+        "filename": "src/tests/gl_tests/DrawElementsTest.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 1395,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-04T14:55:58Z",
+      "side": 1,
+      "message": "Ack, not a hill I\u0027ll die on",
+      "parentUuid": "9e7efaf2_22d77937",
+      "revId": "0f4c78fea863ff6755470a4bddde55839e1f2fdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
