@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f88121f_c8dc3049",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-06-04T11:00:08Z",
+      "side": 1,
+      "message": "These four extension strings need to be added to ANGLE in general.",
+      "revId": "03fe2816e2e46de40a1592af5da0e6438e50edad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
