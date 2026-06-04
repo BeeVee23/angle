@@ -138,6 +138,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "619e1c48_619ac91e",
+        "filename": "src/libANGLE/validationES3.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1435,
+      "author": {
+        "id": 1172235
+      },
+      "writtenOn": "2026-06-04T18:01:53Z",
+      "side": 1,
+      "message": "Doesn\u0027t Alexey\u0027s observation mean this check also isn\u0027t needed at all?",
+      "parentUuid": "43919012_2b25b152",
+      "revId": "e89ae082bf1d6f808e34353aebe83688114a1070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cdc3483a_2be802ce",
         "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
         "patchSetId": 4
@@ -167,6 +185,24 @@
       "side": 1,
       "message": "Added a test of the first. Per Alexey\u0027s feedback, I think the second does not need an additional test.",
       "parentUuid": "cdc3483a_2be802ce",
+      "revId": "e89ae082bf1d6f808e34353aebe83688114a1070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f541353_0479561e",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 4863,
+      "author": {
+        "id": 1172235
+      },
+      "writtenOn": "2026-06-04T18:01:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0f483cba_22139205",
       "revId": "e89ae082bf1d6f808e34353aebe83688114a1070",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
