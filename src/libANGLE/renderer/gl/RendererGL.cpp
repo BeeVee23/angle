@@ -6,11 +6,8 @@
 
 // RendererGL.cpp: Implements the class methods for RendererGL.
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_libc_calls
-#endif
-
 #include "libANGLE/renderer/gl/RendererGL.h"
+#include "common/unsafe_buffers.h"
 
 #include <EGL/eglext.h>
 #include <thread>
@@ -128,7 +125,7 @@ static void INTERNAL_GL_APIENTRY LogGLDebugMessage(GLenum source,
 
         for (const char *&warn : kIgnoredWarnings)
         {
-            if (strstr(message, warn) != nullptr)
+            if (ANGLE_UNSAFE_TODO(strstr(message, warn)) != nullptr)
             {
                 return;
             }

@@ -4,10 +4,6 @@
 // found in the LICENSE file.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 //
 // Build the intermediate representation.
 //
@@ -18,6 +14,7 @@
 #include <stdlib.h>
 #include <algorithm>
 #include <vector>
+#include "common/unsafe_buffers.h"
 
 #include "common/mathutil.h"
 #include "common/matrix_utils.h"
@@ -48,7 +45,7 @@ TConstantUnion *Vectorize(const TConstantUnion &constant, size_t size)
 {
     TConstantUnion *constUnion = new TConstantUnion[size];
     for (size_t i = 0; i < size; ++i)
-        constUnion[i] = constant;
+        ANGLE_UNSAFE_TODO(constUnion[i]) = constant;
 
     return constUnion;
 }
@@ -86,7 +83,7 @@ float VectorLength(const TConstantUnion *paramArray, size_t paramArraySize)
     float result = 0.0f;
     for (size_t i = 0; i < paramArraySize; i++)
     {
-        float f = paramArray[i].getFConst();
+        float f = ANGLE_UNSAFE_TODO(paramArray[i]).getFConst();
         result += f * f;
     }
     return sqrtf(result);
@@ -98,7 +95,8 @@ float VectorDotProduct(const TConstantUnion *paramArray1,
 {
     float result = 0.0f;
     for (size_t i = 0; i < paramArraySize; i++)
-        result += paramArray1[i].getFConst() * paramArray2[i].getFConst();
+        result += ANGLE_UNSAFE_TODO(paramArray1[i]).getFConst() *
+                  ANGLE_UNSAFE_TODO(paramArray2[i]).getFConst();
     return result;
 }
 
@@ -119,7 +117,7 @@ angle::Matrix<float> GetMatrix(const TConstantUnion *paramArray,
     std::vector<float> elements;
     elements.reserve(rows * cols);
     for (size_t i = 0; i < rows * cols; i++)
-        elements.push_back(paramArray[i].getFConst());
+        elements.push_back(ANGLE_UNSAFE_TODO(paramArray[i]).getFConst());
     // Transpose is used since the Matrix constructor expects arguments in row-major order,
     // whereas the paramArray is in column-major order. Rows/cols parameters are also flipped below
     // so that the created matrix will have the expected dimensions after the transpose.
@@ -131,7 +129,7 @@ angle::Matrix<float> GetMatrix(const TConstantUnion *paramArray, const unsigned 
     std::vector<float> elements;
     elements.reserve(size * size);
     for (size_t i = 0; i < size * size; i++)
-        elements.push_back(paramArray[i].getFConst());
+        elements.push_back(ANGLE_UNSAFE_TODO(paramArray[i]).getFConst());
     // Transpose is used since the Matrix constructor expects arguments in row-major order,
     // whereas the paramArray is in column-major order.
     return angle::Matrix<float>(std::move(elements), size).transpose();
@@ -144,7 +142,7 @@ void SetUnionArrayFromMatrix(const angle::Matrix<float> &m, TConstantUnion *resu
     angle::Matrix<float> result       = m.transpose();
     angle::Span<const float> resultElements = result.elements();
     for (size_t i = 0; i < resultElements.size(); i++)
-        resultArray[i].setFConst(resultElements[i]);
+        ANGLE_UNSAFE_TODO(resultArray[i]).setFConst(resultElements[i]);
 }
 
 bool CanFoldAggregateBuiltInOp(TOperator op)
@@ -267,24 +265,24 @@ TIntermNode *TIntermLoop::getChildNode(size_t index) const
     unsigned int childIndex = 0;
     if (mInit)
     {
-        children[childIndex] = mInit;
+        ANGLE_UNSAFE_TODO(children[childIndex]) = mInit;
         ++childIndex;
     }
     if (mCond)
     {
-        children[childIndex] = mCond;
+        ANGLE_UNSAFE_TODO(children[childIndex]) = mCond;
         ++childIndex;
     }
     if (mExpr)
     {
-        children[childIndex] = mExpr;
+        ANGLE_UNSAFE_TODO(children[childIndex]) = mExpr;
         ++childIndex;
     }
-    children[childIndex] = mBody;
+    ANGLE_UNSAFE_TODO(children[childIndex]) = mBody;
     ++childIndex;
 
     ASSERT(index < childIndex);
-    return children[index];
+    return ANGLE_UNSAFE_TODO(children[index]);
 }
 
 bool TIntermLoop::replaceChildNode(TIntermNode *original, TIntermNode *replacement)
@@ -889,8 +887,9 @@ const TConstantUnion *TIntermAggregate::getConstantValue() const
                 constructorArg->getAsTyped()->getConstantValue();
             ASSERT(elementConstArray);
             size_t elementSizeBytes = sizeof(TConstantUnion) * elementSize;
-            memcpy(static_cast<void *>(&constArray[elementOffset]),
-                   static_cast<const void *>(elementConstArray), elementSizeBytes);
+            ANGLE_UNSAFE_TODO(memcpy(static_cast<void *>(&constArray[elementOffset]),
+                                     static_cast<const void *>(elementConstArray),
+                                     elementSizeBytes));
             elementOffset += elementSize;
         }
         return constArray;
@@ -921,11 +920,12 @@ const TConstantUnion *TIntermAggregate::getConstantValue() const
                     {
                         if (col == row)
                         {
-                            constArray[resultIndex].cast(basicType, argumentConstantValue[0]);
+                            ANGLE_UNSAFE_TODO(constArray[resultIndex])
+                                .cast(basicType, argumentConstantValue[0]);
                         }
                         else
                         {
-                            constArray[resultIndex].setFConst(0.0f);
+                            ANGLE_UNSAFE_TODO(constArray[resultIndex]).setFConst(0.0f);
                         }
                         ++resultIndex;
                     }
@@ -935,7 +935,8 @@ const TConstantUnion *TIntermAggregate::getConstantValue() const
             {
                 while (resultIndex < resultSize)
                 {
-                    constArray[resultIndex].cast(basicType, argumentConstantValue[0]);
+                    ANGLE_UNSAFE_TODO(constArray[resultIndex])
+                        .cast(basicType, argumentConstantValue[0]);
                     ++resultIndex;
                 }
             }
@@ -955,16 +956,17 @@ const TConstantUnion *TIntermAggregate::getConstantValue() const
                 {
                     if (col < argumentCols && row < argumentRows)
                     {
-                        constArray[resultIndex].cast(
-                            basicType, argumentConstantValue[col * argumentRows + row]);
+                        ANGLE_UNSAFE_TODO(constArray[resultIndex])
+                            .cast(basicType, ANGLE_UNSAFE_TODO(
+                                                 argumentConstantValue[col * argumentRows + row]));
                     }
                     else if (col == row)
                     {
-                        constArray[resultIndex].setFConst(1.0f);
+                        ANGLE_UNSAFE_TODO(constArray[resultIndex]).setFConst(1.0f);
                     }
                     else
                     {
-                        constArray[resultIndex].setFConst(0.0f);
+                        ANGLE_UNSAFE_TODO(constArray[resultIndex]).setFConst(0.0f);
                     }
                     ++resultIndex;
                 }
@@ -983,7 +985,8 @@ const TConstantUnion *TIntermAggregate::getConstantValue() const
         {
             if (resultIndex >= resultSize)
                 break;
-            constArray[resultIndex].cast(basicType, argumentConstantValue[i]);
+            ANGLE_UNSAFE_TODO(constArray[resultIndex])
+                .cast(basicType, ANGLE_UNSAFE_TODO(argumentConstantValue[i]));
             ++resultIndex;
         }
     }
@@ -1784,8 +1787,8 @@ bool TIntermSwizzle::hasDuplicateOffsets() const
     uint32_t offsetCount[4] = {0u, 0u, 0u, 0u};
     for (const uint32_t offset : mSwizzleOffsets)
     {
-        offsetCount[offset]++;
-        if (offsetCount[offset] > 1)
+        ANGLE_UNSAFE_TODO(offsetCount[offset])++;
+        if (ANGLE_UNSAFE_TODO(offsetCount[offset]) > 1)
         {
             return true;
         }
@@ -2130,7 +2133,7 @@ bool TIntermConstantUnion::isConstantNullValue() const
     const size_t size = mType.getObjectSize();
     for (size_t index = 0; index < size; ++index)
     {
-        if (!mUnionArrayPointer[index].isZero())
+        if (!ANGLE_UNSAFE_TODO(mUnionArrayPointer[index]).isZero())
         {
             return false;
         }
@@ -2153,18 +2156,18 @@ const TConstantUnion *TIntermConstantUnion::FoldIndexing(const TType &type,
         TType arrayElementType(type);
         arrayElementType.toArrayElementType();
         size_t arrayElementSize = arrayElementType.getObjectSize();
-        return &constArray[arrayElementSize * index];
+        return &ANGLE_UNSAFE_TODO(constArray[arrayElementSize * index]);
     }
     else if (type.isMatrix())
     {
         ASSERT(index < type.getCols());
         const uint8_t size = type.getRows();
-        return &constArray[size * index];
+        return &ANGLE_UNSAFE_TODO(constArray[size * index]);
     }
     else if (type.isVector())
     {
         ASSERT(index < type.getNominalSize());
-        return &constArray[index];
+        return &ANGLE_UNSAFE_TODO(constArray[index]);
     }
     else
     {
@@ -2202,7 +2205,7 @@ TIntermTyped *TIntermSwizzle::fold(TDiagnostics * /* diagnostics */)
     TConstantUnion *constArray = new TConstantUnion[mSwizzleOffsets.size()];
     for (size_t i = 0; i < mSwizzleOffsets.size(); ++i)
     {
-        constArray[i] = *TIntermConstantUnion::FoldIndexing(
+        ANGLE_UNSAFE_TODO(constArray[i]) = *TIntermConstantUnion::FoldIndexing(
             operandConstant->getType(), operandConstant->getConstantValue(), mSwizzleOffsets.at(i));
     }
     return CreateFoldedNode(constArray, this);
@@ -2337,7 +2340,7 @@ const TConstantUnion *TIntermBinary::getConstantValue() const
         {
             previousFieldsSize += fields[i]->type()->getObjectSize();
         }
-        constIndexingResult = leftConstantValue + previousFieldsSize;
+        constIndexingResult = ANGLE_UNSAFE_TODO(leftConstantValue + previousFieldsSize);
     }
     return constIndexingResult;
 }
@@ -2446,7 +2449,7 @@ TIntermTyped *TIntermAggregate::fold(TDiagnostics *diagnostics)
                             std::min(typedArg->getType().getObjectSize(), sizeRemaining);
                         for (size_t i = 0; i < castSize; ++i)
                         {
-                            if (argValue[i].getFConst() < 0.0f)
+                            if (ANGLE_UNSAFE_TODO(argValue[i]).getFConst() < 0.0f)
                             {
                                 // ESSL 3.00.6 section 5.4.1.
                                 diagnostics->warning(
@@ -2508,14 +2511,16 @@ const TConstantUnion *TIntermConstantUnion::FoldBinary(TOperator op,
         case EOpAdd:
             resultArray = new TConstantUnion[objectSize];
             for (size_t i = 0; i < objectSize; i++)
-                resultArray[i] =
-                    TConstantUnion::add(leftArray[i], rightArray[i], diagnostics, line);
+                ANGLE_UNSAFE_TODO(resultArray[i]) =
+                    TConstantUnion::add(ANGLE_UNSAFE_TODO(leftArray[i]),
+                                        ANGLE_UNSAFE_TODO(rightArray[i]), diagnostics, line);
             break;
         case EOpSub:
             resultArray = new TConstantUnion[objectSize];
             for (size_t i = 0; i < objectSize; i++)
-                resultArray[i] =
-                    TConstantUnion::sub(leftArray[i], rightArray[i], diagnostics, line);
+                ANGLE_UNSAFE_TODO(resultArray[i]) =
+                    TConstantUnion::sub(ANGLE_UNSAFE_TODO(leftArray[i]),
+                                        ANGLE_UNSAFE_TODO(rightArray[i]), diagnostics, line);
             break;
 
         case EOpMul:
@@ -2523,8 +2528,9 @@ const TConstantUnion *TIntermConstantUnion::FoldBinary(TOperator op,
         case EOpMatrixTimesScalar:
             resultArray = new TConstantUnion[objectSize];
             for (size_t i = 0; i < objectSize; i++)
-                resultArray[i] =
-                    TConstantUnion::mul(leftArray[i], rightArray[i], diagnostics, line);
+                ANGLE_UNSAFE_TODO(resultArray[i]) =
+                    TConstantUnion::mul(ANGLE_UNSAFE_TODO(leftArray[i]),
+                                        ANGLE_UNSAFE_TODO(rightArray[i]), diagnostics, line);
             break;
 
         case EOpMatrixTimesMatrix:
@@ -2544,13 +2550,16 @@ const TConstantUnion *TIntermConstantUnion::FoldBinary(TOperator op,
             {
                 for (uint8_t column = 0; column < resultCols; column++)
                 {
-                    resultArray[resultRows * column + row].setFConst(0.0f);
+                    ANGLE_UNSAFE_TODO(resultArray[resultRows * column + row]).setFConst(0.0f);
                     for (uint8_t i = 0; i < leftCols; i++)
                     {
-                        resultArray[resultRows * column + row].setFConst(
-                            resultArray[resultRows * column + row].getFConst() +
-                            leftArray[i * leftRows + row].getFConst() *
-                                rightArray[column * rightRows + i].getFConst());
+                        ANGLE_UNSAFE_TODO(resultArray[resultRows * column + row])
+                            .setFConst(
+                                ANGLE_UNSAFE_TODO(resultArray[resultRows * column + row])
+                                    .getFConst() +
+                                ANGLE_UNSAFE_TODO(leftArray[i * leftRows + row]).getFConst() *
+                                    ANGLE_UNSAFE_TODO(rightArray[column * rightRows + i])
+                                        .getFConst());
                     }
                 }
             }
@@ -2567,8 +2576,8 @@ const TConstantUnion *TIntermConstantUnion::FoldBinary(TOperator op,
                 {
                     // Float division requested, possibly with implicit conversion
                     ASSERT(op == EOpDiv);
-                    float dividend = leftArray[i].getFConst();
-                    float divisor  = rightArray[i].getFConst();
+                    float dividend = ANGLE_UNSAFE_TODO(leftArray[i]).getFConst();
+                    float divisor  = ANGLE_UNSAFE_TODO(rightArray[i]).getFConst();
 
                     if (divisor == 0.0f)
                     {
@@ -2578,16 +2587,17 @@ const TConstantUnion *TIntermConstantUnion::FoldBinary(TOperator op,
                                                  "Zero divided by zero during constant "
                                                  "folding generated NaN",
                                                  "/");
-                            resultArray[i].setFConst(std::numeric_limits<float>::quiet_NaN());
+                            ANGLE_UNSAFE_TODO(resultArray[i])
+                                .setFConst(std::numeric_limits<float>::quiet_NaN());
                         }
                         else
                         {
                             diagnostics->warning(line, "Divide by zero during constant folding",
                                                  "/");
                             bool negativeResult = std::signbit(dividend) != std::signbit(divisor);
-                            resultArray[i].setFConst(negativeResult
-                                                         ? -std::numeric_limits<float>::infinity()
-                                                         : std::numeric_limits<float>::infinity());
+                            ANGLE_UNSAFE_TODO(resultArray[i])
+                                .setFConst(negativeResult ? -std::numeric_limits<float>::infinity()
+                                                          : std::numeric_limits<float>::infinity());
                         }
                     }
                     else if (gl::isInf(dividend) && gl::isInf(divisor))
@@ -2596,7 +2606,8 @@ const TConstantUnion *TIntermConstantUnion::FoldBinary(TOperator op,
                                              "Infinity divided by infinity during constant "
                                              "folding generated NaN",
                                              "/");
-                        resultArray[i].setFConst(std::numeric_limits<float>::quiet_NaN());
+                        ANGLE_UNSAFE_TODO(resultArray[i])
+                            .setFConst(std::numeric_limits<float>::quiet_NaN());
                     }
                     else
                     {
@@ -2606,7 +2617,7 @@ const TConstantUnion *TIntermConstantUnion::FoldBinary(TOperator op,
                             diagnostics->warning(
                                 line, "Constant folded division overflowed to infinity", "/");
                         }
-                        resultArray[i].setFConst(result);
+                        ANGLE_UNSAFE_TODO(resultArray[i]).setFConst(result);
                     }
                 }
                 else
@@ -2616,16 +2627,16 @@ const TConstantUnion *TIntermConstantUnion::FoldBinary(TOperator op,
                     {
                         case EbtInt:
                         {
-                            if (rightArray[i] == 0)
+                            if (ANGLE_UNSAFE_TODO(rightArray[i]) == 0)
                             {
                                 diagnostics->warning(
                                     line, "Divide by zero error during constant folding", "/");
-                                resultArray[i].setIConst(INT_MAX);
+                                ANGLE_UNSAFE_TODO(resultArray[i]).setIConst(INT_MAX);
                             }
                             else
                             {
-                                int lhs     = leftArray[i].getIConst();
-                                int divisor = rightArray[i].getIConst();
+                                int lhs     = ANGLE_UNSAFE_TODO(leftArray[i]).getIConst();
+                                int divisor = ANGLE_UNSAFE_TODO(rightArray[i]).getIConst();
                                 if (op == EOpDiv)
                                 {
                                     // Check for the special case where the minimum
@@ -2637,11 +2648,11 @@ const TConstantUnion *TIntermConstantUnion::FoldBinary(TOperator op,
                                     // or the maximum representable value."
                                     if (lhs == -0x7fffffff - 1 && divisor == -1)
                                     {
-                                        resultArray[i].setIConst(0x7fffffff);
+                                        ANGLE_UNSAFE_TODO(resultArray[i]).setIConst(0x7fffffff);
                                     }
                                     else
                                     {
-                                        resultArray[i].setIConst(lhs / divisor);
+                                        ANGLE_UNSAFE_TODO(resultArray[i]).setIConst(lhs / divisor);
                                     }
                                 }
                                 else
@@ -2657,11 +2668,11 @@ const TConstantUnion *TIntermConstantUnion::FoldBinary(TOperator op,
                                                              "encountered during constant folding. "
                                                              "Results are undefined.",
                                                              "%");
-                                        resultArray[i].setIConst(0);
+                                        ANGLE_UNSAFE_TODO(resultArray[i]).setIConst(0);
                                     }
                                     else
                                     {
-                                        resultArray[i].setIConst(lhs % divisor);
+                                        ANGLE_UNSAFE_TODO(resultArray[i]).setIConst(lhs % divisor);
                                     }
                                 }
                             }
@@ -2669,24 +2680,26 @@ const TConstantUnion *TIntermConstantUnion::FoldBinary(TOperator op,
                         }
                         case EbtUInt:
                         {
-                            if (rightArray[i] == 0)
+                            if (ANGLE_UNSAFE_TODO(rightArray[i]) == 0)
                             {
                                 diagnostics->warning(
                                     line, "Divide by zero error during constant folding", "/");
-                                resultArray[i].setUConst(UINT_MAX);
+                                ANGLE_UNSAFE_TODO(resultArray[i]).setUConst(UINT_MAX);
                             }
                             else
                             {
                                 if (op == EOpDiv)
                                 {
-                                    resultArray[i].setUConst(leftArray[i].getUConst() /
-                                                             rightArray[i].getUConst());
+                                    ANGLE_UNSAFE_TODO(resultArray[i])
+                                        .setUConst(ANGLE_UNSAFE_TODO(leftArray[i]).getUConst() /
+                                                   ANGLE_UNSAFE_TODO(rightArray[i]).getUConst());
                                 }
                                 else
                                 {
                                     ASSERT(op == EOpIMod);
-                                    resultArray[i].setUConst(leftArray[i].getUConst() %
-                                                             rightArray[i].getUConst());
+                                    ANGLE_UNSAFE_TODO(resultArray[i])
+                                        .setUConst(ANGLE_UNSAFE_TODO(leftArray[i]).getUConst() %
+                                                   ANGLE_UNSAFE_TODO(rightArray[i]).getUConst());
                                 }
                             }
                             break;
@@ -2712,13 +2725,14 @@ const TConstantUnion *TIntermConstantUnion::FoldBinary(TOperator op,
 
             for (uint8_t matrixRow = 0; matrixRow < matrixRows; matrixRow++)
             {
-                resultArray[matrixRow].setFConst(0.0f);
+                ANGLE_UNSAFE_TODO(resultArray[matrixRow]).setFConst(0.0f);
                 for (uint8_t col = 0; col < matrixCols; col++)
                 {
-                    resultArray[matrixRow].setFConst(
-                        resultArray[matrixRow].getFConst() +
-                        leftArray[col * matrixRows + matrixRow].getFConst() *
-                            rightArray[col].getFConst());
+                    ANGLE_UNSAFE_TODO(resultArray[matrixRow])
+                        .setFConst(
+                            ANGLE_UNSAFE_TODO(resultArray[matrixRow]).getFConst() +
+                            ANGLE_UNSAFE_TODO(leftArray[col * matrixRows + matrixRow]).getFConst() *
+                                ANGLE_UNSAFE_TODO(rightArray[col]).getFConst());
                 }
             }
         }
@@ -2736,13 +2750,15 @@ const TConstantUnion *TIntermConstantUnion::FoldBinary(TOperator op,
 
             for (uint8_t matrixCol = 0; matrixCol < matrixCols; matrixCol++)
             {
-                resultArray[matrixCol].setFConst(0.0f);
+                ANGLE_UNSAFE_TODO(resultArray[matrixCol]).setFConst(0.0f);
                 for (uint8_t matrixRow = 0; matrixRow < matrixRows; matrixRow++)
                 {
-                    resultArray[matrixCol].setFConst(
-                        resultArray[matrixCol].getFConst() +
-                        leftArray[matrixRow].getFConst() *
-                            rightArray[matrixCol * matrixRows + matrixRow].getFConst());
+                    ANGLE_UNSAFE_TODO(resultArray[matrixCol])
+                        .setFConst(
+                            ANGLE_UNSAFE_TODO(resultArray[matrixCol]).getFConst() +
+                            ANGLE_UNSAFE_TODO(leftArray[matrixRow]).getFConst() *
+                                ANGLE_UNSAFE_TODO(rightArray[matrixCol * matrixRows + matrixRow])
+                                    .getFConst());
                 }
             }
         }
@@ -2753,7 +2769,8 @@ const TConstantUnion *TIntermConstantUnion::FoldBinary(TOperator op,
             resultArray = new TConstantUnion[objectSize];
             for (size_t i = 0; i < objectSize; i++)
             {
-                resultArray[i] = leftArray[i] && rightArray[i];
+                ANGLE_UNSAFE_TODO(resultArray[i]) =
+                    ANGLE_UNSAFE_TODO(leftArray[i]) && ANGLE_UNSAFE_TODO(rightArray[i]);
             }
         }
         break;
@@ -2763,7 +2780,8 @@ const TConstantUnion *TIntermConstantUnion::FoldBinary(TOperator op,
             resultArray = new TConstantUnion[objectSize];
             for (size_t i = 0; i < objectSize; i++)
             {
-                resultArray[i] = leftArray[i] || rightArray[i];
+                ANGLE_UNSAFE_TODO(resultArray[i]) =
+                    ANGLE_UNSAFE_TODO(leftArray[i]) || ANGLE_UNSAFE_TODO(rightArray[i]);
             }
         }
         break;
@@ -2774,7 +2792,8 @@ const TConstantUnion *TIntermConstantUnion::FoldBinary(TOperator op,
             resultArray = new TConstantUnion[objectSize];
             for (size_t i = 0; i < objectSize; i++)
             {
-                resultArray[i].setBConst(leftArray[i] != rightArray[i]);
+                ANGLE_UNSAFE_TODO(resultArray[i])
+                    .setBConst(ANGLE_UNSAFE_TODO(leftArray[i]) != ANGLE_UNSAFE_TODO(rightArray[i]));
             }
         }
         break;
@@ -2782,29 +2801,34 @@ const TConstantUnion *TIntermConstantUnion::FoldBinary(TOperator op,
         case EOpBitwiseAnd:
             resultArray = new TConstantUnion[objectSize];
             for (size_t i = 0; i < objectSize; i++)
-                resultArray[i] = leftArray[i] & rightArray[i];
+                ANGLE_UNSAFE_TODO(resultArray[i]) =
+                    ANGLE_UNSAFE_TODO(leftArray[i]) & ANGLE_UNSAFE_TODO(rightArray[i]);
             break;
         case EOpBitwiseXor:
             resultArray = new TConstantUnion[objectSize];
             for (size_t i = 0; i < objectSize; i++)
-                resultArray[i] = leftArray[i] ^ rightArray[i];
+                ANGLE_UNSAFE_TODO(resultArray[i]) =
+                    ANGLE_UNSAFE_TODO(leftArray[i]) ^ ANGLE_UNSAFE_TODO(rightArray[i]);
             break;
         case EOpBitwiseOr:
             resultArray = new TConstantUnion[objectSize];
             for (size_t i = 0; i < objectSize; i++)
-                resultArray[i] = leftArray[i] | rightArray[i];
+                ANGLE_UNSAFE_TODO(resultArray[i]) =
+                    ANGLE_UNSAFE_TODO(leftArray[i]) | ANGLE_UNSAFE_TODO(rightArray[i]);
             break;
         case EOpBitShiftLeft:
             resultArray = new TConstantUnion[objectSize];
             for (size_t i = 0; i < objectSize; i++)
-                resultArray[i] =
-                    TConstantUnion::lshift(leftArray[i], rightArray[i], diagnostics, line);
+                ANGLE_UNSAFE_TODO(resultArray[i]) =
+                    TConstantUnion::lshift(ANGLE_UNSAFE_TODO(leftArray[i]),
+                                           ANGLE_UNSAFE_TODO(rightArray[i]), diagnostics, line);
             break;
         case EOpBitShiftRight:
             resultArray = new TConstantUnion[objectSize];
             for (size_t i = 0; i < objectSize; i++)
-                resultArray[i] =
-                    TConstantUnion::rshift(leftArray[i], rightArray[i], diagnostics, line);
+                ANGLE_UNSAFE_TODO(resultArray[i]) =
+                    TConstantUnion::rshift(ANGLE_UNSAFE_TODO(leftArray[i]),
+                                           ANGLE_UNSAFE_TODO(rightArray[i]), diagnostics, line);
             break;
 
         case EOpLessThan:
@@ -2838,7 +2862,7 @@ const TConstantUnion *TIntermConstantUnion::FoldBinary(TOperator op,
             bool equal  = true;
             for (size_t i = 0; i < objectSize; i++)
             {
-                if (leftArray[i] != rightArray[i])
+                if (ANGLE_UNSAFE_TODO(leftArray[i]) != ANGLE_UNSAFE_TODO(rightArray[i]))
                 {
                     equal = false;
                     break;  // break out of for loop
@@ -2882,7 +2906,7 @@ TConstantUnion *TIntermConstantUnion::foldUnaryNonComponentWise(TOperator op)
             resultArray->setBConst(false);
             for (size_t i = 0; i < objectSize; i++)
             {
-                if (operandArray[i].getBConst())
+                if (ANGLE_UNSAFE_TODO(operandArray[i]).getBConst())
                 {
                     resultArray->setBConst(true);
                     break;
@@ -2896,7 +2920,7 @@ TConstantUnion *TIntermConstantUnion::foldUnaryNonComponentWise(TOperator op)
             resultArray->setBConst(true);
             for (size_t i = 0; i < objectSize; i++)
             {
-                if (!operandArray[i].getBConst())
+                if (!ANGLE_UNSAFE_TODO(operandArray[i]).getBConst())
                 {
                     resultArray->setBConst(false);
                     break;
@@ -2945,8 +2969,8 @@ TConstantUnion *TIntermConstantUnion::foldUnaryNonComponentWise(TOperator op)
             ASSERT(getType().getBasicType() == EbtFloat);
             ASSERT(getType().getNominalSize() == 2);
             resultArray = new TConstantUnion();
-            resultArray->setUConst(
-                gl::packSnorm2x16(operandArray[0].getFConst(), operandArray[1].getFConst()));
+            resultArray->setUConst(gl::packSnorm2x16(
+                operandArray[0].getFConst(), ANGLE_UNSAFE_TODO(operandArray[1]).getFConst()));
             break;
 
         case EOpUnpackSnorm2x16:
@@ -2956,7 +2980,7 @@ TConstantUnion *TIntermConstantUnion::foldUnaryNonComponentWise(TOperator op)
             float f1, f2;
             gl::unpackSnorm2x16(operandArray[0].getUConst(), &f1, &f2);
             resultArray[0].setFConst(f1);
-            resultArray[1].setFConst(f2);
+            ANGLE_UNSAFE_TODO(resultArray[1]).setFConst(f2);
             break;
         }
 
@@ -2964,8 +2988,8 @@ TConstantUnion *TIntermConstantUnion::foldUnaryNonComponentWise(TOperator op)
             ASSERT(getType().getBasicType() == EbtFloat);
             ASSERT(getType().getNominalSize() == 2);
             resultArray = new TConstantUnion();
-            resultArray->setUConst(
-                gl::packUnorm2x16(operandArray[0].getFConst(), operandArray[1].getFConst()));
+            resultArray->setUConst(gl::packUnorm2x16(
+                operandArray[0].getFConst(), ANGLE_UNSAFE_TODO(operandArray[1]).getFConst()));
             break;
 
         case EOpUnpackUnorm2x16:
@@ -2975,7 +2999,7 @@ TConstantUnion *TIntermConstantUnion::foldUnaryNonComponentWise(TOperator op)
             float f1, f2;
             gl::unpackUnorm2x16(operandArray[0].getUConst(), &f1, &f2);
             resultArray[0].setFConst(f1);
-            resultArray[1].setFConst(f2);
+            ANGLE_UNSAFE_TODO(resultArray[1]).setFConst(f2);
             break;
         }
 
@@ -2983,8 +3007,8 @@ TConstantUnion *TIntermConstantUnion::foldUnaryNonComponentWise(TOperator op)
             ASSERT(getType().getBasicType() == EbtFloat);
             ASSERT(getType().getNominalSize() == 2);
             resultArray = new TConstantUnion();
-            resultArray->setUConst(
-                gl::packHalf2x16(operandArray[0].getFConst(), operandArray[1].getFConst()));
+            resultArray->setUConst(gl::packHalf2x16(
+                operandArray[0].getFConst(), ANGLE_UNSAFE_TODO(operandArray[1]).getFConst()));
             break;
 
         case EOpUnpackHalf2x16:
@@ -2994,7 +3018,7 @@ TConstantUnion *TIntermConstantUnion::foldUnaryNonComponentWise(TOperator op)
             float f1, f2;
             gl::unpackHalf2x16(operandArray[0].getUConst(), &f1, &f2);
             resultArray[0].setFConst(f1);
-            resultArray[1].setFConst(f2);
+            ANGLE_UNSAFE_TODO(resultArray[1]).setFConst(f2);
             break;
         }
 
@@ -3002,18 +3026,20 @@ TConstantUnion *TIntermConstantUnion::foldUnaryNonComponentWise(TOperator op)
         {
             ASSERT(getType().getBasicType() == EbtFloat);
             resultArray = new TConstantUnion();
-            resultArray->setUConst(
-                gl::PackUnorm4x8(operandArray[0].getFConst(), operandArray[1].getFConst(),
-                                 operandArray[2].getFConst(), operandArray[3].getFConst()));
+            resultArray->setUConst(gl::PackUnorm4x8(
+                operandArray[0].getFConst(), ANGLE_UNSAFE_TODO(operandArray[1]).getFConst(),
+                ANGLE_UNSAFE_TODO(operandArray[2]).getFConst(),
+                ANGLE_UNSAFE_TODO(operandArray[3]).getFConst()));
             break;
         }
         case EOpPackSnorm4x8:
         {
             ASSERT(getType().getBasicType() == EbtFloat);
             resultArray = new TConstantUnion();
-            resultArray->setUConst(
-                gl::PackSnorm4x8(operandArray[0].getFConst(), operandArray[1].getFConst(),
-                                 operandArray[2].getFConst(), operandArray[3].getFConst()));
+            resultArray->setUConst(gl::PackSnorm4x8(
+                operandArray[0].getFConst(), ANGLE_UNSAFE_TODO(operandArray[1]).getFConst(),
+                ANGLE_UNSAFE_TODO(operandArray[2]).getFConst(),
+                ANGLE_UNSAFE_TODO(operandArray[3]).getFConst()));
             break;
         }
         case EOpUnpackUnorm4x8:
@@ -3024,7 +3050,7 @@ TConstantUnion *TIntermConstantUnion::foldUnaryNonComponentWise(TOperator op)
             gl::UnpackUnorm4x8(operandArray[0].getUConst(), f);
             for (size_t i = 0; i < 4; ++i)
             {
-                resultArray[i].setFConst(f[i]);
+                ANGLE_UNSAFE_TODO(resultArray[i]).setFConst(ANGLE_UNSAFE_TODO(f[i]));
             }
             break;
         }
@@ -3036,7 +3062,7 @@ TConstantUnion *TIntermConstantUnion::foldUnaryNonComponentWise(TOperator op)
             gl::UnpackSnorm4x8(operandArray[0].getUConst(), f);
             for (size_t i = 0; i < 4; ++i)
             {
-                resultArray[i].setFConst(f[i]);
+                ANGLE_UNSAFE_TODO(resultArray[i]).setFConst(ANGLE_UNSAFE_TODO(f[i]));
             }
             break;
         }
@@ -3071,32 +3097,36 @@ TConstantUnion *TIntermConstantUnion::foldUnaryComponentWise(TOperator op,
                 switch (getType().getBasicType())
                 {
                     case EbtFloat:
-                        resultArray[i].setFConst(-operandArray[i].getFConst());
+                        ANGLE_UNSAFE_TODO(resultArray[i])
+                            .setFConst(-ANGLE_UNSAFE_TODO(operandArray[i]).getFConst());
                         break;
                     case EbtInt:
-                        if (operandArray[i] == std::numeric_limits<int>::min())
+                        if (ANGLE_UNSAFE_TODO(operandArray[i]) == std::numeric_limits<int>::min())
                         {
                             // The minimum representable integer doesn't have a positive
                             // counterpart, rather the negation overflows and in ESSL is supposed to
                             // wrap back to the minimum representable integer. Make sure that we
                             // don't actually let the negation overflow, which has undefined
                             // behavior in C++.
-                            resultArray[i].setIConst(std::numeric_limits<int>::min());
+                            ANGLE_UNSAFE_TODO(resultArray[i])
+                                .setIConst(std::numeric_limits<int>::min());
                         }
                         else
                         {
-                            resultArray[i].setIConst(-operandArray[i].getIConst());
+                            ANGLE_UNSAFE_TODO(resultArray[i])
+                                .setIConst(-ANGLE_UNSAFE_TODO(operandArray[i]).getIConst());
                         }
                         break;
                     case EbtUInt:
-                        if (operandArray[i] == 0x80000000u)
+                        if (ANGLE_UNSAFE_TODO(operandArray[i]) == 0x80000000u)
                         {
-                            resultArray[i].setUConst(0x80000000u);
+                            ANGLE_UNSAFE_TODO(resultArray[i]).setUConst(0x80000000u);
                         }
                         else
                         {
-                            resultArray[i].setUConst(static_cast<unsigned int>(
-                                -static_cast<int>(operandArray[i].getUConst())));
+                            ANGLE_UNSAFE_TODO(resultArray[i])
+                                .setUConst(static_cast<unsigned int>(-static_cast<int>(
+                                    ANGLE_UNSAFE_TODO(operandArray[i]).getUConst())));
                         }
                         break;
                     default:
@@ -3109,14 +3139,17 @@ TConstantUnion *TIntermConstantUnion::foldUnaryComponentWise(TOperator op,
                 switch (getType().getBasicType())
                 {
                     case EbtFloat:
-                        resultArray[i].setFConst(operandArray[i].getFConst());
+                        ANGLE_UNSAFE_TODO(resultArray[i])
+                            .setFConst(ANGLE_UNSAFE_TODO(operandArray[i]).getFConst());
                         break;
                     case EbtInt:
-                        resultArray[i].setIConst(operandArray[i].getIConst());
+                        ANGLE_UNSAFE_TODO(resultArray[i])
+                            .setIConst(ANGLE_UNSAFE_TODO(operandArray[i]).getIConst());
                         break;
                     case EbtUInt:
-                        resultArray[i].setUConst(static_cast<unsigned int>(
-                            static_cast<int>(operandArray[i].getUConst())));
+                        ANGLE_UNSAFE_TODO(resultArray[i])
+                            .setUConst(static_cast<unsigned int>(
+                                static_cast<int>(ANGLE_UNSAFE_TODO(operandArray[i]).getUConst())));
                         break;
                     default:
                         UNREACHABLE();
@@ -3128,7 +3161,8 @@ TConstantUnion *TIntermConstantUnion::foldUnaryComponentWise(TOperator op,
                 switch (getType().getBasicType())
                 {
                     case EbtBool:
-                        resultArray[i].setBConst(!operandArray[i].getBConst());
+                        ANGLE_UNSAFE_TODO(resultArray[i])
+                            .setBConst(!ANGLE_UNSAFE_TODO(operandArray[i]).getBConst());
                         break;
                     default:
                         UNREACHABLE();
@@ -3140,10 +3174,12 @@ TConstantUnion *TIntermConstantUnion::foldUnaryComponentWise(TOperator op,
                 switch (getType().getBasicType())
                 {
                     case EbtInt:
-                        resultArray[i].setIConst(~operandArray[i].getIConst());
+                        ANGLE_UNSAFE_TODO(resultArray[i])
+                            .setIConst(~ANGLE_UNSAFE_TODO(operandArray[i]).getIConst());
                         break;
                     case EbtUInt:
-                        resultArray[i].setUConst(~operandArray[i].getUConst());
+                        ANGLE_UNSAFE_TODO(resultArray[i])
+                            .setUConst(~ANGLE_UNSAFE_TODO(operandArray[i]).getUConst());
                         break;
                     default:
                         UNREACHABLE();
@@ -3153,93 +3189,119 @@ TConstantUnion *TIntermConstantUnion::foldUnaryComponentWise(TOperator op,
 
             case EOpRadians:
                 ASSERT(getType().getBasicType() == EbtFloat);
-                resultArray[i].setFConst(kDegreesToRadiansMultiplier * operandArray[i].getFConst());
+                ANGLE_UNSAFE_TODO(resultArray[i])
+                    .setFConst(kDegreesToRadiansMultiplier *
+                               ANGLE_UNSAFE_TODO(operandArray[i]).getFConst());
                 break;
 
             case EOpDegrees:
                 ASSERT(getType().getBasicType() == EbtFloat);
-                resultArray[i].setFConst(kRadiansToDegreesMultiplier * operandArray[i].getFConst());
+                ANGLE_UNSAFE_TODO(resultArray[i])
+                    .setFConst(kRadiansToDegreesMultiplier *
+                               ANGLE_UNSAFE_TODO(operandArray[i]).getFConst());
                 break;
 
             case EOpSin:
-                foldFloatTypeUnary(operandArray[i], &sinf, &resultArray[i]);
+                foldFloatTypeUnary(ANGLE_UNSAFE_TODO(operandArray[i]), &sinf,
+                                   &ANGLE_UNSAFE_TODO(resultArray[i]));
                 break;
 
             case EOpCos:
-                foldFloatTypeUnary(operandArray[i], &cosf, &resultArray[i]);
+                foldFloatTypeUnary(ANGLE_UNSAFE_TODO(operandArray[i]), &cosf,
+                                   &ANGLE_UNSAFE_TODO(resultArray[i]));
                 break;
 
             case EOpTan:
-                foldFloatTypeUnary(operandArray[i], &tanf, &resultArray[i]);
+                foldFloatTypeUnary(ANGLE_UNSAFE_TODO(operandArray[i]), &tanf,
+                                   &ANGLE_UNSAFE_TODO(resultArray[i]));
                 break;
 
             case EOpAsin:
                 // For asin(x), results are undefined if |x| > 1, we are choosing to set result to
                 // 0.
-                if (fabsf(operandArray[i].getFConst()) > 1.0f)
+                if (fabsf(ANGLE_UNSAFE_TODO(operandArray[i]).getFConst()) > 1.0f)
+                {
                     UndefinedConstantFoldingError(getLine(), function, getType().getBasicType(),
-                                                  diagnostics, &resultArray[i]);
+                                                  diagnostics, &ANGLE_UNSAFE_TODO(resultArray[i]));
+                }
                 else
-                    foldFloatTypeUnary(operandArray[i], &asinf, &resultArray[i]);
+                    foldFloatTypeUnary(ANGLE_UNSAFE_TODO(operandArray[i]), &asinf,
+                                       &ANGLE_UNSAFE_TODO(resultArray[i]));
                 break;
 
             case EOpAcos:
                 // For acos(x), results are undefined if |x| > 1, we are choosing to set result to
                 // 0.
-                if (fabsf(operandArray[i].getFConst()) > 1.0f)
+                if (fabsf(ANGLE_UNSAFE_TODO(operandArray[i]).getFConst()) > 1.0f)
+                {
                     UndefinedConstantFoldingError(getLine(), function, getType().getBasicType(),
-                                                  diagnostics, &resultArray[i]);
+                                                  diagnostics, &ANGLE_UNSAFE_TODO(resultArray[i]));
+                }
                 else
-                    foldFloatTypeUnary(operandArray[i], &acosf, &resultArray[i]);
+                    foldFloatTypeUnary(ANGLE_UNSAFE_TODO(operandArray[i]), &acosf,
+                                       &ANGLE_UNSAFE_TODO(resultArray[i]));
                 break;
 
             case EOpAtan:
-                foldFloatTypeUnary(operandArray[i], &atanf, &resultArray[i]);
+                foldFloatTypeUnary(ANGLE_UNSAFE_TODO(operandArray[i]), &atanf,
+                                   &ANGLE_UNSAFE_TODO(resultArray[i]));
                 break;
 
             case EOpSinh:
-                foldFloatTypeUnary(operandArray[i], &sinhf, &resultArray[i]);
+                foldFloatTypeUnary(ANGLE_UNSAFE_TODO(operandArray[i]), &sinhf,
+                                   &ANGLE_UNSAFE_TODO(resultArray[i]));
                 break;
 
             case EOpCosh:
-                foldFloatTypeUnary(operandArray[i], &coshf, &resultArray[i]);
+                foldFloatTypeUnary(ANGLE_UNSAFE_TODO(operandArray[i]), &coshf,
+                                   &ANGLE_UNSAFE_TODO(resultArray[i]));
                 break;
 
             case EOpTanh:
-                foldFloatTypeUnary(operandArray[i], &tanhf, &resultArray[i]);
+                foldFloatTypeUnary(ANGLE_UNSAFE_TODO(operandArray[i]), &tanhf,
+                                   &ANGLE_UNSAFE_TODO(resultArray[i]));
                 break;
 
             case EOpAsinh:
-                foldFloatTypeUnary(operandArray[i], &asinhf, &resultArray[i]);
+                foldFloatTypeUnary(ANGLE_UNSAFE_TODO(operandArray[i]), &asinhf,
+                                   &ANGLE_UNSAFE_TODO(resultArray[i]));
                 break;
 
             case EOpAcosh:
                 // For acosh(x), results are undefined if x < 1, we are choosing to set result to 0.
-                if (operandArray[i].getFConst() < 1.0f)
+                if (ANGLE_UNSAFE_TODO(operandArray[i]).getFConst() < 1.0f)
+                {
                     UndefinedConstantFoldingError(getLine(), function, getType().getBasicType(),
-                                                  diagnostics, &resultArray[i]);
+                                                  diagnostics, &ANGLE_UNSAFE_TODO(resultArray[i]));
+                }
                 else
-                    foldFloatTypeUnary(operandArray[i], &acoshf, &resultArray[i]);
+                    foldFloatTypeUnary(ANGLE_UNSAFE_TODO(operandArray[i]), &acoshf,
+                                       &ANGLE_UNSAFE_TODO(resultArray[i]));
                 break;
 
             case EOpAtanh:
                 // For atanh(x), results are undefined if |x| >= 1, we are choosing to set result to
                 // 0.
-                if (fabsf(operandArray[i].getFConst()) >= 1.0f)
+                if (fabsf(ANGLE_UNSAFE_TODO(operandArray[i]).getFConst()) >= 1.0f)
+                {
                     UndefinedConstantFoldingError(getLine(), function, getType().getBasicType(),
-                                                  diagnostics, &resultArray[i]);
+                                                  diagnostics, &ANGLE_UNSAFE_TODO(resultArray[i]));
+                }
                 else
-                    foldFloatTypeUnary(operandArray[i], &atanhf, &resultArray[i]);
+                    foldFloatTypeUnary(ANGLE_UNSAFE_TODO(operandArray[i]), &atanhf,
+                                       &ANGLE_UNSAFE_TODO(resultArray[i]));
                 break;
 
             case EOpAbs:
                 switch (getType().getBasicType())
                 {
                     case EbtFloat:
-                        resultArray[i].setFConst(fabsf(operandArray[i].getFConst()));
+                        ANGLE_UNSAFE_TODO(resultArray[i])
+                            .setFConst(fabsf(ANGLE_UNSAFE_TODO(operandArray[i]).getFConst()));
                         break;
                     case EbtInt:
-                        resultArray[i].setIConst(abs(operandArray[i].getIConst()));
+                        ANGLE_UNSAFE_TODO(resultArray[i])
+                            .setIConst(abs(ANGLE_UNSAFE_TODO(operandArray[i]).getIConst()));
                         break;
                     default:
                         UNREACHABLE();
@@ -3252,24 +3314,24 @@ TConstantUnion *TIntermConstantUnion::foldUnaryComponentWise(TOperator op,
                 {
                     case EbtFloat:
                     {
-                        float fConst  = operandArray[i].getFConst();
+                        float fConst  = ANGLE_UNSAFE_TODO(operandArray[i]).getFConst();
                         float fResult = 0.0f;
                         if (fConst > 0.0f)
                             fResult = 1.0f;
                         else if (fConst < 0.0f)
                             fResult = -1.0f;
-                        resultArray[i].setFConst(fResult);
+                        ANGLE_UNSAFE_TODO(resultArray[i]).setFConst(fResult);
                         break;
                     }
                     case EbtInt:
                     {
-                        int iConst  = operandArray[i].getIConst();
+                        int iConst  = ANGLE_UNSAFE_TODO(operandArray[i]).getIConst();
                         int iResult = 0;
                         if (iConst > 0)
                             iResult = 1;
                         else if (iConst < 0)
                             iResult = -1;
-                        resultArray[i].setIConst(iResult);
+                        ANGLE_UNSAFE_TODO(resultArray[i]).setIConst(iResult);
                         break;
                     }
                     default:
@@ -3279,111 +3341,135 @@ TConstantUnion *TIntermConstantUnion::foldUnaryComponentWise(TOperator op,
                 break;
 
             case EOpFloor:
-                foldFloatTypeUnary(operandArray[i], &floorf, &resultArray[i]);
+                foldFloatTypeUnary(ANGLE_UNSAFE_TODO(operandArray[i]), &floorf,
+                                   &ANGLE_UNSAFE_TODO(resultArray[i]));
                 break;
 
             case EOpTrunc:
-                foldFloatTypeUnary(operandArray[i], &truncf, &resultArray[i]);
+                foldFloatTypeUnary(ANGLE_UNSAFE_TODO(operandArray[i]), &truncf,
+                                   &ANGLE_UNSAFE_TODO(resultArray[i]));
                 break;
 
             case EOpRound:
-                foldFloatTypeUnary(operandArray[i], &roundf, &resultArray[i]);
+                foldFloatTypeUnary(ANGLE_UNSAFE_TODO(operandArray[i]), &roundf,
+                                   &ANGLE_UNSAFE_TODO(resultArray[i]));
                 break;
 
             case EOpRoundEven:
             {
                 ASSERT(getType().getBasicType() == EbtFloat);
-                float x = operandArray[i].getFConst();
+                float x = ANGLE_UNSAFE_TODO(operandArray[i]).getFConst();
                 float result;
                 float fractPart = modff(x, &result);
                 if (fabsf(fractPart) == 0.5f)
                     result = 2.0f * roundf(x / 2.0f);
                 else
                     result = roundf(x);
-                resultArray[i].setFConst(result);
+                ANGLE_UNSAFE_TODO(resultArray[i]).setFConst(result);
                 break;
             }
 
             case EOpCeil:
-                foldFloatTypeUnary(operandArray[i], &ceilf, &resultArray[i]);
+                foldFloatTypeUnary(ANGLE_UNSAFE_TODO(operandArray[i]), &ceilf,
+                                   &ANGLE_UNSAFE_TODO(resultArray[i]));
                 break;
 
             case EOpFract:
             {
                 ASSERT(getType().getBasicType() == EbtFloat);
-                float x = operandArray[i].getFConst();
-                resultArray[i].setFConst(x - floorf(x));
+                float x = ANGLE_UNSAFE_TODO(operandArray[i]).getFConst();
+                ANGLE_UNSAFE_TODO(resultArray[i]).setFConst(x - floorf(x));
                 break;
             }
 
             case EOpIsnan:
                 ASSERT(getType().getBasicType() == EbtFloat);
-                resultArray[i].setBConst(gl::isNaN(operandArray[i].getFConst()));
+                ANGLE_UNSAFE_TODO(resultArray[i])
+                    .setBConst(gl::isNaN(ANGLE_UNSAFE_TODO(operandArray[i]).getFConst()));
                 break;
 
             case EOpIsinf:
                 ASSERT(getType().getBasicType() == EbtFloat);
-                resultArray[i].setBConst(gl::isInf(operandArray[i].getFConst()));
+                ANGLE_UNSAFE_TODO(resultArray[i])
+                    .setBConst(gl::isInf(ANGLE_UNSAFE_TODO(operandArray[i]).getFConst()));
                 break;
 
             case EOpFloatBitsToInt:
                 ASSERT(getType().getBasicType() == EbtFloat);
-                resultArray[i].setIConst(gl::bitCast<int32_t>(operandArray[i].getFConst()));
+                ANGLE_UNSAFE_TODO(resultArray[i])
+                    .setIConst(
+                        gl::bitCast<int32_t>(ANGLE_UNSAFE_TODO(operandArray[i]).getFConst()));
                 break;
 
             case EOpFloatBitsToUint:
                 ASSERT(getType().getBasicType() == EbtFloat);
-                resultArray[i].setUConst(gl::bitCast<uint32_t>(operandArray[i].getFConst()));
+                ANGLE_UNSAFE_TODO(resultArray[i])
+                    .setUConst(
+                        gl::bitCast<uint32_t>(ANGLE_UNSAFE_TODO(operandArray[i]).getFConst()));
                 break;
 
             case EOpIntBitsToFloat:
                 ASSERT(getType().getBasicType() == EbtInt);
-                resultArray[i].setFConst(gl::bitCast<float>(operandArray[i].getIConst()));
+                ANGLE_UNSAFE_TODO(resultArray[i])
+                    .setFConst(gl::bitCast<float>(ANGLE_UNSAFE_TODO(operandArray[i]).getIConst()));
                 break;
 
             case EOpUintBitsToFloat:
                 ASSERT(getType().getBasicType() == EbtUInt);
-                resultArray[i].setFConst(gl::bitCast<float>(operandArray[i].getUConst()));
+                ANGLE_UNSAFE_TODO(resultArray[i])
+                    .setFConst(gl::bitCast<float>(ANGLE_UNSAFE_TODO(operandArray[i]).getUConst()));
                 break;
 
             case EOpExp:
-                foldFloatTypeUnary(operandArray[i], &expf, &resultArray[i]);
+                foldFloatTypeUnary(ANGLE_UNSAFE_TODO(operandArray[i]), &expf,
+                                   &ANGLE_UNSAFE_TODO(resultArray[i]));
                 break;
 
             case EOpLog:
                 // For log(x), results are undefined if x <= 0, we are choosing to set result to 0.
-                if (operandArray[i].getFConst() <= 0.0f)
+                if (ANGLE_UNSAFE_TODO(operandArray[i]).getFConst() <= 0.0f)
+                {
                     UndefinedConstantFoldingError(getLine(), function, getType().getBasicType(),
-                                                  diagnostics, &resultArray[i]);
+                                                  diagnostics, &ANGLE_UNSAFE_TODO(resultArray[i]));
+                }
                 else
-                    foldFloatTypeUnary(operandArray[i], &logf, &resultArray[i]);
+                    foldFloatTypeUnary(ANGLE_UNSAFE_TODO(operandArray[i]), &logf,
+                                       &ANGLE_UNSAFE_TODO(resultArray[i]));
                 break;
 
             case EOpExp2:
-                foldFloatTypeUnary(operandArray[i], &exp2f, &resultArray[i]);
+                foldFloatTypeUnary(ANGLE_UNSAFE_TODO(operandArray[i]), &exp2f,
+                                   &ANGLE_UNSAFE_TODO(resultArray[i]));
                 break;
 
             case EOpLog2:
                 // For log2(x), results are undefined if x <= 0, we are choosing to set result to 0.
                 // And log2f is not available on some plarforms like old android, so just using
                 // log(x)/log(2) here.
-                if (operandArray[i].getFConst() <= 0.0f)
+                if (ANGLE_UNSAFE_TODO(operandArray[i]).getFConst() <= 0.0f)
+                {
                     UndefinedConstantFoldingError(getLine(), function, getType().getBasicType(),
-                                                  diagnostics, &resultArray[i]);
+                                                  diagnostics, &ANGLE_UNSAFE_TODO(resultArray[i]));
+                }
                 else
                 {
-                    foldFloatTypeUnary(operandArray[i], &logf, &resultArray[i]);
-                    resultArray[i].setFConst(resultArray[i].getFConst() / logf(2.0f));
+                    foldFloatTypeUnary(ANGLE_UNSAFE_TODO(operandArray[i]), &logf,
+                                       &ANGLE_UNSAFE_TODO(resultArray[i]));
+                    ANGLE_UNSAFE_TODO(resultArray[i])
+                        .setFConst(ANGLE_UNSAFE_TODO(resultArray[i]).getFConst() / logf(2.0f));
                 }
                 break;
 
             case EOpSqrt:
                 // For sqrt(x), results are undefined if x < 0, we are choosing to set result to 0.
-                if (operandArray[i].getFConst() < 0.0f)
+                if (ANGLE_UNSAFE_TODO(operandArray[i]).getFConst() < 0.0f)
+                {
                     UndefinedConstantFoldingError(getLine(), function, getType().getBasicType(),
-                                                  diagnostics, &resultArray[i]);
+                                                  diagnostics, &ANGLE_UNSAFE_TODO(resultArray[i]));
+                }
                 else
-                    foldFloatTypeUnary(operandArray[i], &sqrtf, &resultArray[i]);
+                    foldFloatTypeUnary(ANGLE_UNSAFE_TODO(operandArray[i]), &sqrtf,
+                                       &ANGLE_UNSAFE_TODO(resultArray[i]));
                 break;
 
             case EOpInversesqrt:
@@ -3392,31 +3478,36 @@ TConstantUnion *TIntermConstantUnion::foldUnaryComponentWise(TOperator op,
                 // its inverse.
                 // Also, for inversesqrt(x), results are undefined if x <= 0, we are choosing to set
                 // result to 0.
-                if (operandArray[i].getFConst() <= 0.0f)
+                if (ANGLE_UNSAFE_TODO(operandArray[i]).getFConst() <= 0.0f)
+                {
                     UndefinedConstantFoldingError(getLine(), function, getType().getBasicType(),
-                                                  diagnostics, &resultArray[i]);
+                                                  diagnostics, &ANGLE_UNSAFE_TODO(resultArray[i]));
+                }
                 else
                 {
-                    foldFloatTypeUnary(operandArray[i], &sqrtf, &resultArray[i]);
-                    resultArray[i].setFConst(1.0f / resultArray[i].getFConst());
+                    foldFloatTypeUnary(ANGLE_UNSAFE_TODO(operandArray[i]), &sqrtf,
+                                       &ANGLE_UNSAFE_TODO(resultArray[i]));
+                    ANGLE_UNSAFE_TODO(resultArray[i])
+                        .setFConst(1.0f / ANGLE_UNSAFE_TODO(resultArray[i]).getFConst());
                 }
                 break;
 
             case EOpNotComponentWise:
                 ASSERT(getType().getBasicType() == EbtBool);
-                resultArray[i].setBConst(!operandArray[i].getBConst());
+                ANGLE_UNSAFE_TODO(resultArray[i])
+                    .setBConst(!ANGLE_UNSAFE_TODO(operandArray[i]).getBConst());
                 break;
 
             case EOpNormalize:
             {
                 ASSERT(getType().getBasicType() == EbtFloat);
-                float x      = operandArray[i].getFConst();
+                float x      = ANGLE_UNSAFE_TODO(operandArray[i]).getFConst();
                 float length = VectorLength(operandArray, objectSize);
                 if (length != 0.0f)
-                    resultArray[i].setFConst(x / length);
+                    ANGLE_UNSAFE_TODO(resultArray[i]).setFConst(x / length);
                 else
                     UndefinedConstantFoldingError(getLine(), function, getType().getBasicType(),
-                                                  diagnostics, &resultArray[i]);
+                                                  diagnostics, &ANGLE_UNSAFE_TODO(resultArray[i]));
                 break;
             }
             case EOpBitfieldReverse:
@@ -3424,21 +3515,21 @@ TConstantUnion *TIntermConstantUnion::foldUnaryComponentWise(TOperator op,
                 uint32_t value;
                 if (getType().getBasicType() == EbtInt)
                 {
-                    value = static_cast<uint32_t>(operandArray[i].getIConst());
+                    value = static_cast<uint32_t>(ANGLE_UNSAFE_TODO(operandArray[i]).getIConst());
                 }
                 else
                 {
                     ASSERT(getType().getBasicType() == EbtUInt);
-                    value = operandArray[i].getUConst();
+                    value = ANGLE_UNSAFE_TODO(operandArray[i]).getUConst();
                 }
                 uint32_t result = gl::BitfieldReverse(value);
                 if (getType().getBasicType() == EbtInt)
                 {
-                    resultArray[i].setIConst(static_cast<int32_t>(result));
+                    ANGLE_UNSAFE_TODO(resultArray[i]).setIConst(static_cast<int32_t>(result));
                 }
                 else
                 {
-                    resultArray[i].setUConst(result);
+                    ANGLE_UNSAFE_TODO(resultArray[i]).setUConst(result);
                 }
                 break;
             }
@@ -3447,15 +3538,15 @@ TConstantUnion *TIntermConstantUnion::foldUnaryComponentWise(TOperator op,
                 uint32_t value;
                 if (getType().getBasicType() == EbtInt)
                 {
-                    value = static_cast<uint32_t>(operandArray[i].getIConst());
+                    value = static_cast<uint32_t>(ANGLE_UNSAFE_TODO(operandArray[i]).getIConst());
                 }
                 else
                 {
                     ASSERT(getType().getBasicType() == EbtUInt);
-                    value = operandArray[i].getUConst();
+                    value = ANGLE_UNSAFE_TODO(operandArray[i]).getUConst();
                 }
                 int result = gl::BitCount(value);
-                resultArray[i].setIConst(result);
+                ANGLE_UNSAFE_TODO(resultArray[i]).setIConst(result);
                 break;
             }
             case EOpFindLSB:
@@ -3463,14 +3554,14 @@ TConstantUnion *TIntermConstantUnion::foldUnaryComponentWise(TOperator op,
                 uint32_t value;
                 if (getType().getBasicType() == EbtInt)
                 {
-                    value = static_cast<uint32_t>(operandArray[i].getIConst());
+                    value = static_cast<uint32_t>(ANGLE_UNSAFE_TODO(operandArray[i]).getIConst());
                 }
                 else
                 {
                     ASSERT(getType().getBasicType() == EbtUInt);
-                    value = operandArray[i].getUConst();
+                    value = ANGLE_UNSAFE_TODO(operandArray[i]).getUConst();
                 }
-                resultArray[i].setIConst(gl::FindLSB(value));
+                ANGLE_UNSAFE_TODO(resultArray[i]).setIConst(gl::FindLSB(value));
                 break;
             }
             case EOpFindMSB:
@@ -3478,7 +3569,7 @@ TConstantUnion *TIntermConstantUnion::foldUnaryComponentWise(TOperator op,
                 uint32_t value;
                 if (getType().getBasicType() == EbtInt)
                 {
-                    int intValue = operandArray[i].getIConst();
+                    int intValue = ANGLE_UNSAFE_TODO(operandArray[i]).getIConst();
                     value        = static_cast<uint32_t>(intValue);
                     if (intValue < 0)
                     {
@@ -3490,9 +3581,9 @@ TConstantUnion *TIntermConstantUnion::foldUnaryComponentWise(TOperator op,
                 else
                 {
                     ASSERT(getType().getBasicType() == EbtUInt);
-                    value = operandArray[i].getUConst();
+                    value = ANGLE_UNSAFE_TODO(operandArray[i]).getUConst();
                 }
-                resultArray[i].setIConst(gl::FindMSB(value));
+                ANGLE_UNSAFE_TODO(resultArray[i]).setIConst(gl::FindMSB(value));
                 break;
             }
 
@@ -3565,14 +3656,14 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
             resultArray = new TConstantUnion[maxObjectSize];
             for (size_t i = 0; i < maxObjectSize; i++)
             {
-                float y = unionArrays[0][i].getFConst();
-                float x = unionArrays[1][i].getFConst();
+                float y = ANGLE_UNSAFE_TODO(unionArrays[0][i]).getFConst();
+                float x = ANGLE_UNSAFE_TODO(unionArrays[1][i]).getFConst();
                 // Results are undefined if x and y are both 0.
                 if (x == 0.0f && y == 0.0f)
                     UndefinedConstantFoldingError(loc, function, basicType, diagnostics,
-                                                  &resultArray[i]);
+                                                  &ANGLE_UNSAFE_TODO(resultArray[i]));
                 else
-                    resultArray[i].setFConst(atan2f(y, x));
+                    ANGLE_UNSAFE_TODO(resultArray[i]).setFConst(atan2f(y, x));
             }
             break;
         }
@@ -3583,18 +3674,18 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
             resultArray = new TConstantUnion[maxObjectSize];
             for (size_t i = 0; i < maxObjectSize; i++)
             {
-                float x = unionArrays[0][i].getFConst();
-                float y = unionArrays[1][i].getFConst();
+                float x = ANGLE_UNSAFE_TODO(unionArrays[0][i]).getFConst();
+                float y = ANGLE_UNSAFE_TODO(unionArrays[1][i]).getFConst();
                 // Results are undefined if x < 0.
                 // Results are undefined if x = 0 and y <= 0.
                 if (x < 0.0f)
                     UndefinedConstantFoldingError(loc, function, basicType, diagnostics,
-                                                  &resultArray[i]);
+                                                  &ANGLE_UNSAFE_TODO(resultArray[i]));
                 else if (x == 0.0f && y <= 0.0f)
                     UndefinedConstantFoldingError(loc, function, basicType, diagnostics,
-                                                  &resultArray[i]);
+                                                  &ANGLE_UNSAFE_TODO(resultArray[i]));
                 else
-                    resultArray[i].setFConst(powf(x, y));
+                    ANGLE_UNSAFE_TODO(resultArray[i]).setFConst(powf(x, y));
             }
             break;
         }
@@ -3605,9 +3696,9 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
             resultArray = new TConstantUnion[maxObjectSize];
             for (size_t i = 0; i < maxObjectSize; i++)
             {
-                float x = unionArrays[0][i].getFConst();
-                float y = unionArrays[1][i].getFConst();
-                resultArray[i].setFConst(x - y * floorf(x / y));
+                float x = ANGLE_UNSAFE_TODO(unionArrays[0][i]).getFConst();
+                float y = ANGLE_UNSAFE_TODO(unionArrays[1][i]).getFConst();
+                ANGLE_UNSAFE_TODO(resultArray[i]).setFConst(x - y * floorf(x / y));
             }
             break;
         }
@@ -3620,16 +3711,19 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
                 switch (basicType)
                 {
                     case EbtFloat:
-                        resultArray[i].setFConst(
-                            std::min(unionArrays[0][i].getFConst(), unionArrays[1][i].getFConst()));
+                        ANGLE_UNSAFE_TODO(resultArray[i])
+                            .setFConst(std::min(ANGLE_UNSAFE_TODO(unionArrays[0][i]).getFConst(),
+                                                ANGLE_UNSAFE_TODO(unionArrays[1][i]).getFConst()));
                         break;
                     case EbtInt:
-                        resultArray[i].setIConst(
-                            std::min(unionArrays[0][i].getIConst(), unionArrays[1][i].getIConst()));
+                        ANGLE_UNSAFE_TODO(resultArray[i])
+                            .setIConst(std::min(ANGLE_UNSAFE_TODO(unionArrays[0][i]).getIConst(),
+                                                ANGLE_UNSAFE_TODO(unionArrays[1][i]).getIConst()));
                         break;
                     case EbtUInt:
-                        resultArray[i].setUConst(
-                            std::min(unionArrays[0][i].getUConst(), unionArrays[1][i].getUConst()));
+                        ANGLE_UNSAFE_TODO(resultArray[i])
+                            .setUConst(std::min(ANGLE_UNSAFE_TODO(unionArrays[0][i]).getUConst(),
+                                                ANGLE_UNSAFE_TODO(unionArrays[1][i]).getUConst()));
                         break;
                     default:
                         UNREACHABLE();
@@ -3647,16 +3741,19 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
                 switch (basicType)
                 {
                     case EbtFloat:
-                        resultArray[i].setFConst(
-                            std::max(unionArrays[0][i].getFConst(), unionArrays[1][i].getFConst()));
+                        ANGLE_UNSAFE_TODO(resultArray[i])
+                            .setFConst(std::max(ANGLE_UNSAFE_TODO(unionArrays[0][i]).getFConst(),
+                                                ANGLE_UNSAFE_TODO(unionArrays[1][i]).getFConst()));
                         break;
                     case EbtInt:
-                        resultArray[i].setIConst(
-                            std::max(unionArrays[0][i].getIConst(), unionArrays[1][i].getIConst()));
+                        ANGLE_UNSAFE_TODO(resultArray[i])
+                            .setIConst(std::max(ANGLE_UNSAFE_TODO(unionArrays[0][i]).getIConst(),
+                                                ANGLE_UNSAFE_TODO(unionArrays[1][i]).getIConst()));
                         break;
                     case EbtUInt:
-                        resultArray[i].setUConst(
-                            std::max(unionArrays[0][i].getUConst(), unionArrays[1][i].getUConst()));
+                        ANGLE_UNSAFE_TODO(resultArray[i])
+                            .setUConst(std::max(ANGLE_UNSAFE_TODO(unionArrays[0][i]).getUConst(),
+                                                ANGLE_UNSAFE_TODO(unionArrays[1][i]).getUConst()));
                         break;
                     default:
                         UNREACHABLE();
@@ -3671,8 +3768,11 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
             ASSERT(basicType == EbtFloat);
             resultArray = new TConstantUnion[maxObjectSize];
             for (size_t i = 0; i < maxObjectSize; i++)
-                resultArray[i].setFConst(
-                    unionArrays[1][i].getFConst() < unionArrays[0][i].getFConst() ? 0.0f : 1.0f);
+                ANGLE_UNSAFE_TODO(resultArray[i])
+                    .setFConst(ANGLE_UNSAFE_TODO(unionArrays[1][i]).getFConst() <
+                                       ANGLE_UNSAFE_TODO(unionArrays[0][i]).getFConst()
+                                   ? 0.0f
+                                   : 1.0f);
             break;
         }
 
@@ -3684,16 +3784,19 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
                 switch (basicType)
                 {
                     case EbtFloat:
-                        resultArray[i].setBConst(unionArrays[0][i].getFConst() <
-                                                 unionArrays[1][i].getFConst());
+                        ANGLE_UNSAFE_TODO(resultArray[i])
+                            .setBConst(ANGLE_UNSAFE_TODO(unionArrays[0][i]).getFConst() <
+                                       ANGLE_UNSAFE_TODO(unionArrays[1][i]).getFConst());
                         break;
                     case EbtInt:
-                        resultArray[i].setBConst(unionArrays[0][i].getIConst() <
-                                                 unionArrays[1][i].getIConst());
+                        ANGLE_UNSAFE_TODO(resultArray[i])
+                            .setBConst(ANGLE_UNSAFE_TODO(unionArrays[0][i]).getIConst() <
+                                       ANGLE_UNSAFE_TODO(unionArrays[1][i]).getIConst());
                         break;
                     case EbtUInt:
-                        resultArray[i].setBConst(unionArrays[0][i].getUConst() <
-                                                 unionArrays[1][i].getUConst());
+                        ANGLE_UNSAFE_TODO(resultArray[i])
+                            .setBConst(ANGLE_UNSAFE_TODO(unionArrays[0][i]).getUConst() <
+                                       ANGLE_UNSAFE_TODO(unionArrays[1][i]).getUConst());
                         break;
                     default:
                         UNREACHABLE();
@@ -3711,16 +3814,19 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
                 switch (basicType)
                 {
                     case EbtFloat:
-                        resultArray[i].setBConst(unionArrays[0][i].getFConst() <=
-                                                 unionArrays[1][i].getFConst());
+                        ANGLE_UNSAFE_TODO(resultArray[i])
+                            .setBConst(ANGLE_UNSAFE_TODO(unionArrays[0][i]).getFConst() <=
+                                       ANGLE_UNSAFE_TODO(unionArrays[1][i]).getFConst());
                         break;
                     case EbtInt:
-                        resultArray[i].setBConst(unionArrays[0][i].getIConst() <=
-                                                 unionArrays[1][i].getIConst());
+                        ANGLE_UNSAFE_TODO(resultArray[i])
+                            .setBConst(ANGLE_UNSAFE_TODO(unionArrays[0][i]).getIConst() <=
+                                       ANGLE_UNSAFE_TODO(unionArrays[1][i]).getIConst());
                         break;
                     case EbtUInt:
-                        resultArray[i].setBConst(unionArrays[0][i].getUConst() <=
-                                                 unionArrays[1][i].getUConst());
+                        ANGLE_UNSAFE_TODO(resultArray[i])
+                            .setBConst(ANGLE_UNSAFE_TODO(unionArrays[0][i]).getUConst() <=
+                                       ANGLE_UNSAFE_TODO(unionArrays[1][i]).getUConst());
                         break;
                     default:
                         UNREACHABLE();
@@ -3738,16 +3844,19 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
                 switch (basicType)
                 {
                     case EbtFloat:
-                        resultArray[i].setBConst(unionArrays[0][i].getFConst() >
-                                                 unionArrays[1][i].getFConst());
+                        ANGLE_UNSAFE_TODO(resultArray[i])
+                            .setBConst(ANGLE_UNSAFE_TODO(unionArrays[0][i]).getFConst() >
+                                       ANGLE_UNSAFE_TODO(unionArrays[1][i]).getFConst());
                         break;
                     case EbtInt:
-                        resultArray[i].setBConst(unionArrays[0][i].getIConst() >
-                                                 unionArrays[1][i].getIConst());
+                        ANGLE_UNSAFE_TODO(resultArray[i])
+                            .setBConst(ANGLE_UNSAFE_TODO(unionArrays[0][i]).getIConst() >
+                                       ANGLE_UNSAFE_TODO(unionArrays[1][i]).getIConst());
                         break;
                     case EbtUInt:
-                        resultArray[i].setBConst(unionArrays[0][i].getUConst() >
-                                                 unionArrays[1][i].getUConst());
+                        ANGLE_UNSAFE_TODO(resultArray[i])
+                            .setBConst(ANGLE_UNSAFE_TODO(unionArrays[0][i]).getUConst() >
+                                       ANGLE_UNSAFE_TODO(unionArrays[1][i]).getUConst());
                         break;
                     default:
                         UNREACHABLE();
@@ -3764,16 +3873,19 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
                 switch (basicType)
                 {
                     case EbtFloat:
-                        resultArray[i].setBConst(unionArrays[0][i].getFConst() >=
-                                                 unionArrays[1][i].getFConst());
+                        ANGLE_UNSAFE_TODO(resultArray[i])
+                            .setBConst(ANGLE_UNSAFE_TODO(unionArrays[0][i]).getFConst() >=
+                                       ANGLE_UNSAFE_TODO(unionArrays[1][i]).getFConst());
                         break;
                     case EbtInt:
-                        resultArray[i].setBConst(unionArrays[0][i].getIConst() >=
-                                                 unionArrays[1][i].getIConst());
+                        ANGLE_UNSAFE_TODO(resultArray[i])
+                            .setBConst(ANGLE_UNSAFE_TODO(unionArrays[0][i]).getIConst() >=
+                                       ANGLE_UNSAFE_TODO(unionArrays[1][i]).getIConst());
                         break;
                     case EbtUInt:
-                        resultArray[i].setBConst(unionArrays[0][i].getUConst() >=
-                                                 unionArrays[1][i].getUConst());
+                        ANGLE_UNSAFE_TODO(resultArray[i])
+                            .setBConst(ANGLE_UNSAFE_TODO(unionArrays[0][i]).getUConst() >=
+                                       ANGLE_UNSAFE_TODO(unionArrays[1][i]).getUConst());
                         break;
                     default:
                         UNREACHABLE();
@@ -3791,20 +3903,24 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
                 switch (basicType)
                 {
                     case EbtFloat:
-                        resultArray[i].setBConst(unionArrays[0][i].getFConst() ==
-                                                 unionArrays[1][i].getFConst());
+                        ANGLE_UNSAFE_TODO(resultArray[i])
+                            .setBConst(ANGLE_UNSAFE_TODO(unionArrays[0][i]).getFConst() ==
+                                       ANGLE_UNSAFE_TODO(unionArrays[1][i]).getFConst());
                         break;
                     case EbtInt:
-                        resultArray[i].setBConst(unionArrays[0][i].getIConst() ==
-                                                 unionArrays[1][i].getIConst());
+                        ANGLE_UNSAFE_TODO(resultArray[i])
+                            .setBConst(ANGLE_UNSAFE_TODO(unionArrays[0][i]).getIConst() ==
+                                       ANGLE_UNSAFE_TODO(unionArrays[1][i]).getIConst());
                         break;
                     case EbtUInt:
-                        resultArray[i].setBConst(unionArrays[0][i].getUConst() ==
-                                                 unionArrays[1][i].getUConst());
+                        ANGLE_UNSAFE_TODO(resultArray[i])
+                            .setBConst(ANGLE_UNSAFE_TODO(unionArrays[0][i]).getUConst() ==
+                                       ANGLE_UNSAFE_TODO(unionArrays[1][i]).getUConst());
                         break;
                     case EbtBool:
-                        resultArray[i].setBConst(unionArrays[0][i].getBConst() ==
-                                                 unionArrays[1][i].getBConst());
+                        ANGLE_UNSAFE_TODO(resultArray[i])
+                            .setBConst(ANGLE_UNSAFE_TODO(unionArrays[0][i]).getBConst() ==
+                                       ANGLE_UNSAFE_TODO(unionArrays[1][i]).getBConst());
                         break;
                     default:
                         UNREACHABLE();
@@ -3822,20 +3938,24 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
                 switch (basicType)
                 {
                     case EbtFloat:
-                        resultArray[i].setBConst(unionArrays[0][i].getFConst() !=
-                                                 unionArrays[1][i].getFConst());
+                        ANGLE_UNSAFE_TODO(resultArray[i])
+                            .setBConst(ANGLE_UNSAFE_TODO(unionArrays[0][i]).getFConst() !=
+                                       ANGLE_UNSAFE_TODO(unionArrays[1][i]).getFConst());
                         break;
                     case EbtInt:
-                        resultArray[i].setBConst(unionArrays[0][i].getIConst() !=
-                                                 unionArrays[1][i].getIConst());
+                        ANGLE_UNSAFE_TODO(resultArray[i])
+                            .setBConst(ANGLE_UNSAFE_TODO(unionArrays[0][i]).getIConst() !=
+                                       ANGLE_UNSAFE_TODO(unionArrays[1][i]).getIConst());
                         break;
                     case EbtUInt:
-                        resultArray[i].setBConst(unionArrays[0][i].getUConst() !=
-                                                 unionArrays[1][i].getUConst());
+                        ANGLE_UNSAFE_TODO(resultArray[i])
+                            .setBConst(ANGLE_UNSAFE_TODO(unionArrays[0][i]).getUConst() !=
+                                       ANGLE_UNSAFE_TODO(unionArrays[1][i]).getUConst());
                         break;
                     case EbtBool:
-                        resultArray[i].setBConst(unionArrays[0][i].getBConst() !=
-                                                 unionArrays[1][i].getBConst());
+                        ANGLE_UNSAFE_TODO(resultArray[i])
+                            .setBConst(ANGLE_UNSAFE_TODO(unionArrays[0][i]).getBConst() !=
+                                       ANGLE_UNSAFE_TODO(unionArrays[1][i]).getBConst());
                         break;
                     default:
                         UNREACHABLE();
@@ -3852,9 +3972,9 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
             resultArray                   = new TConstantUnion();
             for (size_t i = 0; i < maxObjectSize; i++)
             {
-                float x = unionArrays[0][i].getFConst();
-                float y = unionArrays[1][i].getFConst();
-                distanceArray[i].setFConst(x - y);
+                float x = ANGLE_UNSAFE_TODO(unionArrays[0][i]).getFConst();
+                float y = ANGLE_UNSAFE_TODO(unionArrays[1][i]).getFConst();
+                ANGLE_UNSAFE_TODO(distanceArray[i]).setFConst(x - y);
             }
             resultArray->setFConst(VectorLength(distanceArray, maxObjectSize));
             break;
@@ -3871,14 +3991,14 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
             ASSERT(basicType == EbtFloat && maxObjectSize == 3);
             resultArray = new TConstantUnion[maxObjectSize];
             float x0    = unionArrays[0][0].getFConst();
-            float x1    = unionArrays[0][1].getFConst();
-            float x2    = unionArrays[0][2].getFConst();
+            float x1    = ANGLE_UNSAFE_TODO(unionArrays[0][1]).getFConst();
+            float x2    = ANGLE_UNSAFE_TODO(unionArrays[0][2]).getFConst();
             float y0    = unionArrays[1][0].getFConst();
-            float y1    = unionArrays[1][1].getFConst();
-            float y2    = unionArrays[1][2].getFConst();
+            float y1    = ANGLE_UNSAFE_TODO(unionArrays[1][1]).getFConst();
+            float y2    = ANGLE_UNSAFE_TODO(unionArrays[1][2]).getFConst();
             resultArray[0].setFConst(x1 * y2 - y1 * x2);
-            resultArray[1].setFConst(x2 * y0 - y2 * x0);
-            resultArray[2].setFConst(x0 * y1 - y0 * x1);
+            ANGLE_UNSAFE_TODO(resultArray[1]).setFConst(x2 * y0 - y2 * x0);
+            ANGLE_UNSAFE_TODO(resultArray[2]).setFConst(x0 * y1 - y0 * x1);
             break;
         }
 
@@ -3893,9 +4013,9 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
             float dotProduct = VectorDotProduct(unionArrays[1], unionArrays[0], maxObjectSize);
             for (size_t i = 0; i < maxObjectSize; i++)
             {
-                float result = unionArrays[0][i].getFConst() -
-                               2.0f * dotProduct * unionArrays[1][i].getFConst();
-                resultArray[i].setFConst(result);
+                float result = ANGLE_UNSAFE_TODO(unionArrays[0][i]).getFConst() -
+                               2.0f * dotProduct * ANGLE_UNSAFE_TODO(unionArrays[1][i]).getFConst();
+                ANGLE_UNSAFE_TODO(resultArray[i]).setFConst(result);
             }
             break;
         }
@@ -3937,42 +4057,42 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
                 {
                     case EbtFloat:
                     {
-                        float x   = unionArrays[0][i].getFConst();
-                        float min = unionArrays[1][i].getFConst();
-                        float max = unionArrays[2][i].getFConst();
+                        float x   = ANGLE_UNSAFE_TODO(unionArrays[0][i]).getFConst();
+                        float min = ANGLE_UNSAFE_TODO(unionArrays[1][i]).getFConst();
+                        float max = ANGLE_UNSAFE_TODO(unionArrays[2][i]).getFConst();
                         // Results are undefined if min > max.
                         if (min > max)
                             UndefinedConstantFoldingError(loc, function, basicType, diagnostics,
-                                                          &resultArray[i]);
+                                                          &ANGLE_UNSAFE_TODO(resultArray[i]));
                         else
-                            resultArray[i].setFConst(gl::clamp(x, min, max));
+                            ANGLE_UNSAFE_TODO(resultArray[i]).setFConst(gl::clamp(x, min, max));
                         break;
                     }
 
                     case EbtInt:
                     {
-                        int x   = unionArrays[0][i].getIConst();
-                        int min = unionArrays[1][i].getIConst();
-                        int max = unionArrays[2][i].getIConst();
+                        int x   = ANGLE_UNSAFE_TODO(unionArrays[0][i]).getIConst();
+                        int min = ANGLE_UNSAFE_TODO(unionArrays[1][i]).getIConst();
+                        int max = ANGLE_UNSAFE_TODO(unionArrays[2][i]).getIConst();
                         // Results are undefined if min > max.
                         if (min > max)
                             UndefinedConstantFoldingError(loc, function, basicType, diagnostics,
-                                                          &resultArray[i]);
+                                                          &ANGLE_UNSAFE_TODO(resultArray[i]));
                         else
-                            resultArray[i].setIConst(gl::clamp(x, min, max));
+                            ANGLE_UNSAFE_TODO(resultArray[i]).setIConst(gl::clamp(x, min, max));
                         break;
                     }
                     case EbtUInt:
                     {
-                        unsigned int x   = unionArrays[0][i].getUConst();
-                        unsigned int min = unionArrays[1][i].getUConst();
-                        unsigned int max = unionArrays[2][i].getUConst();
+                        unsigned int x   = ANGLE_UNSAFE_TODO(unionArrays[0][i]).getUConst();
+                        unsigned int min = ANGLE_UNSAFE_TODO(unionArrays[1][i]).getUConst();
+                        unsigned int max = ANGLE_UNSAFE_TODO(unionArrays[2][i]).getUConst();
                         // Results are undefined if min > max.
                         if (min > max)
                             UndefinedConstantFoldingError(loc, function, basicType, diagnostics,
-                                                          &resultArray[i]);
+                                                          &ANGLE_UNSAFE_TODO(resultArray[i]));
                         else
-                            resultArray[i].setUConst(gl::clamp(x, min, max));
+                            ANGLE_UNSAFE_TODO(resultArray[i]).setUConst(gl::clamp(x, min, max));
                         break;
                     }
                     default:
@@ -3992,12 +4112,12 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
                 if (type == EbtFloat)
                 {
                     ASSERT(basicType == EbtFloat);
-                    float x = unionArrays[0][i].getFConst();
-                    float y = unionArrays[1][i].getFConst();
+                    float x = ANGLE_UNSAFE_TODO(unionArrays[0][i]).getFConst();
+                    float y = ANGLE_UNSAFE_TODO(unionArrays[1][i]).getFConst();
 
                     // Returns the linear blend of x and y, i.e., x * (1 - a) + y * a.
-                    float a = unionArrays[2][i].getFConst();
-                    resultArray[i].setFConst(x * (1.0f - a) + y * a);
+                    float a = ANGLE_UNSAFE_TODO(unionArrays[2][i]).getFConst();
+                    ANGLE_UNSAFE_TODO(resultArray[i]).setFConst(x * (1.0f - a) + y * a);
                 }
                 else  // 3rd parameter is EbtBool
                 {
@@ -4007,35 +4127,35 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
                     // returned.
                     // For a component of a that is true, the corresponding component of y is
                     // returned.
-                    bool a = unionArrays[2][i].getBConst();
+                    bool a = ANGLE_UNSAFE_TODO(unionArrays[2][i]).getBConst();
                     switch (basicType)
                     {
                         case EbtFloat:
                         {
-                            float x = unionArrays[0][i].getFConst();
-                            float y = unionArrays[1][i].getFConst();
-                            resultArray[i].setFConst(a ? y : x);
+                            float x = ANGLE_UNSAFE_TODO(unionArrays[0][i]).getFConst();
+                            float y = ANGLE_UNSAFE_TODO(unionArrays[1][i]).getFConst();
+                            ANGLE_UNSAFE_TODO(resultArray[i]).setFConst(a ? y : x);
                         }
                         break;
                         case EbtInt:
                         {
-                            int x = unionArrays[0][i].getIConst();
-                            int y = unionArrays[1][i].getIConst();
-                            resultArray[i].setIConst(a ? y : x);
+                            int x = ANGLE_UNSAFE_TODO(unionArrays[0][i]).getIConst();
+                            int y = ANGLE_UNSAFE_TODO(unionArrays[1][i]).getIConst();
+                            ANGLE_UNSAFE_TODO(resultArray[i]).setIConst(a ? y : x);
                         }
                         break;
                         case EbtUInt:
                         {
-                            unsigned int x = unionArrays[0][i].getUConst();
-                            unsigned int y = unionArrays[1][i].getUConst();
-                            resultArray[i].setUConst(a ? y : x);
+                            unsigned int x = ANGLE_UNSAFE_TODO(unionArrays[0][i]).getUConst();
+                            unsigned int y = ANGLE_UNSAFE_TODO(unionArrays[1][i]).getUConst();
+                            ANGLE_UNSAFE_TODO(resultArray[i]).setUConst(a ? y : x);
                         }
                         break;
                         case EbtBool:
                         {
-                            bool x = unionArrays[0][i].getBConst();
-                            bool y = unionArrays[1][i].getBConst();
-                            resultArray[i].setBConst(a ? y : x);
+                            bool x = ANGLE_UNSAFE_TODO(unionArrays[0][i]).getBConst();
+                            bool y = ANGLE_UNSAFE_TODO(unionArrays[1][i]).getBConst();
+                            ANGLE_UNSAFE_TODO(resultArray[i]).setBConst(a ? y : x);
                         }
                         break;
                         default:
@@ -4053,21 +4173,21 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
             resultArray = new TConstantUnion[maxObjectSize];
             for (size_t i = 0; i < maxObjectSize; i++)
             {
-                float edge0 = unionArrays[0][i].getFConst();
-                float edge1 = unionArrays[1][i].getFConst();
-                float x     = unionArrays[2][i].getFConst();
+                float edge0 = ANGLE_UNSAFE_TODO(unionArrays[0][i]).getFConst();
+                float edge1 = ANGLE_UNSAFE_TODO(unionArrays[1][i]).getFConst();
+                float x     = ANGLE_UNSAFE_TODO(unionArrays[2][i]).getFConst();
                 // Results are undefined if edge0 >= edge1.
                 if (edge0 >= edge1)
                 {
                     UndefinedConstantFoldingError(loc, function, basicType, diagnostics,
-                                                  &resultArray[i]);
+                                                  &ANGLE_UNSAFE_TODO(resultArray[i]));
                 }
                 else
                 {
                     // Returns 0.0 if x <= edge0 and 1.0 if x >= edge1 and performs smooth
                     // Hermite interpolation between 0 and 1 when edge0 < x < edge1.
                     float t = gl::clamp((x - edge0) / (edge1 - edge0), 0.0f, 1.0f);
-                    resultArray[i].setFConst(t * t * (3.0f - 2.0f * t));
+                    ANGLE_UNSAFE_TODO(resultArray[i]).setFConst(t * t * (3.0f - 2.0f * t));
                 }
             }
             break;
@@ -4079,12 +4199,12 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
             resultArray = new TConstantUnion[maxObjectSize];
             for (size_t i = 0; i < maxObjectSize; i++)
             {
-                float a = unionArrays[0][i].getFConst();
-                float b = unionArrays[1][i].getFConst();
-                float c = unionArrays[2][i].getFConst();
+                float a = ANGLE_UNSAFE_TODO(unionArrays[0][i]).getFConst();
+                float b = ANGLE_UNSAFE_TODO(unionArrays[1][i]).getFConst();
+                float c = ANGLE_UNSAFE_TODO(unionArrays[2][i]).getFConst();
 
                 // Returns a * b + c.
-                resultArray[i].setFConst(a * b + c);
+                ANGLE_UNSAFE_TODO(resultArray[i]).setFConst(a * b + c);
             }
             break;
         }
@@ -4094,16 +4214,16 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
             resultArray = new TConstantUnion[maxObjectSize];
             for (size_t i = 0; i < maxObjectSize; i++)
             {
-                float x = unionArrays[0][i].getFConst();
-                int exp = unionArrays[1][i].getIConst();
+                float x = ANGLE_UNSAFE_TODO(unionArrays[0][i]).getFConst();
+                int exp = ANGLE_UNSAFE_TODO(unionArrays[1][i]).getIConst();
                 if (exp > 128)
                 {
                     UndefinedConstantFoldingError(loc, function, basicType, diagnostics,
-                                                  &resultArray[i]);
+                                                  &ANGLE_UNSAFE_TODO(resultArray[i]));
                 }
                 else
                 {
-                    resultArray[i].setFConst(gl::Ldexp(x, exp));
+                    ANGLE_UNSAFE_TODO(resultArray[i]).setFConst(gl::Ldexp(x, exp));
                 }
             }
             break;
@@ -4119,9 +4239,11 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
             for (size_t i = 0; i < maxObjectSize; i++)
             {
                 if (dotProduct < 0)
-                    resultArray[i].setFConst(unionArrays[0][i].getFConst());
+                    ANGLE_UNSAFE_TODO(resultArray[i])
+                        .setFConst(ANGLE_UNSAFE_TODO(unionArrays[0][i]).getFConst());
                 else
-                    resultArray[i].setFConst(-unionArrays[0][i].getFConst());
+                    ANGLE_UNSAFE_TODO(resultArray[i])
+                        .setFConst(-ANGLE_UNSAFE_TODO(unionArrays[0][i]).getFConst());
             }
             break;
         }
@@ -4142,14 +4264,15 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
             float dotProduct = VectorDotProduct(unionArrays[1], unionArrays[0], maxObjectSize);
             for (size_t i = 0; i < maxObjectSize; i++)
             {
-                float eta = unionArrays[2][i].getFConst();
+                float eta = ANGLE_UNSAFE_TODO(unionArrays[2][i]).getFConst();
                 float k   = 1.0f - eta * eta * (1.0f - dotProduct * dotProduct);
                 if (k < 0.0f)
-                    resultArray[i].setFConst(0.0f);
+                    ANGLE_UNSAFE_TODO(resultArray[i]).setFConst(0.0f);
                 else
-                    resultArray[i].setFConst(eta * unionArrays[0][i].getFConst() -
-                                             (eta * dotProduct + sqrtf(k)) *
-                                                 unionArrays[1][i].getFConst());
+                    ANGLE_UNSAFE_TODO(resultArray[i])
+                        .setFConst(eta * ANGLE_UNSAFE_TODO(unionArrays[0][i]).getFConst() -
+                                   (eta * dotProduct + sqrtf(k)) *
+                                       ANGLE_UNSAFE_TODO(unionArrays[1][i]).getFConst());
             }
             break;
         }
@@ -4164,18 +4287,18 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
                 {
                     if (aggregate->getBasicType() == EbtInt)
                     {
-                        resultArray[i].setIConst(0);
+                        ANGLE_UNSAFE_TODO(resultArray[i]).setIConst(0);
                     }
                     else
                     {
                         ASSERT(aggregate->getBasicType() == EbtUInt);
-                        resultArray[i].setUConst(0);
+                        ANGLE_UNSAFE_TODO(resultArray[i]).setUConst(0);
                     }
                 }
                 else if (offset < 0 || bits < 0 || offset >= 32 || bits > 32 || offset + bits > 32)
                 {
                     UndefinedConstantFoldingError(loc, function, aggregate->getBasicType(),
-                                                  diagnostics, &resultArray[i]);
+                                                  diagnostics, &ANGLE_UNSAFE_TODO(resultArray[i]));
                 }
                 else
                 {
@@ -4184,7 +4307,8 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
                     uint32_t mask    = ((maskMsb - 1u) | maskMsb) << offset;
                     if (aggregate->getBasicType() == EbtInt)
                     {
-                        uint32_t value = static_cast<uint32_t>(unionArrays[0][i].getIConst());
+                        uint32_t value =
+                            static_cast<uint32_t>(ANGLE_UNSAFE_TODO(unionArrays[0][i]).getIConst());
                         uint32_t resultUnsigned = (value & mask) >> offset;
                         if ((resultUnsigned & maskMsb) != 0)
                         {
@@ -4193,13 +4317,14 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
                             uint32_t higherBitsMask = ((1u << (32 - bits)) - 1u) << bits;
                             resultUnsigned |= higherBitsMask;
                         }
-                        resultArray[i].setIConst(static_cast<int32_t>(resultUnsigned));
+                        ANGLE_UNSAFE_TODO(resultArray[i])
+                            .setIConst(static_cast<int32_t>(resultUnsigned));
                     }
                     else
                     {
                         ASSERT(aggregate->getBasicType() == EbtUInt);
-                        uint32_t value = unionArrays[0][i].getUConst();
-                        resultArray[i].setUConst((value & mask) >> offset);
+                        uint32_t value = ANGLE_UNSAFE_TODO(unionArrays[0][i]).getUConst();
+                        ANGLE_UNSAFE_TODO(resultArray[i]).setUConst((value & mask) >> offset);
                     }
                 }
             }
@@ -4216,20 +4341,20 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
                 {
                     if (aggregate->getBasicType() == EbtInt)
                     {
-                        int32_t base = unionArrays[0][i].getIConst();
-                        resultArray[i].setIConst(base);
+                        int32_t base = ANGLE_UNSAFE_TODO(unionArrays[0][i]).getIConst();
+                        ANGLE_UNSAFE_TODO(resultArray[i]).setIConst(base);
                     }
                     else
                     {
                         ASSERT(aggregate->getBasicType() == EbtUInt);
-                        uint32_t base = unionArrays[0][i].getUConst();
-                        resultArray[i].setUConst(base);
+                        uint32_t base = ANGLE_UNSAFE_TODO(unionArrays[0][i]).getUConst();
+                        ANGLE_UNSAFE_TODO(resultArray[i]).setUConst(base);
                     }
                 }
                 else if (offset < 0 || bits < 0 || offset >= 32 || bits > 32 || offset + bits > 32)
                 {
                     UndefinedConstantFoldingError(loc, function, aggregate->getBasicType(),
-                                                  diagnostics, &resultArray[i]);
+                                                  diagnostics, &ANGLE_UNSAFE_TODO(resultArray[i]));
                 }
                 else
                 {
@@ -4239,19 +4364,22 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
                     uint32_t baseMask   = ~insertMask;
                     if (aggregate->getBasicType() == EbtInt)
                     {
-                        uint32_t base   = static_cast<uint32_t>(unionArrays[0][i].getIConst());
-                        uint32_t insert = static_cast<uint32_t>(unionArrays[1][i].getIConst());
+                        uint32_t base =
+                            static_cast<uint32_t>(ANGLE_UNSAFE_TODO(unionArrays[0][i]).getIConst());
+                        uint32_t insert =
+                            static_cast<uint32_t>(ANGLE_UNSAFE_TODO(unionArrays[1][i]).getIConst());
                         uint32_t resultUnsigned =
                             (base & baseMask) | ((insert << offset) & insertMask);
-                        resultArray[i].setIConst(static_cast<int32_t>(resultUnsigned));
+                        ANGLE_UNSAFE_TODO(resultArray[i])
+                            .setIConst(static_cast<int32_t>(resultUnsigned));
                     }
                     else
                     {
                         ASSERT(aggregate->getBasicType() == EbtUInt);
-                        uint32_t base   = unionArrays[0][i].getUConst();
-                        uint32_t insert = unionArrays[1][i].getUConst();
-                        resultArray[i].setUConst((base & baseMask) |
-                                                 ((insert << offset) & insertMask));
+                        uint32_t base   = ANGLE_UNSAFE_TODO(unionArrays[0][i]).getUConst();
+                        uint32_t insert = ANGLE_UNSAFE_TODO(unionArrays[1][i]).getUConst();
+                        ANGLE_UNSAFE_TODO(resultArray[i])
+                            .setUConst((base & baseMask) | ((insert << offset) & insertMask));
                     }
                 }
             }
@@ -4265,7 +4393,7 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
             for (size_t i = 0; i < maxObjectSize; i++)
             {
                 // Derivatives of constant arguments should be 0.
-                resultArray[i].setFConst(0.0f);
+                ANGLE_UNSAFE_TODO(resultArray[i]).setFConst(0.0f);
             }
             break;
 

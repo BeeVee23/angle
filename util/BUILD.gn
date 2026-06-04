@@ -440,11 +440,15 @@ config("angle_png_utils_config") {
 }
 
 angle_source_set("angle_png_utils") {
-  deps = [ "$angle_libpng_dir" ]
+  deps = [
+    "$angle_libpng_dir",
+    "$angle_root:angle_common",
+  ]
   sources = [
     "png_utils.cpp",
     "png_utils.h",
   ]
+  public_deps = [ "$angle_root:angle_common" ]
   public_configs = [ ":angle_png_utils_config" ]
 }
 
