@@ -22,6 +22,30 @@
       },
       "revId": "94b13cbc3766233743854019773daba79cea2662",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17dbd313_7c7dd490",
+        "filename": "src/libANGLE/ResourceMap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-06-04T17:39:35Z",
+      "side": 1,
+      "message": "I think the idea of making two flat arrays really worth try it. \n```\n    static constexpr size_t kInitialFlatResourcesSize \u003d 0x1800;\n    static constexpr size_t kAdditionalFlatResourcesSize \u003d 0x6000;\n```",
+      "parentUuid": "b073b1c5_73edbbe7",
+      "range": {
+        "startLine": 84,
+        "startChar": 56,
+        "endLine": 84,
+        "endChar": 62
+      },
+      "revId": "94b13cbc3766233743854019773daba79cea2662",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
