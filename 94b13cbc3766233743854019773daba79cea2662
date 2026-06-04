@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b073b1c5_73edbbe7",
+        "filename": "src/libANGLE/ResourceMap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2026-06-04T13:14:16Z",
+      "side": 1,
+      "message": "For now, I leave this as it is, but I\u0027ll make additional revisions once the discussion in the bug is finalized.",
+      "range": {
+        "startLine": 84,
+        "startChar": 56,
+        "endLine": 84,
+        "endChar": 62
+      },
+      "revId": "94b13cbc3766233743854019773daba79cea2662",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
