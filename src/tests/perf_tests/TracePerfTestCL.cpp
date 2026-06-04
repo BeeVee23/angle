@@ -7,10 +7,6 @@
 //   Performance test for ANGLE CL replaying traces.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include "tests/perf_tests/ANGLEComputeTestCL.h"
 #include "tests/perf_tests/TracePerfTest.h"
 
@@ -50,7 +46,7 @@ class TracePerfTestCL : public ANGLEComputeTestCL
 
     bool traceNameIs(const char *name) const
     {
-        return strncmp(name, mParams->traceInfo.name, kTraceInfoMaxNameLen) == 0;
+        return ANGLE_UNSAFE_TODO(strncmp(name, mParams->traceInfo.name, kTraceInfoMaxNameLen)) == 0;
     }
 
   private:
@@ -72,8 +68,8 @@ ANGLEPerfTest *CreateTracePerfTestCL(std::unique_ptr<const TracePerfParams> para
 bool FindTraceTestDataPath(const char *traceName, char *testDataDirOut, size_t maxDataDirLen)
 {
     char relativeTestDataDir[kMaxPath] = {};
-    snprintf(relativeTestDataDir, kMaxPath, "%s%c%s", kTraceTestFolder, GetPathSeparator(),
-             traceName);
+    ANGLE_UNSAFE_TODO(snprintf(relativeTestDataDir, kMaxPath, "%s%c%s", kTraceTestFolder,
+                               GetPathSeparator(), traceName));
     return angle::FindTestDataPath(relativeTestDataDir, testDataDirOut, maxDataDirLen);
 }
 
