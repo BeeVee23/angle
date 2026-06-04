@@ -70,6 +70,24 @@
       "parentUuid": "3e6d12d8_2602d98c",
       "revId": "0f4c78fea863ff6755470a4bddde55839e1f2fdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e7efaf2_22d77937",
+        "filename": "src/tests/gl_tests/DrawElementsTest.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 1395,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-06-04T12:19:10Z",
+      "side": 1,
+      "message": "Multiple instantiations of the test suite with exactly correct parameter sets makes passing different parameters to the tests better, as opposed to artificially creating new test suite and/or skipping tests that have too broad parameters.",
+      "parentUuid": "11dd336f_27e4f8eb",
+      "revId": "0f4c78fea863ff6755470a4bddde55839e1f2fdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
