@@ -16,6 +16,23 @@
       "message": "Chromium-side CL is happy - PTAL!",
       "revId": "9948eb024cbaf461a1ba676c6dd918e27cca9ad7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "050f6195_25e27069",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113941
+      },
+      "writtenOn": "2026-06-04T17:37:18Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "9948eb024cbaf461a1ba676c6dd918e27cca9ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
