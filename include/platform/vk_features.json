@@ -907,14 +907,6 @@
             ]
         },
         {
-            "name": "force_submit_immutable_texture_updates",
-            "category": "AppWorkarounds",
-            "description": [
-                "Force submit updates to immutable textures"
-            ],
-            "issue": "http://anglebug.com/42265407"
-        },
-        {
             "name": "supports_SPIRV_1_4",
             "category": "Features",
             "description": [
