@@ -2805,6 +2805,19 @@
 // Timeout on Intel/Vulkan
 517981272 WIN INTEL VULKAN : EGLMultiContextTest.RepeatedEglInitAndTerminate/* = SKIP
 
+<<<<<<< HEAD   (fab54a76e1120f28072d55a6e486783c4595113e [m150] Vulkan: Fix Use-After-Free in TextureVk::releaseImage)
+||||||| BASE   (37d331a4e0263816ab24315b2a5b7d457f5eefe0 Roll Chromium from a1c3b827fcf0 to 2b631f486ca2 (642 revisio)
+// Crashing on Win and Linux Vulkan
+519817006 VULKAN : VulkanPerformanceCounterTest_TileMemory.RedefineSharedDepthTextureWithOpenRenderPasses/* = SKIP
+
+=======
+// Crashing on Win and Linux Vulkan
+519817006 VULKAN : VulkanPerformanceCounterTest_TileMemory.RedefineSharedDepthTextureWithOpenRenderPasses/* = SKIP
+
+// This test fails because of incorrect GLX MakeCurrent calls in other tests
+520248049 LINUX OPENGL : EGLSurfacelessContextTest.CheckFramebufferStatus/* = SKIP
+
+>>>>>>> CHANGE (bf459445a71f5a0a33f5b20289169cda3ef4333e Metal: enable EGL_EXT_create_context_robustness)
 // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 // Slow tests, should appear last in this file
 // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
