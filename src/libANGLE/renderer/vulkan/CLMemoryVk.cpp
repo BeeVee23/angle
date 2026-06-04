@@ -6,10 +6,6 @@
 // CLMemoryVk.cpp: Implements the class methods for CLMemoryVk.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include "common/log_utils.h"
 
 #include <cstddef>
