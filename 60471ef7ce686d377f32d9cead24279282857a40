@@ -46,6 +46,30 @@
       },
       "revId": "60471ef7ce686d377f32d9cead24279282857a40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3b15773_c7c71afe",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-06-04T14:06:44Z",
+      "side": 1,
+      "message": "We have multiple GLES1 traces, so I don\u0027t think it is appropriate to skip this library.",
+      "parentUuid": "912228b3_9f1ddba4",
+      "range": {
+        "startLine": 705,
+        "startChar": 22,
+        "endLine": 705,
+        "endChar": 51
+      },
+      "revId": "60471ef7ce686d377f32d9cead24279282857a40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
