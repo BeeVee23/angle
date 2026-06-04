@@ -704,12 +704,6 @@ struct FeaturesVk : FeatureSetBase
         &members,
     };
 
-    FeatureInfo forceSubmitImmutableTextureUpdates = {
-        "forceSubmitImmutableTextureUpdates",
-        FeatureCategory::VulkanAppWorkarounds,
-        &members,
-    };
-
     FeatureInfo supportsSPIRV14 = {
         "supportsSPIRV14",
         FeatureCategory::VulkanFeatures,

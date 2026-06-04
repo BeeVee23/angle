@@ -213,7 +213,6 @@ enum class Feature
     ForceSampleUsageForAhbBackedImages,
     ForceSizePointerForBoundVertexBuffers,
     ForceSubmitExceptionsAtFBOBoundary,
-    ForceSubmitImmutableTextureUpdates,
     ForceTextureLodOffset1,
     ForceTextureLodOffset2,
     ForceTextureLodOffset3,
