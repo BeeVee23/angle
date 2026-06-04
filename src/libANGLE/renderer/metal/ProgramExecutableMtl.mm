@@ -6,13 +6,10 @@
 // ProgramExecutableMtl.cpp: Implementation of ProgramExecutableMtl.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include "libANGLE/renderer/metal/ProgramExecutableMtl.h"
 
 #include "common/span_util.h"
+#include "common/unsafe_buffers.h"
 #include "libANGLE/renderer/metal/BufferMtl.h"
 #include "libANGLE/renderer/metal/ContextMtl.h"
 #include "libANGLE/renderer/metal/TextureMtl.h"
@@ -91,9 +88,9 @@ inline void memcpy_guarded(void *dst, const void *src, const void *maxSrcPtr, si
     size_t bytesToZero    = size - bytesToCopy;
 
     if (bytesToCopy)
-        memcpy(dst, src, bytesToCopy);
+        ANGLE_UNSAFE_TODO(memcpy(dst, src, bytesToCopy));
     if (bytesToZero)
-        memset((uint8_t *)dst + bytesToCopy, 0, bytesToZero);
+        ANGLE_UNSAFE_TODO(memset((uint8_t *)dst + bytesToCopy, 0, bytesToZero));
 }
 
 // Copy matrix one column at a time
@@ -111,8 +108,9 @@ inline void copy_matrix(void *dst,
     for (size_t col = 0; col < dstCols; col++)
     {
         size_t srcOffset = col * srcStride;
-        memcpy_guarded(((uint8_t *)dst) + dstStride * col, (const uint8_t *)src + srcOffset,
-                       maxSrcPtr, elemSize * dstRows);
+        ANGLE_UNSAFE_TODO(memcpy_guarded(((uint8_t *)dst) + dstStride * col,
+                                         (const uint8_t *)src + srcOffset, maxSrcPtr,
+                                         elemSize * dstRows));
     }
 }
 
@@ -133,8 +131,9 @@ inline void copy_matrix_row_major(void *dst,
         for (size_t row = 0; row < dstRows; row++)
         {
             size_t srcOffset = row * srcStride + col * elemSize;
-            memcpy_guarded((uint8_t *)dst + dstStride * col + row * elemSize,
-                           (const uint8_t *)src + srcOffset, maxSrcPtr, elemSize);
+            ANGLE_UNSAFE_TODO(memcpy_guarded((uint8_t *)dst + dstStride * col + row * elemSize,
+                                             (const uint8_t *)src + srcOffset, maxSrcPtr,
+                                             elemSize));
         }
     }
 }
@@ -146,7 +145,7 @@ angle::Result ConvertUniformBufferData(ContextMtl *contextMtl,
                                        size_t sizeToCopy,
                                        mtl::BufferSlice *outBuffer)
 {
-    const uint8_t *maxSrcPtr = sourceData + sizeToCopy;
+    const uint8_t *maxSrcPtr = ANGLE_UNSAFE_TODO(sourceData + sizeToCopy);
     dynamicBuffer->releaseInFlightBuffers(contextMtl);
 
     // When converting a UBO buffer, we convert all of the data
@@ -187,8 +186,9 @@ angle::Result ConvertUniformBufferData(ContextMtl *contextMtl,
                     void *dstMat = dst.subspan(mtlIterator->offset + mtlArrayOffset +
                                                blockConversionInfo.metalSize() * i)
                                        .data();
-                    const void *srcMat = sourceData + stdIterator->offset + stdArrayOffset +
-                                         blockConversionInfo.stdSize() * i;
+                    const void *srcMat =
+                        ANGLE_UNSAFE_TODO(sourceData + stdIterator->offset + stdArrayOffset +
+                                          blockConversionInfo.stdSize() * i);
                     // Transpose matricies into column major order, if they're row major encoded.
                     if (stdIterator->isRowMajorMatrix)
                     {
@@ -210,9 +210,9 @@ angle::Result ConvertUniformBufferData(ContextMtl *contextMtl,
                          boolCol++)
                     {
                         const uint8_t *srcBool =
-                            (sourceData + stdIterator->offset + stdArrayOffset +
-                             blockConversionInfo.stdSize() * i +
-                             gl::VariableComponentSize(GL_BOOL) * boolCol);
+                            ANGLE_UNSAFE_TODO((sourceData + stdIterator->offset + stdArrayOffset +
+                                               blockConversionInfo.stdSize() * i +
+                                               gl::VariableComponentSize(GL_BOOL) * boolCol));
                         unsigned int srcValue =
                             srcBool < maxSrcPtr ? *((unsigned int *)(srcBool)) : 0;
                         uint8_t *dstBool = dst.subspan(mtlIterator->offset + mtlArrayOffset +
