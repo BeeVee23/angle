@@ -16,6 +16,24 @@
       "message": "Isn\u0027t it enough to add `\"Libraries/libvulkan.dylib\"` etc to `kLibVulkanNames` above?",
       "revId": "32119eb5cd4d1ccd9b425934e71d664e4e45e8fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bea2533e_4b6d1d09",
+        "filename": "src/common/vulkan/libvulkan_loader.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1113941
+      },
+      "writtenOn": "2026-06-04T15:27:28Z",
+      "side": 1,
+      "message": "Thanks for the suggestion! I\u0027m going to try it out against the Chromium-side patch to make sure it works.",
+      "parentUuid": "c084fd89_f4530ef7",
+      "revId": "32119eb5cd4d1ccd9b425934e71d664e4e45e8fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
