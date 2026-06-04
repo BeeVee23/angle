@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eb11a8e_48c00974",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 8419,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-06-04T22:05:26Z",
+      "side": 1,
+      "message": "Changed.",
+      "parentUuid": "3fd55513_2854e571",
+      "range": {
+        "startLine": 8419,
+        "startChar": 12,
+        "endLine": 8419,
+        "endChar": 39
+      },
+      "revId": "7f3cb7ff5da5c80aaab3b7f649ee49110ac2f892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "470dff4e_2ca2fdba",
@@ -71,6 +95,24 @@
       "writtenOn": "2026-06-04T20:58:30Z",
       "side": 1,
       "message": "Per style guide, please use `framebuffer \u003d\u003d nullptr`.",
+      "revId": "7f3cb7ff5da5c80aaab3b7f649ee49110ac2f892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0232add6_16aa950d",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 8423,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-06-04T22:05:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "470dff4e_2ca2fdba",
       "revId": "7f3cb7ff5da5c80aaab3b7f649ee49110ac2f892",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +134,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ab03464_c95b67d8",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 8437,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-06-04T22:05:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8888904_033af4c2",
+      "revId": "7f3cb7ff5da5c80aaab3b7f649ee49110ac2f892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3973053d_58c61674",
@@ -105,6 +165,24 @@
       "writtenOn": "2026-06-04T20:58:30Z",
       "side": 1,
       "message": "Per style guide, please use `stencil !\u003d nullptr`.",
+      "revId": "7f3cb7ff5da5c80aaab3b7f649ee49110ac2f892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e15a922_d45d43c9",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 8443,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-06-04T22:05:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3973053d_58c61674",
       "revId": "7f3cb7ff5da5c80aaab3b7f649ee49110ac2f892",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -132,6 +210,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29e24a03_631c5800",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 8451,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-06-04T22:05:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52240a22_b1563021",
+      "range": {
+        "startLine": 8451,
+        "startChar": 12,
+        "endLine": 8451,
+        "endChar": 44
+      },
+      "revId": "7f3cb7ff5da5c80aaab3b7f649ee49110ac2f892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28608fec_48e9781c",
@@ -145,6 +247,24 @@
       "writtenOn": "2026-06-04T20:58:30Z",
       "side": 1,
       "message": "Per style guide, please use `framebuffer \u003d\u003d nullptr`.",
+      "revId": "7f3cb7ff5da5c80aaab3b7f649ee49110ac2f892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2cb4249_205e2a3f",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 8455,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-06-04T22:05:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28608fec_48e9781c",
       "revId": "7f3cb7ff5da5c80aaab3b7f649ee49110ac2f892",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -166,6 +286,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3c36ed3_db27713d",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 8469,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-06-04T22:05:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8e83047_b7a69bcc",
+      "revId": "7f3cb7ff5da5c80aaab3b7f649ee49110ac2f892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0b387be_54503616",
@@ -183,6 +321,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aee92d15_c8643fcc",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 8475,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-06-04T22:05:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0b387be_54503616",
+      "revId": "7f3cb7ff5da5c80aaab3b7f649ee49110ac2f892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59b71279_6674718d",
@@ -196,6 +352,30 @@
       "writtenOn": "2026-06-04T20:58:30Z",
       "side": 1,
       "message": "There\u0027s no memoryless plane here, please remove this part.",
+      "range": {
+        "startLine": 4889,
+        "startChar": 59,
+        "endLine": 4889,
+        "endChar": 73
+      },
+      "revId": "7f3cb7ff5da5c80aaab3b7f649ee49110ac2f892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f55454e8_f3330843",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 4889,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-06-04T22:05:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59b71279_6674718d",
       "range": {
         "startLine": 4889,
         "startChar": 59,
