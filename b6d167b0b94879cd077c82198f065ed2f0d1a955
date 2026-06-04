@@ -22,6 +22,30 @@
       },
       "revId": "b6d167b0b94879cd077c82198f065ed2f0d1a955",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f945963f_eb41cde8",
+        "filename": "src/libANGLE/CLKernel.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-06-04T18:55:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "920d43c1_40f76879",
+      "range": {
+        "startLine": 135,
+        "startChar": 31,
+        "endLine": 135,
+        "endChar": 48
+      },
+      "revId": "b6d167b0b94879cd077c82198f065ed2f0d1a955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
