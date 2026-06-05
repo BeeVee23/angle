@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9235853a_cb2cf552",
+        "filename": "src/libANGLE/renderer/BufferImpl.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-05T15:14:19Z",
+      "side": 1,
+      "message": "Acknowledged, my bad",
+      "parentUuid": "22fd5e4d_bae70cf4",
+      "revId": "57b96fb96dbe6f780bbaa8e1a3a2ca8f4ce4788d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fea1b10d_c6a681b9",
