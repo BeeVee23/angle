@@ -192,11 +192,11 @@ angle::Result StreamingVertexBufferInterface::storeDynamicAttribute(
 
     if (instances != 0 && divisor != 0)
     {
-        // The attribute is an instanced attribute and it's an draw instance call
-        // Extra number of elements are copied at the beginning to make sure
-        // the driver is referencing the correct data with non-zero baseInstance
-        checkedCount += UnsignedCeilDivide64(static_cast<uint64_t>(baseInstance),
-                                             static_cast<uint64_t>(divisor));
+        // The attribute is an instanced attribute and it's a draw instance call.
+        // We include space for the baseInstance offset to ensure that the driver
+        // references the correct data when drawing with a non-zero baseInstance.
+        checkedCount = UnsignedCeilDivide64(static_cast<uint64_t>(instances) + baseInstance,
+                                            static_cast<uint64_t>(divisor));
     }
 
     ANGLE_CHECK(GetImplAs<ContextD3D>(context), checkedCount.IsValid(),
