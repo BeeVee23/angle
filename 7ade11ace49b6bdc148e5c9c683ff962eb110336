@@ -22,6 +22,30 @@
       },
       "revId": "7ade11ace49b6bdc148e5c9c683ff962eb110336",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da4fd950_d9087b7f",
+        "filename": "src/libANGLE/renderer/d3d/d3d11/VertexBuffer11.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-06-05T16:05:23Z",
+      "side": 1,
+      "message": "Ah, nvm. The calculation changes elsewhere, maybe this sholud be an assert instead of CHECK though.",
+      "parentUuid": "119e879c_886b0658",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 81
+      },
+      "revId": "7ade11ace49b6bdc148e5c9c683ff962eb110336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
