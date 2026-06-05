@@ -16,6 +16,24 @@
       "message": "Style nit, feel free to dismiss or postpone until later CLs.\n\nBoolean parameters are discouraged for new code so a \"proper\" design would be to create an enum with two values like `KeepY` and `FlipY` (or something similar).\n\nTo not overcomplicate that, this function could for example be split in two based on the current call sites: `resetBackbuffer` with no params, and `setBackbufferFlipped` that sets `mBackbufferFlipY` to true unconditionally.",
       "revId": "0df6c4b679769da34a73e17e8b877b97447a9356",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f1379a8_035ed08a",
+        "filename": "src/libANGLE/renderer/metal/FrameBufferMtl.mm",
+        "patchSetId": 10
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-06-05T13:01:59Z",
+      "side": 1,
+      "message": "Thanks, I\u0027ll postpone for now.",
+      "parentUuid": "e76d66b1_2b1ef195",
+      "revId": "0df6c4b679769da34a73e17e8b877b97447a9356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
