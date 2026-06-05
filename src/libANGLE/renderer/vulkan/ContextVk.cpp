@@ -3821,6 +3821,8 @@ angle::Result ContextVk::submitCommands(const vk::Semaphore *signalSemaphore,
         dumpCommandStreamDiagnostics();
     }
 
+    WARN() << "\t mImagesToTransitionToForeign.size()=" << mImagesToTransitionToForeign.size()
+           << " reason=" << ToUnderlying(reason);
     // If there are foreign images to transition, issue the barrier now.
     if (!mImagesToTransitionToForeign.empty())
     {

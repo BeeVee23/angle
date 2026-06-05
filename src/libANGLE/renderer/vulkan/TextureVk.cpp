@@ -863,25 +863,6 @@ bool TextureVk::isMutableTextureConsistentlySpecifiedForFlush()
     return true;
 }
 
-bool TextureVk::updateMustBeFlushed(gl::LevelIndex textureLevelIndexGL,
-                                    angle::FormatID dstImageFormatID) const
-{
-    ASSERT(mImage);
-
-    // For EGLImages we should never stage the update since staged update is subject to thread
-    // racing bugs when two textures in different share groups are accessed at same time.
-    if (!mOwnsImage)
-    {
-        // EGLImage is always initialized upon creation and format should always renderable so that
-        // there is no format upgrade.
-        ASSERT(mImage->valid());
-        ASSERT(IsTextureLevelInAllocatedImage(*mImage, textureLevelIndexGL));
-        ASSERT(!IsTextureLevelRedefined(mRedefinedLevels, mState.getType(), textureLevelIndexGL));
-        return true;
-    }
-    return false;
-}
-
 bool TextureVk::updateMustBeStaged(gl::LevelIndex textureLevelIndexGL,
                                    angle::FormatID dstImageFormatID) const
 {
@@ -1104,10 +1085,8 @@ angle::Result TextureVk::ensureImageInitializedIfUpdatesNeedStageOrFlush(
     vk::ApplyImageUpdate applyUpdate,
     bool usesBufferForUpdate)
 {
-    bool mustFlush =
-        updateMustBeFlushed(level, vkFormat.getActualImageFormatID(getRequiredFormatSupport()));
     bool mustStage = applyUpdate == vk::ApplyImageUpdate::Defer;
-
+    WARN() << " enter";
     const bool canFlushStagedUpdates =
         !mustStage && mImage->valid() && mImage->hasBufferSourcedStagedUpdatesInAllLevels();
 
@@ -1115,7 +1094,7 @@ angle::Result TextureVk::ensureImageInitializedIfUpdatesNeedStageOrFlush(
     // flush immediately. This tries to avoid issue flush as each level is being provided which may
     // end up flushing out the staged clear that otherwise might able to be removed. It also helps
     // tracking all updates with just one VkEvent instead of one for each level.
-    if (mustFlush || canFlushStagedUpdates)
+    if (canFlushStagedUpdates)
     {
         ANGLE_TRY(ensureImageInitialized(contextVk, ImageMipLevels::EnabledLevels));
     }
@@ -1289,8 +1268,8 @@ angle::Result TextureVk::setSubImageImpl(const gl::Context *context,
         GLuint rowLengthPixels   = inputRowPitch / pixelSize * blockWidth;
         GLuint imageHeightPixels = inputDepthPitch / inputRowPitch * blockHeight;
 
-        if ((shouldUpdateBeFlushed(gl::LevelIndex(index.getLevelIndex()),
-                                   vkFormat.getActualImageFormatID(getRequiredFormatSupport()))) &&
+        if ((updateMustBeStaged(gl::LevelIndex(index.getLevelIndex()),
+                                vkFormat.getActualImageFormatID(getRequiredFormatSupport()))) &&
             isFastUnpackPossible(area, rowLengthPixels, imageHeightPixels, vkFormat, offsetBytes,
                                  bufferVkFormat, type))
         {
@@ -1334,7 +1313,8 @@ angle::Result TextureVk::setSubImageImpl(const gl::Context *context,
         // Return if stageSubresourceUpdate already applied the update
         return angle::Result::Continue;
     }
-
+    WARN() << " share context size = " << contextVk->getShareGroup()->getContexts().size()
+           << " mImage=" << mImage;
     // Some apps is assuming TexSubImage call will not use GPU to do data copy, thus not issuing
     // glFlush after glTexSubImage call and this works on native OpenGLES. In order to match native
     // OpenGLES driver behavior, we keep the updates staged if multiple contexts are used.
@@ -2483,10 +2463,20 @@ void TextureVk::releaseAndDeleteImageAndViews(ContextVk *contextVk)
 {
     if (mImage)
     {
+        WARN() << " mImage=" << mImage << " mOwnsImage=" << mOwnsImage
+               << " noStagedUpdate=" << mImage->verifyNoStagedUpdates();
         if (mOwnsImage)
         {
             releaseStagedUpdates(contextVk);
         }
+        else if (!mImage->verifyNoStagedUpdates())
+        {
+            WARN() << " mImage=" << mImage << " calling flushImageStagedUpdates";
+            (void)flushImageStagedUpdates(contextVk);
+            WARN() << " mImage=" << mImage << " calling submitStagedTextureUpdates";
+            (void)(contextVk->submitStagedTextureUpdates());
+        }
+        WARN() << " mImage=" << mImage << " calling releaseImage";
         releaseImage(contextVk);
         mImageObserverBinding.bind(nullptr);
         mFormatReinterpretability = vk::ImageFormatReinterpretability::ColorspaceOverrides;
@@ -4529,6 +4519,7 @@ void TextureVk::releaseImageViews(ContextVk *contextVk)
 
 void TextureVk::releaseStagedUpdates(ContextVk *contextVk)
 {
+    WARN() << " mImage=" << mImage;
     if (mImage)
     {
         mImage->releaseStagedUpdates(contextVk->getRenderer());

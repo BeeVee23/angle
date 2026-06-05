@@ -6156,6 +6156,7 @@ void ImageHelper::releaseImage(ContextVk *contextVk)
 
 void ImageHelper::releaseStagedUpdates(Renderer *renderer)
 {
+    WARN() << " mImage=" << this;
     assertSubresourceUpdateRefCountsConsistent();
 
     // Remove updates that never made it to the texture.
@@ -6163,6 +6164,7 @@ void ImageHelper::releaseStagedUpdates(Renderer *renderer)
     {
         while (!levelUpdates.empty())
         {
+            WARN() << " \t releasing stated update for mImage=" << this;
             levelUpdates.front().release(renderer);
             levelUpdates.pop_front();
         }
@@ -10046,7 +10048,7 @@ angle::Result ImageHelper::flushStagedUpdatesImpl(ContextVk *contextVk,
                                                   const gl::TexLevelMask &skipLevelsAllFaces)
 {
     Renderer *renderer = contextVk->getRenderer();
-
+    WARN() << " mImage=" << this;
     const angle::FormatID &actualformat   = getActualFormatID();
     const angle::FormatID &intendedFormat = getIntendedFormatID();
 
