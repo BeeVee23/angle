@@ -20,6 +20,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e23338fd_db1b37d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-05T16:19:58Z",
+      "side": 1,
+      "message": "Cody FYI.\n\nThe only blocker on this change is figuring out what the deal with SwiftShader is.",
+      "revId": "893bc0501145ff6a406f2174fe865113a2719c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4125e5f9_03d9445f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-05T16:19:58Z",
+      "side": 1,
+      "message": "I went to double-check myself, I noticed a few things when running on a Wayland session:\n\n* The test windows don\u0027t have a border or the top bar with the minimize/close buttons. It\u0027s not that big a deal, but it does look awkward, is that something you can fix? I imagine it\u0027s about setting some attributes when creating a window, but I\u0027m not familiar with Wayland.\n* Running with SwiftShader crashes. It might be a bug in SwiftShader or not, it\u0027s crashing because `libWaylandClient-\u003ewl_display_get_registry` is `nullptr` [here](https://source.chromium.org/chromium/chromium/src/+/main:third_party/swiftshader/src/WSI/WaylandSurfaceKHR.cpp;l\u003d51;drc\u003dfc53776f06ef029466a5228967bb65e9c61dc34c). Would you mind taking a look to see if it\u0027s something to be fixed in SwiftShader or if it\u0027s a bug in ANGLE\u0027s Wayland support?\n\nAlso, not a bug but FYI:\n\n* Running `./hello_triangle`, the window background is _transparent_ when using `--use-angle\u003dgl`. I think this one is expected, I see `HelloTriangle.cpp` sets the clear value to (0,0,0,0). Interesting to see this works now :)\n* Running `./hello_triangle`, I see the window scales with the setting I have in Gnome settings (under Display -\u003e Scale). This doesn\u0027t happen with `angle_use_wayland\u003dfalse`, I _think_ we can consider this a bugfix, but not sure.\n\nI don\u0027t have access to an X11 session anymore, so I couldn\u0027t test with that. `angle_use_wayland\u003dfalse` seems to work fine nevertheless.",
+      "parentUuid": "90a294ee_9647ded0",
+      "revId": "893bc0501145ff6a406f2174fe865113a2719c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1c996ad_6b3c6147",
         "filename": "gni/angle.gni",
         "patchSetId": 8
