@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f906b21_1edb0961",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-06-05T14:02:47Z",
+      "side": 1,
+      "message": "Should we remove it from the public [headers too](https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/include/GLES2/gl2ext_angle.h;l\u003d247-260;drc\u003da78cd473a492fa36c3e26360aec2c55a49eca5f2)? It would potentially break the compile of some users but we can just revert that part if needed.",
+      "revId": "8fc163f39ca3e8679602bfe75e5455c520f5e77a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
