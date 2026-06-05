@@ -416,6 +416,8 @@ void ShareGroupVk::finalizeImageLayoutInAllSharedContexts(vk::ImageHelper *image
     vk::ImageRenderPassUsage &ImageRenderPassUsage = image->getRenderPassUsage();
     if (ImageRenderPassUsage.hasAttachmentUsage() || image->isForeignImage())
     {
+        WARN() << "\tenter image=" << image
+               << " isReleasedToForeign:" << image->isReleasedToForeign() << " @line:" << __LINE__;
         for (auto context : mState.getContexts())
         {
             ContextVk *sharedContextVk = vk::GetImpl(context.second);
@@ -447,6 +449,7 @@ void ShareGroupVk::finalizeImageLayoutInAllSharedContexts(vk::ImageHelper *image
                 ASSERT(!sharedContextVk->hasForeignImagesToTransition());
             }
         }
+        WARN() << "\texit image=" << image << " @line:" << __LINE__;
     }
 }
 }  // namespace rx
