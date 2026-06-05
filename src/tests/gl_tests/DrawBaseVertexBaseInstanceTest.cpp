@@ -2042,6 +2042,83 @@ void main()
     EXPECT_PIXEL_RECT_EQ(w / 2 + 1, 0, w - (w / 2 + 1), h / 2, kData[kBaseInstance + 3]);
 }
 
+// Test that drawing with baseInstance and divisor where (instances mod divisor != 0) and
+// (baseInstance mod divisor != 0) does not cause an out-of-bounds write.
+TEST_P(DrawBaseVertexBaseInstanceTest_ES3, BaseInstanceDivisorOOB)
+{
+    ANGLE_SKIP_TEST_IF(!EnsureGLExtensionEnabled("GL_ANGLE_base_vertex_base_instance"));
+
+    constexpr char kVS[] = R"(#version 300 es
+in vec4 a_position;
+in vec4 a_color;
+out vec4 v_color;
+void main()
+{
+    v_color = a_color;
+    gl_Position = a_position;
+})";
+
+    constexpr char kFS[] = R"(#version 300 es
+precision mediump float;
+in vec4 v_color;
+out vec4 o_color;
+void main()
+{
+    o_color = v_color;
+})";
+
+    ANGLE_GL_PROGRAM(program, kVS, kFS);
+    glUseProgram(program);
+
+    GLint posLoc = glGetAttribLocation(program, "a_position");
+    GLint colLoc = glGetAttribLocation(program, "a_color");
+    ASSERT_NE(-1, posLoc);
+    ASSERT_NE(-1, colLoc);
+
+    const float positions[] = {
+        -1.0f, -1.0f, 0.0f, 1.0f, 1.0f, -1.0f, 0.0f, 1.0f,
+        -1.0f, 1.0f,  0.0f, 1.0f, 1.0f, 1.0f,  0.0f, 1.0f,
+    };
+    GLBuffer posBuffer;
+    glBindBuffer(GL_ARRAY_BUFFER, posBuffer);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(positions), positions, GL_STATIC_DRAW);
+    glEnableVertexAttribArray(posLoc);
+    glVertexAttribPointer(posLoc, 4, GL_FLOAT, GL_FALSE, 0, nullptr);
+
+    // Instanced color: divisor = 2, baseInstance = 1.
+    // Use GL_FLOAT 4-components (16 bytes per element).
+    // The dynamic streaming buffer grows by 1.5x (to 1.5MB/1,572,864 bytes) if a request exceeds
+    // 1MB. To bypass this 1.5x padding, we choose kInstances = 196615: reserveCount = ceil((196615
+    // + 1) / 2) = 98308 elements (1,572,928 bytes > 1.5MB). When the bug is present, copyCount =
+    // ceil(196615/2) + ceil(1/2) = 98309 elements (1,572,944 bytes). This exceeds the 1,572,928
+    // byte reallocated buffer size, triggering the safety bounds check.
+    constexpr GLsizei kInstances   = 196615;
+    constexpr GLuint kBaseInstance = 1;
+    constexpr GLuint kDivisor      = 2;
+    constexpr size_t kCopyCount =
+        rx::UnsignedCeilDivide(static_cast<unsigned int>(kInstances), kDivisor) +
+        rx::UnsignedCeilDivide(kBaseInstance, kDivisor);
+    constexpr float kColorValue  = 1.0f;
+    constexpr size_t kComponents = 4;
+
+    std::vector<float> colors(kCopyCount * kComponents, kColorValue);
+    GLBuffer colBuffer;
+    glBindBuffer(GL_ARRAY_BUFFER, colBuffer);
+    glBufferData(GL_ARRAY_BUFFER, colors.size() * sizeof(float), colors.data(), GL_DYNAMIC_DRAW);
+    glEnableVertexAttribArray(colLoc);
+    glVertexAttribPointer(colLoc, kComponents, GL_FLOAT, GL_FALSE, 0, nullptr);
+    glVertexAttribDivisor(colLoc, kDivisor);
+
+    const GLushort indices[] = {0, 1, 2, 1, 2, 3};
+    GLBuffer indexBuffer;
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, indexBuffer);
+    glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indices), indices, GL_STATIC_DRAW);
+
+    glDrawElementsInstancedBaseVertexBaseInstanceANGLE(GL_TRIANGLES, 6, GL_UNSIGNED_SHORT, nullptr,
+                                                       kInstances, 0, kBaseInstance);
+    ASSERT_GL_NO_ERROR();
+}
+
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(DrawBaseVertexBaseInstanceTest);
 
 #define ANGLE_ALL_BASEVERTEXBASEINTANCE_TEST_PLATFORMS_ES3                                 \
