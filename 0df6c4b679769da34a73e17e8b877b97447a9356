@@ -34,6 +34,24 @@
       "parentUuid": "e76d66b1_2b1ef195",
       "revId": "0df6c4b679769da34a73e17e8b877b97447a9356",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db0a72d5_3ee617d0",
+        "filename": "src/libANGLE/renderer/metal/FrameBufferMtl.mm",
+        "patchSetId": 10
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-06-05T13:05:27Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9f1379a8_035ed08a",
+      "revId": "0df6c4b679769da34a73e17e8b877b97447a9356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
