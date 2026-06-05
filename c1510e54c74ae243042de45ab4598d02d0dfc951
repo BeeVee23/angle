@@ -39,6 +39,30 @@
       },
       "revId": "c1510e54c74ae243042de45ab4598d02d0dfc951",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3c52858_d5ba069d",
+        "filename": "src/tests/gl_tests/DrawBaseVertexBaseInstanceTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2094,
+      "author": {
+        "id": 1398953
+      },
+      "writtenOn": "2026-06-05T14:59:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7df58330_8d715881",
+      "range": {
+        "startLine": 2094,
+        "startChar": 37,
+        "endLine": 2094,
+        "endChar": 44
+      },
+      "revId": "c1510e54c74ae243042de45ab4598d02d0dfc951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
