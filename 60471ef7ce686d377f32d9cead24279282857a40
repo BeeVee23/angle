@@ -94,6 +94,30 @@
       },
       "revId": "60471ef7ce686d377f32d9cead24279282857a40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70383cd6_0ddff666",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-06-05T13:55:26Z",
+      "side": 1,
+      "message": "Can we leave it in to keep this code simple?  You\u0027re right that there should be very few cycles in it, but it will be common across all platforms.  If you really want to eliminate loader/shim code, you should include `libGLESv2.so` too, right?  If you want to do that, add the additional library with a comment explaining why.",
+      "parentUuid": "e03aacf6_a2bd2f20",
+      "range": {
+        "startLine": 705,
+        "startChar": 22,
+        "endLine": 705,
+        "endChar": 51
+      },
+      "revId": "60471ef7ce686d377f32d9cead24279282857a40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
