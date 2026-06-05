@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90a294ee_9647ded0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-05T15:42:39Z",
+      "side": 1,
+      "message": "Nice! Could I please ask you to confirm that running `angle_end2end_tests` or for example `./hello_triangle` on both an X11 and a Wayland session work fine? We recently noticed that after the wayland support landed that we couldn\u0027t run tests on Wayland sessions anymore (fixed in https://chromium-review.git.corp.google.com/c/angle/angle/+/7894460)",
+      "revId": "893bc0501145ff6a406f2174fe865113a2719c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1c996ad_6b3c6147",
+        "filename": "gni/angle.gni",
+        "patchSetId": 8
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-05T15:42:39Z",
+      "side": 1,
+      "message": "```suggestion\n  # Win MSVC. X11 or Wayland required on Linux.\n```",
+      "revId": "893bc0501145ff6a406f2174fe865113a2719c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73bc982d_8d5332d1",
+        "filename": "src/libANGLE/renderer/wgpu/DisplayWgpu.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-05T15:42:39Z",
+      "side": 1,
+      "message": "If `EGL_PLATFORM_ANGLE_NATIVE_PLATFORM_TYPE_ANGLE` is not set, should this default to X11 or Wayland automatically like the front-end does?",
+      "revId": "893bc0501145ff6a406f2174fe865113a2719c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9756393a_fb9e87c4",
+        "filename": "util/linux/LinuxWindow.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-05T15:42:39Z",
+      "side": 1,
+      "message": "nit: A little deduplication\n\n```suggestion\n#    if defined(ANGLE_USE_WAYLAND)\n    bool preferWayland \u003d true;\n#        if defined(ANGLE_USE_X11)\n    // Break the X11/Wayland tie the same way the EGL backend does in\n    // Display::GetPlatformTypeFromEnvironment(): a non-empty WAYLAND_DISPLAY\n    // selects Wayland, so the window system matches the chosen ANGLE display\n    // backend on mixed (X11 + Wayland) builds. X11-only sessions (e.g. Xvfb)\n    // leave WAYLAND_DISPLAY unset, so X11 is still used there.\n    preferWayland \u003d !angle::GetEnvironmentVar(\"WAYLAND_DISPLAY\").empty() \u0026\u0026 IsWaylandWindowAvailable();\n#        endif\n    if (preferWayland)\n    {\n        return new WaylandWindow(nativeDisplay);\n    }\n#    endif\n#    if defined(ANGLE_USE_X11)\n    if (IsX11WindowAvailable())\n    {\n        return CreateX11Window();\n    }\n#    endif\n    return nullptr;\n```",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 10
+      },
+      "revId": "893bc0501145ff6a406f2174fe865113a2719c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
