@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51ecd759_2e9eef2e",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1343,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-05T15:30:58Z",
+      "side": 1,
+      "message": "In `ensureImageInitializedIfUpdatesNeedStageOrFlush`, or rather `updateMustBeFlushed` specifically, there is logic about how updates to !owned images must be flushed. With this change, that\u0027s no longer done if there are other (unrelated) contexts in the share group.\n\nCould you please dig into that a little and replicate existing tests where `updateMustBeFlushed()` returns true and simply add a shared context to them and make sure they still pass? This is one of those things that only rare apps that use EGL images and multiple contexts may hit, it\u0027s best to be extra careful.",
+      "revId": "03ea0401a210637d7a279db54e503057038fb0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
