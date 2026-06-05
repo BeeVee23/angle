@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f57b4096_d9d5ab7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323140
+      },
+      "writtenOn": "2026-06-05T06:10:12Z",
+      "side": 1,
+      "message": "Accept Gerrit-suggested reviewer -\u003e Geoff to review, please.\n\n(Failing trybots passed on retry.)",
+      "revId": "91a51d4d4207547956ddea517d7541c8ca69be73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
