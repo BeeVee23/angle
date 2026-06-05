@@ -34,6 +34,24 @@
       "parentUuid": "223b310c_1071318e",
       "revId": "627c32221412f58bb2138ac7a213a5d920bc4ae3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03847984_57f8881f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-05T14:38:24Z",
+      "side": 1,
+      "message": "Thanks. I have the test, and ended up putting your fix in it to verify and long story short you can abandon this change, I\u0027ve put up this one: https://chromium-review.git.corp.google.com/c/angle/angle/+/7901643",
+      "parentUuid": "e656941e_b39e84bf",
+      "revId": "627c32221412f58bb2138ac7a213a5d920bc4ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
