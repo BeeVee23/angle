@@ -70,6 +70,30 @@
       },
       "revId": "60471ef7ce686d377f32d9cead24279282857a40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e03aacf6_a2bd2f20",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 4313932
+      },
+      "writtenOn": "2026-06-05T04:32:35Z",
+      "side": 1,
+      "message": "\"libGLESv1_CM.so\" is just the loader of GLES1 like \"libGLESv2.so\" of higher GLES version.\n\nI just wanted to parse only the vendor user mode graphics drivers with this regular expression.\n\nThe user mode graphics drivers names are as follows:\nqcom adreno: \nlibGLESv1_CM_adreno.so\nlibGLESv2_adreno.so\n\nlsi exynos: \nlibGLESv2_samsung.so\nlibGLESv1_CM_samsung.so",
+      "parentUuid": "e3b15773_c7c71afe",
+      "range": {
+        "startLine": 705,
+        "startChar": 22,
+        "endLine": 705,
+        "endChar": 51
+      },
+      "revId": "60471ef7ce686d377f32d9cead24279282857a40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
