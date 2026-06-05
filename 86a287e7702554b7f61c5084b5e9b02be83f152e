@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90de8c3d_e13c6d40",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-05T19:45:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86ded423_5100c9f2",
+      "range": {
+        "startLine": 422,
+        "startChar": 21,
+        "endLine": 422,
+        "endChar": 39
+      },
+      "revId": "86a287e7702554b7f61c5084b5e9b02be83f152e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3f5dd6e_afd99641",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f4bc8cb_2965b534",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-05T19:45:54Z",
+      "side": 1,
+      "message": "The information is not always available. If this is not a cube map, the other faces are always 0, so this works even if it\u0027s a little redundant. We could optimize this later, but for the sake of fixing the security bug I\u0027d rather not experiment with this risky code :-S",
+      "parentUuid": "a3f5dd6e_afd99641",
+      "range": {
+        "startLine": 423,
+        "startChar": 0,
+        "endLine": 426,
+        "endChar": 5
+      },
+      "revId": "86a287e7702554b7f61c5084b5e9b02be83f152e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1caad2da_547fc180",
@@ -60,6 +108,30 @@
       "writtenOn": "2026-06-05T19:18:08Z",
       "side": 1,
       "message": "nit: `skipLevelsAnyFace`?",
+      "range": {
+        "startLine": 10387,
+        "startChar": 27,
+        "endLine": 10387,
+        "endChar": 45
+      },
+      "revId": "86a287e7702554b7f61c5084b5e9b02be83f152e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "240e2d7c_a8cf1c7d",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 10387,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-05T19:45:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1caad2da_547fc180",
       "range": {
         "startLine": 10387,
         "startChar": 27,
@@ -117,6 +189,30 @@
           ]
         }
       ],
+      "revId": "86a287e7702554b7f61c5084b5e9b02be83f152e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83fe247f_9e054edc",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 15120,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-05T19:45:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce99a19f_2707fae3",
+      "range": {
+        "startLine": 15120,
+        "startChar": 31,
+        "endLine": 15120,
+        "endChar": 68
+      },
       "revId": "86a287e7702554b7f61c5084b5e9b02be83f152e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
