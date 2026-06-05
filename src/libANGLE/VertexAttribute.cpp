@@ -7,6 +7,7 @@
 //
 
 #include "libANGLE/VertexAttribute.h"
+#include "common/mathutil.h"
 
 namespace gl
 {
@@ -139,19 +140,25 @@ GLintptr ComputeVertexAttributeOffset(const VertexAttribute &attrib, const Verte
     return attrib.relativeOffset + binding.getOffset();
 }
 
-size_t ComputeVertexBindingElementCount(GLuint divisor, uint64_t drawCount, size_t instanceCount)
+size_t ComputeVertexBindingElementCount(GLuint divisor,
+                                        uint64_t drawCount,
+                                        size_t instanceCount,
+                                        uint64_t baseInstance)
 {
     // For instanced rendering, we draw "instanceDrawCount" sets of "vertexDrawCount" vertices.
     //
     // A vertex attribute with a positive divisor loads one instanced vertex for every set of
     // non-instanced vertices, and the instanced vertex index advances once every "mDivisor"
     // instances.
-    if (instanceCount > 0 && divisor > 0)
+    if (divisor > 0)
     {
-        // When instanceDrawCount is not a multiple attrib.divisor, the division must round up.
-        // For instance, with 5 non-instanced vertices and a divisor equal to 3, we need 2 instanced
-        // vertices.
-        return (instanceCount + divisor - 1u) / divisor;
+        // For instanced attributes, even if the draw call is non-instanced (instanceCount = 0),
+        // we still draw 1 instance.
+        size_t clampedInstanceCount = std::max(instanceCount, static_cast<size_t>(1));
+        angle::CheckedNumeric<size_t> checkedElementCount = baseInstance;
+        checkedElementCount += static_cast<size_t>(rx::UnsignedCeilDivide64(
+            static_cast<uint64_t>(clampedInstanceCount), static_cast<uint64_t>(divisor)));
+        return checkedElementCount.ValueOrDie();
     }
 
     // Ensure that drawCount can always fit into a size_t. This should also be validated by
