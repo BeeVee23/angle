@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76927dfd_583cc6a4",
+        "filename": "src/libANGLE/renderer/d3d/d3d11/VertexBuffer11.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1398953
+      },
+      "writtenOn": "2026-06-05T22:00:16Z",
+      "side": 1,
+      "message": "changed to assert",
+      "parentUuid": "da4fd950_d9087b7f",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 81
+      },
+      "revId": "7ade11ace49b6bdc148e5c9c683ff962eb110336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e9056cb_aa68f3f8",
@@ -78,6 +102,30 @@
       "writtenOn": "2026-06-05T16:45:05Z",
       "side": 1,
       "message": "nit: Once the CL lands, the comments have already bitrotten. So you can be a bit more generic in the code:\n\n```suggestion\n// Test that drawing with baseInstance and divisor where (instances mod divisor !\u003d 0) and\n// (baseInstance mod divisor !\u003d 0) works.\nTEST_P(DrawBaseVertexBaseInstanceTest_ES3, DivisorDoesNotDivideBaseInstance)\n```",
+      "range": {
+        "startLine": 2045,
+        "startChar": 0,
+        "endLine": 2047,
+        "endChar": 66
+      },
+      "revId": "7ade11ace49b6bdc148e5c9c683ff962eb110336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d481fb4c_46b69dd9",
+        "filename": "src/tests/gl_tests/DrawBaseVertexBaseInstanceTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2047,
+      "author": {
+        "id": 1398953
+      },
+      "writtenOn": "2026-06-05T22:00:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e9056cb_aa68f3f8",
       "range": {
         "startLine": 2045,
         "startChar": 0,
@@ -111,6 +159,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2d67bde_45996a6b",
+        "filename": "src/tests/gl_tests/DrawBaseVertexBaseInstanceTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2094,
+      "author": {
+        "id": 1398953
+      },
+      "writtenOn": "2026-06-05T22:00:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8821978_a49d4c08",
+      "range": {
+        "startLine": 2090,
+        "startChar": 0,
+        "endLine": 2094,
+        "endChar": 72
+      },
+      "revId": "7ade11ace49b6bdc148e5c9c683ff962eb110336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e10e21a5_bf328aa7",
@@ -124,6 +196,24 @@
       "writtenOn": "2026-06-05T16:45:05Z",
       "side": 1,
       "message": "While making sure the test doesn\u0027t crash is good, it\u0027s best to verify that the operation functionally succeeded as well. Otherwise an implementation that just does nothing also passes the test, right? You\u0027d need to tweak the shader a little and get creative with `gl_InstanceID`/`gl_VertexID` in a way that verifies the draw call did in fact draw that many instances with the appropriate base instance.\n\nSee for example the `BaseInstanceLargeDivisor` test above or `InstanceIDDoesNotIncludeBaseInstance`.",
+      "revId": "7ade11ace49b6bdc148e5c9c683ff962eb110336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8cf2fac_7c65b6f2",
+        "filename": "src/tests/gl_tests/DrawBaseVertexBaseInstanceTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2119,
+      "author": {
+        "id": 1398953
+      },
+      "writtenOn": "2026-06-05T22:00:16Z",
+      "side": 1,
+      "message": "good point. actually found a bug in the current code thanks to your suggestion. 😊 \n\nThe formula for calculating the vertex buffer allocation and copy size was incorrect in several locations. According to the spec (https://chromium.googlesource.com/angle/angle/+/refs/heads/main/extensions/ANGLE_base_vertex_base_instance.txt#57): \"\u003cbaseInstance\u003e specifies the first element within the instanced vertex attributes.\" Note that it says `element`, meaning we should not divide `baseInstance` by the divisor when calculating the required buffer size.\nI\u0027ve updated the CL to:\n1. Fix this math across the D3D11 backend using a unified helper `gl::ComputeVertexBindingElementCount`.\n2. Update the test to draw 4 instances side-by-side as vertical columns, verifying that each instance correctly displays the color corresponding to the formula `baseInstance + floor(gl_InstanceID / divisor)`. This ensures that the draw call is fully functional.",
+      "parentUuid": "e10e21a5_bf328aa7",
       "revId": "7ade11ace49b6bdc148e5c9c683ff962eb110336",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
