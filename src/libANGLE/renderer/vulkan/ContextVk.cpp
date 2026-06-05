@@ -3821,6 +3821,8 @@ angle::Result ContextVk::submitCommands(const vk::Semaphore *signalSemaphore,
         dumpCommandStreamDiagnostics();
     }
 
+    WARN() << "\tenter mImagesToTransitionToForeign.size()=" << mImagesToTransitionToForeign.size()
+           << " reason=" << ToUnderlying(reason);
     // If there are foreign images to transition, issue the barrier now.
     if (!mImagesToTransitionToForeign.empty())
     {
@@ -3896,6 +3898,7 @@ angle::Result ContextVk::submitCommands(const vk::Semaphore *signalSemaphore,
         mShareGroupVk->pruneDefaultBufferPools();
     }
 
+    WARN() << "\texit";
     return angle::Result::Continue;
 }
 
@@ -8318,6 +8321,7 @@ angle::Result ContextVk::flushAndSubmitOutsideRenderPassCommands(QueueSubmitReas
     ASSERT(mLastFlushedQueueSerial.valid());
     ASSERT(QueueSerialsHaveDifferentIndexOrSmaller(mLastSubmittedQueueSerial,
                                                    mLastFlushedQueueSerial));
+    finalizeAllForeignImages();
     return submitCommands(nullptr, nullptr, reason);
 }
 

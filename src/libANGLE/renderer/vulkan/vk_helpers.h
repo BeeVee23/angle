@@ -3210,6 +3210,7 @@ class ImageHelper final : public Resource, public angle::Subject
         return (mSubresourcesWrittenSinceBarrier[level] & layerMask) != 0;
     }
 
+  public:
     bool verifyNoStagedUpdates() const;
 
     // If the image has emulated channels, we clear them once so as not to leave garbage on those
