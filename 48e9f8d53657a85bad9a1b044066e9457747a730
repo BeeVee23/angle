@@ -16,6 +16,40 @@
       "message": "Hello,\nCould you please take a look?",
       "revId": "48e9f8d53657a85bad9a1b044066e9457747a730",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25a08d11_36b1a03b",
+        "filename": "gni/angle.gni",
+        "patchSetId": 15
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-05T19:57:39Z",
+      "side": 1,
+      "message": "This feature should definitely be restricted to `angle_assert_always_on`. Despite the arguments in the comment, we _don\u0027t_ want to enable it for standalone release builds. We need every last bit of performance in ANGLE outside Chromium usage and in some of those contexts security is not a concern. Any person/bot who wants to measure performance with it enabled can enable the feature.\n\nIt\u0027s great to have it on the bots which do enable assertions!",
+      "revId": "48e9f8d53657a85bad9a1b044066e9457747a730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f4b7d19_69af13e1",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 5902,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-05T19:57:39Z",
+      "side": 1,
+      "message": "Geoff, shouldn\u0027t this return OOM in the front-end due to the \u003c1GB texture size limit before it gets to allocating anything?",
+      "revId": "48e9f8d53657a85bad9a1b044066e9457747a730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
