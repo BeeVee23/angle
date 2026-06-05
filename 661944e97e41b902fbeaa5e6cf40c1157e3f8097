@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "745ed7cd_d6ae75ce",
+        "filename": "src/libANGLE/renderer/BufferImpl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-06-05T00:12:34Z",
+      "side": 1,
+      "message": "`gl::EGLClientBufferUsed` was replaced with `gl::ZeroFillRequired`",
+      "parentUuid": "ad1acc95_2760e3b4",
+      "revId": "661944e97e41b902fbeaa5e6cf40c1157e3f8097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57db81b5_b7cbcc8d",

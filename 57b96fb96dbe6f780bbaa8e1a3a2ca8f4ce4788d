@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "22fd5e4d_bae70cf4",
+        "filename": "src/libANGLE/renderer/BufferImpl.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-06-05T00:12:34Z",
+      "side": 1,
+      "message": "It looks like `BufferVk` uses `clientBuffer` for `setExternalBufferData()`.\n\n`gl::EGLClientBufferUsed` was replaced with `gl::ZeroFillRequired`",
+      "parentUuid": "8ba206e7_379c836a",
+      "revId": "57b96fb96dbe6f780bbaa8e1a3a2ca8f4ce4788d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fea1b10d_c6a681b9",
         "filename": "src/libANGLE/renderer/d3d/d3d11/Buffer11.cpp",
         "patchSetId": 10
@@ -31,6 +49,30 @@
       "writtenOn": "2026-06-04T17:29:17Z",
       "side": 1,
       "message": "This logic is now duplicated across all backend, why not keep this logic in front end and turn it into something like `ZeroFillRequired::Yes`/`ZeroFillRequired::No` and pass down to backend in place of `gl::EGLClientBufferUsed clientBufferUsed`?",
+      "range": {
+        "startLine": 362,
+        "startChar": 4,
+        "endLine": 363,
+        "endChar": 87
+      },
+      "revId": "57b96fb96dbe6f780bbaa8e1a3a2ca8f4ce4788d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94e16922_b79340cf",
+        "filename": "src/libANGLE/renderer/d3d/d3d11/Buffer11.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-06-05T00:12:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fea1b10d_c6a681b9",
       "range": {
         "startLine": 362,
         "startChar": 4,
