@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86ded423_5100c9f2",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-06-05T19:18:08Z",
+      "side": 1,
+      "message": "nit: `skipLevelsAnyFace`?",
+      "range": {
+        "startLine": 422,
+        "startChar": 21,
+        "endLine": 422,
+        "endChar": 39
+      },
+      "revId": "86a287e7702554b7f61c5084b5e9b02be83f152e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3f5dd6e_afd99641",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-06-05T19:18:08Z",
+      "side": 1,
+      "message": "Should we check here if the texture type is `CubeMap`?",
+      "range": {
+        "startLine": 423,
+        "startChar": 0,
+        "endLine": 426,
+        "endChar": 5
+      },
+      "revId": "86a287e7702554b7f61c5084b5e9b02be83f152e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1caad2da_547fc180",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 10387,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-06-05T19:18:08Z",
+      "side": 1,
+      "message": "nit: `skipLevelsAnyFace`?",
+      "range": {
+        "startLine": 10387,
+        "startChar": 27,
+        "endLine": 10387,
+        "endChar": 45
+      },
+      "revId": "86a287e7702554b7f61c5084b5e9b02be83f152e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce99a19f_2707fae3",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 15120,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-06-05T19:18:08Z",
+      "side": 1,
+      "message": "nit: `GLenum` for this?",
+      "range": {
+        "startLine": 15120,
+        "startChar": 31,
+        "endLine": 15120,
+        "endChar": 68
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "46958f27_fd8aad47",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tests/gl_tests/TextureTest.cpp",
+              "range": {
+                "startLine": 15119,
+                "startChar": 0,
+                "endLine": 15121,
+                "endChar": 0
+              },
+              "replacement": "        GLenum cubeFace \u003d GL_TEXTURE_CUBE_MAP_POSITIVE_X + face;\n        glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, cubeFace, cube, 1);\n"
+            },
+            {
+              "path": "src/tests/gl_tests/TextureTest.cpp",
+              "range": {
+                "startLine": 15122,
+                "startChar": 0,
+                "endLine": 15125,
+                "endChar": 0
+              },
+              "replacement": "                             cubeFace \u003d\u003d GL_TEXTURE_CUBE_MAP_NEGATIVE_X ? GLColor::green\n                                                                        : GLColor::red);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "86a287e7702554b7f61c5084b5e9b02be83f152e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
