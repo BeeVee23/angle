@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24d85df7_2624e832",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-06-05T14:23:04Z",
+      "side": 1,
+      "message": "You can press the \"CQ Dry Run\" button to at the top right to trigger the bots",
+      "revId": "c1510e54c74ae243042de45ab4598d02d0dfc951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7df58330_8d715881",
+        "filename": "src/tests/gl_tests/DrawBaseVertexBaseInstanceTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2094,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-06-05T14:23:04Z",
+      "side": 1,
+      "message": "I suspect this is too large of a value to test easily. Looks like the native GL drivers get a context loss.",
+      "range": {
+        "startLine": 2094,
+        "startChar": 37,
+        "endLine": 2094,
+        "endChar": 44
+      },
+      "revId": "c1510e54c74ae243042de45ab4598d02d0dfc951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
