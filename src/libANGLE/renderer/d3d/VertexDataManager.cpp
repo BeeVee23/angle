@@ -518,17 +518,8 @@ angle::Result VertexDataManager::reserveSpaceForAttrib(const gl::Context *contex
     {
         // Vertices do not apply the 'start' offset when the divisor is non-zero even when doing
         // a non-instanced draw call
-        size_t firstVertexIndex = binding.getDivisor() > 0
-                                      ? static_cast<size_t>(UnsignedCeilDivide64(
-                                            static_cast<uint64_t>(baseInstance),
-                                            static_cast<uint64_t>(binding.getDivisor())))
-                                      : static_cast<size_t>(start);
-        angle::CheckedNumeric<int64_t> checkedMaxVertexCount(firstVertexIndex);
-        checkedMaxVertexCount += totalCount;
-        ANGLE_CHECK(GetImplAs<ContextD3D>(context), checkedMaxVertexCount.IsValid(),
-                    gl::err::kInsufficientVertexBufferSize, GL_INVALID_OPERATION);
-
-        int64_t maxVertexCount = checkedMaxVertexCount.ValueOrDie();
+        size_t maxVertexCount = gl::ComputeVertexBindingElementCount(
+            binding.getDivisor(), static_cast<uint64_t>(start) + count, instances, baseInstance);
         int64_t maxByte        = GetMaxAttributeByteOffsetForDraw(attrib, binding, maxVertexCount);
 
         ASSERT(bufferD3D->getSize() <= static_cast<size_t>(std::numeric_limits<int64_t>::max()));
@@ -559,10 +550,7 @@ angle::Result VertexDataManager::storeDynamicAttrib(const gl::Context *context,
 
     // Instanced vertices do not apply the 'start' offset
     size_t firstVertexIndex =
-        (binding.getDivisor() > 0 ? static_cast<size_t>(UnsignedCeilDivide64(
-                                        static_cast<uint64_t>(baseInstance),
-                                        static_cast<uint64_t>(binding.getDivisor())))
-                                  : static_cast<size_t>(start));
+        (binding.getDivisor() > 0 ? static_cast<size_t>(baseInstance) : static_cast<size_t>(start));
 
     // Compute source data pointer
     const uint8_t *sourceData = nullptr;
