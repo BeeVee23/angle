@@ -6,6 +6,8 @@
 
 // EGLRobustnessTest.cpp: tests for EGL_EXT_create_context_robustness
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -803,10 +805,10 @@ void main() {
     glDispatchCompute(8192, 1, 1);
 
     glMemoryBarrier(GL_BUFFER_UPDATE_BARRIER_BIT);
-    uint32_t bufferDataOut[kBufferSize] = {};
+    std::array<uint32_t, kBufferSize> bufferDataOut = {};
     const uint32_t *ptr                 = reinterpret_cast<uint32_t *>(
         glMapBufferRange(GL_SHADER_STORAGE_BUFFER, 0, sizeof(kBufferData), GL_MAP_READ_BIT));
-    memcpy(bufferDataOut, ptr, sizeof(kBufferData));
+    memcpy(bufferDataOut.data(), ptr, sizeof(kBufferData));
     glUnmapBuffer(GL_SHADER_STORAGE_BUFFER);
 
     for (uint32_t index = 0; index < kBufferSize; ++index)
@@ -853,10 +855,10 @@ void main() {
     glDispatchCompute(8192, 1, 1);
 
     glMemoryBarrier(GL_BUFFER_UPDATE_BARRIER_BIT);
-    uint32_t bufferDataOut[kBufferSize] = {};
+    std::array<uint32_t, kBufferSize> bufferDataOut = {};
     const uint32_t *ptr                 = reinterpret_cast<uint32_t *>(
         glMapBufferRange(GL_SHADER_STORAGE_BUFFER, 0, sizeof(kBufferData), GL_MAP_READ_BIT));
-    memcpy(bufferDataOut, ptr, sizeof(kBufferData));
+    memcpy(bufferDataOut.data(), ptr, sizeof(kBufferData));
     glUnmapBuffer(GL_SHADER_STORAGE_BUFFER);
 
     for (uint32_t index = 0; index < kBufferSize; ++index)

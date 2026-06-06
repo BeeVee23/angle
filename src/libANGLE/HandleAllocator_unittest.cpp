@@ -6,6 +6,8 @@
 // Unit tests for HandleAllocator.
 //
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -137,7 +139,7 @@ TEST(HandleAllocatorTest, SortedOrderHandle)
 
     allocator.reserve(3);
 
-    GLuint allocatedList[5];
+    std::array<GLuint, 5> allocatedList;
     for (GLuint count = 0; count < 5; count++)
     {
         EXPECT_TRUE(allocator.allocate(&allocatedList[count]));
@@ -301,7 +303,7 @@ TEST(HandleAllocatorTest, ReleaseThenReuseInFIFO)
     gl::HandleAllocator allocator(1000);
 
     // Allocate handles 1-11. The next unallocated index is 12.
-    GLuint handles[11];
+    std::array<GLuint, 11> handles;
     for (int i = 0; i < 11; i++)
     {
         EXPECT_TRUE(allocator.allocate(&handles[i]));

@@ -4,6 +4,9 @@
 // found in the LICENSE file.
 //
 
+#include <array>
+#include "common/span.h"
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -802,17 +805,35 @@ void main()
             glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
             glDrawArrays(GL_TRIANGLES, 0, 6);
 
-            GLubyte actualPixels[destRes * destRes * 4];
-            glReadPixels(0, 0, destRes, destRes, GL_RGBA, GL_UNSIGNED_BYTE, actualPixels);
+            std::array<GLubyte, destRes * destRes * 4> actualPixels;
+            glReadPixels(0, 0, destRes, destRes, GL_RGBA, GL_UNSIGNED_BYTE, actualPixels.data());
             const GLfloat eps = 0.002;
             std::vector<GLfloat> expectedMin;
             std::vector<GLfloat> expectedMax;
             if (filterMode == GL_NEAREST)
             {
-                GLfloat init[] = {d00, d00, d10, d10, d00, d00, d10, d10,
-                                  d01, d01, d11, d11, d01, d01, d11, d11};
-                expectedMin.insert(expectedMin.begin(), init, init + 16);
-                expectedMax.insert(expectedMax.begin(), init, init + 16);
+                auto init = std::to_array<GLfloat>({
+                    d00,
+                    d00,
+                    d10,
+                    d10,
+                    d00,
+                    d00,
+                    d10,
+                    d10,
+                    d01,
+                    d01,
+                    d11,
+                    d11,
+                    d01,
+                    d01,
+                    d11,
+                    d11,
+                });
+                expectedMin.insert(expectedMin.begin(), init.data(),
+                                   angle::Span<GLfloat>(init).subspan(16u).data());
+                expectedMax.insert(expectedMax.begin(), init.data(),
+                                   angle::Span<GLfloat>(init).subspan(16u).data());
 
                 for (int i = 0; i < 16; i++)
                 {
@@ -822,16 +843,46 @@ void main()
             }
             else
             {
-                GLfloat initMin[] = {
-                    d00 - eps, d00, d00, d10 - eps, d00,       d00, d00, d10,
-                    d00,       d00, d00, d10,       d01 - eps, d01, d01, d11 - eps,
-                };
-                GLfloat initMax[] = {
-                    d00 + eps, d10, d10, d10 + eps, d01,       d11, d11, d11,
-                    d01,       d11, d11, d11,       d01 + eps, d11, d11, d11 + eps,
-                };
-                expectedMin.insert(expectedMin.begin(), initMin, initMin + 16);
-                expectedMax.insert(expectedMax.begin(), initMax, initMax + 16);
+                auto initMin = std::to_array<GLfloat>({
+                    d00 - eps,
+                    d00,
+                    d00,
+                    d10 - eps,
+                    d00,
+                    d00,
+                    d00,
+                    d10,
+                    d00,
+                    d00,
+                    d00,
+                    d10,
+                    d01 - eps,
+                    d01,
+                    d01,
+                    d11 - eps,
+                });
+                auto initMax = std::to_array<GLfloat>({
+                    d00 + eps,
+                    d10,
+                    d10,
+                    d10 + eps,
+                    d01,
+                    d11,
+                    d11,
+                    d11,
+                    d01,
+                    d11,
+                    d11,
+                    d11,
+                    d01 + eps,
+                    d11,
+                    d11,
+                    d11 + eps,
+                });
+                expectedMin.insert(expectedMin.begin(), initMin.data(),
+                                   angle::Span<GLfloat>(initMin).subspan(16u).data());
+                expectedMax.insert(expectedMax.begin(), initMax.data(),
+                                   angle::Span<GLfloat>(initMax).subspan(16u).data());
             }
             for (int yy = 0; yy < destRes; ++yy)
             {
@@ -912,14 +963,15 @@ TEST_P(DepthStencilFormatsTest, DepthBuffer24)
 
 TEST_P(DepthStencilFormatsTestES3, DrawWithDepth16)
 {
-    GLushort data[16];
+    std::array<GLushort, 16> data;
     for (unsigned int i = 0; i < 16; i++)
     {
         data[i] = std::numeric_limits<GLushort>::max();
     }
     glBindTexture(GL_TEXTURE_2D, mTexture);
     glTexStorage2D(GL_TEXTURE_2D, 1, GL_DEPTH_COMPONENT16, 4, 4);
-    glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, 4, 4, GL_DEPTH_COMPONENT, GL_UNSIGNED_SHORT, data);
+    glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, 4, 4, GL_DEPTH_COMPONENT, GL_UNSIGNED_SHORT,
+                    data.data());
 
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);

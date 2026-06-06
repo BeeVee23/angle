@@ -7,6 +7,8 @@
 // Note that for binary blob data only a checksum is stored so that
 // a lossless  deserialization is not supported.
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -59,8 +61,8 @@ void JsonSerializer::addBlobWithMax(const std::string &name,
                                     angle::Span<const uint8_t> blob,
                                     size_t maxSerializedLength)
 {
-    unsigned char hash[angle::base::kSHA1Length];
-    angle::base::SHA1HashBytes(blob.data(), blob.size(), hash);
+    std::array<unsigned char, angle::base::kSHA1Length> hash;
+    angle::base::SHA1HashBytes(blob.data(), blob.size(), hash.data());
     std::ostringstream os;
 
     // Since we don't want to de-serialize the data we just store a checksum of the blob

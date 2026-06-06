@@ -4,6 +4,8 @@
 // found in the LICENSE file.
 //
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -396,8 +398,8 @@ TEST_P(OcclusionQueriesTest, FramebufferBindingChange)
     constexpr GLsizei kSize = 4;
 
     // Create two framebuffers, and make sure they are synced.
-    GLFramebuffer fbo[2];
-    GLTexture color[2];
+    std::array<GLFramebuffer, 2> fbo;
+    std::array<GLTexture, 2> color;
 
     for (size_t index = 0; index < 2; ++index)
     {
@@ -782,7 +784,7 @@ TEST_P(OcclusionQueriesTest, MultiContext)
         EGLContext context;
         GLuint program;
         GLuint query;
-        bool visiblePasses[passCount];
+        std::array<bool, passCount> visiblePasses;
         bool shouldPass;
     };
 

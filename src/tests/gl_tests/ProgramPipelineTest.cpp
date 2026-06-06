@@ -7,6 +7,8 @@
 //   Various tests related to Program Pipeline.
 //
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -1733,7 +1735,7 @@ void main() {
     glEnable(GL_RASTERIZER_DISCARD);
 
     // XFB buffers
-    GLBuffer xfbBuffers[4];
+    std::array<GLBuffer, 4> xfbBuffers;
     constexpr GLsizei kInitSize = 4 * 1024;
     for (int i = 0; i < 4; ++i)
     {
@@ -1867,7 +1869,7 @@ void main() {
     glEnable(GL_RASTERIZER_DISCARD);
 
     // XFB buffers
-    GLBuffer xfbBuffers[4];
+    std::array<GLBuffer, 4> xfbBuffers;
     constexpr GLsizei kInitSize = 4 * 1024;
     for (int i = 0; i < 4; ++i)
     {
@@ -2023,7 +2025,7 @@ void main() {
     glEnable(GL_RASTERIZER_DISCARD);
 
     // XFB buffers
-    GLBuffer xfbBuffers[4];
+    std::array<GLBuffer, 4> xfbBuffers;
     constexpr GLsizei kInitSize = 4 * 1024;
     for (int i = 0; i < 4; ++i)
     {
@@ -2156,7 +2158,7 @@ void main() {
     glEnable(GL_RASTERIZER_DISCARD);
 
     // XFB buffers
-    GLBuffer xfbBuffers[4];
+    std::array<GLBuffer, 4> xfbBuffers;
     constexpr GLsizei kInitSize = 4 * 1024;
     for (int i = 0; i < 4; ++i)
     {
@@ -2288,7 +2290,7 @@ void main() {
     glEnable(GL_RASTERIZER_DISCARD);
 
     // XFB buffers
-    GLBuffer xfbBuffers[4];
+    std::array<GLBuffer, 4> xfbBuffers;
     constexpr GLsizei kInitSize = 4 * 1024;
     for (int i = 0; i < 4; ++i)
     {

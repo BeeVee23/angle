@@ -7,6 +7,9 @@
 //   Unit tests for the matrix utils.
 //
 
+#include <array>
+#include "common/span.h"
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -181,9 +184,10 @@ TEST(MatrixUtilsTest, MatrixDeterminantTest)
 
 TEST(MatrixUtilsTest, 2x2MatrixInverseTest)
 {
-    float inputElements[]    = {2.0f, 5.0f, 3.0f, 7.0f};
+    auto inputElements       = std::to_array<float>({2.0f, 5.0f, 3.0f, 7.0f});
     unsigned int numElements = 4;
-    std::vector<float> input(inputElements, inputElements + numElements);
+    std::vector<float> input(inputElements.data(),
+                             angle::Span<float>(inputElements).subspan(numElements).data());
     Matrix<float> inputMatrix(std::move(input), 2);
     float identityElements[] = {1.0f, 0.0f, 0.0f, 1.0f};
     // A * inverse(A) = I, where I is identity matrix.
@@ -193,11 +197,32 @@ TEST(MatrixUtilsTest, 2x2MatrixInverseTest)
 
 TEST(MatrixUtilsTest, 3x3MatrixInverseTest)
 {
-    float inputElements[]    = {11.0f, 23.0f, 37.0f, 13.0f, 29.0f, 41.0f, 19.0f, 31.0f, 43.0f};
+    auto inputElements       = std::to_array<float>({
+        11.0f,
+        23.0f,
+        37.0f,
+        13.0f,
+        29.0f,
+        41.0f,
+        19.0f,
+        31.0f,
+        43.0f,
+    });
     unsigned int numElements = 9;
-    std::vector<float> input(inputElements, inputElements + numElements);
+    std::vector<float> input(inputElements.data(),
+                             angle::Span<float>(inputElements).subspan(numElements).data());
     Matrix<float> inputMatrix(std::move(input), 3);
-    float identityElements[] = {1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f};
+    auto identityElements = std::to_array<float>({
+        1.0f,
+        0.0f,
+        0.0f,
+        0.0f,
+        1.0f,
+        0.0f,
+        0.0f,
+        0.0f,
+        1.0f,
+    });
     // A * inverse(A) = I, where I is identity matrix.
     Matrix<float> result                    = inputMatrix * inputMatrix.inverse();
     angle::Span<const float> resultElements = result.elements();
@@ -212,10 +237,24 @@ TEST(MatrixUtilsTest, 4x4MatrixInverseTest)
     float inputElements[]    = {29.0f, 43.0f, 61.0f, 79.0f, 31.0f, 47.0f, 67.0f, 83.0f,
                                 37.0f, 53.0f, 71.0f, 89.0f, 41.0f, 59.0f, 73.0f, 97.0f};
     Matrix<float> inputMatrix(inputElements, 4);
-    float identityElements[] = {
-        1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f,
-        0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f,
-    };
+    auto identityElements = std::to_array<float>({
+        1.0f,
+        0.0f,
+        0.0f,
+        0.0f,
+        0.0f,
+        1.0f,
+        0.0f,
+        0.0f,
+        0.0f,
+        0.0f,
+        1.0f,
+        0.0f,
+        0.0f,
+        0.0f,
+        0.0f,
+        1.0f,
+    });
     // A * inverse(A) = I, where I is identity matrix.
     Matrix<float> result                    = inputMatrix * inputMatrix.inverse();
     angle::Span<const float> resultElements = result.elements();

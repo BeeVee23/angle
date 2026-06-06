@@ -7,6 +7,8 @@
 //   Tests the correctness of eglImage.
 //
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -82,9 +84,9 @@ GLubyte kLinearColorCube[] = {75, 135, 205, 255, 201, 89,  133, 255, 111, 201, 1
                               30, 90,  230, 255, 180, 210, 70,  255, 77,  111, 99,  255};
 GLubyte kSrgbColorCube[]   = {148, 192, 232, 255, 230, 159, 191, 255, 176, 230, 174, 255,
                               96,  160, 244, 255, 219, 234, 143, 255, 149, 176, 167, 255};
-GLfloat kCubeFaceX[]       = {1.0, -1.0, 0.0, 0.0, 0.0, 0.0};
-GLfloat kCubeFaceY[]       = {0.0, 0.0, 1.0, -1.0, 0.0, 0.0};
-GLfloat kCubeFaceZ[]       = {0.0, 0.0, 0.0, 0.0, 1.0, -1.0};
+auto kCubeFaceX            = std::to_array<GLfloat>({1.0, -1.0, 0.0, 0.0, 0.0, 0.0});
+auto kCubeFaceY            = std::to_array<GLfloat>({0.0, 0.0, 1.0, -1.0, 0.0, 0.0});
+auto kCubeFaceZ            = std::to_array<GLfloat>({0.0, 0.0, 0.0, 0.0, 1.0, -1.0});
 // YUV texture data - ensure they are narrow range compatible values
 GLubyte kYUVColorBlackY[]   = {16, 16, 16, 16};
 GLubyte kYUVColorBlackCb[]  = {128};
@@ -8289,7 +8291,7 @@ TEST_P(ImageTest, MipLevels)
     std::vector<GLColor> mip0Data(textureSize * textureSize, GLColor::red);
     std::vector<GLColor> mip1Data(mip0Data.size() << 1, GLColor::green);
     std::vector<GLColor> mip2Data(mip0Data.size() << 2, GLColor::blue);
-    GLubyte *data[mipLevels] = {
+    std::array<GLubyte *, mipLevels> data = {
         reinterpret_cast<GLubyte *>(&mip0Data[0]),
         reinterpret_cast<GLubyte *>(&mip1Data[0]),
         reinterpret_cast<GLubyte *>(&mip2Data[0]),
@@ -8791,7 +8793,7 @@ TEST_P(ImageTest, SourceCubeAndSameTargetTextureWithEachCubeFace)
     glTexParameteri(GL_TEXTURE_CUBE_MAP, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
     ASSERT_GL_NO_ERROR();
 
-    EGLImageKHR images[6];
+    std::array<EGLImageKHR, 6> images;
     GLTexture targetTexture;
     glBindTexture(GL_TEXTURE_2D, targetTexture);
 

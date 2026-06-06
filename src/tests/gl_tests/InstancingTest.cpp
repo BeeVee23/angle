@@ -4,6 +4,8 @@
 // found in the LICENSE file.
 //
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -246,7 +248,7 @@ class InstancingTest : public ANGLETest<>
         }
     }
 
-    GLuint mProgram[2];
+    std::array<GLuint, 2> mProgram;
     GLuint mInstanceBuffer;
 
     static constexpr unsigned kMaxDrawn = 16;

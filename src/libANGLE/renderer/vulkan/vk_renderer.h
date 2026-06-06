@@ -17,6 +17,7 @@
 #include <queue>
 #include <thread>
 
+#include <array>
 #include "common/PackedEnums.h"
 #include "common/SimpleMutex.h"
 #include "common/WorkerThread.h"
@@ -58,7 +59,7 @@ struct SkippedSyncvalMessage
 {
     const char *messageId;
     bool isDueToNonConformantCoherentColorFramebufferFetch  = false;
-    const char *extraProperties[kMaxSyncValExtraProperties] = {};
+    std::array<const char *, kMaxSyncValExtraProperties> extraProperties = {};
 };
 
 class ImageMemorySuballocator : angle::NonCopyable

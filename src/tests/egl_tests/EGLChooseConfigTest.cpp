@@ -6,6 +6,8 @@
 // EGLChooseConfigTest.cpp:
 //   Tests of proper default-value semantics for eglChooseConfig
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -123,12 +125,12 @@ TEST_P(EGLChooseConfigTest, NegativeValidationBadAttributes)
     EGLDisplay display = getEGLWindow()->getDisplay();
 
     // Choose configs using invalid attributes:
-    const EGLint invalidConfigAttributeList[][3] = {
+    const auto invalidConfigAttributeList = std::to_array<std::array<const EGLint, 3>>({
         {EGL_CONFIG_CAVEAT, 0, EGL_NONE},
         {EGL_SURFACE_TYPE, ~EGL_VG_COLORSPACE_LINEAR_BIT, EGL_NONE},
         {EGL_CONFORMANT, (EGL_OPENGL_ES_BIT | 0x0020), EGL_NONE},
         {EGL_RENDERABLE_TYPE, (EGL_OPENGL_ES_BIT | 0x0020), EGL_NONE},
-    };
+    });
     EGLint configCount;
     EGLConfig config;
 

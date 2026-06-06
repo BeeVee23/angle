@@ -7,6 +7,8 @@
 //   Unit tests for the utils defined in mathutil.h
 //
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -24,9 +26,16 @@ namespace
 // For floats f1 and f2, unpackSnorm2x16(packSnorm2x16(f1, f2)) should be same as f1 and f2.
 TEST(MathUtilTest, packAndUnpackSnorm2x16)
 {
-    const float input[8][2] = {
-        {0.0f, 0.0f},    {1.0f, 1.0f},          {-1.0f, 1.0f},           {-1.0f, -1.0f},
-        {0.875f, 0.75f}, {0.00392f, -0.99215f}, {-0.000675f, 0.004954f}, {-0.6937f, -0.02146f}};
+    const std::array<std::array<const float, 2>, 8> input = {{
+        {0.0f, 0.0f},
+        {1.0f, 1.0f},
+        {-1.0f, 1.0f},
+        {-1.0f, -1.0f},
+        {0.875f, 0.75f},
+        {0.00392f, -0.99215f},
+        {-0.000675f, 0.004954f},
+        {-0.6937f, -0.02146f},
+    }};
     const float floatFaultTolerance = 0.0001f;
     float outputVal1, outputVal2;
 
@@ -68,9 +77,16 @@ TEST(MathUtilTest, packAndUnpackSnorm2x16Infinity)
 // For floats f1 and f2, unpackUnorm2x16(packUnorm2x16(f1, f2)) should be same as f1 and f2.
 TEST(MathUtilTest, packAndUnpackUnorm2x16)
 {
-    const float input[8][2] = {
-        {0.0f, 0.0f},    {1.0f, 1.0f},          {-1.0f, 1.0f},           {-1.0f, -1.0f},
-        {0.875f, 0.75f}, {0.00392f, -0.99215f}, {-0.000675f, 0.004954f}, {-0.6937f, -0.02146f}};
+    const std::array<std::array<const float, 2>, 8> input = {{
+        {0.0f, 0.0f},
+        {1.0f, 1.0f},
+        {-1.0f, 1.0f},
+        {-1.0f, -1.0f},
+        {0.875f, 0.75f},
+        {0.00392f, -0.99215f},
+        {-0.000675f, 0.004954f},
+        {-0.6937f, -0.02146f},
+    }};
     const float floatFaultTolerance = 0.0001f;
     float outputVal1, outputVal2;
 
@@ -114,10 +130,16 @@ TEST(MathUtilTest, packAndUnpackUnorm2x16Infinity)
 // For floats f1 and f2, unpackHalf2x16(packHalf2x16(f1, f2)) should be same as f1 and f2.
 TEST(MathUtilTest, packAndUnpackHalf2x16)
 {
-    const float input[8][2] = {
-        {0.0f, 0.0f},    {1.0f, 1.0f},          {-1.0f, 1.0f},           {-1.0f, -1.0f},
-        {0.875f, 0.75f}, {0.00392f, -0.99215f}, {-0.000675f, 0.004954f}, {-0.6937f, -0.02146f},
-    };
+    const std::array<std::array<const float, 2>, 8> input = {{
+        {0.0f, 0.0f},
+        {1.0f, 1.0f},
+        {-1.0f, 1.0f},
+        {-1.0f, -1.0f},
+        {0.875f, 0.75f},
+        {0.00392f, -0.99215f},
+        {-0.000675f, 0.004954f},
+        {-0.6937f, -0.02146f},
+    }};
     const float floatFaultTolerance = 0.0005f;
     float outputVal1, outputVal2;
 
@@ -133,14 +155,16 @@ TEST(MathUtilTest, packAndUnpackHalf2x16)
 // For floats f1 to f4, unpackUnorm4x8(packUnorm4x8(f1, f2, f3, f4)) should be same as f1 to f4.
 TEST(MathUtilTest, packAndUnpackUnorm4x8)
 {
-    const float input[5][4] = {{0.0f, 0.0f, 0.0f, 0.0f},
-                               {1.0f, 1.0f, 1.0f, 1.0f},
-                               {-1.0f, 1.0f, -1.0f, 1.0f},
-                               {-1.0f, -1.0f, -1.0f, -1.0f},
-                               {64.0f / 255.0f, 128.0f / 255.0f, 32.0f / 255.0f, 16.0f / 255.0f}};
+    const std::array<std::array<const float, 4>, 5> input = {{
+        {0.0f, 0.0f, 0.0f, 0.0f},
+        {1.0f, 1.0f, 1.0f, 1.0f},
+        {-1.0f, 1.0f, -1.0f, 1.0f},
+        {-1.0f, -1.0f, -1.0f, -1.0f},
+        {64.0f / 255.0f, 128.0f / 255.0f, 32.0f / 255.0f, 16.0f / 255.0f},
+    }};
 
     const float floatFaultTolerance = 0.005f;
-    float outputVals[4];
+    std::array<float, 4> outputVals;
 
     for (size_t i = 0; i < 5; i++)
     {
@@ -158,14 +182,16 @@ TEST(MathUtilTest, packAndUnpackUnorm4x8)
 // For floats f1 to f4, unpackSnorm4x8(packSnorm4x8(f1, f2, f3, f4)) should be same as f1 to f4.
 TEST(MathUtilTest, packAndUnpackSnorm4x8)
 {
-    const float input[5][4] = {{0.0f, 0.0f, 0.0f, 0.0f},
-                               {1.0f, 1.0f, 1.0f, 1.0f},
-                               {-1.0f, 1.0f, -1.0f, 1.0f},
-                               {-1.0f, -1.0f, -1.0f, -1.0f},
-                               {64.0f / 127.0f, -8.0f / 127.0f, 32.0f / 127.0f, 16.0f / 127.0f}};
+    const std::array<std::array<const float, 4>, 5> input = {{
+        {0.0f, 0.0f, 0.0f, 0.0f},
+        {1.0f, 1.0f, 1.0f, 1.0f},
+        {-1.0f, 1.0f, -1.0f, 1.0f},
+        {-1.0f, -1.0f, -1.0f, -1.0f},
+        {64.0f / 127.0f, -8.0f / 127.0f, 32.0f / 127.0f, 16.0f / 127.0f},
+    }};
 
     const float floatFaultTolerance = 0.01f;
-    float outputVals[4];
+    std::array<float, 4> outputVals;
 
     for (size_t i = 0; i < 5; i++)
     {
@@ -561,35 +587,37 @@ TEST(MathUtilTest, Float32ToFloat16)
 TEST(MathUtilTest, convertRGBFloatsTo999E5)
 {
     const int numTests                  = 18;
-    const float input[numTests][3]      = {// The basics
-                                      {0.0f, 0.0f, 0.0f},
-                                      {0.0f, 0.0f, 1.0f},
-                                      {0.0f, 1.0f, 0.0f},
-                                      {0.0f, 1.0f, 1.0f},
-                                      {1.0f, 0.0f, 0.0f},
-                                      {1.0f, 0.0f, 1.0f},
-                                      {1.0f, 1.0f, 0.0f},
-                                      {1.0f, 1.0f, 1.0f},
-                                      // Extended range
-                                      {0.0f, 0.0f, 1.5f},
-                                      {0.0f, 2.0f, 0.0f},
-                                      {0.0f, 2.5f, 3.0f},
-                                      {3.5f, 0.0f, 0.0f},
-                                      {4.0f, 0.0f, 4.5f},
-                                      {5.0f, 5.5f, 0.0f},
-                                      {6.0f, 6.5f, 7.0f},
-                                      // Random
-                                      {0.1f, 9.6f, 3.2f},
-                                      {2.0f, 1.7f, 8.6f},
-                                      {0.7f, 4.2f, 9.1f}};
-    const unsigned int result[numTests] = {// The basics
-                                           0x00000000, 0x84000000, 0x80020000, 0x84020000,
-                                           0x80000100, 0x84000100, 0x80020100, 0x84020100,
-                                           // Extended range
-                                           0x86000000, 0x88020000, 0x8E028000, 0x880001C0,
-                                           0x94800100, 0x9002C140, 0x97034180,
-                                           // Random
-                                           0x999A6603, 0x9C4C6C40, 0x9C8D0C16};
+    const std::array<std::array<const float, 3>, numTests> input = {{
+        // The basics
+        {0.0f, 0.0f, 0.0f},
+        {0.0f, 0.0f, 1.0f},
+        {0.0f, 1.0f, 0.0f},
+        {0.0f, 1.0f, 1.0f},
+        {1.0f, 0.0f, 0.0f},
+        {1.0f, 0.0f, 1.0f},
+        {1.0f, 1.0f, 0.0f},
+        {1.0f, 1.0f, 1.0f},
+        // Extended range
+        {0.0f, 0.0f, 1.5f},
+        {0.0f, 2.0f, 0.0f},
+        {0.0f, 2.5f, 3.0f},
+        {3.5f, 0.0f, 0.0f},
+        {4.0f, 0.0f, 4.5f},
+        {5.0f, 5.5f, 0.0f},
+        {6.0f, 6.5f, 7.0f},
+        // Random
+        {0.1f, 9.6f, 3.2f},
+        {2.0f, 1.7f, 8.6f},
+        {0.7f, 4.2f, 9.1f},
+    }};
+    const std::array<unsigned int, numTests> result              = {
+        // The basics
+        0x00000000, 0x84000000, 0x80020000, 0x84020000, 0x80000100, 0x84000100, 0x80020100,
+        0x84020100,
+        // Extended range
+        0x86000000, 0x88020000, 0x8E028000, 0x880001C0, 0x94800100, 0x9002C140, 0x97034180,
+        // Random
+        0x999A6603, 0x9C4C6C40, 0x9C8D0C16};
 
     for (int i = 0; i < numTests; i++)
     {
@@ -601,35 +629,37 @@ TEST(MathUtilTest, convertRGBFloatsTo999E5)
 TEST(MathUtilTest, convert999E5toRGBFloats)
 {
     const int numTests                 = 18;
-    const float result[numTests][3]    = {// The basics
-                                       {0.0f, 0.0f, 0.0f},
-                                       {0.0f, 0.0f, 1.0f},
-                                       {0.0f, 1.0f, 0.0f},
-                                       {0.0f, 1.0f, 1.0f},
-                                       {1.0f, 0.0f, 0.0f},
-                                       {1.0f, 0.0f, 1.0f},
-                                       {1.0f, 1.0f, 0.0f},
-                                       {1.0f, 1.0f, 1.0f},
-                                       // Extended range
-                                       {0.0f, 0.0f, 1.5f},
-                                       {0.0f, 2.0f, 0.0f},
-                                       {0.0f, 2.5f, 3.0f},
-                                       {3.5f, 0.0f, 0.0f},
-                                       {4.0f, 0.0f, 4.5f},
-                                       {5.0f, 5.5f, 0.0f},
-                                       {6.0f, 6.5f, 7.0f},
-                                       // Random
-                                       {0.1f, 9.6f, 3.2f},
-                                       {2.0f, 1.7f, 8.6f},
-                                       {0.7f, 4.2f, 9.1f}};
-    const unsigned int input[numTests] = {// The basics
-                                          0x00000000, 0x84000000, 0x80020000, 0x84020000,
-                                          0x80000100, 0x84000100, 0x80020100, 0x84020100,
-                                          // Extended range
-                                          0x86000000, 0x88020000, 0x8E028000, 0x880001C0,
-                                          0x94800100, 0x9002C140, 0x97034180,
-                                          // Random
-                                          0x999A6603, 0x9C4C6C40, 0x9C8D0C16};
+    const std::array<std::array<const float, 3>, numTests> result = {{
+        // The basics
+        {0.0f, 0.0f, 0.0f},
+        {0.0f, 0.0f, 1.0f},
+        {0.0f, 1.0f, 0.0f},
+        {0.0f, 1.0f, 1.0f},
+        {1.0f, 0.0f, 0.0f},
+        {1.0f, 0.0f, 1.0f},
+        {1.0f, 1.0f, 0.0f},
+        {1.0f, 1.0f, 1.0f},
+        // Extended range
+        {0.0f, 0.0f, 1.5f},
+        {0.0f, 2.0f, 0.0f},
+        {0.0f, 2.5f, 3.0f},
+        {3.5f, 0.0f, 0.0f},
+        {4.0f, 0.0f, 4.5f},
+        {5.0f, 5.5f, 0.0f},
+        {6.0f, 6.5f, 7.0f},
+        // Random
+        {0.1f, 9.6f, 3.2f},
+        {2.0f, 1.7f, 8.6f},
+        {0.7f, 4.2f, 9.1f},
+    }};
+    const std::array<unsigned int, numTests> input                = {
+        // The basics
+        0x00000000, 0x84000000, 0x80020000, 0x84020000, 0x80000100, 0x84000100, 0x80020100,
+        0x84020100,
+        // Extended range
+        0x86000000, 0x88020000, 0x8E028000, 0x880001C0, 0x94800100, 0x9002C140, 0x97034180,
+        // Random
+        0x999A6603, 0x9C4C6C40, 0x9C8D0C16};
     // Note: quite a low tolerance is required
     const float floatFaultTolerance = 0.05f;
     float outR, outG, outB;
