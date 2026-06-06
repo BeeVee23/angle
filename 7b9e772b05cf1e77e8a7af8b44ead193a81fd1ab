@@ -88,6 +88,24 @@
       "parentUuid": "5d6034ee_5d59c331",
       "revId": "7b9e772b05cf1e77e8a7af8b44ead193a81fd1ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36346436_a7e8d9cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-06-06T01:38:05Z",
+      "side": 1,
+      "message": "The original shader code used a case similar to `ClampLowpVaryingAndSubtractLowerLimitAndRoot`, where it would use the `sqrt()` value for later calculations, but since the `sqrt()` input would become slightly negative, its output would become invalid.",
+      "parentUuid": "2b78fd8c_b3ead2b0",
+      "revId": "7b9e772b05cf1e77e8a7af8b44ead193a81fd1ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
