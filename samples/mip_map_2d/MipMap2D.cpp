@@ -13,7 +13,9 @@
 // URLs:      http://safari.informit.com/9780321563835
 //            http://www.opengles-book.com
 
+#include <array>
 #include "SampleApplication.h"
+#include "common/span.h"
 
 #include "texture_utils.h"
 #include "util/shader_utils.h"
@@ -79,16 +81,33 @@ void main()
 
     void draw() override
     {
-        const GLfloat vertices[] = {
-            -0.25f, 0.5f,  0.0f, 5.0f,  // Position 0
-            0.0f,   0.0f,               // TexCoord 0
-            -0.25f, -0.5f, 0.0f, 1.0f,  // Position 1
-            0.0f,   1.0f,               // TexCoord 1
-            0.25f,  -0.5f, 0.0f, 1.0f,  // Position 2
-            1.0f,   1.0f,               // TexCoord 2
-            0.25f,  0.5f,  0.0f, 5.0f,  // Position 3
-            1.0f,   0.0f                // TexCoord 3
-        };
+        const auto vertices      = std::to_array<GLfloat>({
+            -0.25f,
+            0.5f,
+            0.0f,
+            5.0f,  // Position 0
+            0.0f,
+            0.0f,  // TexCoord 0
+            -0.25f,
+            -0.5f,
+            0.0f,
+            1.0f,  // Position 1
+            0.0f,
+            1.0f,  // TexCoord 1
+            0.25f,
+            -0.5f,
+            0.0f,
+            1.0f,  // Position 2
+            1.0f,
+            1.0f,  // TexCoord 2
+            0.25f,
+            0.5f,
+            0.0f,
+            5.0f,  // Position 3
+            1.0f,
+            0.0f  // TexCoord 3
+            ,
+        });
         const GLushort indices[] = {0, 1, 2, 0, 2, 3};
 
         // Set the viewport
@@ -101,10 +120,11 @@ void main()
         glUseProgram(mProgram);
 
         // Load the vertex position
-        glVertexAttribPointer(mPositionLoc, 4, GL_FLOAT, GL_FALSE, 6 * sizeof(GLfloat), vertices);
+        glVertexAttribPointer(mPositionLoc, 4, GL_FLOAT, GL_FALSE, 6 * sizeof(GLfloat),
+                              vertices.data());
         // Load the texture coordinate
         glVertexAttribPointer(mTexCoordLoc, 2, GL_FLOAT, GL_FALSE, 6 * sizeof(GLfloat),
-                              vertices + 4);
+                              angle::Span<const GLfloat>(vertices).subspan(4u).data());
 
         glEnableVertexAttribArray(mPositionLoc);
         glEnableVertexAttribArray(mTexCoordLoc);

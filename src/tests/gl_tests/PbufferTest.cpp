@@ -4,6 +4,8 @@
 // found in the LICENSE file.
 //
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -1091,10 +1093,10 @@ TEST_P(PbufferTest, NegativeValidationBadAttributes)
     EGLWindow *window = getEGLWindow();
     EGLSurface pbufferSurface;
 
-    const EGLint invalidPBufferAttributeList[][3] = {
+    const auto invalidPBufferAttributeList = std::to_array<std::array<const EGLint, 3>>({
         {EGL_MIPMAP_TEXTURE, EGL_MIPMAP_TEXTURE, EGL_NONE},
         {EGL_LARGEST_PBUFFER, EGL_LARGEST_PBUFFER, EGL_NONE},
-    };
+    });
 
     for (size_t i = 0; i < 2; i++)
     {

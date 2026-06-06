@@ -7,6 +7,8 @@
 //   Some tests for shader inspection
 //
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -1083,7 +1085,7 @@ TEST_F(CollectGeometryVariablesTest, GLInArraySize)
     const std::array<std::string, 5> kInputPrimitives = {
         {"points", "lines", "lines_adjacency", "triangles", "triangles_adjacency"}};
 
-    const GLuint kArraySizeForInputPrimitives[] = {1u, 2u, 4u, 3u, 6u};
+    const auto kArraySizeForInputPrimitives = std::to_array<GLuint>({1u, 2u, 4u, 3u, 6u});
 
     const std::string &functionBody =
         R"(void main()
@@ -1444,7 +1446,7 @@ TEST_F(CollectGeometryVariablesTest, CollectInputs)
     const auto &inputVaryings = mTranslator->getInputVaryings();
     ASSERT_EQ(2u, inputVaryings.size());
 
-    const std::string kVaryingName[] = {"texcoord1", "texcoord2"};
+    const auto kVaryingName = std::to_array<std::string>({"texcoord1", "texcoord2"});
 
     for (size_t i = 0; i < inputVaryings.size(); ++i)
     {
@@ -1470,7 +1472,7 @@ TEST_F(CollectGeometryVariablesTest, CollectInputArraySizeForUnsizedInput)
     const std::array<std::string, 5> kInputPrimitives = {
         {"points", "lines", "lines_adjacency", "triangles", "triangles_adjacency"}};
 
-    const GLuint kArraySizeForInputPrimitives[] = {1u, 2u, 4u, 3u, 6u};
+    const auto kArraySizeForInputPrimitives = std::to_array<GLuint>({1u, 2u, 4u, 3u, 6u});
 
     const std::string &kVariableDeclaration = "in vec4 texcoord[];\n";
     const std::string &kFunctionBody =

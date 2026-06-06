@@ -7,6 +7,8 @@
 #ifndef LIBANGLE_RENDERER_WGPU_WGPU_COMMAND_BUFFER_H_
 #define LIBANGLE_RENDERER_WGPU_WGPU_COMMAND_BUFFER_H_
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -273,7 +275,7 @@ class CommandBuffer
     struct CommandBlock
     {
         static constexpr size_t kCommandBlockDataSize = kCommandBlockSize - (sizeof(size_t) * 2);
-        uint8_t mData[kCommandBlockDataSize]          = {0};
+        std::array<uint8_t, kCommandBlockDataSize> mData = {0};
 
         size_t mCurrentPosition = 0;
 

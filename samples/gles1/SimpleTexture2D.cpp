@@ -13,7 +13,9 @@
 // URLs:      http://safari.informit.com/9780321563835
 //            http://www.opengles-book.com
 
+#include <array>
 #include "SampleApplication.h"
+#include "common/span.h"
 
 #include "texture_utils.h"
 #include "util/gles_loader_autogen.h"
@@ -41,16 +43,29 @@ class GLES1SimpleTexture2DSample : public SampleApplication
 
     void draw() override
     {
-        GLfloat vertices[] = {
-            -0.5f, 0.5f,  0.0f,  // Position 0
-            0.0f,  0.0f,         // TexCoord 0
-            -0.5f, -0.5f, 0.0f,  // Position 1
-            0.0f,  1.0f,         // TexCoord 1
-            0.5f,  -0.5f, 0.0f,  // Position 2
-            1.0f,  1.0f,         // TexCoord 2
-            0.5f,  0.5f,  0.0f,  // Position 3
-            1.0f,  0.0f          // TexCoord 3
-        };
+        auto vertices      = std::to_array<GLfloat>({
+            -0.5f,
+            0.5f,
+            0.0f,  // Position 0
+            0.0f,
+            0.0f,  // TexCoord 0
+            -0.5f,
+            -0.5f,
+            0.0f,  // Position 1
+            0.0f,
+            1.0f,  // TexCoord 1
+            0.5f,
+            -0.5f,
+            0.0f,  // Position 2
+            1.0f,
+            1.0f,  // TexCoord 2
+            0.5f,
+            0.5f,
+            0.0f,  // Position 3
+            1.0f,
+            0.0f  // TexCoord 3
+            ,
+        });
         GLushort indices[] = {0, 1, 2, 0, 2, 3};
 
         // Set the viewport
@@ -60,9 +75,10 @@ class GLES1SimpleTexture2DSample : public SampleApplication
         glClear(GL_COLOR_BUFFER_BIT);
 
         // Load the vertex position
-        glVertexPointer(3, GL_FLOAT, 5 * sizeof(GLfloat), vertices);
+        glVertexPointer(3, GL_FLOAT, 5 * sizeof(GLfloat), vertices.data());
         // Load the texture coordinate
-        glTexCoordPointer(2, GL_FLOAT, 5 * sizeof(GLfloat), vertices + 3);
+        glTexCoordPointer(2, GL_FLOAT, 5 * sizeof(GLfloat),
+                          angle::Span<GLfloat>(vertices).subspan(3u).data());
 
         glEnableClientState(GL_VERTEX_ARRAY);
         glEnableClientState(GL_TEXTURE_COORD_ARRAY);

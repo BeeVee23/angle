@@ -6,6 +6,8 @@
 
 // CopyTextureTest.cpp: Tests of the GL_CHROMIUM_copy_texture extension
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -120,14 +122,14 @@ class CopyTextureTest : public ANGLETest<>
             GLColor(180, 143, 93, 123),
             GLColor(89, 67, 45, 123),
         };
-        const GLColor kExpectedColor[kTestCount] = {
+        const std::array<GLColor, kTestCount> kExpectedColor = {
             GLColor(89, 67, 45, 123),
             GLColor(180, 143, 93, 123),
             GLColor(87, 69, 45, 123),
             GLColor(89, 67, 45, 123),
         };
-        bool kPremultiply[kTestCount] = {false, false, true, true};
-        bool kUnmultiply[kTestCount]  = {false, true, false, true};
+        std::array<bool, kTestCount> kPremultiply = {false, false, true, true};
+        std::array<bool, kTestCount> kUnmultiply  = {false, true, false, true};
 
         for (size_t test = 0; test < kTestCount; ++test)
         {

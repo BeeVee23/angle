@@ -4,6 +4,8 @@
 // found in the LICENSE file.
 //
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -1622,9 +1624,9 @@ TEST_P(PixelLocalStorageTest, ForgetBarrier)
     mProgram.drawBoxes(boxesB_7, UseBarriers::Never);
     glEndPixelLocalStorageANGLE(1, GLenumArray({GL_STORE_OP_STORE_ANGLE}));
 
-    float pixels[H * W * 4];
+    std::array<float, H * W * 4> pixels;
     attachTexture2DToScratchFBO(tex);
-    glReadPixels(0, 0, W, H, GL_RGBA, GL_FLOAT, pixels);
+    glReadPixels(0, 0, W, H, GL_RGBA, GL_FLOAT, pixels.data());
     for (int r = 0; r < NUM_PIXELS * 4; r += 4)
     {
         // When two fragments, A and B, touch a pixel, there are 6 possible orderings of operations:
@@ -2714,8 +2716,8 @@ void PixelLocalStorageTest::doStateRestorationTest()
     }
     glDrawBuffers(MAX_DRAW_BUFFERS, drawBuffers.data());
 
-    GLenum imageAccesses[] = {GL_READ_ONLY, GL_WRITE_ONLY, GL_READ_WRITE};
-    GLenum imageFormats[]  = {GL_RGBA8, GL_R32UI, GL_R32I, GL_R32F};
+    auto imageAccesses = std::to_array<GLenum>({GL_READ_ONLY, GL_WRITE_ONLY, GL_READ_WRITE});
+    auto imageFormats  = std::to_array<GLenum>({GL_RGBA8, GL_R32UI, GL_R32I, GL_R32F});
     std::vector<GLTexture> images;
     if (isContextVersionAtLeast(3, 1))
     {
@@ -3789,12 +3791,12 @@ TEST_P(PixelLocalStorageTest, ClearWithActivePLS)
         }
 
         // Only enable draw buffers that are in colorAttachmentMask.
-        GLenum drawBuffers[2];
+        std::array<GLenum, 2> drawBuffers;
         for (int i = 0; i < 2; ++i)
         {
             drawBuffers[i] = (colorAttachmentMask & (1 << i)) ? GL_COLOR_ATTACHMENT0 + i : GL_NONE;
         }
-        glDrawBuffers(2, drawBuffers);
+        glDrawBuffers(2, drawBuffers.data());
 
         if (drawBuffers[0] == GL_NONE && numColorAttachments >= 1)
         {
@@ -8509,12 +8511,12 @@ TEST_P(PixelLocalStorageValidationTest, ClearDuringPLSDoesntAffectDrawBuffers)
         }
 
         // Only enable draw buffers that are in colorAttachmentMask.
-        GLenum drawBuffers[2];
+        std::array<GLenum, 2> drawBuffers;
         for (int i = 0; i < 2; ++i)
         {
             drawBuffers[i] = (colorAttachmentMask & (1 << i)) ? GL_COLOR_ATTACHMENT0 + i : GL_NONE;
         }
-        glDrawBuffers(2, drawBuffers);
+        glDrawBuffers(2, drawBuffers.data());
 
         if (colorAttachmentMask != 0 && colorAttachmentMask != 3)
         {

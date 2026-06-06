@@ -4,6 +4,8 @@
 // found in the LICENSE file.
 //
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -920,8 +922,11 @@ TEST_P(MipmapTest, DefineValidExtraLevelAndUseItLater)
 
     glBindTexture(GL_TEXTURE_2D, mTexture2D);
 
-    GLubyte *levels[] = {mLevelZeroBlueInitData.data(), mLevelOneGreenInitData.data(),
-                         mLevelTwoRedInitData.data()};
+    auto levels = std::to_array<GLubyte *>({
+        mLevelZeroBlueInitData.data(),
+        mLevelOneGreenInitData.data(),
+        mLevelTwoRedInitData.data(),
+    });
 
     int maxLevel = 1 + static_cast<int>(floor(log2(std::max(getWindowWidth(), getWindowHeight()))));
 
@@ -2263,19 +2268,19 @@ void main()
     EXPECT_GL_NO_ERROR();
 
     // clang-format off
-    constexpr GLubyte kRedColor[16] = {
+    constexpr std::array<GLubyte, 16> kRedColor ={
         0x0c, 0x08, 0x4c, 0x48,
         0x00, 0x04, 0x40, 0x44,
         0xcc, 0xc8, 0x8c, 0x88,
         0xc0, 0xc4, 0x80, 0x84,
     };
 
-    constexpr GLubyte kExpectedMip1Color[4] = {
+    constexpr std::array<GLubyte, 4> kExpectedMip1Color ={
         0x0c, 0x4c,
         0xcc, 0x8c,
     };
 
-    constexpr GLubyte kExpectedMip2Color[1] = {
+    constexpr std::array<GLubyte, 1> kExpectedMip2Color ={
         0xcc
     };
     // clang-format on

@@ -6,6 +6,8 @@
 
 // copyvertex.inc.h: Implementation of vertex buffer copying and conversion functions
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -75,7 +77,7 @@ inline void CopyNativeVertexData(const uint8_t *input, size_t stride, size_t cou
         for (size_t i = 0; i < count; i++)
         {
             const T *offsetInput = reinterpret_cast<const T *>(input + (i * stride));
-            T offsetInputAligned[inputComponentCount];
+            std::array<T, inputComponentCount> offsetInputAligned;
             offsetInput =
                 GetAlignedOffsetInput<T, inputComponentCount>(offsetInput, &offsetInputAligned[0]);
 
@@ -252,7 +254,7 @@ inline void CopyToFloatVertexData(const uint8_t *input,
         outputType *offsetOutput =
             reinterpret_cast<outputType *>(output) + i * outputComponentCount;
 
-        T offsetInputAligned[inputComponentCount];
+        std::array<T, inputComponentCount> offsetInputAligned;
         offsetInput =
             GetAlignedOffsetInput<T, inputComponentCount>(offsetInput, &offsetInputAligned[0]);
 

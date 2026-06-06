@@ -11,6 +11,8 @@
 #ifndef LIBANGLE_RENDERER_VULKAN_SECONDARYCOMMANDBUFFERVK_H_
 #define LIBANGLE_RENDERER_VULKAN_SECONDARYCOMMANDBUFFERVK_H_
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -620,7 +622,7 @@ struct SetBlendConstantsParams
     CommandHeader header;
 
     uint32_t padding;
-    float blendConstants[4];
+    std::array<float, 4> blendConstants;
 };
 VERIFY_8_BYTE_ALIGNMENT(SetBlendConstantsParams)
 

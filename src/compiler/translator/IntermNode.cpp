@@ -4,6 +4,8 @@
 // found in the LICENSE file.
 //
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -263,7 +265,7 @@ size_t TIntermLoop::getChildCount() const
 
 TIntermNode *TIntermLoop::getChildNode(size_t index) const
 {
-    TIntermNode *children[4];
+    std::array<TIntermNode *, 4> children;
     unsigned int childIndex = 0;
     if (mInit)
     {
@@ -1781,7 +1783,7 @@ bool TIntermSwizzle::hasDuplicateOffsets() const
     {
         return true;
     }
-    uint32_t offsetCount[4] = {0u, 0u, 0u, 0u};
+    std::array<uint32_t, 4> offsetCount = {0u, 0u, 0u, 0u};
     for (const uint32_t offset : mSwizzleOffsets)
     {
         offsetCount[offset]++;
@@ -3020,7 +3022,7 @@ TConstantUnion *TIntermConstantUnion::foldUnaryNonComponentWise(TOperator op)
         {
             ASSERT(getType().getBasicType() == EbtUInt);
             resultArray = new TConstantUnion[4];
-            float f[4];
+            std::array<float, 4> f;
             gl::UnpackUnorm4x8(operandArray[0].getUConst(), f);
             for (size_t i = 0; i < 4; ++i)
             {
@@ -3032,7 +3034,7 @@ TConstantUnion *TIntermConstantUnion::foldUnaryNonComponentWise(TOperator op)
         {
             ASSERT(getType().getBasicType() == EbtUInt);
             resultArray = new TConstantUnion[4];
-            float f[4];
+            std::array<float, 4> f;
             gl::UnpackSnorm4x8(operandArray[0].getUConst(), f);
             for (size_t i = 0; i < 4; ++i)
             {

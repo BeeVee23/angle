@@ -4,6 +4,9 @@
 // found in the LICENSE file.
 //
 
+#include <array>
+#include "common/span.h"
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -156,10 +159,10 @@ void main()
         glMapBufferRange(GL_TRANSFORM_FEEDBACK_BUFFER, 0, sizeof(float) * 24, GL_MAP_READ_BIT);
     ASSERT_NE(nullptr, mappedBuffer);
 
-    const GLfloat expect[] = {
+    const auto expect = std::to_array<GLfloat>({
         -1.0f, 1.0f, 0.5f, 1.0f, -1.0f, -1.0f, 0.5f, 1.0f, 1.0f, -1.0f, 0.5f, 1.0f,
         -1.0f, 1.0f, 0.5f, 1.0f, 1.0f,  -1.0f, 0.5f, 1.0f, 1.0f, 1.0f,  0.5f, 1.0f,
-    };
+    });
 
     float *mappedFloats = static_cast<float *>(mappedBuffer);
     for (uint32_t i = 0; i < 24; ++i)
@@ -320,7 +323,7 @@ void main() {
     ASSERT_NE(0u, program2);
 
     // XFB buffers
-    GLBuffer xfbBuffers[4];
+    std::array<GLBuffer, 4> xfbBuffers;
     constexpr GLsizei kInitSize = 4 * 1024;
     for (int i = 0; i < 4; ++i)
     {
@@ -432,7 +435,7 @@ void main() {
     ASSERT_NE(0u, program2);
 
     // XFB buffers
-    GLBuffer xfbBuffers[4];
+    std::array<GLBuffer, 4> xfbBuffers;
     constexpr GLsizei kInitSize = 4 * 1024;
     for (int i = 0; i < 4; ++i)
     {
@@ -703,12 +706,28 @@ TEST_P(TransformFeedbackTest, SpanMultipleRenderPasses)
 
     GLint positionLocation = glGetAttribLocation(mProgram, essl1_shaders::PositionAttrib());
 
-    const GLfloat vertices[] = {
-        -0.5f, 0.5f, 0.5f, -0.5f, -0.5f, 0.5f, 0.5f, -0.5f, 0.5f,
-        -0.5f, 0.5f, 0.5f, 0.5f,  -0.5f, 0.5f, 0.5f, 0.5f,  0.5f,
-    };
+    const auto vertices = std::to_array<GLfloat>({
+        -0.5f,
+        0.5f,
+        0.5f,
+        -0.5f,
+        -0.5f,
+        0.5f,
+        0.5f,
+        -0.5f,
+        0.5f,
+        -0.5f,
+        0.5f,
+        0.5f,
+        0.5f,
+        -0.5f,
+        0.5f,
+        0.5f,
+        0.5f,
+        0.5f,
+    });
 
-    glVertexAttribPointer(positionLocation, 3, GL_FLOAT, GL_FALSE, 0, vertices);
+    glVertexAttribPointer(positionLocation, 3, GL_FLOAT, GL_FALSE, 0, vertices.data());
     glEnableVertexAttribArray(positionLocation);
 
     // Bind the buffer for transform feedback output and start transform feedback
@@ -726,7 +745,8 @@ TEST_P(TransformFeedbackTest, SpanMultipleRenderPasses)
     EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::black);
 
     // Draw the second set of three points
-    glVertexAttribPointer(positionLocation, 3, GL_FLOAT, GL_FALSE, 0, vertices + 9);
+    glVertexAttribPointer(positionLocation, 3, GL_FLOAT, GL_FALSE, 0,
+                          angle::Span<const GLfloat>(vertices).subspan(9u).data());
     glDrawArrays(GL_POINTS, 0, 3);
 
     glDisableVertexAttribArray(positionLocation);
@@ -882,12 +902,28 @@ void TransformFeedbackTest::midRecordOpDoesNotContributeTest(std::function<void(
 
     GLint positionLocation = glGetAttribLocation(mProgram, essl1_shaders::PositionAttrib());
 
-    const GLfloat vertices[] = {
-        -0.5f, 0.5f, 0.5f, -0.5f, -0.5f, 0.5f, 0.5f, -0.5f, 0.5f,
-        -0.5f, 0.5f, 0.5f, 0.5f,  -0.5f, 0.5f, 0.5f, 0.5f,  0.5f,
-    };
+    const auto vertices = std::to_array<GLfloat>({
+        -0.5f,
+        0.5f,
+        0.5f,
+        -0.5f,
+        -0.5f,
+        0.5f,
+        0.5f,
+        -0.5f,
+        0.5f,
+        -0.5f,
+        0.5f,
+        0.5f,
+        0.5f,
+        -0.5f,
+        0.5f,
+        0.5f,
+        0.5f,
+        0.5f,
+    });
 
-    glVertexAttribPointer(positionLocation, 3, GL_FLOAT, GL_FALSE, 0, vertices);
+    glVertexAttribPointer(positionLocation, 3, GL_FLOAT, GL_FALSE, 0, vertices.data());
     glEnableVertexAttribArray(positionLocation);
 
     // Bind the buffer for transform feedback output and start transform feedback
@@ -905,7 +941,8 @@ void TransformFeedbackTest::midRecordOpDoesNotContributeTest(std::function<void(
     op();
 
     // Draw the second set of three points
-    glVertexAttribPointer(positionLocation, 3, GL_FLOAT, GL_FALSE, 0, vertices + 9);
+    glVertexAttribPointer(positionLocation, 3, GL_FLOAT, GL_FALSE, 0,
+                          angle::Span<const GLfloat>(vertices).subspan(9u).data());
     glDrawArrays(GL_POINTS, 0, 3);
 
     glDisableVertexAttribArray(positionLocation);
@@ -1377,8 +1414,8 @@ void main(void)
     GLuint transformFeedbacks[transformFeedbackCount];
     glGenTransformFeedbacks(transformFeedbackCount, transformFeedbacks);
 
-    GLuint buffers[transformFeedbackCount];
-    glGenBuffers(transformFeedbackCount, buffers);
+    std::array<GLuint, transformFeedbackCount> buffers;
+    glGenBuffers(transformFeedbackCount, buffers.data());
 
     for (size_t i = 0; i < transformFeedbackCount; i++)
     {
@@ -1445,7 +1482,7 @@ TEST_P(TransformFeedbackTest, MultiContext)
         GLuint program;
         GLuint query;
         GLuint buffer;
-        size_t primitiveCounts[passCount];
+        std::array<size_t, passCount> primitiveCounts;
     };
     static constexpr uint32_t kContextCount = 32;
     ContextInfo contexts[kContextCount];
@@ -3499,8 +3536,8 @@ TEST_P(TransformFeedbackTestES32, PrimitivesWrittenAndGenerated)
     // begins or ends, as well as testing render pass restarts with the queries active and begin and
     // end of queries outside or mid render pass.
     constexpr size_t kQueryCount = 3;
-    GLQuery primitivesWrittenQueries[kQueryCount];
-    GLQuery primitivesGeneratedQueries[kQueryCount];
+    std::array<GLQuery, kQueryCount> primitivesWrittenQueries;
+    std::array<GLQuery, kQueryCount> primitivesGeneratedQueries;
 
     GLTexture texture;
     glBindTexture(GL_TEXTURE_2D, texture);
@@ -3548,12 +3585,12 @@ TEST_P(TransformFeedbackTestES32, PrimitivesWrittenAndGenerated)
     }
     EXPECT_GL_NO_ERROR();
 
-    constexpr GLuint kPrimitivesWrittenExpected[kQueryCount] = {
+    constexpr std::array<GLuint, kQueryCount> kPrimitivesWrittenExpected = {
         3 + 4,
         7 + 8 + 9,
         11 + 12,
     };
-    constexpr GLuint kPrimitivesGeneratedExpected[kQueryCount] = {
+    constexpr std::array<GLuint, kQueryCount> kPrimitivesGeneratedExpected = {
         4 + 5 + 6 + 7 + 8,
         9 + 10,
         11 + 12,
@@ -4080,11 +4117,11 @@ void main()
     std::vector<std::string> tfVaryings     = {"VSBlock1.b", "d", "looseVarying"};
     constexpr size_t kCapturedVaryingsCount = 3;
     constexpr std::array<size_t, kCapturedVaryingsCount> kCaptureSizes = {8, 9, 4};
-    const std::vector<float> kExpected[kCapturedVaryingsCount]         = {
+    const std::array<std::vector<float>, kCapturedVaryingsCount> kExpected = {{
         {0.27, 0.30, 0.33, 0.36, 0.39, 0.42, 0.45, 0.48},
         {0.63, 0.66, 0.69, 0.72, 0.75, 0.78, 0.81, 0.84, 0.87},
         {0.25, 0.5, 0.75, 1.0},
-    };
+    }};
 
     ANGLE_GL_PROGRAM_TRANSFORM_FEEDBACK(program, kVS, kFS, tfVaryings, GL_INTERLEAVED_ATTRIBS);
     EXPECT_GL_NO_ERROR();
@@ -4179,11 +4216,11 @@ void main()
     std::vector<std::string> tfVaryings                                = {"a", "b", "c"};
     constexpr size_t kCapturedVaryingsCount                            = 3;
     constexpr std::array<size_t, kCapturedVaryingsCount> kCaptureSizes = {1, 2, 1};
-    const std::vector<float> kExpected[kCapturedVaryingsCount]         = {
+    const std::array<std::vector<float>, kCapturedVaryingsCount> kExpected = {{
         {0.25},
         {0.5, 0.75},
         {1.0},
-    };
+    }};
 
     ANGLE_GL_PROGRAM_TRANSFORM_FEEDBACK(program, kVS, kFS, tfVaryings, GL_SEPARATE_ATTRIBS);
     EXPECT_GL_NO_ERROR();

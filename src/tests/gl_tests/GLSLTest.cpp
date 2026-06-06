@@ -4,6 +4,11 @@
 // found in the LICENSE file.
 //
 
+#include <array>
+#include <cstdint>
+#include "common/base/anglebase/numerics/safe_conversions.h"
+#include "common/span.h"
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -1195,7 +1200,7 @@ void main()
     glGetIntegerv(GL_MAX_DRAW_BUFFERS, &maxDrawBuffers);
     ASSERT_GE(maxDrawBuffers, kDrawBufferCount);
 
-    GLTexture textures[kDrawBufferCount];
+    std::array<GLTexture, kDrawBufferCount> textures;
 
     for (GLint texIndex = 0; texIndex < kDrawBufferCount; ++texIndex)
     {
@@ -1759,8 +1764,8 @@ TEST_P(GLSLTest_ES3, GLVertexIDIntegerTextureDrawElementsU8LineIds)
 
     glDrawElements(GL_LINES, kNumIndices, GL_UNSIGNED_BYTE, 0);
 
-    GLint pixels[kNumIndices * 4];
-    glReadPixels(0, 0, kNumIndices, 1, GL_RGBA_INTEGER, GL_INT, pixels);
+    std::array<GLint, kNumIndices * 4> pixels;
+    glReadPixels(0, 0, kNumIndices, 1, GL_RGBA_INTEGER, GL_INT, pixels.data());
 
     for (size_t i = 0; i < kNumIndices; ++i)
     {
@@ -2954,10 +2959,11 @@ TEST_P(GLSLTest, ArrayOfStructContainingArrayOfSamplers)
 
     ANGLE_GL_PROGRAM(program, essl1_shaders::vs::Simple(), kFS);
     glUseProgram(program);
-    GLTexture textures[4];
+    std::array<GLTexture, 4> textures;
     GLColor expected = MakeGLColor(32, 64, 96, 255);
-    GLubyte data[8]  = {};  // 4 bytes of padding, so that texture can be initialized with 4 bytes
-    memcpy(data, expected.data(), sizeof(expected));
+    std::array<GLubyte, 8> data =
+        {};  // 4 bytes of padding, so that texture can be initialized with 4 bytes
+    memcpy(data.data(), expected.data(), sizeof(expected));
     for (int i = 0; i < 4; i++)
     {
         int outerIdx = i % 2;
@@ -2965,7 +2971,8 @@ TEST_P(GLSLTest, ArrayOfStructContainingArrayOfSamplers)
         glActiveTexture(GL_TEXTURE0 + i);
         glBindTexture(GL_TEXTURE_2D, textures[i]);
         // Each element provides two components.
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, 1, 1, 0, GL_RGBA, GL_UNSIGNED_BYTE, data + i);
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, 1, 1, 0, GL_RGBA, GL_UNSIGNED_BYTE,
+                     angle::Span<GLubyte>(data).subspan(base::checked_cast<size_t>(i)).data());
         std::stringstream uniformName;
         uniformName << "test[" << innerIdx << "].data[" << outerIdx << "]";
         // Then send it as a uniform
@@ -5122,7 +5129,7 @@ TEST_P(GLSLTest_ES31, ArraysOfArraysSampler)
 
     ANGLE_GL_PROGRAM(program, essl31_shaders::vs::Simple(), kFS);
     glUseProgram(program);
-    GLTexture textures[2][2];
+    std::array<std::array<GLTexture, 2>, 2> textures;
     for (int i = 0; i < 2; i++)
     {
         for (int j = 0; j < 2; j++)
@@ -5196,7 +5203,7 @@ TEST_P(GLSLTest_ES31, ArraysOfArraysImage)
     EXPECT_GL_NO_ERROR();
 
     GLuint imageData = 200u;
-    GLTexture images[1][2][3];
+    std::array<std::array<std::array<GLTexture, 3>, 2>, 1> images;
     for (int i = 0; i < 1; i++)
     {
         for (int j = 0; j < 2; j++)
@@ -5303,7 +5310,7 @@ TEST_P(GLSLTest_ES31, ConsecutiveArraysOfArraysImage)
     constexpr GLsizei kImage3Binding = kImage2Binding + kImage2Units;
 
     constexpr GLuint kImage1Data = 13;
-    GLTexture images1[kImage1Layers][kImage1Rows][kImage1Cols];
+    std::array<std::array<std::array<GLTexture, kImage1Cols>, kImage1Rows>, kImage1Layers> images1;
     for (int layer = 0; layer < kImage1Layers; layer++)
     {
         for (int row = 0; row < kImage1Rows; row++)
@@ -5323,7 +5330,7 @@ TEST_P(GLSLTest_ES31, ConsecutiveArraysOfArraysImage)
     }
 
     constexpr GLuint kImage2Data = 17;
-    GLTexture images2[kImage2Rows][kImage2Cols];
+    std::array<std::array<GLTexture, kImage2Cols>, kImage2Rows> images2;
     for (int row = 0; row < kImage2Rows; row++)
     {
         for (int col = 0; col < kImage2Cols; col++)
@@ -5434,7 +5441,7 @@ void main(void)
     constexpr GLsizei kImageRows = 2;
     constexpr GLsizei kImageCols = 3;
     constexpr GLfloat kImageData = 0;
-    GLTexture images[kImageRows][kImageCols];
+    std::array<std::array<GLTexture, kImageCols>, kImageRows> images;
     for (size_t row = 0; row < kImageRows; row++)
     {
         for (size_t col = 0; col < kImageCols; col++)
@@ -5790,16 +5797,18 @@ void main() {
 
     ANGLE_GL_PROGRAM(program, essl31_shaders::vs::Simple(), kFS);
     glUseProgram(program);
-    GLTexture textures[2];
+    std::array<GLTexture, 2> textures;
     GLColor expected = MakeGLColor(32, 64, 96, 255);
-    GLubyte data[6]  = {};  // Two bytes of padding, so that texture can be initialized with 4 bytes
-    memcpy(data, expected.data(), sizeof(expected));
+    std::array<GLubyte, 6> data =
+        {};  // Two bytes of padding, so that texture can be initialized with 4 bytes
+    memcpy(data.data(), expected.data(), sizeof(expected));
     for (int i = 0; i < 2; i++)
     {
         glActiveTexture(GL_TEXTURE0 + i);
         glBindTexture(GL_TEXTURE_2D, textures[i]);
         // Each element provides two components.
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, 1, 1, 0, GL_RGBA, GL_UNSIGNED_BYTE, data + 2 * i);
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, 1, 1, 0, GL_RGBA, GL_UNSIGNED_BYTE,
+                     angle::Span<GLubyte>(data).subspan(base::checked_cast<size_t>(2 * i)).data());
         std::stringstream uniformName;
         uniformName << "test.data[" << i << "]";
         // Then send it as a uniform
@@ -5846,16 +5855,18 @@ void main() {
 
     ANGLE_GL_PROGRAM(program, essl31_shaders::vs::Simple(), kFS);
     glUseProgram(program);
-    GLTexture textures[2];
+    std::array<GLTexture, 2> textures;
     GLColor expected = MakeGLColor(32, 64, 96, 255);
-    GLubyte data[6]  = {};  // Two bytes of padding, so that texture can be initialized with 4 bytes
-    memcpy(data, expected.data(), sizeof(expected));
+    std::array<GLubyte, 6> data =
+        {};  // Two bytes of padding, so that texture can be initialized with 4 bytes
+    memcpy(data.data(), expected.data(), sizeof(expected));
     for (int i = 0; i < 2; i++)
     {
         glActiveTexture(GL_TEXTURE0 + i);
         glBindTexture(GL_TEXTURE_2D, textures[i]);
         // Each element provides two components.
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, 1, 1, 0, GL_RGBA, GL_UNSIGNED_BYTE, data + 2 * i);
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, 1, 1, 0, GL_RGBA, GL_UNSIGNED_BYTE,
+                     angle::Span<GLubyte>(data).subspan(base::checked_cast<size_t>(2 * i)).data());
         std::stringstream uniformName;
         uniformName << "test[" << i << "].data";
         // Then send it as a uniform
@@ -5891,7 +5902,7 @@ void main() {
 
     ANGLE_GL_PROGRAM(program, essl31_shaders::vs::Simple(), kFS);
     glUseProgram(program);
-    GLTexture textures[2][2];
+    std::array<std::array<GLTexture, 2>, 2> textures;
     for (int i = 0; i < 2; i++)
     {
         for (int j = 0; j < 2; j++)
@@ -5950,7 +5961,7 @@ void main() {
 
     ANGLE_GL_PROGRAM(program, essl31_shaders::vs::Simple(), kFS);
     glUseProgram(program);
-    GLTexture textures[2][2][2][2];
+    std::array<std::array<std::array<std::array<GLTexture, 2>, 2>, 2>, 2> textures;
     for (int i = 0; i < 2; i++)
     {
         for (int j = 0; j < 2; j++)
@@ -6028,14 +6039,15 @@ void main() {
         GLTexture data1[2];
         GLTexture data2[3];
     };
-    Data textures[2][3];
+    std::array<std::array<Data, 3>, 2> textures;
     for (int i = 0; i < 2; i++)
     {
         for (int j = 0; j < 3; j++)
         {
-            GLTexture *arrays[]     = {&textures[i][j].data1[0], &textures[i][j].data2[0]};
-            size_t arrayLengths[]   = {2, 3};
-            size_t arrayOffsets[]   = {0, 2};
+            auto arrays =
+                std::to_array<GLTexture *>({&textures[i][j].data1[0], &textures[i][j].data2[0]});
+            auto arrayLengths       = std::to_array<size_t>({2, 3});
+            auto arrayOffsets       = std::to_array<size_t>({0, 2});
             size_t totalArrayLength = 5;
             for (int k = 0; k < 2; k++)
             {
@@ -6100,7 +6112,7 @@ void main() {
 
     ANGLE_GL_PROGRAM(program, essl31_shaders::vs::Simple(), kFS);
     glUseProgram(program);
-    GLTexture textures[3][2][2];
+    std::array<std::array<std::array<GLTexture, 2>, 2>, 3> textures;
     for (int i = 0; i < 3; i++)
     {
         for (int j = 0; j < 2; j++)
@@ -6174,7 +6186,7 @@ void main() {
 
     ANGLE_GL_PROGRAM(program, essl31_shaders::vs::Simple(), kFS);
     glUseProgram(program);
-    GLTexture textures[2][3];
+    std::array<std::array<GLTexture, 3>, 2> textures;
     for (int i = 0; i < 2; i++)
     {
         for (int j = 0; j < 3; j++)
@@ -6233,7 +6245,7 @@ void main() {
 
     ANGLE_GL_PROGRAM(program, essl31_shaders::vs::Simple(), kFS);
     glUseProgram(program);
-    GLTexture textures[2][3];
+    std::array<std::array<GLTexture, 3>, 2> textures;
     for (int i = 0; i < 2; i++)
     {
         for (int j = 0; j < 3; j++)
@@ -6301,7 +6313,7 @@ void main() {
 
     ANGLE_GL_PROGRAM(program, essl31_shaders::vs::Simple(), kFS);
     glUseProgram(program);
-    GLTexture textures[3][2][2][2];
+    std::array<std::array<std::array<std::array<GLTexture, 2>, 2>, 2>, 3> textures;
     for (int i = 0; i < 3; i++)
     {
         for (int j = 0; j < 2; j++)
@@ -6380,8 +6392,8 @@ void main() {
 
     ANGLE_GL_PROGRAM(program, essl31_shaders::vs::Simple(), kFS);
     glUseProgram(program);
-    GLTexture textures1[2][3][4];
-    GLTexture textures2[4];
+    std::array<std::array<std::array<GLTexture, 4>, 3>, 2> textures1;
+    std::array<GLTexture, 4> textures2;
     for (int i = 0; i < 2; i++)
     {
         for (int j = 0; j < 3; j++)
@@ -13563,7 +13575,7 @@ void main(void)
         GLColor(0, 0, 0, 0),  GLColor(127, 0, 0, 0), GLColor(255, 0, 0, 0),
         GLColor(31, 0, 0, 0), GLColor(63, 0, 0, 0),  GLColor(191, 0, 0, 0),
     };
-    GLTexture textures[2][3];
+    std::array<std::array<GLTexture, 3>, 2> textures;
 
     for (int dim1 = 0; dim1 < 2; ++dim1)
     {
@@ -13672,7 +13684,7 @@ void main(void)
         GLColor(0, 0, 0, 0),  GLColor(127, 0, 0, 0), GLColor(255, 0, 0, 0),
         GLColor(31, 0, 0, 0), GLColor(63, 0, 0, 0),  GLColor(191, 0, 0, 0),
     };
-    GLTexture textures[2][3];
+    std::array<std::array<GLTexture, 3>, 2> textures;
 
     for (int dim1 = 0; dim1 < 2; ++dim1)
     {
@@ -13821,7 +13833,7 @@ outbuf.success = uint(sampler3DAndAtomicCounter(smplr, 0u, ac));
         GLColor(128, 0, 0, 0), GLColor(136, 0, 0, 0), GLColor(144, 0, 0, 0), GLColor(152, 0, 0, 0),
         GLColor(160, 0, 0, 0), GLColor(168, 0, 0, 0), GLColor(176, 0, 0, 0), GLColor(184, 0, 0, 0),
     };
-    GLTexture textures[2][3][4];
+    std::array<std::array<std::array<GLTexture, 4>, 3>, 2> textures;
 
     for (int dim1 = 0; dim1 < 2; ++dim1)
     {
@@ -14034,7 +14046,7 @@ void main(void)
         GLColor(128, 0, 0, 0), GLColor(136, 0, 0, 0), GLColor(144, 0, 0, 0), GLColor(152, 0, 0, 0),
         GLColor(160, 0, 0, 0), GLColor(168, 0, 0, 0), GLColor(176, 0, 0, 0), GLColor(184, 0, 0, 0),
     };
-    GLTexture textures[2][3][4];
+    std::array<std::array<std::array<GLTexture, 4>, 3>, 2> textures;
 
     for (int dim1 = 0; dim1 < 2; ++dim1)
     {
@@ -14164,7 +14176,7 @@ void main(void)
         GLColor(2, 0, 0, 0), GLColor(0, 0, 0, 0), GLColor(1, 0, 0, 0),
         GLColor(1, 0, 0, 0), GLColor(2, 0, 0, 0), GLColor(0, 0, 0, 0),
     };
-    GLTexture textures[2][3];
+    std::array<std::array<GLTexture, 3>, 2> textures;
 
     for (int dim1 = 0; dim1 < 2; ++dim1)
     {

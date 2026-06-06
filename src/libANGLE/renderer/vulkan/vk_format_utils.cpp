@@ -6,6 +6,8 @@
 // vk_format_utils:
 //   Helper for Vulkan format code.
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -647,7 +649,7 @@ LoadImageFunctionInfo GetEtcToBcTransCodingFunc(angle::FormatID formatID)
         true);
 }
 
-static constexpr angle::FormatID kEtcToBcFormatMapping[] = {
+static constexpr auto kEtcToBcFormatMapping = std::to_array<angle::FormatID>({
     angle::FormatID::BC5_RG_SNORM_BLOCK,         // EAC_R11G11_SNORM
     angle::FormatID::BC5_RG_UNORM_BLOCK,         // EAC_R11G11_UNORM
     angle::FormatID::BC4_RED_SNORM_BLOCK,        // EAC_R11_SNORM
@@ -660,7 +662,7 @@ static constexpr angle::FormatID kEtcToBcFormatMapping[] = {
     angle::FormatID::BC3_RGBA_UNORM_BLOCK,       // ETC2_R8G8B8A8_UNORM
     angle::FormatID::BC1_RGB_UNORM_SRGB_BLOCK,   // ETC2_R8G8B8_SRGB
     angle::FormatID::BC1_RGB_UNORM_BLOCK,        // ETC2_R8G8B8_UNORM
-};
+});
 
 angle::FormatID GetTranscodeBCFormatID(angle::FormatID formatID)
 {

@@ -6,6 +6,8 @@
 // EGLContextSharingTest.cpp:
 //   Tests relating to shared Contexts.
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -83,7 +85,7 @@ class EGLContextSharingTest : public ANGLETest<>
         return result;
     }
 
-    EGLContext mContexts[2] = {EGL_NO_CONTEXT, EGL_NO_CONTEXT};
+    std::array<EGLContext, 2> mContexts = {EGL_NO_CONTEXT, EGL_NO_CONTEXT};
     GLuint mTexture;
 };
 
@@ -603,8 +605,8 @@ TEST_P(EGLContextSharingTest, DeleteReaderOfSharedTexture)
     EGLConfig config  = window->getConfig();
 
     constexpr size_t kThreadCount    = 2;
-    EGLSurface surface[kThreadCount] = {EGL_NO_SURFACE, EGL_NO_SURFACE};
-    EGLContext ctx[kThreadCount]     = {EGL_NO_CONTEXT, EGL_NO_CONTEXT};
+    std::array<EGLSurface, kThreadCount> surface = {EGL_NO_SURFACE, EGL_NO_SURFACE};
+    std::array<EGLContext, kThreadCount> ctx     = {EGL_NO_CONTEXT, EGL_NO_CONTEXT};
 
     EGLint pbufferAttributes[] = {EGL_WIDTH, 1, EGL_HEIGHT, 1, EGL_NONE, EGL_NONE};
 
@@ -633,9 +635,9 @@ TEST_P(EGLContextSharingTest, DeleteReaderOfSharedTexture)
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
 
     // Resources for each context.
-    GLRenderbuffer renderbuffer[kThreadCount];
-    GLFramebuffer fbo[kThreadCount];
-    GLProgram program[kThreadCount];
+    std::array<GLRenderbuffer, kThreadCount> renderbuffer;
+    std::array<GLFramebuffer, kThreadCount> fbo;
+    std::array<GLProgram, kThreadCount> program;
 
     for (size_t t = 0; t < kThreadCount; ++t)
     {
@@ -1436,7 +1438,7 @@ TEST_P(EGLContextSharingTestNoSyncTextureUploads, NoSync)
     const EGLint pbufferAttributes[]          = {EGL_WIDTH, 1, EGL_HEIGHT, 1, EGL_NONE};
 
     constexpr size_t kThreadCount    = 2;
-    EGLSurface surface[kThreadCount] = {EGL_NO_SURFACE, EGL_NO_SURFACE};
+    std::array<EGLSurface, kThreadCount> surface = {EGL_NO_SURFACE, EGL_NO_SURFACE};
 
     for (size_t t = 0; t < kThreadCount; ++t)
     {
@@ -1452,7 +1454,7 @@ TEST_P(EGLContextSharingTestNoSyncTextureUploads, NoSync)
 
     GLTexture textureFromCtx0;
     constexpr size_t kTextureCount = 10;
-    GLTexture textures[kTextureCount];
+    std::array<GLTexture, kTextureCount> textures;
 
     // Synchronization tools to ensure the two threads are interleaved as designed by this test.
     std::mutex mutex;
@@ -1634,11 +1636,11 @@ TEST_P(EGLPriorityContextSharingTestNoFixture, MultiContextsCreateDestroy)
     // Initialize contexts
     constexpr size_t kContextCount = 2;
 
-    EGLSurface surface[kContextCount] = {EGL_NO_SURFACE, EGL_NO_SURFACE};
-    EGLContext ctx[kContextCount]     = {EGL_NO_CONTEXT, EGL_NO_CONTEXT};
+    std::array<EGLSurface, kContextCount> surface = {EGL_NO_SURFACE, EGL_NO_SURFACE};
+    std::array<EGLContext, kContextCount> ctx     = {EGL_NO_CONTEXT, EGL_NO_CONTEXT};
 
-    EGLint priorities[kContextCount] = {EGL_CONTEXT_PRIORITY_LOW_IMG,
-                                        EGL_CONTEXT_PRIORITY_HIGH_IMG};
+    std::array<EGLint, kContextCount> priorities = {EGL_CONTEXT_PRIORITY_LOW_IMG,
+                                                    EGL_CONTEXT_PRIORITY_HIGH_IMG};
 
     EGLint pbufferAttributes[] = {EGL_WIDTH, 1, EGL_HEIGHT, 1, EGL_NONE, EGL_NONE};
 

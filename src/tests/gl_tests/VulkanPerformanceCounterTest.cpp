@@ -8,6 +8,9 @@
 //   For example we can verify a certain call set doesn't break the render pass.
 //
 
+#include <array>
+#include "common/span.h"
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -2022,7 +2025,7 @@ void main()
     ASSERT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
 
     auto test = [&](GLColor color0, GLColor color1, Invalidate invalidate) {
-        const GLenum discards[] = {GL_COLOR_ATTACHMENT0, GL_COLOR_ATTACHMENT2};
+        const auto discards = std::to_array<GLenum>({GL_COLOR_ATTACHMENT0, GL_COLOR_ATTACHMENT2});
 
         // Resolve attachments should be used and the MSAA attachments should be invalidated.
         // Only the resolve attachments should have Store.
@@ -2047,7 +2050,7 @@ void main()
 
         if (invalidate == Invalidate::AfterEachResolve)
         {
-            glInvalidateFramebuffer(GL_READ_FRAMEBUFFER, 1, discards);
+            glInvalidateFramebuffer(GL_READ_FRAMEBUFFER, 1, discards.data());
         }
 
         // Resolve the second attachment
@@ -2059,11 +2062,12 @@ void main()
 
         if (invalidate == Invalidate::AfterEachResolve)
         {
-            glInvalidateFramebuffer(GL_READ_FRAMEBUFFER, 1, discards + 1);
+            glInvalidateFramebuffer(GL_READ_FRAMEBUFFER, 1,
+                                    angle::Span<const GLenum>(discards).subspan(1u).data());
         }
         else if (invalidate == Invalidate::AllAtEnd)
         {
-            glInvalidateFramebuffer(GL_READ_FRAMEBUFFER, 2, discards);
+            glInvalidateFramebuffer(GL_READ_FRAMEBUFFER, 2, discards.data());
         }
 
         glBindFramebuffer(GL_READ_FRAMEBUFFER, resolveFBO1);
@@ -7463,7 +7467,7 @@ TEST_P(VulkanPerformanceCounterTest, InvalidateThenRepeatedClearThenBlitThenDraw
     constexpr GLsizei kSize = 2;
 
     // tex[0] is what's being tested.  The others are helpers.
-    GLTexture tex[3];
+    std::array<GLTexture, 3> tex;
     for (int i = 0; i < 3; ++i)
     {
         glBindTexture(GL_TEXTURE_2D, tex[i]);
@@ -7471,7 +7475,7 @@ TEST_P(VulkanPerformanceCounterTest, InvalidateThenRepeatedClearThenBlitThenDraw
                      nullptr);
     }
 
-    GLFramebuffer fbo[3];
+    std::array<GLFramebuffer, 3> fbo;
     for (int i = 0; i < 3; ++i)
     {
         glBindFramebuffer(GL_FRAMEBUFFER, fbo[i]);
@@ -8106,13 +8110,14 @@ TEST_P(VulkanPerformanceCounterTest, SetTextureSwizzleWithDifferentValueOnFBOAtt
     glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, texture, 0);
     ASSERT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
 
-    GLColor expectedColors[] = {GLColor::black,   GLColor::black,  GLColor::blue,  GLColor::black,
-                                GLColor::black,   GLColor::blue,   GLColor::green, GLColor::green,
-                                GLColor::cyan,    GLColor::black,  GLColor::black, GLColor::blue,
-                                GLColor::black,   GLColor::black,  GLColor::blue,  GLColor::green,
-                                GLColor::green,   GLColor::cyan,   GLColor::red,   GLColor::red,
-                                GLColor::magenta, GLColor::red,    GLColor::red,   GLColor::magenta,
-                                GLColor::yellow,  GLColor::yellow, GLColor::white};
+    auto expectedColors                = std::to_array<GLColor>({
+        GLColor::black,   GLColor::black, GLColor::blue,  GLColor::black,   GLColor::black,
+        GLColor::blue,    GLColor::green, GLColor::green, GLColor::cyan,    GLColor::black,
+        GLColor::black,   GLColor::blue,  GLColor::black, GLColor::black,   GLColor::blue,
+        GLColor::green,   GLColor::green, GLColor::cyan,  GLColor::red,     GLColor::red,
+        GLColor::magenta, GLColor::red,   GLColor::red,   GLColor::magenta, GLColor::yellow,
+        GLColor::yellow,  GLColor::white,
+    });
     int32_t framebufferCacheSizeBefore = getPerfCounters().framebufferCacheSize;
     int loop                           = 0;
     for (GLenum swizzle_R = GL_RED; swizzle_R <= GL_BLUE; swizzle_R++)
@@ -8357,7 +8362,7 @@ TEST_P(VulkanPerformanceCounterTest_ES31, DestroyAtomicCounterBufferAlsoDestroyD
 
     // Create atomic counter buffer and use it and then destroy it.
     constexpr int kBufferCount = 16;
-    GLBuffer paddingBuffers[kBufferCount];
+    std::array<GLBuffer, kBufferCount> paddingBuffers;
     for (uint32_t i = 0; i < kBufferCount; i++)
     {
         // Allocate a padding buffer so that atomicCounterBuffer will be allocated in different
@@ -9002,9 +9007,9 @@ TEST_P(VulkanPerformanceCounterTest, ClearThenBlitThenDraw)
     constexpr uint32_t kHeight = 4;
 
     // Initialize two FBOs with red color and depthValue
-    GLTexture colorTextures[2];
-    GLRenderbuffer depthStencils[2];
-    GLFramebuffer fbos[2];
+    std::array<GLTexture, 2> colorTextures;
+    std::array<GLRenderbuffer, 2> depthStencils;
+    std::array<GLFramebuffer, 2> fbos;
     GLfloat depthValue  = 0.0f;
     GLuint stencilValue = 0x55;
     for (size_t i = 0; i < 2; i++)
@@ -9068,9 +9073,9 @@ TEST_P(VulkanPerformanceCounterTest, ScissoredDrawThenBlitThenDraw)
     constexpr uint32_t kHeight = 64;
 
     // Initialize two FBOs with red color and depth and stencil value
-    GLTexture colorTextures[2];
-    GLRenderbuffer depthStencils[2];
-    GLFramebuffer fbos[2];
+    std::array<GLTexture, 2> colorTextures;
+    std::array<GLRenderbuffer, 2> depthStencils;
+    std::array<GLFramebuffer, 2> fbos;
     std::array<GLfloat, 2> depthValues = {0.0f, 0.5f};
     GLuint stencilValue                = 0x55;
     for (size_t i = 0; i < 2; i++)
@@ -9139,9 +9144,9 @@ TEST_P(VulkanPerformanceCounterTest, DrawThenBlitThenDrawWithXFB)
     constexpr uint32_t kHeight = 4;
 
     // Initialize two FBOs with red color and depthValue
-    GLTexture colorTextures[2];
-    GLRenderbuffer depthStencils[2];
-    GLFramebuffer fbos[2];
+    std::array<GLTexture, 2> colorTextures;
+    std::array<GLRenderbuffer, 2> depthStencils;
+    std::array<GLFramebuffer, 2> fbos;
     GLfloat depthValue  = 0.0f;
     GLuint stencilValue = 0x55;
     for (size_t i = 0; i < 2; i++)
@@ -9204,7 +9209,7 @@ TEST_P(VulkanPerformanceCounterTest, DrawThenBlitThenDrawWithXFB)
                                           quadCount * vertexCount * sizeof(float), GL_MAP_READ_BIT);
     ASSERT_NE(nullptr, mappedBuffer);
 
-    const GLfloat expect[] = {
+    const auto expect = std::to_array<GLfloat>({
         // clang-format off
         -1.0f, 1.0f, depthValue, 1.0f,
         -1.0f, -1.0f, depthValue, 1.0f,
@@ -9214,7 +9219,7 @@ TEST_P(VulkanPerformanceCounterTest, DrawThenBlitThenDrawWithXFB)
         1.0f,  -1.0f, depthValue, 1.0f,
         1.0f, 1.0f,  depthValue, 1.0f,
         // clang-format on
-    };
+    });
 
     float *mappedFloats = static_cast<float *>(mappedBuffer);
     for (uint32_t quadIndex = 0; quadIndex < quadCount; quadIndex++)
@@ -9241,9 +9246,9 @@ TEST_P(VulkanPerformanceCounterTest, DrawThenBlitThenDrawWithQuery)
     constexpr uint32_t kHeight = 4;
 
     // Initialize two FBOs
-    GLTexture colorTextures[2];
-    GLRenderbuffer depthStencils[2];
-    GLFramebuffer fbos[2];
+    std::array<GLTexture, 2> colorTextures;
+    std::array<GLRenderbuffer, 2> depthStencils;
+    std::array<GLFramebuffer, 2> fbos;
     std::array<GLfloat, 2> depthValues = {0.0f, 0.5};
     for (size_t i = 0; i < 2; i++)
     {
@@ -9316,9 +9321,9 @@ TEST_P(VulkanPerformanceCounterTest, DrawThenBlitThenDrawWithSameProgram)
     constexpr uint32_t kHeight = 4;
 
     // Initialize two FBOs with red color and depthValue
-    GLTexture colorTextures[2];
-    GLRenderbuffer depthStencils[2];
-    GLFramebuffer fbos[2];
+    std::array<GLTexture, 2> colorTextures;
+    std::array<GLRenderbuffer, 2> depthStencils;
+    std::array<GLFramebuffer, 2> fbos;
     std::array<GLfloat, 2> depthValues = {0.0f, 0.5};
     for (size_t i = 0; i < 2; i++)
     {

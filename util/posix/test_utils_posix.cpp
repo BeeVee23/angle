@@ -6,6 +6,8 @@
 
 // test_utils_posix.cpp: Implementation of OS-specific functions for Posix systems
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -67,7 +69,7 @@ struct ScopedPipe
 
     bool valid() const { return fds[0] != -1 || fds[1] != -1; }
 
-    int fds[2] = {
+    std::array<int, 2> fds = {
         -1,
         -1,
     };
@@ -128,7 +130,7 @@ class PosixProcess : public Process
         // Create pipes for stdout and stderr.
         if (captureStdout)
         {
-            if (pipe(mStdoutPipe.fds) != 0)
+            if (pipe(mStdoutPipe.fds.data()) != 0)
             {
                 std::cerr << "Error calling pipe: " << errno << "\n";
                 return;
@@ -141,7 +143,7 @@ class PosixProcess : public Process
         }
         if (captureStderr && !pipeStderrToStdout)
         {
-            if (pipe(mStderrPipe.fds) != 0)
+            if (pipe(mStderrPipe.fds.data()) != 0)
             {
                 std::cerr << "Error calling pipe: " << errno << "\n";
                 return;

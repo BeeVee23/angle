@@ -7,6 +7,8 @@
 //   Test issuing multiview Draw* commands.
 //
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -1614,7 +1616,7 @@ void main()
                                 Vector2(-1.f, -1.f), Vector2(1.f, 1.f),  Vector2(-1.f, 1.f)};
     glBufferData(GL_ARRAY_BUFFER, sizeof(kQuadVertices), kQuadVertices, GL_STATIC_DRAW);
 
-    GLVertexArray vao[2];
+    std::array<GLVertexArray, 2> vao;
     for (size_t i = 0u; i < 2u; ++i)
     {
         glBindVertexArray(vao[i]);
@@ -2268,8 +2270,8 @@ void main()
         GLint numAttachedShaders = 0;
         glGetProgramiv(program, GL_ATTACHED_SHADERS, &numAttachedShaders);
 
-        GLuint attachedShaders[2] = {0u};
-        glGetAttachedShaders(program, numAttachedShaders, nullptr, attachedShaders);
+        std::array<GLuint, 2> attachedShaders = {0u};
+        glGetAttachedShaders(program, numAttachedShaders, nullptr, attachedShaders.data());
         for (int i = 0; i < 2; ++i)
         {
             glDetachShader(program, attachedShaders[i]);

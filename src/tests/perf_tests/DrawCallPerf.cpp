@@ -7,6 +7,8 @@
 //   Performance tests for ANGLE draw call overhead.
 //
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -314,7 +316,7 @@ void main()
 
     if (params.stateChange == StateChange::ManyTextureDraw)
     {
-        GLint program3TexLocs[kManyTexturesCount];
+        std::array<GLint, kManyTexturesCount> program3TexLocs;
 
         for (size_t i = 0; i < mTextures.size(); ++i)
         {

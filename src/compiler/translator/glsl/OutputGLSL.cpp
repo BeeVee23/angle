@@ -4,6 +4,8 @@
 // found in the LICENSE file.
 //
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -104,17 +106,51 @@ ImmutableString TOutputGLSL::translateTextureFunction(const ImmutableString &nam
     }
 
     ASSERT(sh::IsGLSL150OrNewer(getShaderOutput()));
-    static const char *legacyToCoreRename[] = {
-        "texture2D", "texture", "texture2DProj", "textureProj", "texture2DLod", "textureLod",
-        "texture2DProjLod", "textureProjLod", "texture2DRect", "texture", "texture2DRectProj",
-        "textureProj", "textureCube", "texture", "textureCubeLod", "textureLod",
+    static auto legacyToCoreRename = std::to_array<const char *>({
+        "texture2D",
+        "texture",
+        "texture2DProj",
+        "textureProj",
+        "texture2DLod",
+        "textureLod",
+        "texture2DProjLod",
+        "textureProjLod",
+        "texture2DRect",
+        "texture",
+        "texture2DRectProj",
+        "textureProj",
+        "textureCube",
+        "texture",
+        "textureCubeLod",
+        "textureLod",
         // Extensions
-        "texture2DLodEXT", "textureLod", "texture2DProjLodEXT", "textureProjLod",
-        "textureCubeLodEXT", "textureLod", "texture2DGradEXT", "textureGrad",
-        "texture2DProjGradEXT", "textureProjGrad", "textureCubeGradEXT", "textureGrad", "texture3D",
-        "texture", "texture3DProj", "textureProj", "texture3DLod", "textureLod", "texture3DProjLod",
-        "textureProjLod", "shadow2DEXT", "texture", "shadow2DProjEXT", "textureProj", nullptr,
-        nullptr};
+        "texture2DLodEXT",
+        "textureLod",
+        "texture2DProjLodEXT",
+        "textureProjLod",
+        "textureCubeLodEXT",
+        "textureLod",
+        "texture2DGradEXT",
+        "textureGrad",
+        "texture2DProjGradEXT",
+        "textureProjGrad",
+        "textureCubeGradEXT",
+        "textureGrad",
+        "texture3D",
+        "texture",
+        "texture3DProj",
+        "textureProj",
+        "texture3DLod",
+        "textureLod",
+        "texture3DProjLod",
+        "textureProjLod",
+        "shadow2DEXT",
+        "texture",
+        "shadow2DProjEXT",
+        "textureProj",
+        nullptr,
+        nullptr,
+    });
 
     for (int i = 0; legacyToCoreRename[i] != nullptr; i += 2)
     {

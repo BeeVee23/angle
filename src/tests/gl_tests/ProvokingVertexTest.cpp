@@ -9,6 +9,8 @@
 //   in the ES 3 specs.
 //
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -169,8 +171,8 @@ TEST_P(ProvokingVertexTest, FlatTriWithTransformFeedback)
 
     glBindBufferBase(GL_TRANSFORM_FEEDBACK_BUFFER, 0, mBuffer);
 
-    GLint vertexData[] = {1, 2, 3, 1, 2, 3};
-    glVertexAttribIPointer(mIntAttribLocation, 1, GL_INT, 0, vertexData);
+    auto vertexData = std::to_array<GLint>({1, 2, 3, 1, 2, 3});
+    glVertexAttribIPointer(mIntAttribLocation, 1, GL_INT, 0, vertexData.data());
 
     glUseProgram(mProgram);
     glBeginTransformFeedback(GL_TRIANGLES);
@@ -269,15 +271,27 @@ TEST_P(ProvokingVertexTest, FlatLineWithFirstIndex)
 // Test drawing a simple triangle strip with flat shading, and different valued vertices.
 TEST_P(ProvokingVertexTest, FlatTriStrip)
 {
-    GLint vertexData[]     = {1, 2, 3, 4, 5, 6};
-    GLfloat positionData[] = {-1.0f, -1.0f, -1.0f, 1.0f,  0.0f, -1.0f,
-                              0.0f,  1.0f,  1.0f,  -1.0f, 1.0f, 1.0f};
+    auto vertexData   = std::to_array<GLint>({1, 2, 3, 4, 5, 6});
+    auto positionData = std::to_array<GLfloat>({
+        -1.0f,
+        -1.0f,
+        -1.0f,
+        1.0f,
+        0.0f,
+        -1.0f,
+        0.0f,
+        1.0f,
+        1.0f,
+        -1.0f,
+        1.0f,
+        1.0f,
+    });
 
-    glVertexAttribIPointer(mIntAttribLocation, 1, GL_INT, 0, vertexData);
+    glVertexAttribIPointer(mIntAttribLocation, 1, GL_INT, 0, vertexData.data());
 
     GLint positionLocation = glGetAttribLocation(mProgram, "position");
     glEnableVertexAttribArray(positionLocation);
-    glVertexAttribPointer(positionLocation, 2, GL_FLOAT, GL_FALSE, 0, positionData);
+    glVertexAttribPointer(positionLocation, 2, GL_FLOAT, GL_FALSE, 0, positionData.data());
 
     glUseProgram(mProgram);
     glDrawArrays(GL_TRIANGLE_STRIP, 0, 6);
@@ -315,21 +329,33 @@ TEST_P(ProvokingVertexTest, FlatTriStripPrimitiveRestart)
     // TODO(jmadill): Implement on the D3D back-end.
     ANGLE_SKIP_TEST_IF(IsD3D11());
 
-    GLint indexData[]      = {0, 1, 2, -1, 1, 2, 3, 4, -1, 3, 4, 5};
-    GLint vertexData[]     = {1, 2, 3, 4, 5, 6};
-    GLfloat positionData[] = {-1.0f, -1.0f, -1.0f, 1.0f,  0.0f, -1.0f,
-                              0.0f,  1.0f,  1.0f,  -1.0f, 1.0f, 1.0f};
+    auto indexData    = std::to_array<GLint>({0, 1, 2, -1, 1, 2, 3, 4, -1, 3, 4, 5});
+    auto vertexData   = std::to_array<GLint>({1, 2, 3, 4, 5, 6});
+    auto positionData = std::to_array<GLfloat>({
+        -1.0f,
+        -1.0f,
+        -1.0f,
+        1.0f,
+        0.0f,
+        -1.0f,
+        0.0f,
+        1.0f,
+        1.0f,
+        -1.0f,
+        1.0f,
+        1.0f,
+    });
 
-    glVertexAttribIPointer(mIntAttribLocation, 1, GL_INT, 0, vertexData);
+    glVertexAttribIPointer(mIntAttribLocation, 1, GL_INT, 0, vertexData.data());
 
     GLint positionLocation = glGetAttribLocation(mProgram, "position");
     glEnableVertexAttribArray(positionLocation);
-    glVertexAttribPointer(positionLocation, 2, GL_FLOAT, GL_FALSE, 0, positionData);
+    glVertexAttribPointer(positionLocation, 2, GL_FLOAT, GL_FALSE, 0, positionData.data());
 
     glDisable(GL_CULL_FACE);
     glEnable(GL_PRIMITIVE_RESTART_FIXED_INDEX);
     glUseProgram(mProgram);
-    glDrawElements(GL_TRIANGLE_STRIP, 12, GL_UNSIGNED_INT, indexData);
+    glDrawElements(GL_TRIANGLE_STRIP, 12, GL_UNSIGNED_INT, indexData.data());
 
     std::vector<GLint> pixelBuffer(getWindowWidth() * getWindowHeight() * 4, 0);
     glReadPixels(0, 0, getWindowWidth(), getWindowHeight(), GL_RGBA_INTEGER, GL_INT,
@@ -338,7 +364,7 @@ TEST_P(ProvokingVertexTest, FlatTriStripPrimitiveRestart)
     ASSERT_GL_NO_ERROR();
 
     // Account for primitive restart when checking the tris.
-    GLint triOffsets[] = {0, 4, 5, 9};
+    auto triOffsets = std::to_array<GLint>({0, 4, 5, 9});
 
     for (unsigned int triIndex = 0; triIndex < 4; ++triIndex)
     {
@@ -368,11 +394,11 @@ TEST_P(ProvokingVertexTest, FlatTriStripPrimitiveRestart)
 // Test with FRONT_CONVENTION if we have ANGLE_provoking_vertex.
 TEST_P(ProvokingVertexTest, ANGLEProvokingVertex)
 {
-    int32_t vertexData[] = {1, 2, 3};
+    auto vertexData      = std::to_array<int32_t>({1, 2, 3});
     float positionData[] = {-1.0f, -1.0f, 3.0f, -1.0f, -1.0f, 3.0f};
 
     glEnableVertexAttribArray(mIntAttribLocation);
-    glVertexAttribIPointer(mIntAttribLocation, 1, GL_INT, 0, vertexData);
+    glVertexAttribIPointer(mIntAttribLocation, 1, GL_INT, 0, vertexData.data());
 
     GLint positionLocation = glGetAttribLocation(mProgram, "position");
     glEnableVertexAttribArray(positionLocation);

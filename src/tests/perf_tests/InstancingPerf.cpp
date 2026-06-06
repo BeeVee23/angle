@@ -7,6 +7,8 @@
 //   Performance tests for ANGLE instanced draw calls.
 //
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -144,9 +146,9 @@ void InstancingPerfBenchmark::initializeBenchmark()
 
     glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
 
-    GLuint baseIndexData[6]     = {0, 1, 2, 1, 3, 2};
-    Vector2 basePositionData[4] = {Vector2(-1.0f, 1.0f), Vector2(1.0f, 1.0f), Vector2(-1.0f, -1.0f),
-                                   Vector2(1.0f, -1.0f)};
+    std::array<GLuint, 6> baseIndexData     = {0, 1, 2, 1, 3, 2};
+    std::array<Vector2, 4> basePositionData = {Vector2(-1.0f, 1.0f), Vector2(1.0f, 1.0f),
+                                               Vector2(-1.0f, -1.0f), Vector2(1.0f, -1.0f)};
 
     std::vector<GLuint> indexData;
     std::vector<Vector2> positionData;

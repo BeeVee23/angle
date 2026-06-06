@@ -13,7 +13,9 @@
 // URLs:      http://safari.informit.com/9780321563835
 //            http://www.opengles-book.com
 
+#include <array>
 #include "SampleApplication.h"
+#include "common/span.h"
 
 #include "texture_utils.h"
 #include "util/shader_utils.h"
@@ -82,7 +84,7 @@ class MultipleDrawBuffersSample : public SampleApplication
 
         // Initialize the user framebuffer
         glGenFramebuffers(1, &mFramebuffer);
-        glGenTextures(mFramebufferAttachmentCount, mFramebufferTextures);
+        glGenTextures(mFramebufferAttachmentCount, mFramebufferTextures.data());
 
         glBindFramebuffer(GL_FRAMEBUFFER, mFramebuffer);
         for (size_t i = 0; i < mFramebufferAttachmentCount; i++)
@@ -112,22 +114,35 @@ class MultipleDrawBuffersSample : public SampleApplication
         glDeleteProgram(mCopyProgram);
         glDeleteProgram(mMRTProgram);
         glDeleteTextures(1, &mTexture);
-        glDeleteTextures(mFramebufferAttachmentCount, mFramebufferTextures);
+        glDeleteTextures(mFramebufferAttachmentCount, mFramebufferTextures.data());
         glDeleteFramebuffers(1, &mFramebuffer);
     }
 
     void draw() override
     {
-        GLfloat vertices[] = {
-            -0.8f, 0.8f,  0.0f,  // Position 0
-            0.0f,  0.0f,         // TexCoord 0
-            -0.8f, -0.8f, 0.0f,  // Position 1
-            0.0f,  1.0f,         // TexCoord 1
-            0.8f,  -0.8f, 0.0f,  // Position 2
-            1.0f,  1.0f,         // TexCoord 2
-            0.8f,  0.8f,  0.0f,  // Position 3
-            1.0f,  0.0f          // TexCoord 3
-        };
+        auto vertices                                   = std::to_array<GLfloat>({
+            -0.8f,
+            0.8f,
+            0.0f,  // Position 0
+            0.0f,
+            0.0f,  // TexCoord 0
+            -0.8f,
+            -0.8f,
+            0.0f,  // Position 1
+            0.0f,
+            1.0f,  // TexCoord 1
+            0.8f,
+            -0.8f,
+            0.0f,  // Position 2
+            1.0f,
+            1.0f,  // TexCoord 2
+            0.8f,
+            0.8f,
+            0.0f,  // Position 3
+            1.0f,
+            0.0f  // TexCoord 3
+            ,
+        });
         GLushort indices[]                              = {0, 1, 2, 0, 2, 3};
         GLenum drawBuffers[mFramebufferAttachmentCount] = {
             GL_COLOR_ATTACHMENT0_EXT, GL_COLOR_ATTACHMENT1_EXT, GL_COLOR_ATTACHMENT2_EXT,
@@ -149,12 +164,13 @@ class MultipleDrawBuffersSample : public SampleApplication
         glUseProgram(mMRTProgram);
 
         // Load the vertex position
-        glVertexAttribPointer(mPositionLoc, 3, GL_FLOAT, GL_FALSE, 5 * sizeof(GLfloat), vertices);
+        glVertexAttribPointer(mPositionLoc, 3, GL_FLOAT, GL_FALSE, 5 * sizeof(GLfloat),
+                              vertices.data());
         glEnableVertexAttribArray(mPositionLoc);
 
         // Load the texture coordinate
         glVertexAttribPointer(mTexCoordLoc, 2, GL_FLOAT, GL_FALSE, 5 * sizeof(GLfloat),
-                              vertices + 3);
+                              angle::Span<GLfloat>(vertices).subspan(3u).data());
         glEnableVertexAttribArray(mTexCoordLoc);
 
         // Bind the texture
@@ -209,7 +225,7 @@ class MultipleDrawBuffersSample : public SampleApplication
 
     // Framebuffer color attachments
     static const size_t mFramebufferAttachmentCount = 4;
-    GLuint mFramebufferTextures[mFramebufferAttachmentCount];
+    std::array<GLuint, mFramebufferAttachmentCount> mFramebufferTextures;
 
     // Loaded draw buffer entry points
     PFNGLDRAWBUFFERSEXTPROC mDrawBuffers;
