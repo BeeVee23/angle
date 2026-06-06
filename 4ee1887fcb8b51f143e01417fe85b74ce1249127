@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c16e1da2_1b4e8866",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-06-06T03:08:52Z",
+      "side": 1,
+      "message": "Ths CL still has problem with releaseImage. Lets land the alternative solution first https://chromium-review.git.corp.google.com/c/angle/angle/+/7904953 first and Iwill see if I can make this one working.",
+      "revId": "4ee1887fcb8b51f143e01417fe85b74ce1249127",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
