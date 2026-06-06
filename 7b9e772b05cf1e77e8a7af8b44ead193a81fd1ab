@@ -70,6 +70,24 @@
       "parentUuid": "5cbc700c_887d0e10",
       "revId": "7b9e772b05cf1e77e8a7af8b44ead193a81fd1ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b78fd8c_b3ead2b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-06-06T00:48:45Z",
+      "side": 1,
+      "message": "Was the original shader code in the app checking \"\u003d\u003d 0.0\"? If it is float type doing this kind of check is non-deterministic. I agree with the approach to \"check if the result is within some epsilon range\", see https://chromium-review.git.corp.google.com/c/angle/angle/+/6851560/48/src/tests/gl_tests/UniformTest.cpp#27 as an example.",
+      "parentUuid": "5d6034ee_5d59c331",
+      "revId": "7b9e772b05cf1e77e8a7af8b44ead193a81fd1ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
