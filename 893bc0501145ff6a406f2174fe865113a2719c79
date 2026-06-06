@@ -55,6 +55,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "21c0f39d_f575bd09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4825344
+      },
+      "writtenOn": "2026-06-06T00:26:49Z",
+      "side": 1,
+      "message": "Thanks for the review. I did notice SwiftShader issue at wayland, fixing swiftshader for proper wayland support isn\u0027t very trivial, but I will make time to fix swiftshader in a few weeks. Until swiftshader is fixed, I am marking this ticket to WIP",
+      "parentUuid": "e23338fd_db1b37d7",
+      "revId": "893bc0501145ff6a406f2174fe865113a2719c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3ebf946_9a0c6cc6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4825344
+      },
+      "writtenOn": "2026-06-06T00:26:49Z",
+      "side": 1,
+      "message": "No window border on GNOME — that\u0027s expected and compositor-dependent. The WaylandWindow from crrev/c/7844989 requests server-side decorations via zxdg_decoration_manager_v1, which works on compositors that implement SSD (KWin/Kubuntu 26 gets a proper titlebar). GNOME/mutter doesn\u0027t advertise zxdg_decoration_manager_v1 (it only does client-side decorations), so mDecorationManager is null and the window is undecorated on GNOME specifically. It\u0027s just more visible now because this CL makes a Wayland session use a real Wayland window. Decorating on GNOME would mean adding client-side decorations (drawing our own titlebar) — a separate, larger piece I\u0027d keep out of this CL. \n\n\nHiDPI scaling - the scaling is the intended Wayland high-DPI support from crrev.com/c/7844989 (the wl_egl_window tracks the output scale, so the window follows GNOME\u0027s Display -\u003e Scale). I didn\u0027t fix high-DPI support outside of wayland(i.e. X11)",
+      "parentUuid": "4125e5f9_03d9445f",
+      "revId": "893bc0501145ff6a406f2174fe865113a2719c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1c996ad_6b3c6147",
         "filename": "gni/angle.gni",
         "patchSetId": 8
