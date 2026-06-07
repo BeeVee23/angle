@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb7bfc6c_e153c97b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-07T02:27:56Z",
+      "side": 1,
+      "message": "\u003e Decorating on GNOME would mean adding client-side decorations (drawing our own titlebar)\n\nNo, definitely not worth doing. While we\u0027re on the subject, I also wonder whether all the complexity in WaylandWindow.cpp was worth it; at least the X11Window.cpp code has been a real pain. If we were based on SDL, it\u0027d have dealt with all quirks already. Maybe SDL would have also gotten us decorations for free?\n\n\u003e HiDPI scaling ...\n\nAll good 😊",
+      "parentUuid": "e3ebf946_9a0c6cc6",
+      "revId": "893bc0501145ff6a406f2174fe865113a2719c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1c996ad_6b3c6147",
         "filename": "gni/angle.gni",
         "patchSetId": 8
