@@ -41,6 +41,8 @@ class EGLX11VisualHintTest : public ANGLETest<>
 
         attribs.push_back(EGL_PLATFORM_ANGLE_TYPE_ANGLE);
         attribs.push_back(GetParam().getRenderer());
+        attribs.push_back(EGL_PLATFORM_ANGLE_NATIVE_PLATFORM_TYPE_ANGLE);
+        attribs.push_back(EGL_PLATFORM_X11_EXT);
         attribs.push_back(EGL_X11_VISUAL_ID_ANGLE);
         attribs.push_back(visualId);
         attribs.push_back(EGL_NONE);
