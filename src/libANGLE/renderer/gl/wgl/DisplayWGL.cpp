@@ -113,6 +113,7 @@ DisplayWGL::~DisplayWGL() {}
 
 egl::Error DisplayWGL::initialize(egl::Display *display)
 {
+    WARN() << __FILE__ << ":" << __LINE__;
     egl::Error error = initializeImpl(display);
     if (error.isError())
     {

@@ -498,8 +498,10 @@ EGLBoolean GetSyncAttrib(Thread *thread,
 
 EGLBoolean Initialize(Thread *thread, Display *display, EGLint *major, EGLint *minor)
 {
+    WARN() << __FILE__ << ":" << __LINE__;
     ANGLE_EGL_TRY_RETURN(thread, display->initialize(), "eglInitialize", GetDisplayIfValid(display),
                          EGL_FALSE);
+    WARN() << __FILE__ << ":" << __LINE__;
 
     if (major)
     {

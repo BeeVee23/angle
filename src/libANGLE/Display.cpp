@@ -1107,12 +1107,16 @@ Error Display::initialize()
 
     ANGLE_TRACE_EVENT0("gpu.angle", "egl::Display::initialize");
 
+    WARN() << __FILE__ << ":" << __LINE__;
     if (isInitialized())
     {
+    WARN() << __FILE__ << ":" << __LINE__;
         return NoError();
     }
 
+    WARN() << __FILE__ << ":" << __LINE__;
     Error error = mImplementation->initialize(this);
+    WARN() << __FILE__ << ":" << __LINE__ << " " << error.isError();
     if (error.isError())
     {
         // Log extended error message here
