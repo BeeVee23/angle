@@ -89,6 +89,7 @@ DisplayGL::~DisplayGL() {}
 
 egl::Error DisplayGL::initialize(egl::Display *display)
 {
+    fprintf(stderr, "%s:%d\n", __FILE__, __LINE__);
     return egl::NoError();
 }
 

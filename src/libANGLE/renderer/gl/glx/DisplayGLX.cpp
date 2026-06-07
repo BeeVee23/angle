@@ -99,6 +99,8 @@ DisplayGLX::~DisplayGLX() {}
 
 egl::Error DisplayGLX::initialize(egl::Display *display)
 {
+    fprintf(stderr, "%s:%d\n", __FILE__, __LINE__);
+
     mEGLDisplay           = display;
     mXDisplay             = reinterpret_cast<Display *>(display->getNativeDisplayId());
     const auto &attribMap = display->getAttributeMap();
