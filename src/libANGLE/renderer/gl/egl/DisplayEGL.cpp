@@ -316,6 +316,8 @@ egl::Error DisplayEGL::findConfig(egl::Display *display,
 
 egl::Error DisplayEGL::initialize(egl::Display *display)
 {
+    fprintf(stderr, "%s:%d\n", __FILE__, __LINE__);
+    asm("int3");
     mDisplayAttributes = display->getAttributeMap();
     mEGL               = new FunctionsEGLDL();
 

@@ -113,6 +113,8 @@ DisplayWGL::~DisplayWGL() {}
 
 egl::Error DisplayWGL::initialize(egl::Display *display)
 {
+    fprintf(stderr, "%s:%d\n", __FILE__, __LINE__);
+    asm("int3");
     egl::Error error = initializeImpl(display);
     if (error.isError())
     {

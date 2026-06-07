@@ -1112,7 +1112,10 @@ Error Display::initialize()
         return NoError();
     }
 
+    fprintf(stderr, "%s:%d\n", __FILE__, __LINE__);
     Error error = mImplementation->initialize(this);
+    fprintf(stderr, "%s:%d: %d\n", __FILE__, __LINE__, error.isError());
+    asm("int3");
     if (error.isError())
     {
         // Log extended error message here
