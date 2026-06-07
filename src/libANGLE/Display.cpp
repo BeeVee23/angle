@@ -1112,7 +1112,9 @@ Error Display::initialize()
         return NoError();
     }
 
+    WARN() << __FILE__ << ":" << __LINE__;
     Error error = mImplementation->initialize(this);
+    WARN() << __FILE__ << ":" << __LINE__ << " " << error.isError();
     if (error.isError())
     {
         // Log extended error message here

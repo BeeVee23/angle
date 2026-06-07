@@ -80,6 +80,7 @@ class EGLX11VisualHintTest : public ANGLETest<>
 // Test that display creation fails if the visual ID passed in invalid.
 TEST_P(EGLX11VisualHintTest, InvalidVisualID)
 {
+    WARN() << __FILE__ << ":" << __LINE__;
     OSWindow *osWindow = CreateX11Window();
     osWindow->initialize("EGLX11VisualHintTest", 500, 500);
     setWindowVisible(osWindow, true);
@@ -87,10 +88,12 @@ TEST_P(EGLX11VisualHintTest, InvalidVisualID)
     static const int gInvalidVisualId = -1;
     auto attributes                   = getDisplayAttributes(gInvalidVisualId);
 
+    WARN() << __FILE__ << ":" << __LINE__ << " " << attributes.size();
     EGLDisplay display = eglGetPlatformDisplay(
         GetEglPlatform(), reinterpret_cast<_XDisplay *>(EGL_DEFAULT_DISPLAY), attributes.data());
     ASSERT_TRUE(display != EGL_NO_DISPLAY);
 
+    WARN() << __FILE__ << ":" << __LINE__ << " " << display;
     ASSERT_TRUE(EGL_FALSE == eglInitialize(display, nullptr, nullptr));
     ASSERT_EGL_ERROR(EGL_NOT_INITIALIZED);
 
