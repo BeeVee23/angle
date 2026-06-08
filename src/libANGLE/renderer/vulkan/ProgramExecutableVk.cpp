@@ -521,6 +521,19 @@ class ProgramExecutableVk::WarmUpGraphicsTask : public WarmUpTaskCommon
         }
     }
 
+    void removeFailedPipeline()
+    {
+        ASSERT(mErrorCode != VK_SUCCESS);
+        if (mPipelineSubset == vk::GraphicsPipelineSubset::Complete)
+        {
+            mCompletePipelines.remove(mGraphicsPipelineDesc);
+        }
+        else
+        {
+            mShadersPipelines.remove(mGraphicsPipelineDesc);
+        }
+    }
+
   private:
     vk::GraphicsPipelineSubset mPipelineSubset;
     vk::GraphicsPipelineDesc mGraphicsPipelineDesc;
@@ -1149,6 +1162,13 @@ void ProgramExecutableVk::waitForPostLinkTasksImpl(ContextVk *contextVk)
             ANGLE_PERF_WARNING(contextVk->getDebug(), GL_DEBUG_SEVERITY_LOW,
                                "Post-link task unexpectedly failed. Performance may degrade, or "
                                "device may soon be lost");
+
+            // Remove the placeholder entry in GraphicsPipelineCache
+            if (!mExecutable->hasLinkedShaderStage(gl::ShaderType::Compute))
+            {
+                WarmUpGraphicsTask *graphicsTask = static_cast<WarmUpGraphicsTask *>(warmUpTask);
+                graphicsTask->removeFailedPipeline();
+            }
         }
     }
 
