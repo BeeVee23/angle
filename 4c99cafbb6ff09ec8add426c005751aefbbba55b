@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ff16fed_cba5c8c5",
+        "filename": "src/tests/gl_tests/RobustResourceInitTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3463,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-08T17:36:18Z",
+      "side": 1,
+      "message": "I don\u0027t see this specifically enabled anywhere. If we want to enable warp, we should maybe do it in the `ANGLE_INSTANTIATE_TEST_ES*..` macros instead of a one-off like this. In the meantime, I suggest just reverting this hunk.",
+      "revId": "4c99cafbb6ff09ec8add426c005751aefbbba55b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
