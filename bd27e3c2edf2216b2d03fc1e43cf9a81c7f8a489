@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ca32bea_364464b9",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-08T19:13:37Z",
+      "side": 1,
+      "message": "Is this the case when the context calling this has flushed OutsideRP, and then _another_ context has submitted the primary?\n\n```suggestion\n        // Usually when we have foreign images to transit, we must have already issued some barrier,\n        // which means command buffer isn\u0027t empty. But if the owning context has flushed those\n        // barriers to the primary command buffer and another context has submitted it, we may\n        // still end up with an invalid primary command buffer.\n```",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 73
+      },
+      "revId": "bd27e3c2edf2216b2d03fc1e43cf9a81c7f8a489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
