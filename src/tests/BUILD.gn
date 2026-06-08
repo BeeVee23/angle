@@ -1389,6 +1389,10 @@ if (build_angle_deqp_tests && !is_fuchsia) {
       "ANGLE_DEQP_DATA_DIR=\"gen/vk_gl_cts_data/data\"",
     ]
 
+    if (angle_use_static_angle) {
+      defines += [ "DEQP_EGL_DIRECT_LINK=1" ]
+    }
+
     if (is_linux) {
       if (angle_use_x11) {
         defines += [ "DEQP_SUPPORT_X11=1" ]
@@ -1773,6 +1777,13 @@ if (build_angle_deqp_tests && !is_fuchsia) {
         "$angle_root/util:angle_test_utils",
         "$angle_root/util:angle_util",
       ]
+
+      if (angle_use_static_angle) {
+        deps += [
+          "$angle_root:libEGL",
+          "$angle_root:libGLESv2",
+        ]
+      }
 
       suppressed_configs += deqp_undefine_configs
       public_configs += [ ":$config_name" ]
