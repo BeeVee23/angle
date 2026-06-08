@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "654b71b8_50635d37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146485
+      },
+      "writtenOn": "2026-06-08T23:22:23Z",
+      "side": 1,
+      "message": "qcom proprietary driver fails to compile the shader used in `SimpleUniformTestES3.TernarySelectAnArrayThenIndex/ES3_Vulkan` with or without GPL. Without GPL, angle correctly handles the error. With GPL, angle has a VUID violation that this CL tries to fix.\n\nWith GPL and this fix, the test goes from crash to fail, just like without GPL.",
+      "parentUuid": "634bc45b_72e134c2",
+      "revId": "d853673c7cdce3751758f6c13f8f06e0001270c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2bfd2ad3_c3699e23",
         "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
         "patchSetId": 1
@@ -48,6 +66,24 @@
       "writtenOn": "2026-06-08T22:41:14Z",
       "side": 1,
       "message": "Your comment on the issue says that pipeline creation returns `VK_ERROR_UNKNOWN`. If that\u0027s the case, the `ANGLE_TRY` above (in `createGraphicsPipeline`) should have already failed. Is this a speculative fix, or do you have a repro?\n\nIf you have a repro, please look into where exactly `VK_ERROR_UNKNOWN` is returned, and why we\u0027re not turning that into `angle::Result::Stop` already.",
+      "revId": "d853673c7cdce3751758f6c13f8f06e0001270c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40135bef_6bb37d55",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2244,
+      "author": {
+        "id": 1146485
+      },
+      "writtenOn": "2026-06-08T23:22:23Z",
+      "side": 1,
+      "message": "Yes, I have a repro.\n\n`vkCreateGraphicsPipelines` fails with `VK_ERROR_UNKNOWN`. `angle::Result::Stop` is returned. Gemini says that `ProgramExecutableVk::getPipelineCacheWarmUpTasks` has populated the cache, leaving an invalid pipeline in the cache. I am not sure if that\u0027s by design or not. `ProgramExecutableVk::WarmUpGraphicsTask::operator()` also allows the compilation to fail.",
+      "parentUuid": "2bfd2ad3_c3699e23",
       "revId": "d853673c7cdce3751758f6c13f8f06e0001270c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
