@@ -16,6 +16,98 @@
       "message": "PTAL, thanks!",
       "revId": "d16be88cbcd57572397408315a329f345e08fd41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3d65cfa_58efd441",
+        "filename": "src/tests/gl_tests/ContextNoErrorTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-08T22:26:19Z",
+      "side": 1,
+      "message": "Nit: past tense since the bug is fixed in the same CL. TBH, you can also be much lighter on details, since the issue already has all the details.\n\n```suggestion\n// Regression test for a parallel-link race when validation is skipped.\n//\n// With GL_KHR_no_error, GL_LinkProgram does not call ValidateLinkProgram and therefore a\n// previously in-flight asynchronous link is not necessarily resolved before the front-end\n// processes a relink.\n```",
+      "range": {
+        "startLine": 595,
+        "startChar": 0,
+        "endLine": 607,
+        "endChar": 69
+      },
+      "revId": "d16be88cbcd57572397408315a329f345e08fd41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f20103b8_7b7fa3e0",
+        "filename": "src/tests/gl_tests/ContextNoErrorTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-08T22:26:19Z",
+      "side": 1,
+      "message": "```suggestion\n    // Link once, it may spawn an asynchronous link job.\n```",
+      "range": {
+        "startLine": 638,
+        "startChar": 0,
+        "endLine": 639,
+        "endChar": 15
+      },
+      "revId": "d16be88cbcd57572397408315a329f345e08fd41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b76cc9e_527151b3",
+        "filename": "src/tests/gl_tests/ContextNoErrorTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-08T22:26:19Z",
+      "side": 1,
+      "message": "```suggestion\n    // Linking again without resolving the ongoing link should work.\n```",
+      "range": {
+        "startLine": 642,
+        "startChar": 0,
+        "endLine": 648,
+        "endChar": 30
+      },
+      "revId": "d16be88cbcd57572397408315a329f345e08fd41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdbff45f_c1263406",
+        "filename": "src/tests/gl_tests/ContextNoErrorTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-08T22:26:19Z",
+      "side": 1,
+      "message": "```suggestion\n    // Ensure link succeeded\n    GLint linked \u003d 0;\n    glGetProgramiv(prog, GL_LINK_STATUS, \u0026linked);\n    EXPECT_NE(linkStatus, 0);\n```",
+      "range": {
+        "startLine": 651,
+        "startChar": 0,
+        "endLine": 653,
+        "endChar": 50
+      },
+      "revId": "d16be88cbcd57572397408315a329f345e08fd41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
