@@ -663,6 +663,28 @@ if (angle_standalone || build_with_chromium ||
         check_includes = false
       }
 
+      if (angle_use_static_angle) {
+        if (!defined(defines)) {
+          defines = []
+        }
+        defines += [ "ANGLE_USE_STATIC_ANGLE" ]
+        if (is_linux) {
+          if (!defined(ldflags)) {
+            ldflags = []
+          }
+
+          # -rdynamic forces the linker to add all symbols (including static
+          # ones with default visibility) to the dynamic symbol table, so dlsym
+          # can find them. --undefined forces the linker to include
+          # eglGetProcAddress from the static library even if it is not
+          # statically referenced in the test code.
+          ldflags += [
+            "-rdynamic",
+            "-Wl,--undefined=eglGetProcAddress",
+          ]
+        }
+      }
+
       public_deps = invoker.public_deps + [
                       "$angle_root:angle_common",
                       "$angle_root:includes",
@@ -673,6 +695,12 @@ if (angle_standalone || build_with_chromium ||
                       "//third_party/googletest:gmock",
                       "//third_party/googletest:gtest",
                     ]
+      if (angle_use_static_angle) {
+        public_deps += [
+          "$angle_root:libEGL_test",
+          "$angle_root:libGLESv2_test",
+        ]
+      }
       if (angle_has_rapidjson) {
         public_deps += [ "$angle_root/third_party/rapidjson" ]
       }

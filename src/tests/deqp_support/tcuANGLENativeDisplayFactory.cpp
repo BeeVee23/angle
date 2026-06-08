@@ -505,7 +505,12 @@ eglu::NativeDisplay *ANGLENativeDisplayFactory::createDisplay(
     {
         return new ANGLENativeDisplay(bitCast<EGLNativeDisplayType>(mNativeDisplay),
                                       mPlatformAttributes, mPlatformType,
-                                      ANGLE_EGL_LIBRARY_FULL_NAME);
+#if defined(DEQP_EGL_DIRECT_LINK)
+                                      nullptr
+#else
+                                      ANGLE_EGL_LIBRARY_FULL_NAME
+#endif
+        );
     }
 #if (DE_OS == DE_OS_ANDROID)
     else if (mPlatformType == EGL_PLATFORM_ANDROID_KHR)

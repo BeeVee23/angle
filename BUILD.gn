@@ -524,6 +524,9 @@ config("angle_common_config") {
   }
 
   defines = []
+  if (angle_use_static_angle) {
+    defines += [ "ANGLE_USE_STATIC_ANGLE" ]
+  }
   if (angle_delegate_workers) {
     defines += [ "ANGLE_DELEGATE_WORKERS=1" ]
   }
@@ -1443,6 +1446,32 @@ config("angle_static_config") {
   ]
 }
 
+# This config is used for static ANGLE targets in tests.
+# It exports EGL/GL API symbols so they can be resolved via dlsym(nullptr)
+# by the test loader, which is required to support runtime backend switching
+# (e.g. system EGL vs ANGLE) even in static builds.
+config("angle_static_test_config") {
+  defines = [
+    "ANGLE_STATIC=1",
+    "ANGLE_UTIL_EXPORT=",
+  ]
+  if (angle_use_static_angle && (is_posix || is_fuchsia)) {
+    defines += [
+      "ANGLE_EXPORT=__attribute__((visibility(\"default\")))",
+      "EGLAPI=__attribute__((visibility(\"default\")))",
+      "GL_APICALL=__attribute__((visibility(\"default\")))",
+      "GL_API=__attribute__((visibility(\"default\")))",
+    ]
+  } else {
+    defines += [
+      "ANGLE_EXPORT=",
+      "EGLAPI=",
+      "GL_APICALL=",
+      "GL_API=",
+    ]
+  }
+}
+
 set_defaults("angle_libGLESv2") {
   sources = []
   output_name = "libGLESv2"
@@ -1481,6 +1510,9 @@ template("angle_libGLESv2") {
 if (angle_use_static_angle) {
   group("libGLESv2") {
     public_deps = [ ":libGLESv2_static" ]
+  }
+  group("libGLESv2_test") {
+    public_deps = [ ":libGLESv2_static_test" ]
   }
 } else {
   angle_libGLESv2("libGLESv2") {
@@ -1531,6 +1563,26 @@ angle_static_library("libGLESv2_thin_static") {
 angle_static_library("libGLESv2_static") {
   sources = libglesv2_sources
   public_deps = [ ":libGLESv2_thin_static" ]
+}
+
+# Test-specific versions of static libraries. These are compiled with default
+# visibility to allow tests to resolve entry points at runtime. Production
+# static builds should use the non-test versions to keep symbols hidden.
+angle_static_library("libGLESv2_thin_static_test") {
+  sources = libglesv2_entry_point_sources
+  if (angle_enable_cl) {
+    sources += libglesv2_cl_sources
+  }
+  configs += [ ":debug_annotations_config" ]
+
+  public_configs += [ ":angle_static_test_config" ]
+  deps = [ ":includes" ]
+  public_deps = [ ":libANGLE" ]
+}
+
+angle_static_library("libGLESv2_static_test") {
+  sources = libglesv2_sources
+  public_deps = [ ":libGLESv2_thin_static_test" ]
 }
 
 if (angle_use_static_angle) {
@@ -1632,6 +1684,9 @@ if (angle_use_static_angle) {
   group("libEGL") {
     public_deps = [ ":libEGL_static" ]
   }
+  group("libEGL_test") {
+    public_deps = [ ":libEGL_static_test" ]
+  }
 } else {
   libEGL_shared_template("libEGL") {
     defines = [ "ANGLE_DISPATCH_LIBRARY=\"${_angle_glesv2_library_name}\"" ]
@@ -1660,6 +1715,14 @@ libEGL_template("libEGL_static") {
   target_type = "angle_static_library"
   public_configs = [ ":angle_static_config" ]
   deps = [ ":libGLESv2_static" ]
+}
+
+# Test-specific version of static EGL library, using the test config with
+# default visibility.
+libEGL_template("libEGL_static_test") {
+  target_type = "angle_static_library"
+  public_configs = [ ":angle_static_test_config" ]
+  deps = [ ":libGLESv2_static_test" ]
 }
 
 # Convenience targets for some of the samples so they can be built
@@ -1914,6 +1977,15 @@ group("angle_static") {
   public_deps = [
     ":libEGL_static",
     ":libGLESv2_static",
+    ":preprocessor",
+    ":translator",
+  ]
+}
+
+group("angle_static_test") {
+  public_deps = [
+    ":libEGL_static_test",
+    ":libGLESv2_static_test",
     ":preprocessor",
     ":translator",
   ]

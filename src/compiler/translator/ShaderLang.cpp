@@ -37,7 +37,7 @@ namespace sh
 namespace
 {
 
-bool isInitialized = false;
+int gInitializationCount = 0;
 
 //
 // This is the platform independent interface between an OGL driver
@@ -151,14 +151,18 @@ GLenum GetTessellationShaderTypeEnum(sh::TLayoutTessEvaluationType type)
 //
 bool Initialize()
 {
-    if (!isInitialized)
+    if (gInitializationCount == 0)
     {
-        isInitialized = InitializePoolIndex();
+        if (!InitializePoolIndex())
+        {
+            return false;
+        }
 #ifdef ANGLE_IR
         ir::ffi::initialize_global_pool_index_workaround();
 #endif
     }
-    return isInitialized;
+    gInitializationCount++;
+    return true;
 }
 
 //
@@ -166,13 +170,16 @@ bool Initialize()
 //
 bool Finalize()
 {
-    if (isInitialized)
+    if (gInitializationCount > 0)
     {
-        FreePoolIndex();
+        gInitializationCount--;
+        if (gInitializationCount == 0)
+        {
+            FreePoolIndex();
 #ifdef ANGLE_IR
-        ir::ffi::free_global_pool_index_workaround();
+            ir::ffi::free_global_pool_index_workaround();
 #endif
-        isInitialized = false;
+        }
     }
     return true;
 }

@@ -11,6 +11,13 @@
 
 #include <stdlib.h>
 #include <atomic>
+#include <cstring>
+
+#if defined(ANGLE_PLATFORM_POSIX)
+#    include <dlfcn.h>
+#elif defined(ANGLE_PLATFORM_WINDOWS)
+#    include <windows.h>
+#endif
 
 #if defined(ANGLE_PLATFORM_ANDROID)
 #    include <sys/system_properties.h>
@@ -185,6 +192,34 @@ Library *OpenSharedLibraryWithExtension(const char *libraryName, SearchType sear
     void *libraryHandle =
         OpenSystemLibraryWithExtensionAndGetError(libraryName, searchType, nullptr);
     return new Library(libraryHandle);
+}
+// Specialized loader for tests.
+// In static ANGLE builds, the test framework still uses the dynamic loader
+// to load EGL/GLESv2 (to support runtime switching to system EGL).
+// Since the static libraries are linked into the test executable itself,
+// we redirect loads for "libEGL" or "libGLESv2" to the main executable
+// handle (dlopen(nullptr) or GetModuleHandle(nullptr)) so dlsym can find them.
+Library *OpenSharedLibraryForTests(const char *libraryName, SearchType searchType)
+{
+#if defined(ANGLE_USE_STATIC_ANGLE)
+    if (libraryName &&
+        (strstr(libraryName, "libEGL") != nullptr || strstr(libraryName, "libGLESv2") != nullptr))
+    {
+#    if defined(ANGLE_PLATFORM_POSIX)
+        int extraFlags = 0;
+        if (searchType == SearchType::AlreadyLoaded)
+        {
+            extraFlags = RTLD_NOLOAD;
+        }
+        return new Library(dlopen(nullptr, RTLD_NOW | extraFlags));
+#    elif defined(ANGLE_PLATFORM_WINDOWS)
+        return new Library(GetModuleHandle(nullptr));
+#    else
+        return OpenSharedLibrary(libraryName, searchType);
+#    endif
+    }
+#endif
+    return OpenSharedLibrary(libraryName, searchType);
 }
 
 Library *OpenSharedLibraryAndGetError(const char *libraryName,

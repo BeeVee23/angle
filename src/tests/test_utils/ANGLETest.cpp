@@ -1828,7 +1828,8 @@ Library *ANGLETestEnvironment::GetAngleEGLLibrary()
 #if defined(ANGLE_USE_UTIL_LOADER)
     if (!gAngleEGLLibrary)
     {
-        gAngleEGLLibrary.reset(OpenSharedLibrary(ANGLE_EGL_LIBRARY_NAME, SearchType::ModuleDir));
+        gAngleEGLLibrary.reset(
+            OpenSharedLibraryForTests(ANGLE_EGL_LIBRARY_NAME, SearchType::ModuleDir));
     }
 #endif  // defined(ANGLE_USE_UTIL_LOADER)
     return gAngleEGLLibrary.get();
@@ -1840,8 +1841,8 @@ Library *ANGLETestEnvironment::GetAngleVulkanSecondariesEGLLibrary()
 #if defined(ANGLE_USE_UTIL_LOADER)
     if (!gAngleVulkanSecondariesEGLLibrary)
     {
-        gAngleVulkanSecondariesEGLLibrary.reset(
-            OpenSharedLibrary(ANGLE_VULKAN_SECONDARIES_EGL_LIBRARY_NAME, SearchType::ModuleDir));
+        gAngleVulkanSecondariesEGLLibrary.reset(OpenSharedLibraryForTests(
+            ANGLE_VULKAN_SECONDARIES_EGL_LIBRARY_NAME, SearchType::ModuleDir));
     }
 #endif  // defined(ANGLE_USE_UTIL_LOADER)
     return gAngleVulkanSecondariesEGLLibrary.get();
@@ -1854,7 +1855,7 @@ Library *ANGLETestEnvironment::GetMesaEGLLibrary()
     if (!gMesaEGLLibrary)
     {
         gMesaEGLLibrary.reset(
-            OpenSharedLibrary(ANGLE_MESA_EGL_LIBRARY_NAME, SearchType::ModuleDir));
+            OpenSharedLibraryForTests(ANGLE_MESA_EGL_LIBRARY_NAME, SearchType::ModuleDir));
     }
 #endif  // defined(ANGLE_USE_UTIL_LOADER)
     return gMesaEGLLibrary.get();
