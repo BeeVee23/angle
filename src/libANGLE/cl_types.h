@@ -9,10 +9,6 @@
 #ifndef LIBANGLE_CLTYPES_H_
 #define LIBANGLE_CLTYPES_H_
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #if defined(ANGLE_ENABLE_CL)
 #    include "libANGLE/CLBitField.h"
 #    include "libANGLE/CLRefPointer.h"
