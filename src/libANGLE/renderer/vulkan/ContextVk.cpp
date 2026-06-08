@@ -2241,6 +2241,11 @@ angle::Result ContextVk::createGraphicsPipeline()
                             PipelineSource::Draw, *mGraphicsPipelineDesc, &shadersDescPtr,
                             &mCurrentGraphicsPipelineShaders));
                     }
+                    if (!mCurrentGraphicsPipelineShaders->valid())
+                    {
+                        mCurrentGraphicsPipelineShaders = oldGraphicsPipelineShaders;
+                        return angle::Result::Stop;
+                    }
                     if (oldGraphicsPipelineShaders)
                     {
                         oldGraphicsPipelineShaders->addTransition(
