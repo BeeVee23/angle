@@ -96,6 +96,8 @@ class EGLSyncControlTest : public testing::Test
     {
         EGLAttrib displayAttribs[] = {EGL_PLATFORM_ANGLE_TYPE_ANGLE,
                                       EGL_PLATFORM_ANGLE_TYPE_D3D11_ANGLE,
+                                      EGL_PLATFORM_ANGLE_NATIVE_PLATFORM_TYPE_ANGLE,
+                                      mOSWindow->getNativeDisplayPlatformType(),
                                       EGL_PLATFORM_ANGLE_MAX_VERSION_MAJOR_ANGLE,
                                       EGL_DONT_CARE,
                                       EGL_PLATFORM_ANGLE_MAX_VERSION_MINOR_ANGLE,

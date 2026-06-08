@@ -45,6 +45,8 @@ class EGLPresentPathD3D11 : public ANGLETest<>
         // Set up EGL Display
         EGLAttrib displayAttribs[] = {EGL_PLATFORM_ANGLE_TYPE_ANGLE,
                                       GetParam().getRenderer(),
+                                      EGL_PLATFORM_ANGLE_NATIVE_PLATFORM_TYPE_ANGLE,
+                                      mOSWindow->getNativeDisplayPlatformType(),
                                       EGL_PLATFORM_ANGLE_MAX_VERSION_MAJOR_ANGLE,
                                       GetParam().eglParameters.majorVersion,
                                       EGL_PLATFORM_ANGLE_MAX_VERSION_MAJOR_ANGLE,
