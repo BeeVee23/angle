@@ -118,6 +118,30 @@
       },
       "revId": "60471ef7ce686d377f32d9cead24279282857a40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b75650e2_c6208982",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 4313932
+      },
+      "writtenOn": "2026-06-08T09:02:32Z",
+      "side": 1,
+      "message": "I haven`t filtered the ```libGLESv2.so``` because\nthe regular expression does not include ```libGLESv2.so```.\n\nHowever, as you mentioned, it could lead to misunderstandings.\n\nso how about changing this line as follows?\n\n```\n# Consider only the user mode GPU drivers, not the loaders.\nelif \u0027/system/lib64/libGLESv1_CM.so\u0027 or \n     \u0027/system/lib64/libGLESv2.so\u0027 not in line:\n```",
+      "parentUuid": "70383cd6_0ddff666",
+      "range": {
+        "startLine": 705,
+        "startChar": 22,
+        "endLine": 705,
+        "endChar": 51
+      },
+      "revId": "60471ef7ce686d377f32d9cead24279282857a40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
