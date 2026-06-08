@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d85e9729_5196680c",
+        "filename": "src/libANGLE/VertexAttribute.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-08T22:34:04Z",
+      "side": 1,
+      "message": "We try to avoid default arguments in ANGLE, they end up making the code harder to follow. In this case, you could probably also put `baseInstance` _before_ `instanceCount` so it looks more natural (like an offset/count range thing).\n\n```suggestion\n                                        uint64_t baseInstance,\n                                        size_t instanceCount);\n```",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 67
+      },
+      "revId": "a10d0c8b6c5bf6906d65f88b1561fbf6519e9129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

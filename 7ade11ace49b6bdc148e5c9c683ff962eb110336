@@ -216,6 +216,24 @@
       "parentUuid": "e10e21a5_bf328aa7",
       "revId": "7ade11ace49b6bdc148e5c9c683ff962eb110336",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cb50117_69969889",
+        "filename": "src/tests/gl_tests/DrawBaseVertexBaseInstanceTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2119,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-08T22:34:04Z",
+      "side": 1,
+      "message": "Nice, I recently encountered a similar bug in the Vulkan backend (which gave rise to the tests just above this one).\n\nYou might be able to remove the d3d suppressions [here](https://chromium-review.git.corp.google.com/c/angle/angle/+/7842767/7/src/tests/angle_end2end_tests_expectations.txt) and [here](https://chromium-review.git.corp.google.com/c/angle/angle/+/7842767/7/src/tests/angle_end2end_tests_expectations.txt) assuming no other bugs exist.",
+      "parentUuid": "f8cf2fac_7c65b6f2",
+      "revId": "7ade11ace49b6bdc148e5c9c683ff962eb110336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
