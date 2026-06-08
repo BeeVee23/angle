@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4e41460d_a0681705",
+        "filename": "gni/angle.gni",
+        "patchSetId": 15
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-06-08T20:57:21Z",
+      "side": 1,
+      "message": "Yes, angle_standalone covers all 3 of those things.\n\nI\u0027m guessing that when we\u0027re doing a build within chromium, we don\u0027t need to set this flag and the allocator is inherited?",
+      "parentUuid": "a760b52f_68fdb203",
+      "revId": "48e9f8d53657a85bad9a1b044066e9457747a730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f4b7d19_69af13e1",
         "filename": "src/tests/gl_tests/TextureTest.cpp",
         "patchSetId": 15
@@ -66,6 +84,24 @@
       "writtenOn": "2026-06-05T19:57:39Z",
       "side": 1,
       "message": "Geoff, shouldn\u0027t this return OOM in the front-end due to the \u003c1GB texture size limit before it gets to allocating anything?",
+      "revId": "48e9f8d53657a85bad9a1b044066e9457747a730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfa85459_7ccb8028",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 5902,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-06-08T20:57:21Z",
+      "side": 1,
+      "message": "I think the problem is that this test allocates a huge CPU buffer to upload for glTexImage2D so it crashes before even getting into GL.",
+      "parentUuid": "0f4b7d19_69af13e1",
       "revId": "48e9f8d53657a85bad9a1b044066e9457747a730",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
