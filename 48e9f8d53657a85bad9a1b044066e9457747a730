@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a760b52f_68fdb203",
+        "filename": "gni/angle.gni",
+        "patchSetId": 15
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1228344
+      },
+      "writtenOn": "2026-06-08T11:57:52Z",
+      "side": 1,
+      "message": "Thanks! Done.\n\nBut then I don\u0027t understand what \"angle_standalone\" means. I am now guessing:\n1. ANGLE\u0027s own CI/CQ bots.\n2. Local developer builds inside the ANGLE repository.\n3. Any other non-Chromium project using ANGLE as a standalone library.\n\nAs long as I can target most of (1), that\u0027s fine.",
+      "parentUuid": "25a08d11_36b1a03b",
+      "revId": "48e9f8d53657a85bad9a1b044066e9457747a730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f4b7d19_69af13e1",
         "filename": "src/tests/gl_tests/TextureTest.cpp",
         "patchSetId": 15
