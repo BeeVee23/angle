@@ -895,9 +895,9 @@ TEST_P(PixelLocalStorageTest, CommaOperator)
 
     GLFramebuffer fbo;
     glBindFramebuffer(GL_FRAMEBUFFER, fbo);
-    glFramebufferTexturePixelLocalStorageANGLE(0, tex1, 0, 0, GL_NONE);
-    glFramebufferTexturePixelLocalStorageANGLE(1, tex2, 0, 0, GL_NONE);
-    glFramebufferTexturePixelLocalStorageANGLE(2, tex3, 0, 0, GL_NONE);
+    glFramebufferTexturePixelLocalStorageANGLE(0, tex1, 0, 0);
+    glFramebufferTexturePixelLocalStorageANGLE(1, tex2, 0, 0);
+    glFramebufferTexturePixelLocalStorageANGLE(2, tex3, 0, 0);
     glViewport(0, 0, W, H);
     glDrawBuffers(0, nullptr);
 
