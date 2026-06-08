@@ -142,6 +142,30 @@
       },
       "revId": "60471ef7ce686d377f32d9cead24279282857a40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "014b0e8d_be937247",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-06-08T13:08:04Z",
+      "side": 1,
+      "message": "That\u0027s clearer and works for me, thanks.",
+      "parentUuid": "b75650e2_c6208982",
+      "range": {
+        "startLine": 705,
+        "startChar": 22,
+        "endLine": 705,
+        "endChar": 51
+      },
+      "revId": "60471ef7ce686d377f32d9cead24279282857a40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
