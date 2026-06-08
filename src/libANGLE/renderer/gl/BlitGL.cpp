@@ -6,6 +6,7 @@
 
 // BlitGL.cpp: Implements the BlitGL class, a helper for blitting textures
 
+#include "libANGLE/renderer/gl/functionsgl_enums.h"
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -1057,6 +1058,67 @@ angle::Result BlitGL::clearRenderableTexture(const gl::Context *context,
     return angle::Result::Continue;
 }
 
+angle::Result BlitGL::clearAttachment(const gl::Context *context,
+                                      GLenum attachment,
+                                      GLenum sizedInternalFormat)
+{
+    switch (attachment)
+    {
+        case GL_COLOR_ATTACHMENT0:
+        {
+            const gl::InternalFormat &internalFormatInfo =
+                gl::GetSizedInternalFormatInfo(sizedInternalFormat);
+            switch (internalFormatInfo.componentType)
+            {
+                case GL_UNSIGNED_NORMALIZED:
+                case GL_SIGNED_NORMALIZED:
+                case GL_FLOAT:
+                {
+                    constexpr GLfloat clearValue[] = {0, 0, 0, 0};
+                    ANGLE_GL_TRY(context, mFunctions->clearBufferfv(GL_COLOR, 0, clearValue));
+                }
+                break;
+
+                case GL_INT:
+                {
+                    constexpr GLint clearValue[] = {0, 0, 0, 0};
+                    ANGLE_GL_TRY(context, mFunctions->clearBufferiv(GL_COLOR, 0, clearValue));
+                }
+                break;
+
+                case GL_UNSIGNED_INT:
+                {
+                    constexpr GLuint clearValue[] = {0, 0, 0, 0};
+                    ANGLE_GL_TRY(context, mFunctions->clearBufferuiv(GL_COLOR, 0, clearValue));
+                }
+                break;
+
+                default:
+                    UNREACHABLE();
+                    break;
+            }
+        }
+        break;
+        case GL_DEPTH_ATTACHMENT:
+        {
+            constexpr GLfloat clearValue[] = {1.0f, 0, 0, 0};
+            ANGLE_GL_TRY(context, mFunctions->clearBufferfv(GL_DEPTH, 0, clearValue));
+        }
+        break;
+        case GL_STENCIL_ATTACHMENT:
+        {
+            constexpr GLint clearValue[] = {0, 0, 0, 0};
+            ANGLE_GL_TRY(context, mFunctions->clearBufferiv(GL_STENCIL, 0, clearValue));
+        }
+        break;
+        default:
+            UNREACHABLE();
+            break;
+    }
+
+    return angle::Result::Continue;
+}
+
 angle::Result BlitGL::clearRenderbuffer(const gl::Context *context,
                                         RenderbufferGL *source,
                                         GLenum sizedInternalFormat)
@@ -1078,7 +1140,12 @@ angle::Result BlitGL::clearRenderbuffer(const gl::Context *context,
                      mFunctions->framebufferRenderbuffer(
                          GL_FRAMEBUFFER, bindTarget, GL_RENDERBUFFER, source->getRenderbufferID()));
     }
-    ANGLE_GL_TRY(context, mFunctions->clear(clearMask));
+
+    // Clear bound attachments
+    for (GLenum bindTarget : bindTargets)
+    {
+        ANGLE_TRY(clearAttachment(context, bindTarget, sizedInternalFormat));
+    }
 
     // Unbind
     for (GLenum bindTarget : bindTargets)
