@@ -420,22 +420,39 @@ void ShareGroupVk::finalizeImageLayoutInAllSharedContexts(vk::ImageHelper *image
         {
             ContextVk *sharedContextVk = vk::GetImpl(context.second);
             bool finalized             = sharedContextVk->finalizeImageLayout(image);
-
-            if ((finalized && ImageRenderPassUsage.hasAttachmentUsage()) ||
-                (image->isForeignImage() && !image->isReleasedToForeign()))
+            bool needsFlushAndSubmit   = false;
+            // Note: Foreign images may be shared between different textures. If another texture
+            // starts to use the image while the barrier-to-foreign is cached in the context, it
+            // will attempt to acquire the image from foreign while the release is still cached. A
+            // submission is made to finalize the queue family ownership transfer back to foreign.
+            if (image->isForeignImage() && !image->isReleasedToForeign())
             {
-                // Note: Foreign images may be shared between different textures. If another texture
-                // starts to use the image while the barrier-to-foreign is cached in the context, it
-                // will attempt to acquire the image from foreign while the release is still cached.
-                // A submission is made to finalize the queue family ownership transfer back to
-                // foreign.
-                //
+                needsFlushAndSubmit = true;
+            }
+            else if (finalized)
+            {
                 // Similarly, if an image is used in two active render passes in two contexts. If we
                 // close one renderPass, the other renderPass may rely on previous renderPass's
                 // layout transition barrier. A submission will ensure previous barrier gets flushed
                 // out so that VVL will not complain. Note that one image used in two contexts
                 // simultaneously is a bit tricky, this is not rock solid to avoid image layout VVL,
                 // but should solve some usage cases at least.
+                if (ImageRenderPassUsage.hasAttachmentUsage())
+                {
+                    needsFlushAndSubmit = true;
+                }
+                // If imagelessFramebuffer is not supported, we have a normal VkFramebuffer created
+                // out of VkImage, and it will be destroyed when Texture/RenderBuffer gets
+                // destroyed. We need to flush and submit it so that VkFramebuffer will not released
+                // before this renderPass is flushed.
+                else if (!mRenderer->getFeatures().supportsImagelessFramebuffer.enabled)
+                {
+                    needsFlushAndSubmit = true;
+                }
+            }
+
+            if (needsFlushAndSubmit)
+            {
                 const angle::Result result = sharedContextVk->flushAndSubmitCommands(
                     nullptr, nullptr, QueueSubmitReason::ForeignImageRelease);
 
