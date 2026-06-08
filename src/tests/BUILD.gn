@@ -191,9 +191,13 @@ angle_test("angle_system_info_test") {
   sources = [ "angle_system_info_tests_main.cpp" ]
   deps = [
     "$angle_root:angle_gpu_info_util",
-    "$angle_root:angle_static",
     "$angle_root/util:angle_util_static",
   ]
+  if (angle_use_static_angle) {
+    deps += [ "$angle_root:angle_static_test" ]
+  } else {
+    deps += [ "$angle_root:angle_static" ]
+  }
 }
 
 angle_test("angle_unittests") {
@@ -229,10 +233,14 @@ angle_test("angle_unittests") {
 
   deps = [
     ":angle_test_expectations",
-    "$angle_root:angle_static",
     "$angle_root:libfeature_support",
     "$angle_root/util:angle_util_static",
   ]
+  if (angle_use_static_angle) {
+    deps += [ "$angle_root:angle_static_test" ]
+  } else {
+    deps += [ "$angle_root:angle_static" ]
+  }
 
   if (angle_has_rapidjson) {
     deps += [ "$angle_root:angle_json_serializer" ]
@@ -442,10 +450,12 @@ if (angle_enable_cl_testing) {
       ]
       configs += [ "${angle_root}:libANGLE_config" ]
 
-      deps += [
-        ":angle_common_test_utils_static",
-        "$angle_root:angle_static",
-      ]
+      deps += [ ":angle_common_test_utils_static" ]
+      if (angle_use_static_angle) {
+        deps += [ "$angle_root:angle_static_test" ]
+      } else {
+        deps += [ "$angle_root:angle_static" ]
+      }
       data = [
         "$angle_root/src/tests/cl_support/openclcts_expectations.txt",
         "$angle_root/src/tests/cl_support/openclcts_mustpass.txt",
@@ -548,10 +558,12 @@ if (is_win || is_linux || is_chromeos || is_android || is_fuchsia || is_apple) {
 
     configs += [ "${angle_root}:libANGLE_config" ]
 
-    deps = [
-      ":angle_common_test_utils_static",
-      "$angle_root:angle_static",
-    ]
+    deps = [ ":angle_common_test_utils_static" ]
+    if (angle_use_static_angle) {
+      deps += [ "$angle_root:angle_static_test" ]
+    } else {
+      deps += [ "$angle_root:angle_static" ]
+    }
     if (angle_use_wayland) {
       deps += [
         "$wayland_gn_dir:wayland_client",
@@ -655,10 +667,12 @@ if (is_win || is_linux || is_chromeos || is_android || is_apple) {
       sources += [ "perf_tests/IndexDataManagerTest.cpp" ]
     }
 
-    deps = [
-      ":angle_perftests_static",
-      "$angle_root:angle_static",
-    ]
+    deps = [ ":angle_perftests_static" ]
+    if (angle_use_static_angle) {
+      deps += [ "$angle_root:angle_static_test" ]
+    } else {
+      deps += [ "$angle_root:angle_static" ]
+    }
 
     if (angle_use_wayland) {
       deps += [
@@ -978,10 +992,12 @@ if (build_angle_gles1_conform_tests) {
 
     testonly = true
 
-    public_deps = [
-      "$angle_root:angle_static",
-      "$angle_root/util:angle_util_static",
-    ]
+    public_deps = [ "$angle_root/util:angle_util_static" ]
+    if (angle_use_static_angle) {
+      public_deps += [ "$angle_root:angle_static_test" ]
+    } else {
+      public_deps += [ "$angle_root:angle_static" ]
+    }
 
     sources = [
       "$gles1_conform_root/conform/conform/apfunc.c",
@@ -1127,10 +1143,12 @@ if (build_angle_gles1_conform_tests) {
 
       testonly = true
 
-      public_deps = [
-        "$angle_root:angle_static",
-        "$angle_root/util:angle_util_static",
-      ]
+      public_deps = [ "$angle_root/util:angle_util_static" ]
+      if (angle_use_static_angle) {
+        public_deps += [ "$angle_root:angle_static_test" ]
+      } else {
+        public_deps += [ "$angle_root:angle_static" ]
+      }
 
       sources = [
         "$gles1_conform_root/conform/covgl/a.c",
@@ -1206,10 +1224,12 @@ if (build_angle_gles1_conform_tests) {
 
     testonly = true
 
-    public_deps = [
-      "$angle_root:angle_static",
-      "$angle_root/util:angle_util_static",
-    ]
+    public_deps = [ "$angle_root/util:angle_util_static" ]
+    if (angle_use_static_angle) {
+      public_deps += [ "$angle_root:angle_static_test" ]
+    } else {
+      public_deps += [ "$angle_root:angle_static" ]
+    }
 
     sources = [
       "$gles1_conform_root/conform/primtest/alias.c",
@@ -1273,10 +1293,12 @@ if (build_angle_gles1_conform_tests) {
 
     testonly = true
 
-    public_deps = [
-      "$angle_root:angle_static",
-      "$angle_root/util:angle_util_static",
-    ]
+    public_deps = [ "$angle_root/util:angle_util_static" ]
+    if (angle_use_static_angle) {
+      public_deps += [ "$angle_root:angle_static_test" ]
+    } else {
+      public_deps += [ "$angle_root:angle_static" ]
+    }
 
     sources = [
       "$gles1_conform_root/conform/covegl/enum.c",
@@ -1388,6 +1410,10 @@ if (build_angle_deqp_tests && !is_fuchsia) {
       "_MBCS",
       "ANGLE_DEQP_DATA_DIR=\"gen/vk_gl_cts_data/data\"",
     ]
+
+    if (angle_use_static_angle) {
+      defines += [ "DEQP_EGL_DIRECT_LINK=1" ]
+    }
 
     if (is_linux) {
       if (angle_use_x11) {
@@ -1773,6 +1799,13 @@ if (build_angle_deqp_tests && !is_fuchsia) {
         "$angle_root/util:angle_test_utils",
         "$angle_root/util:angle_util",
       ]
+
+      if (angle_use_static_angle) {
+        deps += [
+          "$angle_root:libEGL",
+          "$angle_root:libGLESv2",
+        ]
+      }
 
       suppressed_configs += deqp_undefine_configs
       public_configs += [ ":$config_name" ]

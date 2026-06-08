@@ -409,7 +409,7 @@ foreach(is_shared_library,
       }
     } else {
       public_configs += [
-        "$angle_root:angle_static_config",
+        "$angle_root:angle_static_test_config",
         "$angle_root:gl_prototypes",
       ]
     }

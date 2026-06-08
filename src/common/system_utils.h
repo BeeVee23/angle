@@ -172,6 +172,7 @@ class Library : angle::NonCopyable
 
 Library *OpenSharedLibrary(const char *libraryName, SearchType searchType);
 Library *OpenSharedLibraryWithExtension(const char *libraryName, SearchType searchType);
+Library *OpenSharedLibraryForTests(const char *libraryName, SearchType searchType);
 Library *OpenSharedLibraryAndGetError(const char *libraryName,
                                       SearchType searchType,
                                       std::string *errorOut);
