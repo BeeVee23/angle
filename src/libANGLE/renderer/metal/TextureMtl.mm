@@ -36,6 +36,7 @@
 #include "libANGLE/renderer/metal/mtl_format_utils.h"
 #include "libANGLE/renderer/metal/mtl_utils.h"
 #include "libANGLE/renderer/renderer_utils.h"
+#include "libANGLE/trace.h"
 
 namespace rx
 {
@@ -803,6 +804,11 @@ class TextureMtl::NativeTextureWrapper : angle::NonCopyable
     uint32_t depthAt0() const { return depth(mBaseGLLevel); }
     gl::Extents sizeAt0() const { return size(mBaseGLLevel); }
 
+    size_t estimatedByteSize() const
+    {
+        return (mNativeTexture != nullptr) ? mNativeTexture->estimatedByteSize() : 0;
+    }
+
   protected:
     mtl::TextureRef mNativeTexture;
     const GLuint mBaseGLLevel;
@@ -858,12 +864,18 @@ TextureMtl::~TextureMtl() = default;
 
 void TextureMtl::onDestroy(const gl::Context *context)
 {
+    ANGLE_TRACE_EVENT0("gpu.angle", "TextureMtl::onDestroy");
     deallocateNativeStorage(/*keepImages=*/false);
     mBoundSurface = nullptr;
 }
 
 void TextureMtl::deallocateNativeStorage(bool keepImages, bool keepSamplerStateAndFormat)
 {
+    unsigned long long byteSize =
+        (mNativeTextureStorage != nullptr)
+            ? static_cast<unsigned long long>(mNativeTextureStorage->estimatedByteSize())
+            : 0ULL;
+    ANGLE_TRACE_EVENT1("gpu.angle", "TextureMtl::deallocateNativeStorage", "bytes", byteSize);
 
     if (!keepImages)
     {

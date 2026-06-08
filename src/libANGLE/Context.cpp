@@ -60,6 +60,7 @@
 #include "libANGLE/queryutils.h"
 #include "libANGLE/renderer/DisplayImpl.h"
 #include "libANGLE/renderer/Format.h"
+#include "libANGLE/renderer/FramebufferImpl.h"
 #include "libANGLE/trace.h"
 #include "libANGLE/validationES.h"
 
@@ -1339,8 +1340,10 @@ void Context::deleteTexture(TextureID textureID)
 
 void Context::deleteRenderbuffer(RenderbufferID renderbuffer)
 {
-    if (mState.mRenderbufferManager->getRenderbuffer(renderbuffer))
+    if (Renderbuffer *rb = mState.mRenderbufferManager->getRenderbuffer(renderbuffer))
     {
+        ANGLE_TRACE_EVENT1("gpu.angle", "Context::deleteRenderbuffer", "refCount",
+                           static_cast<unsigned long long>(rb->getRefCount()));
         detachRenderbuffer(renderbuffer);
     }
 

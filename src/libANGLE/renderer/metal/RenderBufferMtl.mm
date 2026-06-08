@@ -14,6 +14,7 @@
 #include "libANGLE/renderer/metal/ImageMtl.h"
 #include "libANGLE/renderer/metal/mtl_format_utils.h"
 #include "libANGLE/renderer/metal/mtl_utils.h"
+#include "libANGLE/trace.h"
 
 namespace rx
 {
@@ -24,13 +25,23 @@ RenderbufferMtl::~RenderbufferMtl() {}
 
 void RenderbufferMtl::onDestroy(const gl::Context *context)
 {
+    unsigned long long byteSize =
+        (mTexture != nullptr) ? static_cast<unsigned long long>(mTexture->estimatedByteSize())
+                              : 0ULL;
+    ANGLE_TRACE_EVENT1("gpu.angle", "RenderbufferMtl::onDestroy", "bytes", byteSize);
     releaseTexture();
 }
 
 void RenderbufferMtl::releaseTexture()
 {
-    mTexture           = nullptr;
-    mImplicitMSTexture = nullptr;
+    ANGLE_MTL_OBJC_SCOPE
+    {
+        unsigned long long useCount =
+            mTexture != nullptr ? static_cast<unsigned long long>(mTexture.use_count()) : 0ULL;
+        ANGLE_TRACE_EVENT1("gpu.angle", "RenderbufferMtl::releaseTexture", "useCount", useCount);
+        mTexture           = nullptr;
+        mImplicitMSTexture = nullptr;
+    }
 }
 
 angle::Result RenderbufferMtl::setStorageImpl(const gl::Context *context,

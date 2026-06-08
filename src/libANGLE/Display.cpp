@@ -1801,6 +1801,24 @@ Error Display::makeCurrent(Thread *thread,
         // Need AddRefLock because there may be ContextMutex destruction.
         ScopedContextMutexAddRefLock lock(previousContext->getContextMutex());
 
+        // Ensure all resident framebuffers synchronize their dirty state before unbinding.
+        // This is specifically scoped to full unbinds (EGL_NO_CONTEXT / EGL_NO_SURFACE)
+        // to intercept memory trim commands (e.g., glFlushDriverCachesCHROMIUM) while
+        // incurring zero overhead during standard context switching between active layers.
+        if (context == nullptr && drawSurface == nullptr && readSurface == nullptr)
+        {
+            for (const auto &fbIter :
+                 gl::UnsafeResourceMapIter(previousContext->getState()
+                                               .getFramebufferManagerForCapture()
+                                               .getResourcesForCapture()))
+            {
+                if (gl::Framebuffer *fb = fbIter.second)
+                {
+                    (void)fb->syncState(previousContext, GL_FRAMEBUFFER, gl::Command::Other);
+                }
+            }
+        }
+
         previousContext->release();
         thread->setCurrent(nullptr);
 

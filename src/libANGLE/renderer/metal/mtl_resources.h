@@ -164,6 +164,7 @@ class Texture final : public Resource,
                       public std::enable_shared_from_this<Texture>
 {
   public:
+    ~Texture() override;
     static angle::Result Make2DTexture(ContextMtl *context,
                                        const Format &format,
                                        uint32_t width,
@@ -337,7 +338,18 @@ class Texture final : public Resource,
     // Explicitly sync content between CPU and GPU
     void syncContent(ContextMtl *context, mtl::BlitCommandEncoder *encoder);
     void setEstimatedByteSize(size_t bytes) { mEstimatedByteSize = bytes; }
-    size_t estimatedByteSize() const override { return mEstimatedByteSize; }
+    size_t estimatedByteSize() const override
+    {
+        if (mEstimatedByteSize > 0)
+        {
+            return mEstimatedByteSize;
+        }
+        if (get() != nil)
+        {
+            return static_cast<size_t>([get() allocatedSize]);
+        }
+        return 0;
+    }
     id getID() const override { return get(); }
 
     // Should we disable MTLLoadActionLoad & MTLStoreActionStore when using this texture

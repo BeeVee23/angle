@@ -13,9 +13,12 @@
 
 #include "libANGLE/renderer/metal/mtl_resources.h"
 
+#include <CoreFoundation/CoreFoundation.h>
 #include <TargetConditionals.h>
 
 #include <algorithm>
+
+#include "libANGLE/trace.h"
 
 #include "common/debug.h"
 #include "common/span.h"
@@ -386,6 +389,13 @@ TextureRef Texture::MakeFromMetal(id<MTLTexture> metalTexture)
     {
         return TextureRef(new Texture(metalTexture));
     }
+}
+
+Texture::~Texture()
+{
+    unsigned long long retainCount =
+        get() ? static_cast<unsigned long long>(CFGetRetainCount((__bridge CFTypeRef)get())) : 0ULL;
+    ANGLE_TRACE_EVENT1("gpu.angle", "Texture::~Texture", "retainCount", retainCount);
 }
 
 Texture::Texture(id<MTLTexture> metalTexture)

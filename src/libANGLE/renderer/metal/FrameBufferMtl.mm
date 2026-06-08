@@ -27,6 +27,7 @@
 #include "libANGLE/renderer/metal/SurfaceMtl.h"
 #include "libANGLE/renderer/metal/mtl_utils.h"
 #include "libANGLE/renderer/renderer_utils.h"
+#include "libANGLE/trace.h"
 
 namespace rx
 {
@@ -715,6 +716,7 @@ angle::Result FramebufferMtl::syncState(const gl::Context *context,
                                         const gl::Framebuffer::DirtyBits &dirtyBits,
                                         gl::Command command)
 {
+    ANGLE_TRACE_EVENT0("gpu.angle", "FramebufferMtl::syncState");
     ContextMtl *contextMtl = mtl::GetImpl(context);
     bool mustNotifyContext = false;
     // Cache old mRenderPassDesc before update*RenderTarget() invalidate it.
