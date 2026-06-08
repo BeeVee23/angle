@@ -22,6 +22,30 @@
       },
       "revId": "bd27e3c2edf2216b2d03fc1e43cf9a81c7f8a489",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3efabd5d_f7dd0a1d",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-06-08T19:57:01Z",
+      "side": 1,
+      "message": "No. It is the one context situation - context called `flushAndSubmitOutsideRenderPassCommands()`, and this call does not do foreign image queue transition. And then submitCommands get called, you will run into this assertion. We can\u0027t do foreign image transition flushAndSubmitOutsideRenderPassCommands() since image may used by renderPassCommands.",
+      "parentUuid": "3ca32bea_364464b9",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 73
+      },
+      "revId": "bd27e3c2edf2216b2d03fc1e43cf9a81c7f8a489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
