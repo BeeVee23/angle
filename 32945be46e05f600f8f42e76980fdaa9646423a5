@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a57b43c_8290fda5",
+        "filename": "src/common/PackedEnums.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-08T17:19:29Z",
+      "side": 1,
+      "message": "nit: Probably not worth the `if` for `0x806D` and `0x806E`, you might as well have a `switch` here with the three values + default.",
+      "range": {
+        "startLine": 572,
+        "startChar": 0,
+        "endLine": 582,
+        "endChar": 5
+      },
+      "revId": "32945be46e05f600f8f42e76980fdaa9646423a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
