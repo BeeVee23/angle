@@ -22,6 +22,30 @@
       },
       "revId": "32945be46e05f600f8f42e76980fdaa9646423a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff3b9286_3c61f689",
+        "filename": "src/common/PackedEnums.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-06-08T17:42:02Z",
+      "side": 1,
+      "message": "After looking at codegen, it seems that explicit range conditions are beneficial even for such trivial cases.",
+      "parentUuid": "4a57b43c_8290fda5",
+      "range": {
+        "startLine": 572,
+        "startChar": 0,
+        "endLine": 582,
+        "endChar": 5
+      },
+      "revId": "32945be46e05f600f8f42e76980fdaa9646423a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
