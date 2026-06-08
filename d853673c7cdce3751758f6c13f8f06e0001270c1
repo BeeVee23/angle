@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91e5133f_0afd4040",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146485
+      },
+      "writtenOn": "2026-06-08T22:34:23Z",
+      "side": 1,
+      "message": "This prevents a VUID violation and a segfault when a pipeline library fails to compile.\n\n```\nWARN: Debug.cpp:184 (insertMessage): GL error: HIGH: Error: 0x00000502, in ../../src/libANGLE/renderer/vulkan/vk_cache_utils.cpp, createPipeline:8294. Internal Vulkan error (-13): Unknown vulkan error code.\n\nValidation Error: [ VUID-VkPipelineLibraryCreateInfoKHR-pLibraries-parameter ] | MessageID \u003d 0xb36aee50\nvkCreateGraphicsPipelines(): pCreateInfos[0]pNext\u003cVkPipelineLibraryCreateInfoKHR\u003e.pLibraries[0] Invalid VkPipeline Object 0x0.\nThe Vulkan spec states: If libraryCount is not 0, pLibraries must be a valid pointer to an array of libraryCount valid VkPipeline handles (https://docs.vulkan.org/spec/latest/chapters/pipelines.html#VUID-VkPipelineLibraryCreateInfoKHR-pLibraries-parameter)\n\nSegmentation fault\n```",
+      "revId": "d853673c7cdce3751758f6c13f8f06e0001270c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
