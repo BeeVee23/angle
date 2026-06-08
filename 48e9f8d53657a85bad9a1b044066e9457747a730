@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ac4e857_69513c2a",
+        "filename": "gni/angle.gni",
+        "patchSetId": 15
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-08T22:06:52Z",
+      "side": 1,
+      "message": "What Geoff said! In particular, #3 is where security is less of an issue and perf matters most.",
+      "parentUuid": "4e41460d_a0681705",
+      "revId": "48e9f8d53657a85bad9a1b044066e9457747a730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f4b7d19_69af13e1",
