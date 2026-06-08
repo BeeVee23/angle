@@ -16,6 +16,23 @@
       "message": "The angle_end2end_tests built in M144 branch[1] has been broken since https://chromium-review.git.corp.google.com/c/angle/angle/+/7863048 because of the wrong parameter count. So, I uploaded a CL to fix the build break. PTAL.\n\n[1] https://ci.chromium.org/ui/p/chromium-m144/builders/try/android_compile_dbg",
       "revId": "aefe8c2a72e6326614f14e1a3f01adf08a6943ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ab00d98_586d3f5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447768
+      },
+      "writtenOn": "2026-06-08T11:28:36Z",
+      "side": 1,
+      "message": "LGTM, but I don\u0027t have voting permissions",
+      "revId": "aefe8c2a72e6326614f14e1a3f01adf08a6943ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
