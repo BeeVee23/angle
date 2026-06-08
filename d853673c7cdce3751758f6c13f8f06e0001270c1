@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "634bc45b_72e134c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-08T22:42:31Z",
+      "side": 1,
+      "message": "Also, if the driver is buggy w.r.t GPL support, I rather we disable the extension for it. You can do that [here](https://source.chromium.org/chromium/chromium/src/+/main:third_party/dawn/third_party/angle/src/libANGLE/renderer/vulkan/vk_renderer.cpp;l\u003d6364;drc\u003de53ecb3f8dbd797748dd21eea0a5606b54d82802), ideally with a range check so fixed drivers can use it.",
+      "revId": "d853673c7cdce3751758f6c13f8f06e0001270c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2bfd2ad3_c3699e23",
         "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
         "patchSetId": 1
