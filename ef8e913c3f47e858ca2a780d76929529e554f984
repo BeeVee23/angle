@@ -16,6 +16,23 @@
       "message": "The cherry-picked CL broke the `angle_end2end_tests` build in the M144 branch by passing one additional parameter to the `glFramebufferTexturePixelLocalStorageANGLE()` function. So we need to revert the CL to restore the build.",
       "revId": "ef8e913c3f47e858ca2a780d76929529e554f984",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87adc87b_52ec92c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447768
+      },
+      "writtenOn": "2026-06-08T12:04:28Z",
+      "side": 1,
+      "message": "LGTM, but I don\u0027t have permission to vote",
+      "revId": "ef8e913c3f47e858ca2a780d76929529e554f984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
