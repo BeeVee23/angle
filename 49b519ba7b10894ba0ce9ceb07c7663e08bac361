@@ -1,0 +1,152 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c63b855d_3d665d32",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-06-08T18:45:53Z",
+      "side": 1,
+      "message": "Suggestion nit: We could squash this into the previous change",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 61
+      },
+      "revId": "49b519ba7b10894ba0ce9ceb07c7663e08bac361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "facf9033_1c24fa7a",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 8682,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-06-08T18:45:53Z",
+      "side": 1,
+      "message": "nit: Typo",
+      "range": {
+        "startLine": 8682,
+        "startChar": 15,
+        "endLine": 8682,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f86d23de_8ac4ff56",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tests/gl_tests/ImageTest.cpp",
+              "range": {
+                "startLine": 8682,
+                "startChar": 0,
+                "endLine": 8683,
+                "endChar": 0
+              },
+              "replacement": "    EGLContext pBufferContext  \u003d eglCreateContext(display, config, context, contextAttribs);\n"
+            },
+            {
+              "path": "src/tests/gl_tests/ImageTest.cpp",
+              "range": {
+                "startLine": 8685,
+                "startChar": 0,
+                "endLine": 8687,
+                "endChar": 0
+              },
+              "replacement": "    ASSERT_TRUE(pBufferContext !\u003d EGL_NO_CONTEXT);\n    ASSERT_EGL_TRUE(eglMakeCurrent(display, pBufferSurface, pBufferSurface, pBufferContext));\n"
+            },
+            {
+              "path": "src/tests/gl_tests/ImageTest.cpp",
+              "range": {
+                "startLine": 8749,
+                "startChar": 0,
+                "endLine": 8750,
+                "endChar": 0
+              },
+              "replacement": "    ASSERT_EGL_TRUE(eglDestroyContext(display, pBufferContext));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "49b519ba7b10894ba0ce9ceb07c7663e08bac361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e199570f_a6048f15",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 8691,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-06-08T18:45:53Z",
+      "side": 1,
+      "message": "nit: `bytesPerPixel` can be the defined size for `*Data[]`?",
+      "range": {
+        "startLine": 8688,
+        "startChar": 0,
+        "endLine": 8691,
+        "endChar": 37
+      },
+      "revId": "49b519ba7b10894ba0ce9ceb07c7663e08bac361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "255afe86_de8aa948",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 8714,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-06-08T18:45:53Z",
+      "side": 1,
+      "message": "nit: `nullptr`",
+      "range": {
+        "startLine": 8714,
+        "startChar": 82,
+        "endLine": 8714,
+        "endChar": 86
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e932205f_8647aab3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tests/gl_tests/ImageTest.cpp",
+              "range": {
+                "startLine": 8628,
+                "startChar": 0,
+                "endLine": 8629,
+                "endChar": 0
+              },
+              "replacement": "    EGLSyncKHR fence \u003d eglCreateSyncKHR(window-\u003egetDisplay(), EGL_SYNC_FENCE_KHR, nullptr);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "49b519ba7b10894ba0ce9ceb07c7663e08bac361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
