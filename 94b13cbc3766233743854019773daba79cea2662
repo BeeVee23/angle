@@ -46,6 +46,30 @@
       },
       "revId": "94b13cbc3766233743854019773daba79cea2662",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bf3a0b7_1d584173",
+        "filename": "src/libANGLE/ResourceMap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2026-06-09T12:40:31Z",
+      "side": 1,
+      "message": "Could you review the new patchset and check whether it reflects your suggested?",
+      "parentUuid": "17dbd313_7c7dd490",
+      "range": {
+        "startLine": 84,
+        "startChar": 56,
+        "endLine": 84,
+        "endChar": 62
+      },
+      "revId": "94b13cbc3766233743854019773daba79cea2662",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
