@@ -16,6 +16,29 @@
       "message": "Geoff, Shabi: please review this postulated workaround. The previous one was demonstrated ineffective. I don\u0027t have the hardware on hand to verify this myself at the moment. I\u0027d like to get this workaround in place on Canary in order to decide which direction to take (this new workaround, or apply the old one in more places).\n\nMukesh: any feedback welcome.",
       "revId": "ec9a4e9ee75ae98c9bae38da5a12174c3243bb7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5289312d_0fbca927",
+        "filename": "src/libANGLE/renderer/gl/ContextGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1268,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-09T15:00:35Z",
+      "side": 1,
+      "message": "Red flag, this helper is clearly not meant to be used outside the capture tool.\n\nIIUC from the bug report, we don\u0027t actually need to unbind the texture from the FBOs before redefining it, as long as we make sure the binding is redone before next use. That seems quite more conveniently done by an existing or a new observer message sent by RenderbufferGL and TextureGL. In `Framebuffer::onSubjectStateChange`, that should set `Framebuffer::DIRTY_BIT_DEPTH/STENCIL_ATTACHMENT`. In `FramebufferGL::syncState`, that ends up calling `BindFramebufferAttachment`.\n\nIf an unbind is necessary (because, say, the driver no-ops same-texture rebinds), `BindFramebufferAttachment` can be changed to unbind first if the feature flag is set and it\u0027s depth/stencil.",
+      "range": {
+        "startLine": 1268,
+        "startChar": 29,
+        "endLine": 1268,
+        "endChar": 60
+      },
+      "revId": "ec9a4e9ee75ae98c9bae38da5a12174c3243bb7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
