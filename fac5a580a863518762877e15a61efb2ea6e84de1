@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "32b1abbd_056feb62",
+        "filename": "src/libANGLE/ResourceMap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-06-09T18:42:16Z",
+      "side": 1,
+      "message": "I think this is called with context share lock took. Do we have a way to ASSERT that this is always called with share context locked?",
+      "parentUuid": "b1ef1938_f9c790c7",
+      "revId": "fac5a580a863518762877e15a61efb2ea6e84de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4d7b3df_6d7cf8f1",
         "filename": "src/libANGLE/ResourceMap.h",
         "patchSetId": 4
