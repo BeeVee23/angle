@@ -688,10 +688,12 @@ EGLBoolean ReleaseThread(Thread *thread)
         if (previousDraw != EGL_NO_SURFACE || previousRead != EGL_NO_SURFACE ||
             previousContext != EGL_NO_CONTEXT)
         {
+    WARN() << __FILE__ << ":" << __LINE__ << " " << previousContext->hasBeenCurrent() << " " << previousContext->getDisplay();
             ANGLE_EGL_TRY_RETURN(
                 thread,
                 previousDisplay->makeCurrent(thread, previousContext, nullptr, nullptr, nullptr),
                 "eglReleaseThread", nullptr, EGL_FALSE);
+    WARN() << __FILE__ << ":" << __LINE__;
         }
         ANGLE_EGL_TRY_RETURN(thread, previousDisplay->releaseThread(), "eglReleaseThread",
                              GetDisplayIfValid(previousDisplay), EGL_FALSE);

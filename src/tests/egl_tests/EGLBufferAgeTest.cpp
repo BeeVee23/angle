@@ -43,16 +43,24 @@ class EGLBufferAgeTest : public ANGLETest<>
 
     void testTearDown() override
     {
+    WARN() << "19";
         mOSWindow->destroy();
+    WARN() << "20";
         OSWindow::Delete(&mOSWindow);
+    WARN() << "21";
 
         if (mDisplay != EGL_NO_DISPLAY)
         {
+    WARN() << "22";
             eglTerminate(mDisplay);
+    WARN() << "23";
             eglReleaseThread();
+    WARN() << "24";
             mDisplay = EGL_NO_DISPLAY;
+    WARN() << "25";
         }
         ASSERT_EGL_SUCCESS() << "Error during test TearDown";
+    WARN() << "26";
     }
 
     virtual bool chooseConfig(EGLConfig *config) const
@@ -784,20 +792,29 @@ TEST_P(EGLBufferAgeTest, UncurrentContextBadSurface)
 // Test if the content in damage region is defined
 TEST_P(EGLBufferAgeTest, ValidateDamageRegion)
 {
+    WARN() << "1";
     ANGLE_SKIP_TEST_IF(!IsEGLDisplayExtensionEnabled(mDisplay, "EGL_KHR_partial_update"));
+    WARN() << "2";
 
     EGLConfig config = EGL_NO_CONFIG_KHR;
+    WARN() << "3";
     EXPECT_TRUE(chooseConfig(&config));
+    WARN() << "4";
 
     EGLContext context = EGL_NO_CONTEXT;
+    WARN() << "5";
     EXPECT_TRUE(createContext(config, &context));
+    WARN() << "6";
     ASSERT_EGL_SUCCESS() << "eglCreateContext failed.";
 
     EGLSurface surface = EGL_NO_SURFACE;
 
+    WARN() << "7";
     EXPECT_TRUE(createWindowSurface(config, mOSWindow->getNativeWindow(), &surface));
+    WARN() << "8";
     ASSERT_EGL_SUCCESS() << "eglCreateWindowSurface failed.";
     EXPECT_TRUE(eglMakeCurrent(mDisplay, surface, surface, context));
+    WARN() << "9";
 
     EGLint age                               = 0;
     EGLint rect[4]                           = {0, 0, 1, 1};
@@ -809,6 +826,7 @@ TEST_P(EGLBufferAgeTest, ValidateDamageRegion)
     glDisable(GL_SCISSOR_TEST);
     for (auto color : colors)
     {
+    WARN() << "10";
 
         glClearColor(color[0], color[1], color[2], color[3]);
         glClear(GL_COLOR_BUFFER_BIT);
@@ -816,14 +834,18 @@ TEST_P(EGLBufferAgeTest, ValidateDamageRegion)
         EXPECT_EGL_SUCCESS();
         ASSERT_GL_NO_ERROR();
     }
+    WARN() << "11";
 
     EXPECT_EGL_TRUE(eglQuerySurface(mDisplay, surface, EGL_BUFFER_AGE_KHR, &age));
+    WARN() << "12";
     EXPECT_EGL_SUCCESS();
     EXPECT_GE(age, 0);
 
+    WARN() << "13";
     eglSetDamageRegionKHR(mDisplay, surface, rect, 1);
     EXPECT_EGL_SUCCESS();
 
+    WARN() << "14";
     glClearColor(1.0f, 1.0f, 0.0f, 1.0f);
     glEnable(GL_SCISSOR_TEST);
     glScissor(0, 0, 1, 1);
@@ -831,12 +853,16 @@ TEST_P(EGLBufferAgeTest, ValidateDamageRegion)
     glDisable(GL_SCISSOR_TEST);
     ASSERT_GL_NO_ERROR();
 
+    WARN() << "15";
     std::vector<GLfloat> expectColorf = colors[colors.size() - age];
     GLColor expectColor(expectColorf[0] * 255, expectColorf[1] * 255, expectColorf[2] * 255,
                         expectColorf[3] * 255);
 
+    WARN() << "16";
     EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::yellow);
+    WARN() << "17";
     EXPECT_PIXEL_COLOR_EQ(1, 1, expectColor);
+    WARN() << "18";
 }
 
 // Expect age always == 1 when EGL_BUFFER_PRESERVED is chosen

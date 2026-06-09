@@ -1807,11 +1807,14 @@ Error Display::makeCurrent(Thread *thread,
     bool contextChanged = context != previousContext;
     if (previousContext != nullptr && contextChanged)
     {
+    if (drawSurface == nullptr && readSurface == nullptr && context == nullptr) WARN() << __FILE__ << ":" << __LINE__;
         // Need AddRefLock because there may be ContextMutex destruction.
         ScopedContextMutexAddRefLock lock(previousContext->getContextMutex());
+    if (drawSurface == nullptr && readSurface == nullptr && context == nullptr) WARN() << __FILE__ << ":" << __LINE__;
 
         previousContext->release();
         thread->setCurrent(nullptr);
+    if (drawSurface == nullptr && readSurface == nullptr && context == nullptr) WARN() << __FILE__ << ":" << __LINE__;
 
         auto error = previousContext->unMakeCurrent(this);
         if (!previousContext->isReferenced() && previousContext->isDestroyed())
@@ -1821,6 +1824,7 @@ Error Display::makeCurrent(Thread *thread,
             ANGLE_TRY(previousDisplay->releaseContext(previousContext, thread));
         }
         ANGLE_TRY(error);
+    if (drawSurface == nullptr && readSurface == nullptr && context == nullptr) WARN() << __FILE__ << ":" << __LINE__;
     }
 
     {
@@ -1828,7 +1832,9 @@ Error Display::makeCurrent(Thread *thread,
 
         thread->setCurrent(context);
 
+    if (drawSurface == nullptr && readSurface == nullptr && context == nullptr) WARN() << __FILE__ << ":" << __LINE__;
         ANGLE_TRY(mImplementation->makeCurrent(this, drawSurface, readSurface, context));
+    if (drawSurface == nullptr && readSurface == nullptr && context == nullptr) WARN() << __FILE__ << ":" << __LINE__;
 
         if (context != nullptr)
         {
@@ -1843,7 +1849,9 @@ Error Display::makeCurrent(Thread *thread,
     // Tick all the scratch buffers to make sure they get cleaned up eventually if they stop being
     // used.
     {
+    if (drawSurface == nullptr && readSurface == nullptr && context == nullptr) WARN() << __FILE__ << ":" << __LINE__;
         std::lock_guard<angle::SimpleMutex> lock(mScratchBufferMutex);
+    if (drawSurface == nullptr && readSurface == nullptr && context == nullptr) WARN() << __FILE__ << ":" << __LINE__;
 
         for (angle::ScratchBuffer &scatchBuffer : mScratchBuffers)
         {
@@ -1860,8 +1868,10 @@ Error Display::makeCurrent(Thread *thread,
     // all of its resources.
     if (mTerminatedByApi && contextChanged)
     {
+    if (drawSurface == nullptr && readSurface == nullptr && context == nullptr) WARN() << __FILE__ << ":" << __LINE__;
         return terminate(thread, TerminateReason::InternalCleanup);
     }
+    if (drawSurface == nullptr && readSurface == nullptr && context == nullptr) WARN() << __FILE__ << ":" << __LINE__;
 
     return NoError();
 }
