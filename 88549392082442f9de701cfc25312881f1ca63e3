@@ -33,6 +33,24 @@
       "message": "Oh, I didn\u0027t see the switch to Starlark was reverted.",
       "revId": "88549392082442f9de701cfc25312881f1ca63e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba155507_968920ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-06-09T17:12:57Z",
+      "side": 1,
+      "message": "It also relanded since it turned out to not be causing issues.",
+      "parentUuid": "668d7094_48b29cdd",
+      "revId": "88549392082442f9de701cfc25312881f1ca63e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
