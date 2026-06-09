@@ -679,8 +679,10 @@ EGLBoolean ReleaseThread(Thread *thread)
     gl::Context *previousContext = thread->getContext();
     Display *previousDisplay     = thread->getDisplay();
 
+    WARN() << __FILE__ << ":" << __LINE__;
     if (previousDisplay != EGL_NO_DISPLAY)
     {
+    WARN() << __FILE__ << ":" << __LINE__;
         ANGLE_EGL_TRY_PREPARE_FOR_CALL_RETURN(thread, previousDisplay->prepareForCall(),
                                               "eglReleaseThread",
                                               GetDisplayIfValid(previousDisplay), EGL_FALSE);
@@ -688,13 +690,16 @@ EGLBoolean ReleaseThread(Thread *thread)
         if (previousDraw != EGL_NO_SURFACE || previousRead != EGL_NO_SURFACE ||
             previousContext != EGL_NO_CONTEXT)
         {
+    WARN() << __FILE__ << ":" << __LINE__;
             ANGLE_EGL_TRY_RETURN(
                 thread,
                 previousDisplay->makeCurrent(thread, previousContext, nullptr, nullptr, nullptr),
                 "eglReleaseThread", nullptr, EGL_FALSE);
+    WARN() << __FILE__ << ":" << __LINE__;
         }
         ANGLE_EGL_TRY_RETURN(thread, previousDisplay->releaseThread(), "eglReleaseThread",
                              GetDisplayIfValid(previousDisplay), EGL_FALSE);
+    WARN() << __FILE__ << ":" << __LINE__;
     }
 
     thread->setSuccess();
