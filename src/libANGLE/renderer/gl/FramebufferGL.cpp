@@ -78,119 +78,7 @@ static BlitFramebufferBounds GetBlitFramebufferBounds(const gl::Context *context
     return bounds;
 }
 
-void BindFramebufferAttachment(const FunctionsGL *functions,
-                               GLenum attachmentPoint,
-                               const FramebufferAttachment *attachment,
-                               const angle::FeaturesGL &features)
-{
-    if (attachment)
-    {
-        if (attachment->type() == GL_TEXTURE)
-        {
-            const Texture *texture     = attachment->getTexture();
-            const TextureGL *textureGL = GetImplAs<TextureGL>(texture);
 
-            if (texture->getType() == TextureType::_2D ||
-                texture->getType() == TextureType::_2DMultisample ||
-                texture->getType() == TextureType::Rectangle ||
-                texture->getType() == TextureType::External)
-            {
-                if (attachment->isRenderToTexture())
-                {
-                    // GL_OVR_multiview_multisampled_render_to_texture is not supported on GL
-                    // backend
-                    ASSERT(!attachment->isMultiview());
-                    if (functions->framebufferTexture2DMultisampleEXT)
-                    {
-                        functions->framebufferTexture2DMultisampleEXT(
-                            GL_FRAMEBUFFER, attachmentPoint, ToGLenum(texture->getType()),
-                            textureGL->getTextureID(), attachment->mipLevel(),
-                            attachment->getSamples());
-                    }
-                    else
-                    {
-                        ASSERT(functions->framebufferTexture2DMultisampleIMG);
-                        functions->framebufferTexture2DMultisampleIMG(
-                            GL_FRAMEBUFFER, attachmentPoint, ToGLenum(texture->getType()),
-                            textureGL->getTextureID(), attachment->mipLevel(),
-                            attachment->getSamples());
-                    }
-                }
-                else
-                {
-                    functions->framebufferTexture2D(
-                        GL_FRAMEBUFFER, attachmentPoint, ToGLenum(texture->getType()),
-                        textureGL->getTextureID(), attachment->mipLevel());
-                }
-            }
-            else if (attachment->isLayered())
-            {
-                TextureType textureType = texture->getType();
-                ASSERT(textureType == TextureType::_2DArray || textureType == TextureType::_3D ||
-                       textureType == TextureType::CubeMap ||
-                       textureType == TextureType::_2DMultisampleArray ||
-                       textureType == TextureType::CubeMapArray);
-                functions->framebufferTexture(GL_FRAMEBUFFER, attachmentPoint,
-                                              textureGL->getTextureID(), attachment->mipLevel());
-            }
-            else if (texture->getType() == TextureType::CubeMap)
-            {
-                functions->framebufferTexture2D(GL_FRAMEBUFFER, attachmentPoint,
-                                                ToGLenum(attachment->cubeMapFace()),
-                                                textureGL->getTextureID(), attachment->mipLevel());
-            }
-            else if (texture->getType() == TextureType::_2DArray ||
-                     texture->getType() == TextureType::_3D ||
-                     texture->getType() == TextureType::_2DMultisampleArray ||
-                     texture->getType() == TextureType::CubeMapArray)
-            {
-                if (attachment->isMultiview())
-                {
-                    // GL_OVR_multiview_multisampled_render_to_texture is not supported on GL
-                    // backend
-                    ASSERT(!attachment->isRenderToTexture());
-                    ASSERT(functions->framebufferTexture);
-                    functions->framebufferTexture(GL_FRAMEBUFFER, attachmentPoint,
-                                                  textureGL->getTextureID(),
-                                                  attachment->mipLevel());
-                }
-                else
-                {
-                    functions->framebufferTextureLayer(GL_FRAMEBUFFER, attachmentPoint,
-                                                       textureGL->getTextureID(),
-                                                       attachment->mipLevel(), attachment->layer());
-                }
-            }
-            else
-            {
-                UNREACHABLE();
-            }
-        }
-        else if (attachment->type() == GL_RENDERBUFFER)
-        {
-            const Renderbuffer *renderbuffer     = attachment->getRenderbuffer();
-            const RenderbufferGL *renderbufferGL = GetImplAs<RenderbufferGL>(renderbuffer);
-
-            if (features.alwaysUnbindFramebufferTexture2D.enabled)
-            {
-                functions->framebufferTexture2D(GL_FRAMEBUFFER, attachmentPoint, GL_TEXTURE_2D, 0,
-                                                0);
-            }
-
-            functions->framebufferRenderbuffer(GL_FRAMEBUFFER, attachmentPoint, GL_RENDERBUFFER,
-                                               renderbufferGL->getRenderbufferID());
-        }
-        else
-        {
-            UNREACHABLE();
-        }
-    }
-    else
-    {
-        // Unbind this attachment
-        functions->framebufferTexture2D(GL_FRAMEBUFFER, attachmentPoint, GL_TEXTURE_2D, 0, 0);
-    }
-}
 
 bool AreAllLayersActive(const FramebufferAttachment &attachment)
 {
@@ -1447,8 +1335,8 @@ angle::Result FramebufferGL::syncState(const gl::Context *context,
             case Framebuffer::DIRTY_BIT_DEPTH_ATTACHMENT:
             {
                 const FramebufferAttachment *newAttachment = mState.getDepthAttachment();
-                BindFramebufferAttachment(functions, GL_DEPTH_ATTACHMENT, newAttachment,
-                                          GetFeaturesGL(context));
+                ContextGL::BindFramebufferAttachment(functions, GL_DEPTH_ATTACHMENT, newAttachment,
+                                                     GetFeaturesGL(context));
                 if (newAttachment)
                 {
                     attachment = newAttachment;
@@ -1458,8 +1346,8 @@ angle::Result FramebufferGL::syncState(const gl::Context *context,
             case Framebuffer::DIRTY_BIT_STENCIL_ATTACHMENT:
             {
                 const FramebufferAttachment *newAttachment = mState.getStencilAttachment();
-                BindFramebufferAttachment(functions, GL_STENCIL_ATTACHMENT, newAttachment,
-                                          GetFeaturesGL(context));
+                ContextGL::BindFramebufferAttachment(functions, GL_STENCIL_ATTACHMENT,
+                                                     newAttachment, GetFeaturesGL(context));
                 if (newAttachment)
                 {
                     attachment = newAttachment;
@@ -1519,9 +1407,9 @@ angle::Result FramebufferGL::syncState(const gl::Context *context,
                     size_t index =
                         static_cast<size_t>(dirtyBit - Framebuffer::DIRTY_BIT_COLOR_ATTACHMENT_0);
                     const FramebufferAttachment *newAttachment = mState.getColorAttachment(index);
-                    BindFramebufferAttachment(functions,
-                                              static_cast<GLenum>(GL_COLOR_ATTACHMENT0 + index),
-                                              newAttachment, GetFeaturesGL(context));
+                    ContextGL::BindFramebufferAttachment(
+                        functions, static_cast<GLenum>(GL_COLOR_ATTACHMENT0 + index), newAttachment,
+                        GetFeaturesGL(context));
                     if (newAttachment)
                     {
                         attachment = newAttachment;

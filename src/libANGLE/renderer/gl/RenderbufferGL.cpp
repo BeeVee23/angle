@@ -44,6 +44,7 @@ angle::Result RenderbufferGL::setStorage(const gl::Context *context,
                                          GLsizei width,
                                          GLsizei height)
 {
+    ScopedDepthStencilReattacherGL reattacher(context, this);
     const FunctionsGL *functions      = GetFunctionsGL(context);
     StateManagerGL *stateManager      = GetStateManagerGL(context);
     const angle::FeaturesGL &features = GetFeaturesGL(context);
@@ -68,6 +69,7 @@ angle::Result RenderbufferGL::setStorageMultisample(const gl::Context *context,
                                                     GLsizei height,
                                                     gl::MultisamplingMode mode)
 {
+    ScopedDepthStencilReattacherGL reattacher(context, this);
     const FunctionsGL *functions      = GetFunctionsGL(context);
     StateManagerGL *stateManager      = GetStateManagerGL(context);
     const angle::FeaturesGL &features = GetFeaturesGL(context);
