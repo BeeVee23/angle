@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a52c68d_76314647",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1551137
+      },
+      "writtenOn": "2026-06-09T17:31:02Z",
+      "side": 1,
+      "message": "the parenthesis is not needed.",
+      "range": {
+        "startLine": 648,
+        "startChar": 11,
+        "endLine": 648,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "db14a477_ca3339ec",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tests/restricted_traces/restricted_trace_perf.py",
+              "range": {
+                "startLine": 648,
+                "startChar": 0,
+                "endLine": 649,
+                "endChar": 0
+              },
+              "replacement": "        if target_cpu_inst \u003d\u003d \u0027user\u0027:\n"
+            }
+          ]
+        }
+      ],
+      "revId": "61e6d373968913b4de57c130a4904157f3de94cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28ee3e31_ab6a2f14",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1551137
+      },
+      "writtenOn": "2026-06-09T17:31:02Z",
+      "side": 1,
+      "message": "Should we use parentheses here? I believe Python requires them for implicit line continuation like this, otherwise it might throw a SyntaxError?",
+      "revId": "61e6d373968913b4de57c130a4904157f3de94cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01c20bdc_a96bc3fe",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1551137
+      },
+      "writtenOn": "2026-06-09T17:31:02Z",
+      "side": 1,
+      "message": "Should this be \"and\"?",
+      "range": {
+        "startLine": 706,
+        "startChar": 65,
+        "endLine": 706,
+        "endChar": 67
+      },
+      "revId": "61e6d373968913b4de57c130a4904157f3de94cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
