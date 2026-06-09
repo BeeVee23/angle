@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa29abc5_7334b71d",
+        "filename": "src/libANGLE/renderer/d3d/d3d11/TextureStorage11.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1105,
+      "author": {
+        "id": 1398953
+      },
+      "writtenOn": "2026-06-09T14:49:55Z",
+      "side": 1,
+      "message": "i dont think so, mAssociatedImages in TextureStorage11_2DArray is a std::map whereas the ones in other subclasses are std::array.",
+      "parentUuid": "7fe612b4_0739b9c8",
+      "revId": "08361c6ad78a42d9c5ebbc8469db9aac6d8e5e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c358a846_16d90158",
@@ -31,6 +49,30 @@
       "writtenOn": "2026-06-09T14:39:59Z",
       "side": 1,
       "message": "```suggestion\n    ANGLE_TRY(result);\n```",
+      "range": {
+        "startLine": 1106,
+        "startChar": 0,
+        "endLine": 1109,
+        "endChar": 5
+      },
+      "revId": "08361c6ad78a42d9c5ebbc8469db9aac6d8e5e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd3dfa21_ee3732af",
+        "filename": "src/libANGLE/renderer/d3d/d3d11/TextureStorage11.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1109,
+      "author": {
+        "id": 1398953
+      },
+      "writtenOn": "2026-06-09T14:49:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c358a846_16d90158",
       "range": {
         "startLine": 1106,
         "startChar": 0,
