@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e514454a_c7f8822b",
+        "filename": "src/libANGLE/renderer/vulkan/mac/IOSurfaceSurfaceVkMac.mm",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-06-09T00:57:29Z",
+      "side": 1,
+      "message": "Typo?",
+      "range": {
+        "startLine": 190,
+        "startChar": 61,
+        "endLine": 190,
+        "endChar": 77
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "06d10796_2c1c1093",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/libANGLE/renderer/vulkan/mac/IOSurfaceSurfaceVkMac.mm",
+              "range": {
+                "startLine": 190,
+                "startChar": 0,
+                "endLine": 191,
+                "endChar": 0
+              },
+              "replacement": "        contextVk, extents, internalFormatInfo, pixelUnpack, kIOSurfaceFormats[mFormatIndex].type,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "99db383585e8455b42af89071e336a6fb1e03945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
