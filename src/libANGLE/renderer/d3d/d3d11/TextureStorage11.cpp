@@ -1088,6 +1088,7 @@ void TextureStorage11_2D::onLabelUpdate()
 
 angle::Result TextureStorage11_2D::onDestroy(const gl::Context *context)
 {
+    angle::Result result = angle::Result::Continue;
     for (unsigned i = 0; i < gl::IMPLEMENTATION_MAX_TEXTURE_LEVELS; i++)
     {
         if (mAssociatedImages[i] != nullptr)
@@ -1096,8 +1097,15 @@ angle::Result TextureStorage11_2D::onDestroy(const gl::Context *context)
 
             // We must let the Images recover their data before we delete it from the
             // TextureStorage.
-            ANGLE_TRY(mAssociatedImages[i]->recoverFromAssociatedStorage(context));
+            if (IsError(mAssociatedImages[i]->recoverFromAssociatedStorage(context)))
+            {
+                result = angle::Result::Stop;
+            }
         }
+    }
+    if (IsError(result))
+    {
+        return result;
     }
 
     if (mHasKeyedMutex)
@@ -1107,7 +1115,7 @@ angle::Result TextureStorage11_2D::onDestroy(const gl::Context *context)
         mRenderer->getStateManager()->invalidateBoundViews();
     }
 
-    return angle::Result::Continue;
+    return result;
 }
 
 TextureStorage11_2D::~TextureStorage11_2D() {}
@@ -2213,6 +2221,7 @@ TextureStorage11_Cube::TextureStorage11_Cube(Renderer11 *renderer,
 
 angle::Result TextureStorage11_Cube::onDestroy(const gl::Context *context)
 {
+    angle::Result result = angle::Result::Continue;
     for (unsigned int level = 0; level < gl::IMPLEMENTATION_MAX_TEXTURE_LEVELS; level++)
     {
         for (unsigned int face = 0; face < gl::kCubeFaceCount; face++)
@@ -2223,12 +2232,15 @@ angle::Result TextureStorage11_Cube::onDestroy(const gl::Context *context)
 
                 // We must let the Images recover their data before we delete it from the
                 // TextureStorage.
-                ANGLE_TRY(mAssociatedImages[face][level]->recoverFromAssociatedStorage(context));
+                if (IsError(mAssociatedImages[face][level]->recoverFromAssociatedStorage(context)))
+                {
+                    result = angle::Result::Stop;
+                }
             }
         }
     }
 
-    return angle::Result::Continue;
+    return result;
 }
 
 TextureStorage11_Cube::~TextureStorage11_Cube() {}
@@ -2900,6 +2912,7 @@ TextureStorage11_3D::TextureStorage11_3D(Renderer11 *renderer,
 
 angle::Result TextureStorage11_3D::onDestroy(const gl::Context *context)
 {
+    angle::Result result = angle::Result::Continue;
     for (unsigned i = 0; i < gl::IMPLEMENTATION_MAX_TEXTURE_LEVELS; i++)
     {
         if (mAssociatedImages[i] != nullptr)
@@ -2908,11 +2921,14 @@ angle::Result TextureStorage11_3D::onDestroy(const gl::Context *context)
 
             // We must let the Images recover their data before we delete it from the
             // TextureStorage.
-            ANGLE_TRY(mAssociatedImages[i]->recoverFromAssociatedStorage(context));
+            if (IsError(mAssociatedImages[i]->recoverFromAssociatedStorage(context)))
+            {
+                result = angle::Result::Stop;
+            }
         }
     }
 
-    return angle::Result::Continue;
+    return result;
 }
 
 TextureStorage11_3D::~TextureStorage11_3D() {}
@@ -3276,6 +3292,7 @@ TextureStorage11_2DArray::TextureStorage11_2DArray(Renderer11 *renderer,
 
 angle::Result TextureStorage11_2DArray::onDestroy(const gl::Context *context)
 {
+    angle::Result result = angle::Result::Continue;
     for (auto iter : mAssociatedImages)
     {
         if (iter.second)
@@ -3284,12 +3301,15 @@ angle::Result TextureStorage11_2DArray::onDestroy(const gl::Context *context)
 
             // We must let the Images recover their data before we delete it from the
             // TextureStorage.
-            ANGLE_TRY(iter.second->recoverFromAssociatedStorage(context));
+            if (IsError(iter.second->recoverFromAssociatedStorage(context)))
+            {
+                result = angle::Result::Stop;
+            }
         }
     }
     mAssociatedImages.clear();
 
-    return angle::Result::Continue;
+    return result;
 }
 
 TextureStorage11_2DArray::~TextureStorage11_2DArray() {}
