@@ -39,6 +39,30 @@
       },
       "revId": "83dc000a8a2f5aafc19249c59e7a97de3e099380",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6152b25_4ec4110a",
+        "filename": "infra/config/gn_args.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-06-09T16:33:14Z",
+      "side": 1,
+      "message": "Yeah, Siso is the default anyway https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/.gn;l\u003d62;drc\u003d056048bbd4deed66a55c68949264bbf40a446e15",
+      "parentUuid": "44e97401_5185592e",
+      "range": {
+        "startLine": 276,
+        "startChar": 9,
+        "endLine": 276,
+        "endChar": 13
+      },
+      "revId": "83dc000a8a2f5aafc19249c59e7a97de3e099380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
