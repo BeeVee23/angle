@@ -1163,6 +1163,7 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     void updateTopology(gl::PrimitiveMode mode);
     void updateDepthRange(float nearPlane, float farPlane);
     void updateMissingAttachments();
+    void updateBlendEnabled();
     void updateSampleMaskWithRasterizationSamples(const uint32_t rasterizationSamples);
     void updateAlphaToCoverageWithRasterizationSamples(const uint32_t rasterizationSamples);
     void updateFrameBufferFetchSamples(const uint32_t prevSamples, const uint32_t curSamples);
