@@ -385,7 +385,7 @@ EGLAttrib GetPlatformTypeFromEnvironment()
 #elif defined(ANGLE_USE_X11) && defined(ANGLE_USE_WAYLAND)
     // EGL 1.4 eglGetDisplay() carries no platform attribute, so consult
     // WAYLAND_DISPLAY to break the tie between the two backends.
-    if (!angle::GetEnvironmentVar("WAYLAND_DISPLAY").empty())
+    if (!angle::GetEnvironmentVar("WAYLAND_DISPLAY").empty() && false)
     {
         return EGL_PLATFORM_WAYLAND_EXT;
     }
