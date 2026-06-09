@@ -39,6 +39,30 @@
       },
       "revId": "ec9a4e9ee75ae98c9bae38da5a12174c3243bb7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e4e4ce4_60b8b2b7",
+        "filename": "src/libANGLE/renderer/gl/ContextGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1268,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-06-09T16:06:21Z",
+      "side": 1,
+      "message": "Thanks for catching this. I prepared this in a hurry and didn\u0027t notice this in my own review. Will restructure this as you\u0027ve suggested.\n\nI\u0027m concerned about the driver caching things (as it\u0027s already doing so incorrectly) and wanted to unbind and then rebind during this redefinition.",
+      "parentUuid": "5289312d_0fbca927",
+      "range": {
+        "startLine": 1268,
+        "startChar": 29,
+        "endLine": 1268,
+        "endChar": 60
+      },
+      "revId": "ec9a4e9ee75ae98c9bae38da5a12174c3243bb7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
