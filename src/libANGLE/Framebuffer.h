@@ -456,7 +456,15 @@ class Framebuffer final : public angle::ObserverInterface,
     // Observer implementation
     void onSubjectStateChange(angle::SubjectIndex index, angle::SubjectMessage message) override;
 
-    bool formsRenderingFeedbackLoopWith(const Context *context) const;
+    enum class AllowReadOnlyDepthStencilFeedbackLoop : bool
+    {
+        Yes,
+        No,
+    };
+
+    bool formsRenderingFeedbackLoopWith(
+        const Context *context,
+        AllowReadOnlyDepthStencilFeedbackLoop allowReadOnlyDepthStencilFeedbackLoop) const;
     bool formsCopyingFeedbackLoopWith(TextureID destTextureId,
                                       const gl::ImageIndex &destImageIndex) const;
 
