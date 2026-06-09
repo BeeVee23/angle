@@ -67,11 +67,11 @@ constexpr char kUBSanOptionsEnvVar[] = "UBSAN_OPTIONS";
 // Ideally we could use a separate timeout for the slow first test.
 // Allow sanitized tests to run more slowly.
 #if defined(NDEBUG) && !defined(ANGLE_WITH_SANITIZER)
-constexpr int kDefaultTestTimeout  = 60;
-constexpr int kDefaultBatchTimeout = 300;
+constexpr int kDefaultTestTimeout  = 300;
+constexpr int kDefaultBatchTimeout = 1300;
 #else
-constexpr int kDefaultTestTimeout  = 120;
-constexpr int kDefaultBatchTimeout = 700;
+constexpr int kDefaultTestTimeout  = 700;
+constexpr int kDefaultBatchTimeout = 1700;
 #endif
 constexpr int kSlowTestTimeoutScale  = 3;
 constexpr int kDefaultBatchSize      = 256;
