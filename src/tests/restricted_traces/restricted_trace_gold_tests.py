@@ -548,6 +548,14 @@ def main():
         # read test set
         json_name = os.path.join(angle_path_util.ANGLE_ROOT_DIR, 'src', 'tests',
                                  'restricted_traces', 'restricted_traces.json')
+
+        # If we have a generated list, use that instead
+        gen_trace_list_path = os.path.join(os.getcwd(), 'gen', 'trace_list.json')
+        if os.path.exists(gen_trace_list_path):
+            logging.info('Found trace_list.json at %s, using that instead of %s' %
+                         (gen_trace_list_path, json_name))
+            json_name = gen_trace_list_path
+
         with open(json_name) as fp:
             tests = json.load(fp)
 
