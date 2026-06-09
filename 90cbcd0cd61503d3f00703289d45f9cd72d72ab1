@@ -1,0 +1,429 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e40aa72e_f3fad86f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-09T15:26:08Z",
+      "side": 1,
+      "message": "Nice to see the fix actually cleaned up a lot of this 😊\n\nA reminder that the issue PoC is phrased as proof that a bug exists, but the end2end tests shouldn\u0027t be phrased like that because the bug _doesn\u0027t_ exist anymore.",
+      "revId": "90cbcd0cd61503d3f00703289d45f9cd72d72ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6da8c96e_8604b45a",
+        "filename": "src/tests/egl_tests/EGLContextSharingTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-09T15:26:08Z",
+      "side": 1,
+      "message": "nit: Language like this is bitrotten as soon as it lands (given the bug is fixed). Suggest being less specific in the tests.\n\n```suggestion\n// Make sure display textures are usable after owning share group is destroyed.\n```",
+      "range": {
+        "startLine": 414,
+        "startChar": 0,
+        "endLine": 420,
+        "endChar": 39
+      },
+      "revId": "90cbcd0cd61503d3f00703289d45f9cd72d72ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cbf9155_a73fc9ce",
+        "filename": "src/tests/egl_tests/EGLContextSharingTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-09T15:26:08Z",
+      "side": 1,
+      "message": "```suggestion\n    // Two contexts in the *display* texture share group but each in its own\n    // share group.\n```",
+      "range": {
+        "startLine": 434,
+        "startChar": 0,
+        "endLine": 435,
+        "endChar": 64
+      },
+      "revId": "90cbcd0cd61503d3f00703289d45f9cd72d72ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aac0ed10_66c0de7d",
+        "filename": "src/tests/egl_tests/EGLContextSharingTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-09T15:26:08Z",
+      "side": 1,
+      "message": "```suggestion\n    // ---- Context A: create the shared texture and draw with it once.\n```",
+      "range": {
+        "startLine": 447,
+        "startChar": 0,
+        "endLine": 448,
+        "endChar": 80
+      },
+      "revId": "90cbcd0cd61503d3f00703289d45f9cd72d72ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9db51308_d28ddf52",
+        "filename": "src/tests/egl_tests/EGLContextSharingTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-09T15:26:08Z",
+      "side": 1,
+      "message": "```suggestion\n    GLTexture sharedTex;\n```",
+      "range": {
+        "startLine": 450,
+        "startChar": 0,
+        "endLine": 451,
+        "endChar": 33
+      },
+      "revId": "90cbcd0cd61503d3f00703289d45f9cd72d72ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cfa9e58_49785f70",
+        "filename": "src/tests/egl_tests/EGLContextSharingTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-09T15:26:08Z",
+      "side": 1,
+      "message": "```suggestion\n    // ---- Context B: bind the *same* display-shared texture and submit a long\n    // running draw.\n```",
+      "range": {
+        "startLine": 469,
+        "startChar": 0,
+        "endLine": 472,
+        "endChar": 54
+      },
+      "revId": "90cbcd0cd61503d3f00703289d45f9cd72d72ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de84aed4_9de85059",
+        "filename": "src/tests/egl_tests/EGLContextSharingTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-09T15:26:08Z",
+      "side": 1,
+      "message": "FWIW, [this sqrt in loop shader](https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/tests/gl_tests/TextureTest.cpp;l\u003d427;drc\u003dd8dd4a3e38fd5f5b51742398b377dcfbb80d33f9) is what we use in a few other places.\n\n```suggestion\n    vec4 acc \u003d vec4(0.0);\n    // Busy work to make sure the GPU is using the texture when context A is destroyed.\n```",
+      "range": {
+        "startLine": 482,
+        "startChar": 0,
+        "endLine": 484,
+        "endChar": 77
+      },
+      "revId": "90cbcd0cd61503d3f00703289d45f9cd72d72ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01df008f_8c4c64fb",
+        "filename": "src/tests/egl_tests/EGLContextSharingTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-09T15:26:08Z",
+      "side": 1,
+      "message": "```suggestion\n    // Several expensive draw calls so the GPU is using the texture when context A is destroyed\n```",
+      "range": {
+        "startLine": 494,
+        "startChar": 0,
+        "endLine": 495,
+        "endChar": 73
+      },
+      "revId": "90cbcd0cd61503d3f00703289d45f9cd72d72ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32b328eb_80bdf0c9",
+        "filename": "src/tests/egl_tests/EGLContextSharingTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-09T15:26:08Z",
+      "side": 1,
+      "message": "```suggestion\n    // ---- Still in B: dirty a sampler-state bit and draw again so that the texture\u0027s\n    // internal sampler is recreated\n```",
+      "range": {
+        "startLine": 503,
+        "startChar": 0,
+        "endLine": 506,
+        "endChar": 33
+      },
+      "revId": "90cbcd0cd61503d3f00703289d45f9cd72d72ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a15abe59_2e37dc1e",
+        "filename": "src/tests/egl_tests/EGLContextSharingTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-09T15:26:08Z",
+      "side": 1,
+      "message": "```suggestion\n\n    // ---- Destroy context A.  The texture\u0027s sampler currently in use by context B should not\n    // be freed.\n```",
+      "range": {
+        "startLine": 514,
+        "startChar": 0,
+        "endLine": 520,
+        "endChar": 42
+      },
+      "revId": "90cbcd0cd61503d3f00703289d45f9cd72d72ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7500f103_71ebfea3",
+        "filename": "src/tests/egl_tests/EGLContextSharingTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-09T15:26:08Z",
+      "side": 1,
+      "message": "```suggestion\n    // Finish, to make sure the work is done.\n    glFinish();\n    sharedTex.reset();\n```",
+      "range": {
+        "startLine": 523,
+        "startChar": 0,
+        "endLine": 526,
+        "endChar": 36
+      },
+      "revId": "90cbcd0cd61503d3f00703289d45f9cd72d72ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b077c93e_8ae3f6de",
+        "filename": "src/tests/egl_tests/EGLContextSharingTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-09T15:26:08Z",
+      "side": 1,
+      "message": "```suggestion\n// Variant of DisplayShareGroupSamplerInFlightWhenOwningShareGroupDestroyed, except the texture\u0027s sampler\n// state is not modified.\nTEST_P(EGLContextSharingTest, DisplayShareGroupSamplerInFlightWhenOwningShareGroupDestroyed2)\n```",
+      "range": {
+        "startLine": 535,
+        "startChar": 0,
+        "endLine": 540,
+        "endChar": 82
+      },
+      "revId": "90cbcd0cd61503d3f00703289d45f9cd72d72ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce89d13e_1431390b",
+        "filename": "src/tests/egl_tests/EGLContextSharingTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-09T15:26:08Z",
+      "side": 1,
+      "message": "```suggestion\n    // A: Create texture and draw: this creates an internal sampler for the texture\n```",
+      "revId": "90cbcd0cd61503d3f00703289d45f9cd72d72ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c8016c4_9c8ccd7d",
+        "filename": "src/tests/egl_tests/EGLContextSharingTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-09T15:26:08Z",
+      "side": 1,
+      "message": "```suggestion\n    GLTexture sharedTex;\n```",
+      "range": {
+        "startLine": 567,
+        "startChar": 0,
+        "endLine": 568,
+        "endChar": 33
+      },
+      "revId": "90cbcd0cd61503d3f00703289d45f9cd72d72ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae40fcb4_b4c61227",
+        "filename": "src/tests/egl_tests/EGLContextSharingTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-09T15:26:08Z",
+      "side": 1,
+      "message": "```suggestion\n\n    // B: Draw with texture, using an expensive shader so the GPU is busy when context C\n    // is destroyed\n```",
+      "range": {
+        "startLine": 582,
+        "startChar": 0,
+        "endLine": 583,
+        "endChar": 54
+      },
+      "revId": "90cbcd0cd61503d3f00703289d45f9cd72d72ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2b5e3f3_4254b825",
+        "filename": "src/tests/egl_tests/EGLContextSharingTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-09T15:26:08Z",
+      "side": 1,
+      "message": "```suggestion\n    // Destroy A first; context B still references the texture\u0027s internal sampler.\n```",
+      "range": {
+        "startLine": 609,
+        "startChar": 0,
+        "endLine": 610,
+        "endChar": 73
+      },
+      "revId": "90cbcd0cd61503d3f00703289d45f9cd72d72ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b65a6761_3610f848",
+        "filename": "src/tests/egl_tests/EGLContextSharingTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-09T15:26:08Z",
+      "side": 1,
+      "message": "```suggestion\n    // B: dirty sampler state and draw so the texture\u0027s internal sampler is recreated.\n```",
+      "range": {
+        "startLine": 613,
+        "startChar": 0,
+        "endLine": 614,
+        "endChar": 68
+      },
+      "revId": "90cbcd0cd61503d3f00703289d45f9cd72d72ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07873068_a427cc15",
+        "filename": "src/tests/egl_tests/EGLContextSharingTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-09T15:26:08Z",
+      "side": 1,
+      "message": "```suggestion\n    // Destroy unrelated context C.  The original texture\u0027s internal sampler, still in use\n    // by the GPU, should not be freed.\n```",
+      "range": {
+        "startLine": 625,
+        "startChar": 0,
+        "endLine": 628,
+        "endChar": 65
+      },
+      "revId": "90cbcd0cd61503d3f00703289d45f9cd72d72ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32773c56_4aa90b32",
+        "filename": "src/tests/egl_tests/EGLContextSharingTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-09T15:26:08Z",
+      "side": 1,
+      "message": "```suggestion\n    glFinish();\n    sharedTex.reset();\n```",
+      "range": {
+        "startLine": 631,
+        "startChar": 0,
+        "endLine": 633,
+        "endChar": 36
+      },
+      "revId": "90cbcd0cd61503d3f00703289d45f9cd72d72ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
