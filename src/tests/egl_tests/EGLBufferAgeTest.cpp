@@ -861,6 +861,9 @@ TEST_P(EGLBufferAgeTest, ValidateDamageRegion)
 
     EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::yellow);
     EXPECT_PIXEL_COLOR_EQ(1, 1, expectColor);
+
+    osWindow->destroy();
+    OSWindow::Delete(&osWindow);
 }
 
 // Expect age always == 1 when EGL_BUFFER_PRESERVED is chosen
