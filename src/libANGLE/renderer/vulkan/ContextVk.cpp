@@ -2375,9 +2375,6 @@ angle::Result ContextVk::switchOutReadOnlyDepthStencilMode(
         (HasResourceWriteAccess(stencilAccess) &&
          mDepthStencilAttachmentFlags[vk::RenderPassUsage::StencilReadOnlyAttachment]))
     {
-        // We should not in the actual feedback mode
-        ASSERT((mDepthStencilAttachmentFlags & vk::kDepthStencilFeedbackModeBits).none());
-
         // If we are switching out of read only mode and we are in feedback loop, we must end
         // render pass here. Otherwise, updating it to writeable layout will produce a writable
         // feedback loop that is illegal in vulkan and will trigger validation errors that depth
