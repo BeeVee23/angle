@@ -156,7 +156,7 @@ vars = {
 
    # Make Dawn skip its standalone dependencies
   'dawn_standalone': False,
-  'dawn_revision': '773cdb6f7f60524f022072e3516707400755daa5',
+  'dawn_revision': 'd9b8cc4521a36bea1d6eae30a0ada84919dbac39',
 
   # All of the restricted traces (large).
   'checkout_angle_restricted_traces': 'checkout_angle_internal',
