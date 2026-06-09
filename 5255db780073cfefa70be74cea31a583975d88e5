@@ -34,6 +34,23 @@
       "parentUuid": "67bbff36_ee6169ff",
       "revId": "5255db780073cfefa70be74cea31a583975d88e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db72e6b8_c24c1e9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-06-09T17:11:34Z",
+      "side": 1,
+      "message": "It looks like the failures were mitigated by crrev.com/c/7890899,\nand we should try rolling dawn-review.googlesource.com/c/dawn/+/313837 instead.",
+      "revId": "5255db780073cfefa70be74cea31a583975d88e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
