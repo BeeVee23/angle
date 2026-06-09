@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "916ac8a3_44429f3f",
+        "filename": "src/tests/egl_tests/EGLContextSharingTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-06-09T17:29:10Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "6da8c96e_8604b45a",
+      "range": {
+        "startLine": 414,
+        "startChar": 0,
+        "endLine": 420,
+        "endChar": 39
+      },
+      "revId": "90cbcd0cd61503d3f00703289d45f9cd72d72ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cbf9155_a73fc9ce",
@@ -54,6 +78,30 @@
       "writtenOn": "2026-06-09T15:26:08Z",
       "side": 1,
       "message": "```suggestion\n    // Two contexts in the *display* texture share group but each in its own\n    // share group.\n```",
+      "range": {
+        "startLine": 434,
+        "startChar": 0,
+        "endLine": 435,
+        "endChar": 64
+      },
+      "revId": "90cbcd0cd61503d3f00703289d45f9cd72d72ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c059339_3149ff27",
+        "filename": "src/tests/egl_tests/EGLContextSharingTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-06-09T17:29:10Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "7cbf9155_a73fc9ce",
       "range": {
         "startLine": 434,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba9a183e_f1e99193",
+        "filename": "src/tests/egl_tests/EGLContextSharingTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-06-09T17:29:10Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "aac0ed10_66c0de7d",
+      "range": {
+        "startLine": 447,
+        "startChar": 0,
+        "endLine": 448,
+        "endChar": 80
+      },
+      "revId": "90cbcd0cd61503d3f00703289d45f9cd72d72ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9db51308_d28ddf52",
@@ -100,6 +172,30 @@
       "writtenOn": "2026-06-09T15:26:08Z",
       "side": 1,
       "message": "```suggestion\n    GLTexture sharedTex;\n```",
+      "range": {
+        "startLine": 450,
+        "startChar": 0,
+        "endLine": 451,
+        "endChar": 33
+      },
+      "revId": "90cbcd0cd61503d3f00703289d45f9cd72d72ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f43b92a_54aa480b",
+        "filename": "src/tests/egl_tests/EGLContextSharingTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-06-09T17:29:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9db51308_d28ddf52",
       "range": {
         "startLine": 450,
         "startChar": 0,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c462129d_f9573a19",
+        "filename": "src/tests/egl_tests/EGLContextSharingTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-06-09T17:29:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cfa9e58_49785f70",
+      "range": {
+        "startLine": 469,
+        "startChar": 0,
+        "endLine": 472,
+        "endChar": 54
+      },
+      "revId": "90cbcd0cd61503d3f00703289d45f9cd72d72ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de84aed4_9de85059",
@@ -146,6 +266,30 @@
       "writtenOn": "2026-06-09T15:26:08Z",
       "side": 1,
       "message": "FWIW, [this sqrt in loop shader](https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/tests/gl_tests/TextureTest.cpp;l\u003d427;drc\u003dd8dd4a3e38fd5f5b51742398b377dcfbb80d33f9) is what we use in a few other places.\n\n```suggestion\n    vec4 acc \u003d vec4(0.0);\n    // Busy work to make sure the GPU is using the texture when context A is destroyed.\n```",
+      "range": {
+        "startLine": 482,
+        "startChar": 0,
+        "endLine": 484,
+        "endChar": 77
+      },
+      "revId": "90cbcd0cd61503d3f00703289d45f9cd72d72ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cd1f184_edf21cb5",
+        "filename": "src/tests/egl_tests/EGLContextSharingTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-06-09T17:29:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de84aed4_9de85059",
       "range": {
         "startLine": 482,
         "startChar": 0,
@@ -179,6 +323,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32239d56_9165ab95",
+        "filename": "src/tests/egl_tests/EGLContextSharingTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-06-09T17:29:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01df008f_8c4c64fb",
+      "range": {
+        "startLine": 494,
+        "startChar": 0,
+        "endLine": 495,
+        "endChar": 73
+      },
+      "revId": "90cbcd0cd61503d3f00703289d45f9cd72d72ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32b328eb_80bdf0c9",
@@ -192,6 +360,30 @@
       "writtenOn": "2026-06-09T15:26:08Z",
       "side": 1,
       "message": "```suggestion\n    // ---- Still in B: dirty a sampler-state bit and draw again so that the texture\u0027s\n    // internal sampler is recreated\n```",
+      "range": {
+        "startLine": 503,
+        "startChar": 0,
+        "endLine": 506,
+        "endChar": 33
+      },
+      "revId": "90cbcd0cd61503d3f00703289d45f9cd72d72ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51b95a9e_cf74d49a",
+        "filename": "src/tests/egl_tests/EGLContextSharingTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-06-09T17:29:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32b328eb_80bdf0c9",
       "range": {
         "startLine": 503,
         "startChar": 0,
@@ -225,6 +417,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15b2ff5d_f8facd2f",
+        "filename": "src/tests/egl_tests/EGLContextSharingTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-06-09T17:29:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a15abe59_2e37dc1e",
+      "range": {
+        "startLine": 514,
+        "startChar": 0,
+        "endLine": 520,
+        "endChar": 42
+      },
+      "revId": "90cbcd0cd61503d3f00703289d45f9cd72d72ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7500f103_71ebfea3",
@@ -238,6 +454,30 @@
       "writtenOn": "2026-06-09T15:26:08Z",
       "side": 1,
       "message": "```suggestion\n    // Finish, to make sure the work is done.\n    glFinish();\n    sharedTex.reset();\n```",
+      "range": {
+        "startLine": 523,
+        "startChar": 0,
+        "endLine": 526,
+        "endChar": 36
+      },
+      "revId": "90cbcd0cd61503d3f00703289d45f9cd72d72ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b79216c7_0047436d",
+        "filename": "src/tests/egl_tests/EGLContextSharingTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-06-09T17:29:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7500f103_71ebfea3",
       "range": {
         "startLine": 523,
         "startChar": 0,
@@ -271,6 +511,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43b96ac9_4f0d207a",
+        "filename": "src/tests/egl_tests/EGLContextSharingTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-06-09T17:29:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b077c93e_8ae3f6de",
+      "range": {
+        "startLine": 535,
+        "startChar": 0,
+        "endLine": 540,
+        "endChar": 82
+      },
+      "revId": "90cbcd0cd61503d3f00703289d45f9cd72d72ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce89d13e_1431390b",
@@ -288,6 +552,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53cc1c55_1432dde4",
+        "filename": "src/tests/egl_tests/EGLContextSharingTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-06-09T17:29:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce89d13e_1431390b",
+      "revId": "90cbcd0cd61503d3f00703289d45f9cd72d72ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c8016c4_9c8ccd7d",
@@ -301,6 +583,30 @@
       "writtenOn": "2026-06-09T15:26:08Z",
       "side": 1,
       "message": "```suggestion\n    GLTexture sharedTex;\n```",
+      "range": {
+        "startLine": 567,
+        "startChar": 0,
+        "endLine": 568,
+        "endChar": 33
+      },
+      "revId": "90cbcd0cd61503d3f00703289d45f9cd72d72ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a62f117_86cbd5bf",
+        "filename": "src/tests/egl_tests/EGLContextSharingTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-06-09T17:29:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c8016c4_9c8ccd7d",
       "range": {
         "startLine": 567,
         "startChar": 0,
@@ -334,6 +640,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f07ea7cd_d26a1aad",
+        "filename": "src/tests/egl_tests/EGLContextSharingTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-06-09T17:29:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae40fcb4_b4c61227",
+      "range": {
+        "startLine": 582,
+        "startChar": 0,
+        "endLine": 583,
+        "endChar": 54
+      },
+      "revId": "90cbcd0cd61503d3f00703289d45f9cd72d72ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2b5e3f3_4254b825",
@@ -347,6 +677,30 @@
       "writtenOn": "2026-06-09T15:26:08Z",
       "side": 1,
       "message": "```suggestion\n    // Destroy A first; context B still references the texture\u0027s internal sampler.\n```",
+      "range": {
+        "startLine": 609,
+        "startChar": 0,
+        "endLine": 610,
+        "endChar": 73
+      },
+      "revId": "90cbcd0cd61503d3f00703289d45f9cd72d72ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80e202c4_23e29e72",
+        "filename": "src/tests/egl_tests/EGLContextSharingTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-06-09T17:29:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2b5e3f3_4254b825",
       "range": {
         "startLine": 609,
         "startChar": 0,
@@ -380,6 +734,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bef4f683_50e1c205",
+        "filename": "src/tests/egl_tests/EGLContextSharingTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-06-09T17:29:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b65a6761_3610f848",
+      "range": {
+        "startLine": 613,
+        "startChar": 0,
+        "endLine": 614,
+        "endChar": 68
+      },
+      "revId": "90cbcd0cd61503d3f00703289d45f9cd72d72ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07873068_a427cc15",
@@ -403,6 +781,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd2ab6fd_b36752bc",
+        "filename": "src/tests/egl_tests/EGLContextSharingTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-06-09T17:29:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07873068_a427cc15",
+      "range": {
+        "startLine": 625,
+        "startChar": 0,
+        "endLine": 628,
+        "endChar": 65
+      },
+      "revId": "90cbcd0cd61503d3f00703289d45f9cd72d72ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32773c56_4aa90b32",
@@ -416,6 +818,30 @@
       "writtenOn": "2026-06-09T15:26:08Z",
       "side": 1,
       "message": "```suggestion\n    glFinish();\n    sharedTex.reset();\n```",
+      "range": {
+        "startLine": 631,
+        "startChar": 0,
+        "endLine": 633,
+        "endChar": 36
+      },
+      "revId": "90cbcd0cd61503d3f00703289d45f9cd72d72ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c090065e_4d9db381",
+        "filename": "src/tests/egl_tests/EGLContextSharingTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-06-09T17:29:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32773c56_4aa90b32",
       "range": {
         "startLine": 631,
         "startChar": 0,
