@@ -140,7 +140,11 @@ angle_linux_functional_cq_tester(
         "ci/angle-android-arm64-google-pixel4-rel",
         "ci/angle-android-arm64-google-pixel6-rel",
     ],
-    gn_args = "ci/angle-android-arm64-builder-rel",
+    gn_args = gn_args.config(
+        configs = [
+            "android_cq_arm64_builder_rel",
+        ],
+    ),
 )
 
 angle_linux_functional_cq_tester(

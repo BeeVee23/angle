@@ -37,6 +37,7 @@ group("goldctl") {
 
 group("angle_restricted_trace_gold_tests") {
   testonly = true
+  deps = [ ":gen_trace_list_json" ]
   data_deps = [
     ":goldctl",
     "$angle_root/src/tests:angle_system_info_test",
@@ -45,6 +46,7 @@ group("angle_restricted_trace_gold_tests") {
   data = [
     "restricted_trace_gold_tests.py",
     "restricted_traces.json",
+    "$root_gen_dir/trace_list.json",
     "../py_utils/android_helper.py",
     "../py_utils/angle_path_util.py",
     "../py_utils/angle_test_util.py",
