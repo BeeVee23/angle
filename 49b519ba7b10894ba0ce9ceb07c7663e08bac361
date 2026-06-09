@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "95ac0d9c_810ea253",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-06-09T01:23:47Z",
+      "side": 1,
+      "message": "Acknowledged. But it also has advantage that if they cherry pick, less likely have conflict.",
+      "parentUuid": "c63b855d_3d665d32",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 61
+      },
+      "revId": "49b519ba7b10894ba0ce9ceb07c7663e08bac361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4cba57a3_2d93f2ed",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -102,6 +126,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b9e23cb_faead66f",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 8682,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-06-09T01:23:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "facf9033_1c24fa7a",
+      "range": {
+        "startLine": 8682,
+        "startChar": 15,
+        "endLine": 8682,
+        "endChar": 28
+      },
+      "revId": "49b519ba7b10894ba0ce9ceb07c7663e08bac361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e199570f_a6048f15",
@@ -115,6 +163,30 @@
       "writtenOn": "2026-06-08T18:45:53Z",
       "side": 1,
       "message": "nit: `bytesPerPixel` can be the defined size for `*Data[]`?",
+      "range": {
+        "startLine": 8688,
+        "startChar": 0,
+        "endLine": 8691,
+        "endChar": 37
+      },
+      "revId": "49b519ba7b10894ba0ce9ceb07c7663e08bac361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cadb3a8_268d11a3",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 8691,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-06-09T01:23:47Z",
+      "side": 1,
+      "message": "This only applies if size is 1x1x1, which in this case it is, but not for general case. So this is more correct.",
+      "parentUuid": "e199570f_a6048f15",
       "range": {
         "startLine": 8688,
         "startChar": 0,
@@ -162,6 +234,30 @@
           ]
         }
       ],
+      "revId": "49b519ba7b10894ba0ce9ceb07c7663e08bac361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c02f3a1c_deef7b18",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 8714,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-06-09T01:23:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "255afe86_de8aa948",
+      "range": {
+        "startLine": 8714,
+        "startChar": 82,
+        "endLine": 8714,
+        "endChar": 86
+      },
       "revId": "49b519ba7b10894ba0ce9ceb07c7663e08bac361",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
