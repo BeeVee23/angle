@@ -248,6 +248,9 @@ bool Image9::redefine(gl::TextureType type,
         const d3d9::TextureFormat &d3d9FormatInfo = d3d9::GetTextureFormatInfo(internalformat);
         mD3DFormat                                = d3d9FormatInfo.texFormat;
         mRenderable                               = (d3d9FormatInfo.renderFormat != D3DFMT_UNKNOWN);
+        const gl::InternalFormat &internalFormatInfo =
+            gl::GetSizedInternalFormatInfo(internalformat);
+        mDepthOrStencil = (internalFormatInfo.depthBits > 0 || internalFormatInfo.stencilBits > 0);
 
         SafeRelease(mSurface);
         mDirty = (d3d9FormatInfo.dataInitializerFunction != nullptr);

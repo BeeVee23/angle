@@ -43,6 +43,7 @@ class ImageD3D : angle::NonCopyable
     GLenum getInternalFormat() const { return mInternalFormat; }
     gl::TextureType getType() const { return mType; }
     bool isRenderableFormat() const { return mRenderable; }
+    bool isDepthOrStencilFormat() const { return mDepthOrStencil; }
 
     void markDirty() { mDirty = true; }
     void markClean() { mDirty = false; }
@@ -96,6 +97,7 @@ class ImageD3D : angle::NonCopyable
     GLsizei mDepth;
     GLenum mInternalFormat;
     bool mRenderable;
+    bool mDepthOrStencil;
     gl::TextureType mType;
 
     bool mDirty;

@@ -737,7 +737,7 @@ bool TextureD3D::canCreateRenderTargetForImage(const gl::ImageIndex &index) cons
     ImageD3D *image = getImage(index);
     ASSERT(image);
     bool levelsComplete = (isImageComplete(index) && isImageComplete(getImageIndex(0, 0)));
-    return (image->isRenderableFormat() && levelsComplete);
+    return ((image->isRenderableFormat() || image->isDepthOrStencilFormat()) && levelsComplete);
 }
 
 angle::Result TextureD3D::commitRegion(const gl::Context *context,
