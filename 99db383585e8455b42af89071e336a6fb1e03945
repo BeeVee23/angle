@@ -40,6 +40,30 @@
       ],
       "revId": "99db383585e8455b42af89071e336a6fb1e03945",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92b731dd_8093afe9",
+        "filename": "src/libANGLE/renderer/vulkan/mac/IOSurfaceSurfaceVkMac.mm",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-09T04:37:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e514454a_c7f8822b",
+      "range": {
+        "startLine": 190,
+        "startChar": 61,
+        "endLine": 190,
+        "endChar": 77
+      },
+      "revId": "99db383585e8455b42af89071e336a6fb1e03945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
