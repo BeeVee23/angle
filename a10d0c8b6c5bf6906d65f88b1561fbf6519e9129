@@ -46,6 +46,30 @@
       },
       "revId": "a10d0c8b6c5bf6906d65f88b1561fbf6519e9129",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45fc4f73_911378aa",
+        "filename": "src/libANGLE/VertexAttribute.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1398953
+      },
+      "writtenOn": "2026-06-09T11:10:04Z",
+      "side": 1,
+      "message": "i changed the code, but note that in glDrawElementsInstancedBaseVertexBaseInstance, baseInstance is after instancecount. i am wondering if it is better to be consistent this way.",
+      "parentUuid": "50b638d1_0eb3be36",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 67
+      },
+      "revId": "a10d0c8b6c5bf6906d65f88b1561fbf6519e9129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
