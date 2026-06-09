@@ -818,7 +818,7 @@ TEST_P(EGLBufferAgeTest, ValidateDamageRegion)
     EGLSurface surface = EGL_NO_SURFACE;
 
     OSWindow *osWindow = OSWindow::New();
-    osWindow->initialize("EGLBufferAgeTest", 16, 16);
+    osWindow->initialize("EGLBufferAgeTest", kWidth, kHeight);
     EXPECT_TRUE(createWindowSurface(config, osWindow->getNativeWindow(), &surface));
     ASSERT_EGL_SUCCESS() << "eglCreateWindowSurface failed.";
     EXPECT_TRUE(eglMakeCurrent(mDisplay, surface, surface, context));
