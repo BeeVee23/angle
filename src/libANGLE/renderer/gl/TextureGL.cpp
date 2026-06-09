@@ -251,6 +251,7 @@ angle::Result TextureGL::setImageHelper(const gl::Context *context,
                                         GLenum type,
                                         const uint8_t *pixels)
 {
+    ScopedDepthStencilReattacherGL reattacher(context, this);
     ASSERT(TextureTargetToType(target) == getType());
 
     const FunctionsGL *functions      = GetFunctionsGL(context);
@@ -1184,6 +1185,7 @@ angle::Result TextureGL::setStorage(const gl::Context *context,
                                     GLenum internalFormat,
                                     const gl::Extents &size)
 {
+    ScopedDepthStencilReattacherGL reattacher(context, this);
     ContextGL *contextGL              = GetImplAs<ContextGL>(context);
     const FunctionsGL *functions      = GetFunctionsGL(context);
     StateManagerGL *stateManager      = GetStateManagerGL(context);
@@ -1368,6 +1370,7 @@ angle::Result TextureGL::setStorageMultisample(const gl::Context *context,
                                                const gl::Extents &size,
                                                bool fixedSampleLocations)
 {
+    ScopedDepthStencilReattacherGL reattacher(context, this);
     const FunctionsGL *functions      = GetFunctionsGL(context);
     StateManagerGL *stateManager      = GetStateManagerGL(context);
     const angle::FeaturesGL &features = GetFeaturesGL(context);

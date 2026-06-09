@@ -15,6 +15,8 @@
 
 #include "libANGLE/Context.h"
 #include "libANGLE/Context.inl.h"
+#include "libANGLE/Framebuffer.h"
+#include "libANGLE/FramebufferAttachment.h"
 #include "libANGLE/PixelLocalStorage.h"
 #include "libANGLE/renderer/OverlayImpl.h"
 #include "libANGLE/renderer/gl/BufferGL.h"
@@ -1113,6 +1115,276 @@ void ContextGL::markWorkSubmitted()
 bool ContextGL::hasNativeParallelCompile()
 {
     return mRenderer->hasNativeParallelCompile();
+}
+
+// static
+void ContextGL::BindFramebufferAttachment(const FunctionsGL *functions,
+                                          GLenum attachmentPoint,
+                                          const gl::FramebufferAttachment *attachment,
+                                          const angle::FeaturesGL &features)
+{
+    if (attachment)
+    {
+        if (attachment->type() == GL_TEXTURE)
+        {
+            const gl::Texture *texture = attachment->getTexture();
+            const TextureGL *textureGL = GetImplAs<TextureGL>(texture);
+
+            if (texture->getType() == gl::TextureType::_2D ||
+                texture->getType() == gl::TextureType::_2DMultisample ||
+                texture->getType() == gl::TextureType::Rectangle ||
+                texture->getType() == gl::TextureType::External)
+            {
+                if (attachment->isRenderToTexture())
+                {
+                    // GL_OVR_multiview_multisampled_render_to_texture is not supported on GL
+                    // backend
+                    ASSERT(!attachment->isMultiview());
+                    if (functions->framebufferTexture2DMultisampleEXT)
+                    {
+                        functions->framebufferTexture2DMultisampleEXT(
+                            GL_FRAMEBUFFER, attachmentPoint, ToGLenum(texture->getType()),
+                            textureGL->getTextureID(), attachment->mipLevel(),
+                            attachment->getSamples());
+                    }
+                    else
+                    {
+                        ASSERT(functions->framebufferTexture2DMultisampleIMG);
+                        functions->framebufferTexture2DMultisampleIMG(
+                            GL_FRAMEBUFFER, attachmentPoint, ToGLenum(texture->getType()),
+                            textureGL->getTextureID(), attachment->mipLevel(),
+                            attachment->getSamples());
+                    }
+                }
+                else
+                {
+                    functions->framebufferTexture2D(
+                        GL_FRAMEBUFFER, attachmentPoint, ToGLenum(texture->getType()),
+                        textureGL->getTextureID(), attachment->mipLevel());
+                }
+            }
+            else if (attachment->isLayered())
+            {
+                gl::TextureType textureType = texture->getType();
+                ASSERT(textureType == gl::TextureType::_2DArray ||
+                       textureType == gl::TextureType::_3D ||
+                       textureType == gl::TextureType::CubeMap ||
+                       textureType == gl::TextureType::_2DMultisampleArray ||
+                       textureType == gl::TextureType::CubeMapArray);
+                functions->framebufferTexture(GL_FRAMEBUFFER, attachmentPoint,
+                                              textureGL->getTextureID(), attachment->mipLevel());
+            }
+            else if (texture->getType() == gl::TextureType::CubeMap)
+            {
+                functions->framebufferTexture2D(GL_FRAMEBUFFER, attachmentPoint,
+                                                ToGLenum(attachment->cubeMapFace()),
+                                                textureGL->getTextureID(), attachment->mipLevel());
+            }
+            else if (texture->getType() == gl::TextureType::_2DArray ||
+                     texture->getType() == gl::TextureType::_3D ||
+                     texture->getType() == gl::TextureType::_2DMultisampleArray ||
+                     texture->getType() == gl::TextureType::CubeMapArray)
+            {
+                if (attachment->isMultiview())
+                {
+                    // GL_OVR_multiview_multisampled_render_to_texture is not supported on GL
+                    // backend
+                    ASSERT(!attachment->isRenderToTexture());
+                    ASSERT(functions->framebufferTexture);
+                    functions->framebufferTexture(GL_FRAMEBUFFER, attachmentPoint,
+                                                  textureGL->getTextureID(),
+                                                  attachment->mipLevel());
+                }
+                else
+                {
+                    functions->framebufferTextureLayer(GL_FRAMEBUFFER, attachmentPoint,
+                                                       textureGL->getTextureID(),
+                                                       attachment->mipLevel(), attachment->layer());
+                }
+            }
+            else
+            {
+                UNREACHABLE();
+            }
+        }
+        else if (attachment->type() == GL_RENDERBUFFER)
+        {
+            const gl::Renderbuffer *renderbuffer = attachment->getRenderbuffer();
+            const RenderbufferGL *renderbufferGL = GetImplAs<RenderbufferGL>(renderbuffer);
+
+            if (features.alwaysUnbindFramebufferTexture2D.enabled)
+            {
+                functions->framebufferTexture2D(GL_FRAMEBUFFER, attachmentPoint, GL_TEXTURE_2D, 0,
+                                                0);
+            }
+
+            functions->framebufferRenderbuffer(GL_FRAMEBUFFER, attachmentPoint, GL_RENDERBUFFER,
+                                               renderbufferGL->getRenderbufferID());
+        }
+        else
+        {
+            UNREACHABLE();
+        }
+    }
+    else
+    {
+        // Unbind this attachment
+        functions->framebufferTexture2D(GL_FRAMEBUFFER, attachmentPoint, GL_TEXTURE_2D, 0, 0);
+    }
+}
+
+ScopedDepthStencilReattacherGL::ScopedDepthStencilReattacherGL(const gl::Context *context,
+                                                               const TextureGL *texture)
+    : mContext(context),
+      mContextGL(GetImplAs<ContextGL>(context)),
+      mTextureGL(texture),
+      mRenderbufferGL(nullptr),
+      mOldReadFBO(nullptr),
+      mOldDrawFBO(nullptr)
+{
+    initialize();
+}
+
+ScopedDepthStencilReattacherGL::ScopedDepthStencilReattacherGL(const gl::Context *context,
+                                                               const RenderbufferGL *renderbuffer)
+    : mContext(context),
+      mContextGL(GetImplAs<ContextGL>(context)),
+      mTextureGL(nullptr),
+      mRenderbufferGL(renderbuffer),
+      mOldReadFBO(nullptr),
+      mOldDrawFBO(nullptr)
+{
+    initialize();
+}
+
+void ScopedDepthStencilReattacherGL::initialize()
+{
+    if (!mContextGL->getFeaturesGL().reattachFboDepthStencilOnReallocation.enabled)
+    {
+        return;
+    }
+
+    const auto &fbos =
+        mContext->getState().getFramebufferManagerForCapture().getResourcesForCapture();
+
+    gl::UnsafeResourceMapIter fboIter(fbos);
+    for (auto iter = fboIter.begin(); iter != fboIter.end(); ++iter)
+    {
+        gl::Framebuffer *framebuffer = iter->second;
+        if (framebuffer->isDefault())
+        {
+            continue;
+        }
+
+        for (GLenum attachmentPoint : {GL_DEPTH_ATTACHMENT, GL_STENCIL_ATTACHMENT})
+        {
+            const gl::FramebufferAttachment *attachment =
+                framebuffer->getAttachment(mContext, attachmentPoint);
+            if (!attachment)
+            {
+                continue;
+            }
+
+            bool matches = false;
+            if (mTextureGL && attachment->type() == GL_TEXTURE &&
+                GetImplAs<TextureGL>(attachment->getTexture()) == mTextureGL)
+            {
+                matches = true;
+            }
+            else if (mRenderbufferGL && attachment->type() == GL_RENDERBUFFER &&
+                     GetImplAs<RenderbufferGL>(attachment->getRenderbuffer()) == mRenderbufferGL)
+            {
+                matches = true;
+            }
+
+            if (matches)
+            {
+                SavedAttachmentInfo info;
+                info.framebuffer     = framebuffer;
+                info.attachmentPoint = attachmentPoint;
+                info.type            = attachment->type();
+                mSavedAttachments.push_back(info);
+            }
+        }
+    }
+
+    if (mSavedAttachments.empty())
+    {
+        return;
+    }
+
+    // Save old bindings.
+    mOldReadFBO = mContext->getState().getReadFramebuffer();
+    mOldDrawFBO = mContext->getState().getDrawFramebuffer();
+
+    StateManagerGL *stateManager = mContextGL->getStateManager();
+    const FunctionsGL *functions = mContextGL->getFunctions();
+
+    // Detach.
+    for (const auto &info : mSavedAttachments)
+    {
+        FramebufferGL *framebufferGL = GetImplAs<FramebufferGL>(info.framebuffer);
+        stateManager->bindFramebuffer(GL_FRAMEBUFFER, framebufferGL->getFramebufferID());
+
+        // Detach by binding 0.
+        functions->framebufferTexture2D(GL_FRAMEBUFFER, info.attachmentPoint, GL_TEXTURE_2D, 0, 0);
+    }
+
+    // Restore old bindings.
+    GLuint oldReadFboId =
+        mOldReadFBO ? GetImplAs<FramebufferGL>(mOldReadFBO)->getFramebufferID() : 0;
+    GLuint oldDrawFboId =
+        mOldDrawFBO ? GetImplAs<FramebufferGL>(mOldDrawFBO)->getFramebufferID() : 0;
+
+    if (oldReadFboId == oldDrawFboId)
+    {
+        stateManager->bindFramebuffer(GL_FRAMEBUFFER, oldReadFboId);
+    }
+    else
+    {
+        stateManager->bindFramebuffer(GL_READ_FRAMEBUFFER, oldReadFboId);
+        stateManager->bindFramebuffer(GL_DRAW_FRAMEBUFFER, oldDrawFboId);
+    }
+}
+
+ScopedDepthStencilReattacherGL::~ScopedDepthStencilReattacherGL()
+{
+    if (mSavedAttachments.empty())
+    {
+        return;
+    }
+
+    StateManagerGL *stateManager = mContextGL->getStateManager();
+    const FunctionsGL *functions = mContextGL->getFunctions();
+
+    // Reattach.
+    for (const auto &info : mSavedAttachments)
+    {
+        FramebufferGL *framebufferGL = GetImplAs<FramebufferGL>(info.framebuffer);
+        stateManager->bindFramebuffer(GL_FRAMEBUFFER, framebufferGL->getFramebufferID());
+
+        const gl::FramebufferAttachment *attachment =
+            info.framebuffer->getAttachment(mContext, info.attachmentPoint);
+        ASSERT(attachment);
+        ContextGL::BindFramebufferAttachment(functions, info.attachmentPoint, attachment,
+                                             mContextGL->getFeaturesGL());
+    }
+
+    // Restore old bindings.
+    GLuint oldReadFboId =
+        mOldReadFBO ? GetImplAs<FramebufferGL>(mOldReadFBO)->getFramebufferID() : 0;
+    GLuint oldDrawFboId =
+        mOldDrawFBO ? GetImplAs<FramebufferGL>(mOldDrawFBO)->getFramebufferID() : 0;
+
+    if (oldReadFboId == oldDrawFboId)
+    {
+        stateManager->bindFramebuffer(GL_FRAMEBUFFER, oldReadFboId);
+    }
+    else
+    {
+        stateManager->bindFramebuffer(GL_READ_FRAMEBUFFER, oldReadFboId);
+        stateManager->bindFramebuffer(GL_DRAW_FRAMEBUFFER, oldDrawFboId);
+    }
 }
 
 }  // namespace rx

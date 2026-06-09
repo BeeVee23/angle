@@ -2727,7 +2727,11 @@ void InitializeFeatures(const FunctionsGL *functions, angle::FeaturesGL *feature
 
     // Recreate FBO upon flush/finish/fencesync under certain conditions to work around Qualcomm
     // driver bugs.
-    ANGLE_FEATURE_CONDITION(features, recreateFboUponFlush,
+    ANGLE_FEATURE_CONDITION(features, recreateFboUponFlush, false);
+
+    // Reattach FBO depth/stencil attachments when they are reallocated to work around Qualcomm
+    // driver bugs.
+    ANGLE_FEATURE_CONDITION(features, reattachFboDepthStencilOnReallocation,
                             !isMesa && isQualcomm && qualcommVersion < 878);
 
     // http://crbug.com/507508103

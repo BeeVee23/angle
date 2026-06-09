@@ -10,8 +10,18 @@
 #ifndef LIBANGLE_RENDERER_GL_CONTEXTGL_H_
 #define LIBANGLE_RENDERER_GL_CONTEXTGL_H_
 
+#include "libANGLE/ImageIndex.h"
 #include "libANGLE/renderer/ContextImpl.h"
 #include "libANGLE/renderer/gl/RendererGL.h"
+
+namespace gl
+{
+class Framebuffer;
+class Texture;
+class Renderbuffer;
+class Context;
+class FramebufferAttachment;
+}  // namespace gl
 
 namespace angle
 {
@@ -30,6 +40,9 @@ class ClearMultiviewGL;
 class FunctionsGL;
 class RendererGL;
 class StateManagerGL;
+class TextureGL;
+class RenderbufferGL;
+class FramebufferGL;
 
 enum class RobustnessVideoMemoryPurgeStatus
 {
@@ -296,6 +309,11 @@ class ContextGL : public ContextImpl
 
     bool hasNativeParallelCompile();
 
+    static void BindFramebufferAttachment(const FunctionsGL *functions,
+                                          GLenum attachmentPoint,
+                                          const gl::FramebufferAttachment *attachment,
+                                          const angle::FeaturesGL &features);
+
     const gl::Debug &getDebug() const { return mState.getDebug(); }
 
   private:
@@ -320,6 +338,33 @@ class ContextGL : public ContextImpl
     std::shared_ptr<RendererGL> mRenderer;
 
     RobustnessVideoMemoryPurgeStatus mRobustnessVideoMemoryPurgeStatus;
+};
+
+class ScopedDepthStencilReattacherGL : angle::NonCopyable
+{
+  public:
+    ScopedDepthStencilReattacherGL(const gl::Context *context, const TextureGL *texture);
+    ScopedDepthStencilReattacherGL(const gl::Context *context, const RenderbufferGL *renderbuffer);
+    ~ScopedDepthStencilReattacherGL();
+
+  private:
+    void initialize();
+
+    const gl::Context *mContext;
+    ContextGL *mContextGL;
+    const TextureGL *mTextureGL;
+    const RenderbufferGL *mRenderbufferGL;
+
+    struct SavedAttachmentInfo
+    {
+        gl::Framebuffer *framebuffer;
+        GLenum attachmentPoint;
+        GLenum type;
+    };
+
+    std::vector<SavedAttachmentInfo> mSavedAttachments;
+    gl::Framebuffer *mOldReadFBO;
+    gl::Framebuffer *mOldDrawFBO;
 };
 
 }  // namespace rx
