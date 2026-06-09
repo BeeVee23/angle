@@ -2370,7 +2370,8 @@ FramebufferAttachment *Framebuffer::getAttachmentFromSubjectIndex(angle::Subject
     }
 }
 
-bool Framebuffer::formsRenderingFeedbackLoopWith(const Context *context) const
+bool Framebuffer::formsRenderingFeedbackLoopWith(const Context *context,
+                                                 bool allowReadOnlyDepthStencilFeedbackLoop) const
 {
     const State &glState                = context->getState();
     const ProgramExecutable *executable = glState.getLinkedProgramExecutable(context);
@@ -2405,12 +2406,20 @@ bool Framebuffer::formsRenderingFeedbackLoopWith(const Context *context) const
 
             if (AttachmentOverlapsWithTexture(mState.mDepthAttachment, texture, sampler))
             {
-                return true;
+                if (glState.isDepthWriteEnabled() || !allowReadOnlyDepthStencilFeedbackLoop)
+                {
+                    return true;
+                }
             }
 
             if (AttachmentOverlapsWithTexture(mState.mStencilAttachment, texture, sampler))
             {
-                return true;
+                if (glState.isStencilWriteEnabled(
+                        glState.getDrawFramebuffer()->getStencilBitCount()) ||
+                    !allowReadOnlyDepthStencilFeedbackLoop)
+                {
+                    return true;
+                }
             }
 
             if (pls != nullptr)
