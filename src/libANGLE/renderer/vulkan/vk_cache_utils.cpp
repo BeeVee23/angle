@@ -5276,7 +5276,8 @@ void FramebufferHelper::destroy(Renderer *renderer)
 
 void FramebufferHelper::release(ContextVk *contextVk)
 {
-    contextVk->addGarbage(&mFramebuffer);
+    ShareGroupVk *shareGroupVk = contextVk->getShareGroup();
+    shareGroupVk->collectFramebufferGarbage(&mFramebuffer);
 }
 
 // DescriptorSetDesc implementation.

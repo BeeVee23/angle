@@ -466,4 +466,24 @@ void ShareGroupVk::finalizeImageLayoutInAllSharedContexts(vk::ImageHelper *image
         }
     }
 }
+
+// Framebuffer is cached in ShareGroupVk, which means it could be used by multiple contexts within
+// shareGroup. When we release it, we must track with the last flushed queueSerials of all contexts
+// within shareGroup as well.
+void ShareGroupVk::collectFramebufferGarbage(vk::Framebuffer *framebuffer)
+{
+    ASSERT(framebuffer->valid());
+
+    vk::ResourceUse lastFlushedResourceUse;
+    for (auto context : mState.getContexts())
+    {
+        ContextVk *sharedContextVk = vk::GetImpl(context.second);
+        lastFlushedResourceUse.setQueueSerial(sharedContextVk->getLastSubmittedQueueSerial());
+    }
+
+    vk::GarbageObjects garbage;
+    garbage.emplace_back(vk::GetGarbage(framebuffer));
+
+    mRenderer->collectGarbage(lastFlushedResourceUse, std::move(garbage));
+}
 }  // namespace rx

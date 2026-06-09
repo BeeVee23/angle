@@ -109,6 +109,8 @@ class ShareGroupVk : public ShareGroupImpl
     void imageWillFallbackFromTileMemory(vk::ImageHelper *image);
     void finalizeImageLayoutInAllSharedContexts(vk::ImageHelper *image);
 
+    void collectFramebufferGarbage(vk::Framebuffer *framebuffer);
+
   private:
     angle::Result updateContextsPriority(ContextVk *contextVk, egl::ContextPriority newPriority);
 
