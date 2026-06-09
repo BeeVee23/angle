@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e78b34d_f15c3f47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-09T15:59:29Z",
+      "side": 1,
+      "message": "@i.nazarov@samsung.com would you mind doing a review on the use of atomics in this change?",
+      "revId": "fac5a580a863518762877e15a61efb2ea6e84de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1ef1938_f9c790c7",
+        "filename": "src/libANGLE/ResourceMap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-09T15:59:29Z",
+      "side": 1,
+      "message": "There is a race here where multiple threads could try to allocate the additional map.\n\nWe should have a mutex here and do this; the code outside is good:\n\n```\n* Existing code: get pointer with memory_order_relaxed\n* Existing code: If nullptr \u0026\u0026 we want an additional flat map:\n*    lock mutex\n*    Take the pointer again. I think memory_order_relaxed is still fine, given mutex issues a memory barrier\n*    If it\u0027s still nullptr, create it (otherwise nothing to do, another thread already did the job)\n*    unlock mutex\n* Existing code: Use pointer, which should always be non-nullptr now\n```",
+      "revId": "fac5a580a863518762877e15a61efb2ea6e84de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4d7b3df_6d7cf8f1",
+        "filename": "src/libANGLE/ResourceMap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-09T15:59:29Z",
+      "side": 1,
+      "message": "I suspect all these `load` (except in `assign()`) should be `memory_order_acquire`, otherwise if another thread creates the flat map, it may not be visible to this thread.",
+      "revId": "fac5a580a863518762877e15a61efb2ea6e84de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
