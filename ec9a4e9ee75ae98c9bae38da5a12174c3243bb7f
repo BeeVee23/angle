@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9477fb87_040c87e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-06-09T01:59:49Z",
+      "side": 1,
+      "message": "Geoff, Shabi: please review this postulated workaround. The previous one was demonstrated ineffective. I don\u0027t have the hardware on hand to verify this myself at the moment. I\u0027d like to get this workaround in place on Canary in order to decide which direction to take (this new workaround, or apply the old one in more places).\n\nMukesh: any feedback welcome.",
+      "revId": "ec9a4e9ee75ae98c9bae38da5a12174c3243bb7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
