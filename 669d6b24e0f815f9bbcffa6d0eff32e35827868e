@@ -16,6 +16,24 @@
       "message": "These were flakes right? Maybe best suppress them in a separate unrelated CL so it\u0027s clear they aren\u0027t suppressed because of this change.",
       "revId": "669d6b24e0f815f9bbcffa6d0eff32e35827868e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77f4ecd5_df71e64c",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2026-06-09T22:01:24Z",
+      "side": 1,
+      "message": "Good idea.\n\n* [Intel+Win: Skip flaky UniformBufferTest[31] / UniformTestES31](https://chromium-review.git.corp.google.com/c/angle/angle/+/7916288)",
+      "parentUuid": "67a6f3db_ec7ef211",
+      "revId": "669d6b24e0f815f9bbcffa6d0eff32e35827868e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
