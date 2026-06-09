@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3b0d27e_5816475c",
+        "filename": "src/tests/gl_tests/ContextNoErrorTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2026-06-09T01:47:36Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "e3d65cfa_58efd441",
+      "range": {
+        "startLine": 595,
+        "startChar": 0,
+        "endLine": 607,
+        "endChar": 69
+      },
+      "revId": "d16be88cbcd57572397408315a329f345e08fd41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f20103b8_7b7fa3e0",
@@ -71,6 +95,30 @@
       "writtenOn": "2026-06-08T22:26:19Z",
       "side": 1,
       "message": "```suggestion\n    // Link once, it may spawn an asynchronous link job.\n```",
+      "range": {
+        "startLine": 638,
+        "startChar": 0,
+        "endLine": 639,
+        "endChar": 15
+      },
+      "revId": "d16be88cbcd57572397408315a329f345e08fd41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0af58c5_89c49d87",
+        "filename": "src/tests/gl_tests/ContextNoErrorTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2026-06-09T01:47:36Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "f20103b8_7b7fa3e0",
       "range": {
         "startLine": 638,
         "startChar": 0,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e68d135_2663f193",
+        "filename": "src/tests/gl_tests/ContextNoErrorTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2026-06-09T01:47:36Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "2b76cc9e_527151b3",
+      "range": {
+        "startLine": 642,
+        "startChar": 0,
+        "endLine": 648,
+        "endChar": 30
+      },
+      "revId": "d16be88cbcd57572397408315a329f345e08fd41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdbff45f_c1263406",
@@ -117,6 +189,30 @@
       "writtenOn": "2026-06-08T22:26:19Z",
       "side": 1,
       "message": "```suggestion\n    // Ensure link succeeded\n    GLint linked \u003d 0;\n    glGetProgramiv(prog, GL_LINK_STATUS, \u0026linked);\n    EXPECT_NE(linkStatus, 0);\n```",
+      "range": {
+        "startLine": 651,
+        "startChar": 0,
+        "endLine": 653,
+        "endChar": 50
+      },
+      "revId": "d16be88cbcd57572397408315a329f345e08fd41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b82658ac_0b8f9fcc",
+        "filename": "src/tests/gl_tests/ContextNoErrorTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2026-06-09T01:47:36Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "cdbff45f_c1263406",
       "range": {
         "startLine": 651,
         "startChar": 0,
