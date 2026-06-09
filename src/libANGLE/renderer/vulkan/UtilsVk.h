@@ -220,6 +220,7 @@ class UtilsVk : angle::NonCopyable
         gl::DrawBufferMask unresolveColorMask;
         bool unresolveDepth;
         bool unresolveStencil;
+        bool useDynamicRendering;
     };
 
     struct GenerateFragmentShadingRateParameters
@@ -578,6 +579,17 @@ class UtilsVk : angle::NonCopyable
         Unresolve9Attachments,
         Unresolve10Attachments,
 
+        UnresolveDynamic1Attachment,
+        UnresolveDynamic2Attachments,
+        UnresolveDynamic3Attachments,
+        UnresolveDynamic4Attachments,
+        UnresolveDynamic5Attachments,
+        UnresolveDynamic6Attachments,
+        UnresolveDynamic7Attachments,
+        UnresolveDynamic8Attachments,
+        UnresolveDynamic9Attachments,
+        UnresolveDynamic10Attachments,
+
         // Functions implemented in compute
         ComputeStartIndex,  // Special value to separate draw and dispatch functions.
         ConvertIndexBuffer = ComputeStartIndex,
@@ -663,13 +675,15 @@ class UtilsVk : angle::NonCopyable
     angle::Result ensureCopyImageToBufferResourcesInitialized(ContextVk *contextVk);
     angle::Result ensureBlitResolveResourcesInitialized(ContextVk *contextVk);
     angle::Result ensureBlitResolveStencilNoExportResourcesInitialized(ContextVk *contextVk);
-    angle::Result ensureExportStencilResourcesInitialized(ContextVk *contextVk);
+    angle::Result ensureExportStencilResourcesInitialized(ContextVk *contextVk,
+                                                          VkDescriptorType descriptorType);
     angle::Result ensureOverlayDrawResourcesInitialized(ContextVk *contextVk);
     angle::Result ensureGenerateMipmapResourcesInitialized(ContextVk *contextVk);
     angle::Result ensureTransCodeEtcToBcResourcesInitialized(ContextVk *contextVk);
     angle::Result ensureUnresolveResourcesInitialized(ContextVk *contextVk,
                                                       Function function,
-                                                      uint32_t attachmentIndex);
+                                                      uint32_t attachmentIndex,
+                                                      VkDescriptorType descriptorType);
 
     angle::Result ensureImageCopyResourcesInitializedWithSampler(
         ContextVk *contextVk,
@@ -760,7 +774,8 @@ class UtilsVk : angle::NonCopyable
     GraphicsShaderProgramAndPipelines mBlit3DSrc[vk::InternalShader::Blit3DSrc_frag::kArrayLen];
     ComputeShaderProgramAndPipelines
         mBlitResolveStencilNoExport[vk::InternalShader::BlitResolveStencilNoExport_comp::kArrayLen];
-    GraphicsShaderProgramAndPipelines mExportStencil;
+    GraphicsShaderProgramAndPipelines
+        mExportStencil[vk::InternalShader::ExportStencil_frag::kArrayLen];
     GraphicsShaderProgramAndPipelines mOverlayDraw;
     ComputeShaderProgramAndPipelines
         mGenerateMipmap[vk::InternalShader::GenerateMipmap_comp::kArrayLen];

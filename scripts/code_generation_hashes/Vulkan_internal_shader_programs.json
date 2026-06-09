@@ -100,7 +100,9 @@
   "src/libANGLE/renderer/vulkan/shaders/gen/EtcToBc.comp.00000001.inc":
     "8fb53423a3f2feecacfc0d170a33ff3a",
   "src/libANGLE/renderer/vulkan/shaders/gen/ExportStencil.frag.00000000.inc":
-    "4a68fcf26f60d54745325f79d3eaf219",
+    "a16b6f2c1c62b6f5a619578dc171bf12",
+  "src/libANGLE/renderer/vulkan/shaders/gen/ExportStencil.frag.00000001.inc":
+    "90625a9546311d48eff17672445f673b",
   "src/libANGLE/renderer/vulkan/shaders/gen/FullScreenTri.vert.00000000.inc":
     "378a69c33285857dc494568e2fee54c7",
   "src/libANGLE/renderer/vulkan/shaders/gen/GenerateFragmentShadingRate.comp.00000000.inc":
@@ -322,7 +324,9 @@
   "src/libANGLE/renderer/vulkan/shaders/src/EtcToBc.comp.json":
     "59e43d52460e98e6f9992ec8c93e2eb5",
   "src/libANGLE/renderer/vulkan/shaders/src/ExportStencil.frag":
-    "7f714d22a44ddfd15cebbe90af2a6122",
+    "6df06be4274d35c051e068bff9562ec2",
+  "src/libANGLE/renderer/vulkan/shaders/src/ExportStencil.frag.json":
+    "2ec96dcdb9c8f52a23b00cbc6778e2f7",
   "src/libANGLE/renderer/vulkan/shaders/src/FullScreenTri.vert":
     "dacf19aaec8cfc9d2d0c05230a11613b",
   "src/libANGLE/renderer/vulkan/shaders/src/GenerateFragmentShadingRate.comp":
@@ -354,9 +358,9 @@
   "src/libANGLE/renderer/vulkan/shaders/src/OverlayDraw.vert":
     "5aa33152fce5b9261c4d427ad2babdd7",
   "src/libANGLE/renderer/vulkan/vk_internal_shaders_autogen.cpp":
-    "fb89faf2d96bf866dd5bdfd905d9402a",
+    "b7ddb0e22efe89dfe7ed6f140ad62316",
   "src/libANGLE/renderer/vulkan/vk_internal_shaders_autogen.h":
-    "5302227e34a46e76a3340303e8650127",
+    "cff3fe1b3aa62511dd81f602f87b2da0",
   "tools/glslang/glslang_validator.exe.sha1":
     "17e862cc6f462fecbf50b24ed6544a27",
   "tools/glslang/glslang_validator.sha1":
