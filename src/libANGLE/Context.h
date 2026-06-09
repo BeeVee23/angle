@@ -836,6 +836,10 @@ class Context final : public egl::LabeledObject, angle::NonCopyable, public angl
     bool isWebGL() const { return mState.isWebGL(); }
     bool isWebGL1() const { return mState.isWebGL1(); }
     bool isHardenedContext() const { return mHardenedContext; }
+    bool isDepthStencilReadOnlyFeedbackAllowed() const
+    {
+        return mDepthStencilReadOnlyFeedbackAllowed;
+    }
     const char *getRendererString() const { return mRendererString; }
 
     bool isValidBufferBinding(BufferBinding binding) const { return mValidBufferBindings[binding]; }
@@ -1130,6 +1134,7 @@ class Context final : public egl::LabeledObject, angle::NonCopyable, public angl
     egl::Display *mDisplay;
     const bool mWebGLContext;
     const bool mHardenedContext;
+    const bool mDepthStencilReadOnlyFeedbackAllowed;
     bool mBufferAccessValidationEnabled;
     bool mRequiresRobustBehavior;
     const bool mExtensionsEnabled;

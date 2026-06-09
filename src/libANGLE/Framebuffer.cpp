@@ -2403,14 +2403,17 @@ bool Framebuffer::formsRenderingFeedbackLoopWith(const Context *context) const
                 }
             }
 
-            if (AttachmentOverlapsWithTexture(mState.mDepthAttachment, texture, sampler))
+            if (!context->isDepthStencilReadOnlyFeedbackAllowed())
             {
-                return true;
-            }
+                if (AttachmentOverlapsWithTexture(mState.mDepthAttachment, texture, sampler))
+                {
+                    return true;
+                }
 
-            if (AttachmentOverlapsWithTexture(mState.mStencilAttachment, texture, sampler))
-            {
-                return true;
+                if (AttachmentOverlapsWithTexture(mState.mStencilAttachment, texture, sampler))
+                {
+                    return true;
+                }
             }
 
             if (pls != nullptr)

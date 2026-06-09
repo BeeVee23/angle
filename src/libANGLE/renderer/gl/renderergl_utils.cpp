@@ -2193,6 +2193,9 @@ void GenerateCaps(const FunctionsGL *functions,
          functions->isAtLeastGLES(gl::Version(3, 2)) ||
          functions->hasGLESExtension("GL_KHR_blend_equation_advanced_coherent"));
 
+    // Based on empirical testing, this works on all known devices.
+    extensions->readOnlyDepthStencilFeedbackLoopsANGLE = true;
+
     // PVRTC1 textures must be squares on Apple platforms.
     if (IsApple())
     {
