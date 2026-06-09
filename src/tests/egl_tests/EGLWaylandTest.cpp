@@ -41,10 +41,13 @@ class EGLWaylandTest : public ANGLETest<>
 
     void testSetUp() override
     {
+    WARN() << "1";
         if (!IsWaylandWindowAvailable())
         {
+    WARN() << "2";
             GTEST_SKIP() << "Wayland window unavailable.";
         }
+    WARN() << "3";
 
         mOsWindow = CreateWaylandWindow(nullptr);
         ASSERT_TRUE(mOsWindow->initialize("EGLWaylandTest", 500, 500));
@@ -70,13 +73,17 @@ class EGLWaylandTest : public ANGLETest<>
 
     void testTearDown() override
     {
+    WARN() << "4";
         mConfigs.clear();
         eglMakeCurrent(mDisplay, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT);
         eglTerminate(mDisplay);
+    WARN() << "5";
         if (mOsWindow != nullptr)
         {
+    WARN() << "6";
             OSWindow::Delete(&mOsWindow);
         }
+    WARN() << "7";
     }
 
     OSWindow *mOsWindow;

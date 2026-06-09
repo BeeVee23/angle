@@ -753,6 +753,7 @@ void ANGLETestBase::ANGLETestSetUp()
 
     if (ShouldAlwaysForceNewWindow(*mCurrentParams))
     {
+        ASSERT(mFixture->osWindow != nullptr);
         OSWindow::Delete(&mFixture->osWindow);
         initOSWindow();
     }
@@ -1007,6 +1008,7 @@ void ANGLETestBase::ANGLETestTearDown()
 
     if (ShouldAlwaysForceNewWindow(*mCurrentParams))
     {
+        ASSERT(mFixture->osWindow != nullptr);
         OSWindow::Delete(&mFixture->osWindow);
     }
 }
@@ -1026,6 +1028,7 @@ void ANGLETestBase::ReleaseFixtures()
         {
             if (mOSWindowSingleton != nullptr)
             {
+        ASSERT(mOSWindowSingleton != nullptr);
                 OSWindow::Delete(&mOSWindowSingleton);
             }
             fixture.osWindow = nullptr;
@@ -1034,6 +1037,7 @@ void ANGLETestBase::ReleaseFixtures()
         {
             if (fixture.osWindow != nullptr)
             {
+        ASSERT(fixture.osWindow != nullptr);
                 OSWindow::Delete(&fixture.osWindow);
             }
         }

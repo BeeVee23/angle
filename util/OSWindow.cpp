@@ -453,6 +453,7 @@ bool OSWindow::didTestEventFire()
 // static
 void OSWindow::Delete(OSWindow **window)
 {
+    ASSERT(*window);
     delete *window;
     *window = nullptr;
 }
