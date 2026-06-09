@@ -94,6 +94,30 @@
       },
       "revId": "a10d0c8b6c5bf6906d65f88b1561fbf6519e9129",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e473168b_9ec12194",
+        "filename": "src/libANGLE/VertexAttribute.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1398953
+      },
+      "writtenOn": "2026-06-09T16:30:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec5318c8_70542fd4",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 67
+      },
+      "revId": "a10d0c8b6c5bf6906d65f88b1561fbf6519e9129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
