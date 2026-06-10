@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2468cc9c_135c4d27",
+        "filename": "src/libANGLE/ErrorStrings.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-06-10T20:32:21Z",
+      "side": 1,
+      "message": "Neither the old nor the new comment is correct. It also does not answer the right question, i.e., _why_ a draw call failed.\n\nLet\u0027s replace it with something like:\n\u003e Advanced blend equations are used with a draw buffer other than draw buffer zero or with multiple draw buffers.",
+      "revId": "336e8d36454223ceb08b29ac444ea9e936a81c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
