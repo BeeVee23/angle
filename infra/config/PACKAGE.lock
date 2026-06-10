@@ -25,7 +25,7 @@
 			"name": "@chromium-targets",
 			"source": {
 				"repo": "https://chromium.googlesource.com/chromium/src/+/refs/heads/main",
-				"revision": "bc7f0ab2de53438678fc869cd107aaa97631c4ef",
+				"revision": "554cf5dee548e07a98dc27d85632a33c8282ddd3",
 				"path": "infra/config/targets"
 			},
 			"deps": [
