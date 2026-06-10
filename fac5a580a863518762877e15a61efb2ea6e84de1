@@ -337,6 +337,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "31a42885_2af5dc09",
+        "filename": "src/libANGLE/ResourceMap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-06-10T19:27:57Z",
+      "side": 1,
+      "message": "scratch what I said above, I just aware that `mBindGeneratesResource` is true by default. So we do need atomic here.",
+      "parentUuid": "96f3aec0_c918418a",
+      "revId": "fac5a580a863518762877e15a61efb2ea6e84de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4d7b3df_6d7cf8f1",
         "filename": "src/libANGLE/ResourceMap.h",
         "patchSetId": 4
