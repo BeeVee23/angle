@@ -117,6 +117,24 @@
       "parentUuid": "17c642da_4b726b44",
       "revId": "464429292876a86a654368d36e0be14f30119058",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11f25493_6897610e",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4091,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-06-10T14:18:36Z",
+      "side": 1,
+      "message": "Yes, dEQP treats \"uses advanced blending\" as using an advanced equation AND blending being enabled.",
+      "parentUuid": "fc5acbda_d16eddac",
+      "revId": "464429292876a86a654368d36e0be14f30119058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
