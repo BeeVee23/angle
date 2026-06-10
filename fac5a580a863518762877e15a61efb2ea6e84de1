@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d33688a8_c222732d",
+        "filename": "src/libANGLE/ResourceMap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2026-06-10T06:54:54Z",
+      "side": 1,
+      "message": "`assign()` will be called in Gen/DeleteBuffer. And they will call `assign()` under SCOPED_SHARE_CONTEXT_LOCK. This made me think we won\u0027t have a race here. \n\nFurthermore, the original intention for this patch is to extend the use of the lock-free path. So if we need to have a mutex here, this patch is probably not needed as it would dilute the original intent.",
+      "parentUuid": "32b1abbd_056feb62",
+      "revId": "fac5a580a863518762877e15a61efb2ea6e84de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4d7b3df_6d7cf8f1",
         "filename": "src/libANGLE/ResourceMap.h",
         "patchSetId": 4
@@ -66,6 +84,24 @@
       "writtenOn": "2026-06-09T15:59:29Z",
       "side": 1,
       "message": "I suspect all these `load` (except in `assign()`) should be `memory_order_acquire`, otherwise if another thread creates the flat map, it may not be visible to this thread.",
+      "revId": "fac5a580a863518762877e15a61efb2ea6e84de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9caa608a_a44ad517",
+        "filename": "src/libANGLE/ResourceMap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2026-06-10T06:54:54Z",
+      "side": 1,
+      "message": "I think `memory_order_relaxed` should be fine. \nLike the comment in line533 mentions, `clear()` is called only at destruction time, which occurs in a single-threaded context when the last context in the share group is destroyed. \n\neglDestroyContext() will call `TypedResourceManager::reset()` which calls this `clear()`. And `TypedResourceManager::reset()` explicitly mentions that \"this function is called when the last context in the share group is destroyed.  Thus there are no thread safety concerns.\"\n-\u003e https://cs.android.com/android/platform/superproject/+/android-latest-release:external/angle/src/libANGLE/ResourceManager.cpp;drc\u003dab7457dbcd093d390cb76c5cc3d6fa7a9aec31c6;l\u003d71\n\nThe other methods using `memory_order_relaxed` will be fine as well.\n- ~ResourceMap() - Destruction method.\n- nextResource(), getFlatEndIndex(), updateValue() - Based on comments in line289~291, another thread won\u0027t call the method concurrently. so acquire/release ordering won\u0027t be required. \n\nDoes this make sense?",
+      "parentUuid": "f4d7b3df_6d7cf8f1",
       "revId": "fac5a580a863518762877e15a61efb2ea6e84de1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
