@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ad560d7_2e5400bb",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4090,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-06-10T06:11:47Z",
+      "side": 1,
+      "message": "nit: \"But if\"?",
+      "range": {
+        "startLine": 4090,
+        "startChar": 87,
+        "endLine": 4090,
+        "endChar": 90
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cd43a8e9_c52ad2c0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/libANGLE/validationES.cpp",
+              "range": {
+                "startLine": 4090,
+                "startChar": 0,
+                "endLine": 4091,
+                "endChar": 0
+              },
+              "replacement": "        // Note: Framebuffer::getDrawBufferMask() excludes non-existing draw buffers.  But if\n"
+            }
+          ]
+        }
+      ],
+      "revId": "464429292876a86a654368d36e0be14f30119058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
