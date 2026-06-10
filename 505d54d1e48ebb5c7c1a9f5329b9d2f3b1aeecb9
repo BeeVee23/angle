@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "505d54d1e48ebb5c7c1a9f5329b9d2f3b1aeecb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61149235_424a8fc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-06-10T22:44:53Z",
+      "side": 1,
+      "message": "shabi - i recall you mentioned that you expected the change to be a small one but this is the internal change we have (\u003e ~500 lines)\n\nwe maybe missing some reuse that is bloating the code change, PTAL",
+      "revId": "505d54d1e48ebb5c7c1a9f5329b9d2f3b1aeecb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
