@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d06e39c_91f7310e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-06-10T15:32:27Z",
+      "side": 1,
+      "message": "I think I got your idea about how to address adding a new trace, you want to add angle-try-android-arm64-google-pixel6-rel to the list of bots.\nThere are a couple of issues with that:\n1. The CQ bots compile once and run on all devices (Pixel 4, 6 and 10). The manual trybots are one per platform, so they\u0027ll waste resources building everything multiple times. We could add a new aggregate bot like angle-cq-android-arm64-rel to address that.\n2. Because the manual trybots are wasteful, we restrict them to 1 parallel build, thus if there are several traces being added, they\u0027ll have to be landed sequentially.\n3. It\u0027s wasteful to compile all the traces when there are only few being modified.",
+      "parentUuid": "e164c36c_300d5a72",
+      "revId": "b55faf76fe6c1112b5acf95bbe9f0d864212c804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c7206e5_6bcc29fb",
