@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b751154e_b497b770",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-06-10T20:12:26Z",
+      "side": 1,
+      "message": "Should this be abandoned? Looks like a dupe of what was merged.",
+      "revId": "e60dfbd704cf5211261780deb8ba02b7bc445a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
