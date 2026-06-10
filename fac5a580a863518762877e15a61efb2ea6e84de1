@@ -319,6 +319,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "96f3aec0_c918418a",
+        "filename": "src/libANGLE/ResourceMap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-06-10T18:34:29Z",
+      "side": 1,
+      "message": "Sure, if memory is concern here, replace kAdditionalFlatResourcesSize with `mAdditionalFlatResourcesSize` and set to 0 if `GL_CHROMIUM_bind_generates_resource` is enabled. You get old behavior for the limited use case.",
+      "parentUuid": "36e276a1_7c27d170",
+      "revId": "fac5a580a863518762877e15a61efb2ea6e84de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4d7b3df_6d7cf8f1",
         "filename": "src/libANGLE/ResourceMap.h",
         "patchSetId": 4
