@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e164c36c_300d5a72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-06-10T15:17:04Z",
+      "side": 1,
+      "message": "This would address bottlenecks 2-4 from anglebug.com/521900247#comment2, but not bottleneck 1.\nThis is an improvement, but a better solution would be adjusting the gclient variables instead of GN args, so that we also speed up bot_update step.\n\nOne thing this doesn\u0027t address is point 3 of your plan - \"When new traces are added, run that trace on all bots presubmit.\"\nThe only place where this can be overridden is the recipe, per my understanding, that\u0027s why I suggested to make the changes there, and it also allows controlling gclient variables.",
+      "revId": "b55faf76fe6c1112b5acf95bbe9f0d864212c804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c7206e5_6bcc29fb",
+        "filename": "infra/config/gn_args.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-06-10T15:17:04Z",
+      "side": 1,
+      "message": "I guess this should be used for the CI bot, to ensure it\u0027s in sync with the CQ?",
+      "range": {
+        "startLine": 321,
+        "startChar": 12,
+        "endLine": 321,
+        "endChar": 37
+      },
+      "revId": "b55faf76fe6c1112b5acf95bbe9f0d864212c804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
