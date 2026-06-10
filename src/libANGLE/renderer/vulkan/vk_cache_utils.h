@@ -1694,11 +1694,11 @@ class PipelineHelper final : public Resource
     WaitableMonolithicPipelineCreationTask mMonolithicPipelineCreationTask;
 };
 
-class FramebufferHelper : public Resource
+class FramebufferHelper
 {
   public:
     FramebufferHelper();
-    ~FramebufferHelper() override;
+    ~FramebufferHelper();
 
     FramebufferHelper(FramebufferHelper &&other);
     FramebufferHelper &operator=(FramebufferHelper &&other);

@@ -5250,14 +5250,13 @@ FramebufferHelper::FramebufferHelper() = default;
 
 FramebufferHelper::~FramebufferHelper() = default;
 
-FramebufferHelper::FramebufferHelper(FramebufferHelper &&other) : Resource(std::move(other))
+FramebufferHelper::FramebufferHelper(FramebufferHelper &&other)
 {
     mFramebuffer = std::move(other.mFramebuffer);
 }
 
 FramebufferHelper &FramebufferHelper::operator=(FramebufferHelper &&other)
 {
-    Resource::operator=(std::move(other));
     std::swap(mFramebuffer, other.mFramebuffer);
     return *this;
 }
