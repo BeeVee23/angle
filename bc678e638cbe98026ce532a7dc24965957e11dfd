@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5607c05a_fcea2896",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540017
+      },
+      "writtenOn": "2026-06-10T18:36:39Z",
+      "side": 1,
+      "message": "I built this locally and it seems fine. The bug was approved for M144 LTS. PTAL.",
+      "revId": "bc678e638cbe98026ce532a7dc24965957e11dfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
