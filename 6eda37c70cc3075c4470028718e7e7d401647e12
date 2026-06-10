@@ -52,6 +52,24 @@
       "parentUuid": "e0e97369_f5217f7b",
       "revId": "6eda37c70cc3075c4470028718e7e7d401647e12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ac3a8a0_55e8175f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-10T15:27:20Z",
+      "side": 1,
+      "message": "Removed the check for attachment 0.",
+      "parentUuid": "37d32ebd_eca8fac6",
+      "revId": "6eda37c70cc3075c4470028718e7e7d401647e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
