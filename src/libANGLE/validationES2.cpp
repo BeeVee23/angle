@@ -1329,9 +1329,26 @@ bool ValidateES2TexImageParameters(const Context *context,
                 break;
         }
 
-        if (!isSubImage)
+        // Checking format combination also applies to TexSubImage commands, albeit with the
+        // existing texture's internalformat arg instead of an input.
+        // From the ES 2.0 spec:
+        // The same constraints and errors apply to the TexSubImage commands' argument format and
+        // the internalformat of the texture array being respecified as apply to the format and
+        // internalformat arguments of its TexImage counterparts.
+        GLenum actualInternalFormat =
+            isSubImage ? texture->getFormat(target, level).info->internalFormat : internalformat;
+        GLenum actualEffectiveInternalFormat =
+            isSubImage ? texture->getFormat(target, level).info->sizedInternalFormat
+                       : internalformat;
+
+        bool hasExistingUnsizedInternalFormat =
+            isSubImage && !texture->getFormat(target, level).info->sized;
+        GLenum internalFormatForComboCheck =
+            hasExistingUnsizedInternalFormat ? actualEffectiveInternalFormat : actualInternalFormat;
+        // if (!isSubImage)
+        if (!isCompressed)
         {
-            switch (internalformat)
+            switch (internalFormatForComboCheck)
             {
                 // Core ES 2.0 formats
                 case GL_ALPHA:
@@ -1342,7 +1359,8 @@ bool ValidateES2TexImageParameters(const Context *context,
                     break;
 
                 case GL_RGBA32F:
-                    if (!context->getExtensions().colorBufferFloatRgbaCHROMIUM)
+                    if (!hasExistingUnsizedInternalFormat &&
+                        !context->getExtensions().colorBufferFloatRgbaCHROMIUM)
                     {
                         ANGLE_VALIDATION_ERROR(GL_INVALID_ENUM, kInvalidFormat);
                         return false;
@@ -1363,7 +1381,8 @@ bool ValidateES2TexImageParameters(const Context *context,
                     break;
 
                 case GL_RGB32F:
-                    if (!context->getExtensions().colorBufferFloatRgbCHROMIUM)
+                    if (!hasExistingUnsizedInternalFormat &&
+                        !context->getExtensions().colorBufferFloatRgbCHROMIUM)
                     {
                         ANGLE_VALIDATION_ERROR(GL_INVALID_ENUM, kInvalidFormat);
                         return false;
@@ -1410,7 +1429,8 @@ bool ValidateES2TexImageParameters(const Context *context,
                     break;
                 // Valid sized internal format for GL_OES_required_internalformat.
                 case GL_ALPHA8_OES:
-                    if (context->getExtensions().requiredInternalformatOES &&
+                    if ((hasExistingUnsizedInternalFormat ||
+                         context->getExtensions().requiredInternalformatOES) &&
                         type == GL_UNSIGNED_BYTE && format == GL_ALPHA)
                     {
                         nonEqualFormatsAllowed = true;
@@ -1418,7 +1438,8 @@ bool ValidateES2TexImageParameters(const Context *context,
                     break;
 
                 case GL_LUMINANCE8_OES:
-                    if (context->getExtensions().requiredInternalformatOES &&
+                    if ((hasExistingUnsizedInternalFormat ||
+                         context->getExtensions().requiredInternalformatOES) &&
                         type == GL_UNSIGNED_BYTE && format == GL_LUMINANCE)
                     {
                         nonEqualFormatsAllowed = true;
@@ -1426,7 +1447,8 @@ bool ValidateES2TexImageParameters(const Context *context,
                     break;
 
                 case GL_LUMINANCE4_ALPHA4_OES:
-                    if (context->getExtensions().requiredInternalformatOES &&
+                    if ((hasExistingUnsizedInternalFormat ||
+                         context->getExtensions().requiredInternalformatOES) &&
                         type == GL_UNSIGNED_BYTE && format == GL_LUMINANCE_ALPHA)
                     {
                         nonEqualFormatsAllowed = true;
@@ -1434,7 +1456,8 @@ bool ValidateES2TexImageParameters(const Context *context,
                     break;
 
                 case GL_LUMINANCE8_ALPHA8_OES:
-                    if (context->getExtensions().requiredInternalformatOES &&
+                    if ((hasExistingUnsizedInternalFormat ||
+                         context->getExtensions().requiredInternalformatOES) &&
                         type == GL_UNSIGNED_BYTE && format == GL_LUMINANCE_ALPHA)
                     {
                         nonEqualFormatsAllowed = true;
@@ -1442,14 +1465,16 @@ bool ValidateES2TexImageParameters(const Context *context,
                     break;
 
                 case GL_RGB565_OES:
-                    if (context->getExtensions().requiredInternalformatOES &&
+                    if ((hasExistingUnsizedInternalFormat ||
+                         context->getExtensions().requiredInternalformatOES) &&
                         (type == GL_UNSIGNED_BYTE || type == GL_UNSIGNED_SHORT_5_6_5) &&
                         format == GL_RGB)
                     {
                         nonEqualFormatsAllowed = true;
                     }
-                    if (context->getExtensions().requiredInternalformatOES &&
-                        context->getExtensions().textureType2101010REVEXT &&
+                    if ((hasExistingUnsizedInternalFormat ||
+                         (context->getExtensions().requiredInternalformatOES &&
+                          context->getExtensions().textureType2101010REVEXT)) &&
                         type == GL_UNSIGNED_INT_2_10_10_10_REV_EXT && format == GL_RGB)
                     {
                         nonEqualFormatsAllowed = true;
@@ -1457,13 +1482,15 @@ bool ValidateES2TexImageParameters(const Context *context,
                     break;
 
                 case GL_RGB8_OES:
-                    if (context->getExtensions().requiredInternalformatOES &&
+                    if ((hasExistingUnsizedInternalFormat ||
+                         context->getExtensions().requiredInternalformatOES) &&
                         type == GL_UNSIGNED_BYTE && format == GL_RGB)
                     {
                         nonEqualFormatsAllowed = true;
                     }
-                    if (context->getExtensions().requiredInternalformatOES &&
-                        context->getExtensions().textureType2101010REVEXT &&
+                    if ((hasExistingUnsizedInternalFormat ||
+                         (context->getExtensions().requiredInternalformatOES &&
+                          context->getExtensions().textureType2101010REVEXT)) &&
                         type == GL_UNSIGNED_INT_2_10_10_10_REV_EXT && format == GL_RGB)
                     {
                         nonEqualFormatsAllowed = true;
@@ -1471,7 +1498,8 @@ bool ValidateES2TexImageParameters(const Context *context,
                     break;
 
                 case GL_RGBA4_OES:
-                    if (context->getExtensions().requiredInternalformatOES &&
+                    if ((hasExistingUnsizedInternalFormat ||
+                         context->getExtensions().requiredInternalformatOES) &&
                         (type == GL_UNSIGNED_BYTE || type == GL_UNSIGNED_SHORT_4_4_4_4) &&
                         format == GL_RGBA)
                     {
@@ -1480,14 +1508,16 @@ bool ValidateES2TexImageParameters(const Context *context,
                     break;
 
                 case GL_RGB5_A1:
-                    if (context->getExtensions().requiredInternalformatOES &&
+                    if ((hasExistingUnsizedInternalFormat ||
+                         context->getExtensions().requiredInternalformatOES) &&
                         (type == GL_UNSIGNED_BYTE || type == GL_UNSIGNED_SHORT_5_5_5_1) &&
                         format == GL_RGBA)
                     {
                         nonEqualFormatsAllowed = true;
                     }
-                    if (context->getExtensions().requiredInternalformatOES &&
-                        context->getExtensions().textureType2101010REVEXT &&
+                    if ((hasExistingUnsizedInternalFormat ||
+                         (context->getExtensions().requiredInternalformatOES &&
+                          context->getExtensions().textureType2101010REVEXT)) &&
                         type == GL_UNSIGNED_INT_2_10_10_10_REV_EXT && format == GL_RGBA)
                     {
                         nonEqualFormatsAllowed = true;
@@ -1495,7 +1525,8 @@ bool ValidateES2TexImageParameters(const Context *context,
                     break;
 
                 case GL_RGBA8_OES:
-                    if (context->getExtensions().requiredInternalformatOES &&
+                    if ((hasExistingUnsizedInternalFormat ||
+                         context->getExtensions().requiredInternalformatOES) &&
                         type == GL_UNSIGNED_BYTE && format == GL_RGBA)
                     {
                         nonEqualFormatsAllowed = true;
@@ -1503,7 +1534,8 @@ bool ValidateES2TexImageParameters(const Context *context,
                     break;
 
                 case GL_DEPTH_COMPONENT16_OES:
-                    if (context->getExtensions().requiredInternalformatOES &&
+                    if ((hasExistingUnsizedInternalFormat ||
+                         context->getExtensions().requiredInternalformatOES) &&
                         (type == GL_UNSIGNED_SHORT || type == GL_UNSIGNED_INT) &&
                         format == GL_DEPTH_COMPONENT)
                     {
@@ -1512,8 +1544,9 @@ bool ValidateES2TexImageParameters(const Context *context,
                     break;
 
                 case GL_DEPTH_COMPONENT24_OES:
-                    if ((context->getExtensions().requiredInternalformatOES &&
-                         context->getExtensions().depth24OES) &&
+                    if ((hasExistingUnsizedInternalFormat ||
+                         (context->getExtensions().requiredInternalformatOES &&
+                          context->getExtensions().depth24OES)) &&
                         type == GL_UNSIGNED_INT && format == GL_DEPTH_COMPONENT)
                     {
                         nonEqualFormatsAllowed = true;
@@ -1521,8 +1554,9 @@ bool ValidateES2TexImageParameters(const Context *context,
                     break;
 
                 case GL_DEPTH_COMPONENT32_OES:
-                    if ((context->getExtensions().requiredInternalformatOES &&
-                         context->getExtensions().depth32OES) &&
+                    if ((hasExistingUnsizedInternalFormat ||
+                         (context->getExtensions().requiredInternalformatOES &&
+                          context->getExtensions().depth32OES)) &&
                         type == GL_UNSIGNED_INT && format == GL_DEPTH_COMPONENT)
                     {
                         nonEqualFormatsAllowed = true;
@@ -1530,8 +1564,9 @@ bool ValidateES2TexImageParameters(const Context *context,
                     break;
 
                 case GL_DEPTH24_STENCIL8_OES:
-                    if ((context->getExtensions().requiredInternalformatOES &&
-                         context->getExtensions().packedDepthStencilOES) &&
+                    if ((hasExistingUnsizedInternalFormat ||
+                         (context->getExtensions().requiredInternalformatOES &&
+                          context->getExtensions().packedDepthStencilOES)) &&
                         type == GL_UNSIGNED_INT_24_8_OES && format == GL_DEPTH_STENCIL_OES)
                     {
                         nonEqualFormatsAllowed = true;
@@ -1557,7 +1592,8 @@ bool ValidateES2TexImageParameters(const Context *context,
                     break;
 
                 case GL_RGB10_A2_EXT:
-                    if (!context->getExtensions().textureType2101010REVEXT)
+                    if (!hasExistingUnsizedInternalFormat &&
+                        !context->getExtensions().textureType2101010REVEXT)
                     {
                         ANGLE_VALIDATION_ERRORF(GL_INVALID_ENUM, kEnumNotSupported, internalformat);
                         return false;
@@ -1574,7 +1610,8 @@ bool ValidateES2TexImageParameters(const Context *context,
                     break;
 
                 case GL_RGBX8_ANGLE:
-                    if (context->getExtensions().rgbxInternalFormatANGLE &&
+                    if ((hasExistingUnsizedInternalFormat ||
+                         context->getExtensions().rgbxInternalFormatANGLE) &&
                         type == GL_UNSIGNED_BYTE && format == GL_RGB)
                     {
                         nonEqualFormatsAllowed = true;
@@ -1614,9 +1651,7 @@ bool ValidateES2TexImageParameters(const Context *context,
             return false;
         }
 
-        // TODO: It looks like the combination check here is flawed (Combination of RGB565 with
-        // RGB/UNSIGNED_BYTE is deemed invalid. But should it be valid?)
-        if (context->isWebGL())  // TODO: Remove?
+        if (context->isWebGL())
         {
             const GLenum textureSizedInternalFormat = textureInternalFormat.sizedInternalFormat;
             bool isValid                            = false;
@@ -1692,7 +1727,7 @@ bool ValidateES2TexImageParameters(const Context *context,
     // TexImage2D. The restriction in section 3.7.1 of the OpenGL ES 2.0 spec that the
     // internalformat parameter and format parameter of TexImage2D must match is lifted for this
     // case.
-    if (!isSubImage && !isCompressed && internalformat != format && !nonEqualFormatsAllowed)
+    if (!isCompressed && internalformat != format && !nonEqualFormatsAllowed)
     {
         ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kInvalidFormatCombination);
         return false;
