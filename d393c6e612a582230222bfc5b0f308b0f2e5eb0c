@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3f3b3f3_dcf068a4",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 3562289
+      },
+      "writtenOn": "2026-06-10T01:30:22Z",
+      "side": 1,
+      "message": "I removed the last parameter (`GL_NONE`) from `glFramebufferTexturePixelLocalStorageANGLE()` because it only requires four parameters in M144.",
+      "revId": "d393c6e612a582230222bfc5b0f308b0f2e5eb0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
