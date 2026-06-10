@@ -3798,6 +3798,122 @@ TEST_P(FramebufferTest_ES31, ClearTextureEXT2DMSStencil)
     EXPECT_PIXEL_RECT_EQ(0, 0, 16, 16, GLColor::blue);
 }
 
+class FramebufferTest_ES31_MSAA : public FramebufferTest_ES31
+{
+  protected:
+    FramebufferTest_ES31_MSAA()
+    {
+        setSamples(4);
+        setMultisampleEnabled(true);
+    }
+};
+
+// Test sampling from a multisampled stencil texture.
+// This is based on KHR-GLES31.core.texture_stencil8.multisample
+TEST_P(FramebufferTest_ES31_MSAA, MultisampleStencilSampling)
+{
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_OES_texture_stencil8"));
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_OES_texture_storage_multisample_2d_array"));
+
+    // Create a multisampled stencil texture
+    constexpr GLsizei kWidth   = 2;
+    constexpr GLsizei kHeight  = 2;
+    constexpr GLsizei kSamples = 4;
+
+    GLTexture msaaStencilTex;
+    glBindTexture(GL_TEXTURE_2D_MULTISAMPLE, msaaStencilTex);
+    glTexStorage2DMultisample(GL_TEXTURE_2D_MULTISAMPLE, kSamples, GL_STENCIL_INDEX8, kWidth,
+                              kHeight, GL_TRUE);
+    ASSERT_GL_NO_ERROR();
+
+    // Attach to FBO
+    GLFramebuffer fbo;
+    glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_STENCIL_ATTACHMENT, GL_TEXTURE_2D_MULTISAMPLE,
+                           msaaStencilTex, 0);
+    ASSERT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
+
+    glEnable(GL_STENCIL_TEST);
+    glStencilOp(GL_REPLACE, GL_REPLACE, GL_REPLACE);
+    glEnable(GL_SAMPLE_MASK);
+    glViewport(0, 0, kWidth, kHeight);
+
+    // Disable color write, only write stencil
+    glColorMask(GL_FALSE, GL_FALSE, GL_FALSE, GL_FALSE);
+
+    ANGLE_GL_PROGRAM(drawStencilProg, essl31_shaders::vs::Passthrough(), essl31_shaders::fs::Red());
+
+    const GLubyte stencilRefs[4] = {64, 128, 192, 255};
+    for (int s = 0; s < kSamples; ++s)
+    {
+        glSampleMaski(0, 1 << s);
+        glStencilFunc(GL_ALWAYS, stencilRefs[s], 0xFF);
+        drawQuad(drawStencilProg, essl31_shaders::PositionAttrib(), 0.0f);
+    }
+
+    glDisable(GL_SAMPLE_MASK);
+    glDisable(GL_STENCIL_TEST);
+    glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
+    ASSERT_GL_NO_ERROR();
+
+    // Now sample from it.
+    glBindFramebuffer(GL_FRAMEBUFFER, 0);
+
+    // Shader to sample MS stencil.
+    // We also declare an unused (but active) usampler2DMSArray to verify that
+    // incomplete multisample array textures are correctly created as multisampled,
+    // avoiding Vulkan validation errors (VUID-RuntimeSpirv-samples-08726).
+    const char kFS[] =
+        "#version 310 es\n"
+        "#extension GL_OES_texture_storage_multisample_2d_array : require\n"
+        "precision highp float;\n"
+        "uniform lowp usampler2DMS stencilTex;\n"
+        "uniform lowp usampler2DMSArray stencilTexArray;\n"
+        "uniform int useArray;\n"
+        "out vec4 fragColor;\n"
+        "void main()\n"
+        "{\n"
+        "    uint s0 = 0u, s1 = 0u, s2 = 0u, s3 = 0u;\n"
+        "    if (useArray == 0)\n"
+        "    {\n"
+        "        s0 = texelFetch(stencilTex, ivec2(0), 0).r;\n"
+        "        s1 = texelFetch(stencilTex, ivec2(0), 1).r;\n"
+        "        s2 = texelFetch(stencilTex, ivec2(0), 2).r;\n"
+        "        s3 = texelFetch(stencilTex, ivec2(0), 3).r;\n"
+        "    }\n"
+        "    else\n"
+        "    {\n"
+        "        s0 = texelFetch(stencilTexArray, ivec3(0, 0, 0), 0).r;\n"
+        "        s1 = texelFetch(stencilTexArray, ivec3(0, 0, 0), 1).r;\n"
+        "        s2 = texelFetch(stencilTexArray, ivec3(0, 0, 0), 2).r;\n"
+        "        s3 = texelFetch(stencilTexArray, ivec3(0, 0, 0), 3).r;\n"
+        "    }\n"
+        "    if (s0 == 64u && s1 == 128u && s2 == 192u && s3 == 255u)\n"
+        "    {\n"
+        "        fragColor = vec4(0.0, 1.0, 0.0, 1.0); // Green\n"
+        "    }\n"
+        "    else\n"
+        "    {\n"
+        "        fragColor = vec4(1.0, 0.0, 0.0, 1.0); // Red\n"
+        "    }\n"
+        "}\n";
+
+    ANGLE_GL_PROGRAM(sampleProg, essl31_shaders::vs::Passthrough(), kFS);
+    glUseProgram(sampleProg);
+    glUniform1i(glGetUniformLocation(sampleProg, "useArray"), 0);
+    glUniform1i(glGetUniformLocation(sampleProg, "stencilTexArray"), 1);
+
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D_MULTISAMPLE, msaaStencilTex);
+    glUniform1i(glGetUniformLocation(sampleProg, "stencilTex"), 0);
+
+    glViewport(0, 0, 1, 1);
+    drawQuad(sampleProg, essl31_shaders::PositionAttrib(), 0.0f);
+    ASSERT_GL_NO_ERROR();
+
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::green);
+}
+
 // Test resolving a multisampled texture with blit to a different format
 TEST_P(FramebufferTest_ES31, MultisampleResolveWithBlitDifferentFormats)
 {
@@ -9730,3 +9846,5 @@ GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(FramebufferTest_ES3FBOWorkaround);
 ANGLE_INSTANTIATE_TEST_ES3_AND(FramebufferTest_ES3FBOWorkaround,
                                ES3_OPENGL().enable(Feature::RecreateFboUponFlush),
                                ES3_OPENGLES().enable(Feature::RecreateFboUponFlush));
+
+ANGLE_INSTANTIATE_TEST_ES31(FramebufferTest_ES31_MSAA);
