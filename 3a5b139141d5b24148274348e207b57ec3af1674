@@ -16,6 +16,24 @@
       "message": "Sending this to Geoff to take an initial look. Do you have any idea why the asan cq build would fail to compile when all the other ones seem fine??",
       "revId": "3a5b139141d5b24148274348e207b57ec3af1674",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff3c4ca5_71cd3b64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-10T02:51:37Z",
+      "side": 1,
+      "message": "FYI, the CQ is suddenly blocked on this roll because of a build error that I believe is fixed in Tint already, see https://ci.chromium.org/ui/p/angle/builders/try/angle-cq-win-x64-rel/2443/overview for example. Could we please prioritize landing this?\n\nI looked at the ASAN build failure, it\u0027s complaining about the lambda here getting assigned to a function pointer:\n\n```\nstruct AsVkNoSanitizeFn\u003cR(VKAPI_PTR*)(Args...)\u003e {\n    auto operator()(void(VKAPI_PTR* addr)()) {\n        return [addr](Args\u0026\u0026... args) -\u003e R { return Call(addr, std::forward\u003cArgs\u003e(args)...); };\n    }\n```\n\nI have a fix for it, but permission issues etc, I can\u0027t upload to Dawn. Could you please apply this patch to Dawn and add it to the roll?\n\n```\ncommit c111a415319ce62d39e43f37382b4b7a70008f7d (HEAD -\u003e main)\nAuthor: Shahbaz Youssefi \u003csyoussefi@chromium.org\u003e\nDate:   Tue Jun 9 22:48:58 2026 -0400\n\n    [build] Fix wayland build on ASAN\n    \n    Bug: None\n    Change-Id: I3662364ef75c53a6167261ab87b7f94c9ca85245\n\ndiff --git a/src/dawn/native/vulkan/VulkanFunctions.h b/src/dawn/native/vulkan/VulkanFunctions.h\nindex 847a14dabe..a0b07954e2 100644\n--- a/src/dawn/native/vulkan/VulkanFunctions.h\n+++ b/src/dawn/native/vulkan/VulkanFunctions.h\n@@ -164,8 +164,8 @@ struct VulkanFunctions {\n \n #if defined(DAWN_USE_WAYLAND)\n     // KHR_wayland_surface\n-    PFN_vkCreateWaylandSurfaceKHR CreateWaylandSurfaceKHR \u003d nullptr;\n-    PFN_vkGetPhysicalDeviceWaylandPresentationSupportKHR\n+    VkFn\u003cPFN_vkCreateWaylandSurfaceKHR\u003e CreateWaylandSurfaceKHR \u003d nullptr;\n+    VkFn\u003cPFN_vkGetPhysicalDeviceWaylandPresentationSupportKHR\u003e\n         GetPhysicalDeviceWaylandPresentationSupportKHR \u003d nullptr;\n #endif  // defined(DAWN_USE_WAYLAND)\n```",
+      "parentUuid": "1b24fb6b_13d277f2",
+      "revId": "3a5b139141d5b24148274348e207b57ec3af1674",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
