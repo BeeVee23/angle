@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c350d0ad_c1586c13",
+        "filename": "src/libANGLE/ResourceMap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2026-06-10T11:22:26Z",
+      "side": 1,
+      "message": "\u003e Do we have a way to ASSERT that this is always called with share context locked?\n\nIf I understand correctly, to do this, we need to create a new method called (let\u0027s say) \"isLockedByCurrentThread()\"  and check if we have the lock using \"mOwnerThreadId\". Then change the signature of `assign()` to receive ContextMutex, and then change all places that calls `assign()`.\n\nThis would be a much bigger change than the original suggestion, and I don\u0027t think it\u0027s worth touching all those code paths and introducing additional changes in this patch. Please correct me if I\u0027m saying wrong.",
+      "parentUuid": "d33688a8_c222732d",
+      "revId": "fac5a580a863518762877e15a61efb2ea6e84de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4d7b3df_6d7cf8f1",
         "filename": "src/libANGLE/ResourceMap.h",
         "patchSetId": 4
