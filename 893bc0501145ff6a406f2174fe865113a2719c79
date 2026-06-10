@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f26db7e9_1ec5c216",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-10T15:19:28Z",
+      "side": 1,
+      "message": "In https://chromium-review.git.corp.google.com/c/angle/angle/+/7907788, I fixed our tests to specify if they created an X11 or Wayland window. When the test doesn\u0027t need a window, I chose an X11 platform so we can get pbuffer support for tests. That _should_ work fine after this change FYI, but please test `EGL*` end2end tests to make sure they still work.\n\nOne thing you will have to look into is our dEQP support however. I set the platform to X11 [here](https://chromium-review.git.corp.google.com/c/angle/angle/+/7907788/10/src/tests/deqp_support/tcuANGLEPlatform.cpp) to unblock local testing, but you\u0027d need to find a way to forward that information from the OSWindow that\u0027s created elsewhere to that point in the code. Hopefully not too hard, I just didn\u0027t look too closely at it.",
+      "parentUuid": "cb7bfc6c_e153c97b",
+      "revId": "893bc0501145ff6a406f2174fe865113a2719c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1c996ad_6b3c6147",
         "filename": "gni/angle.gni",
         "patchSetId": 8
