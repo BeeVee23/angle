@@ -57,6 +57,24 @@
       "message": "Note that the specs are very vague and inconsistent about the exact conditions while CTS does not cover most of edge cases either.\n\nThis patch is probably fine for now though.",
       "revId": "464429292876a86a654368d36e0be14f30119058",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17c642da_4b726b44",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4091,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-06-10T11:01:31Z",
+      "side": 1,
+      "message": "Actually, it seems overly strict. The mask returned by `getUsesAdvancedBlendEquationMask` is not implicitly ANDed with `getEnabledMask`.",
+      "parentUuid": "3c422277_8df89726",
+      "revId": "464429292876a86a654368d36e0be14f30119058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
