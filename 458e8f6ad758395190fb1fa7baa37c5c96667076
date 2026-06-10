@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "467bc317_df80b1a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-06-10T21:11:02Z",
+      "side": 1,
+      "message": "Waiting for more feedback from the bug submitter before landing.",
+      "revId": "458e8f6ad758395190fb1fa7baa37c5c96667076",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
