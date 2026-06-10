@@ -87,6 +87,30 @@
       },
       "revId": "ec9a4e9ee75ae98c9bae38da5a12174c3243bb7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3394421c_947a82fc",
+        "filename": "src/libANGLE/renderer/gl/ContextGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1268,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-10T18:25:39Z",
+      "side": 1,
+      "message": "Looks much nicer now. Fingers crossed it\u0027s sufficient",
+      "parentUuid": "191843f1_e4fcf6fb",
+      "range": {
+        "startLine": 1268,
+        "startChar": 29,
+        "endLine": 1268,
+        "endChar": 60
+      },
+      "revId": "ec9a4e9ee75ae98c9bae38da5a12174c3243bb7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
