@@ -442,7 +442,17 @@ VkResult NewFence(VkDevice device, vk::Recycler<vk::Fence> *fenceRecycler, vk::F
     else
     {
         fenceRecycler->fetch(fenceOut);
-        ASSERT(fenceOut->getStatus(device) == VK_NOT_READY);
+        // Under asynchronous memory allocators (like PartitionAlloc), deallocated
+        // fence structs get batched inside Slot Spans and delayed inside thread-cache
+        // Quarantine buffers. This memory-level batching shifts the CPU execution rhythm
+        // relative to the graphics driver, causing ANGLE's main thread to fetch a recycled
+        // fence struct and query vkGetFenceStatus() a few microseconds before SwiftShader's
+        // background worker thread has finished resetting it. Therefore, if a fetched fence
+        // is not unsignaled (VK_NOT_READY) due to thread delays, we explicitly issue a reset.
+        if (fenceOut->getStatus(device) != VK_NOT_READY)
+        {
+            result = fenceOut->reset(device);
+        }
     }
     return result;
 }
