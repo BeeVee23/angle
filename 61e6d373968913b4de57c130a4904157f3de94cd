@@ -80,6 +80,24 @@
       },
       "revId": "61e6d373968913b4de57c130a4904157f3de94cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adbda2fe_321478db",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-06-10T13:19:41Z",
+      "side": 1,
+      "message": "Indeed, this code isn\u0027t working:\n```\nvpython3 restricted_trace_perf.py --cpu-inst user --fixedtime 5 --output-tag foo --loop-count 1 --build-dir ../../../out/AndroidDebug --filter among_us\n  File \".../angle/src/tests/restricted_traces/restricted_trace_perf.py\", line 706\n    elif \u0027/system/lib64/libGLESv1_CM.so\u0027 not in line or\n                                                       ^\nSyntaxError: invalid syntax\n```",
+      "parentUuid": "28ee3e31_ab6a2f14",
+      "revId": "61e6d373968913b4de57c130a4904157f3de94cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
