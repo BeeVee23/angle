@@ -16,6 +16,24 @@
       "message": "Where is this coming from?\n\nThe specs do not require the draw buffer zero to be enabled.",
       "revId": "6eda37c70cc3075c4470028718e7e7d401647e12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0e97369_f5217f7b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-10T14:39:12Z",
+      "side": 1,
+      "message": "The spec says:\n\n\u003e Advanced blending equations are supported only when rendering to a single\n\u003e color buffer using fragment color zero.\n\nIt\u0027s a strange requirement, but literally it says it _has_ to render to fragment color zero. Could just be bad language though, especially since it\u0027s not under the requirements in the \"Errors\" section",
+      "parentUuid": "078a5a2e_4088cf61",
+      "revId": "6eda37c70cc3075c4470028718e7e7d401647e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
