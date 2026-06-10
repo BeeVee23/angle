@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78e7531b_4b60469a",
+        "filename": "src/libANGLE/renderer/metal/TextureMtl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-10T16:27:04Z",
+      "side": 1,
+      "message": "We avoid `bool` arguments, which are hard to read at call site. Please use `ImageMipLevels` from `renderer_utils.h`.",
+      "range": {
+        "startLine": 173,
+        "startChar": 45,
+        "endLine": 173,
+        "endChar": 49
+      },
+      "revId": "8b76a7b327c4b2b6239bb0776c5703153dc2d4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43b496a4_2f7055f9",
+        "filename": "src/libANGLE/renderer/metal/TextureMtl.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-10T16:27:04Z",
+      "side": 1,
+      "message": "There are front-end helpers to implement this. See the equivalent `TextureVk::getMipLevelCount()` from the Vulkan backend.",
+      "revId": "8b76a7b327c4b2b6239bb0776c5703153dc2d4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
