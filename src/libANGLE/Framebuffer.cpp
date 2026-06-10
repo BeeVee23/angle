@@ -2271,6 +2271,16 @@ angle::Result Framebuffer::syncState(const Context *context,
 
 void Framebuffer::onSubjectStateChange(angle::SubjectIndex index, angle::SubjectMessage message)
 {
+    if (message == angle::SubjectMessage::ObjectReallocated)
+    {
+        if (index == DIRTY_BIT_DEPTH_ATTACHMENT || index == DIRTY_BIT_STENCIL_ATTACHMENT)
+        {
+            mDirtyBits.set(index);
+            onStateChange(angle::SubjectMessage::DirtyBitsFlagged);
+        }
+        return;
+    }
+
     if (message != angle::SubjectMessage::SubjectChanged)
     {
         // This can be triggered by SubImage calls for Textures.
