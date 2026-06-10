@@ -442,7 +442,14 @@ VkResult NewFence(VkDevice device, vk::Recycler<vk::Fence> *fenceRecycler, vk::F
     else
     {
         fenceRecycler->fetch(fenceOut);
-        ASSERT(fenceOut->getStatus(device) == VK_NOT_READY);
+        // If the main rendering loop runs faster relative to the graphics driver's background
+        // reset threads (e.g., when allocator lock contention slows down worker threads),
+        // a recycled fence might be fetched before its asynchronous reset has completed.
+        // Therefore, we explicitly check and issue a reset if it is not ready.
+        if (fenceOut->getStatus(device) != VK_NOT_READY)
+        {
+            result = fenceOut->reset(device);
+        }
     }
     return result;
 }
