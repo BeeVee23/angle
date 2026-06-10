@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7627a7d1_7f627eb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-06-10T21:11:54Z",
+      "side": 1,
+      "message": "ANGLE doesn\u0027t have a branch CQ; submitting manually.",
+      "revId": "b16303e8bc7e4bbb0802d6879f9e172fe09a0022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
