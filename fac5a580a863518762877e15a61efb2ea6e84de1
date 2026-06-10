@@ -301,6 +301,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "36e276a1_7c27d170",
+        "filename": "src/libANGLE/ResourceMap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-10T18:29:02Z",
+      "side": 1,
+      "message": "\u003e I suggest you always allocate mAdditionalFlatResources at the same time when mFlatResources is allocated\n\nThat doesn\u0027t help reduce memory usage, if they are allocated together, why not just allocate one bigger list?",
+      "parentUuid": "71cffa07_7d529eef",
+      "revId": "fac5a580a863518762877e15a61efb2ea6e84de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4d7b3df_6d7cf8f1",
         "filename": "src/libANGLE/ResourceMap.h",
         "patchSetId": 4
