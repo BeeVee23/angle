@@ -442,7 +442,10 @@ VkResult NewFence(VkDevice device, vk::Recycler<vk::Fence> *fenceRecycler, vk::F
     else
     {
         fenceRecycler->fetch(fenceOut);
-        ASSERT(fenceOut->getStatus(device) == VK_NOT_READY);
+        if (fenceOut->getStatus(device) != VK_NOT_READY)
+        {
+            result = fenceOut->reset(device);
+        }
     }
     return result;
 }
