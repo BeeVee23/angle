@@ -111,6 +111,30 @@
       },
       "revId": "ec9a4e9ee75ae98c9bae38da5a12174c3243bb7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30ec924f_67f0cd2c",
+        "filename": "src/libANGLE/renderer/gl/ContextGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1268,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-06-10T20:02:31Z",
+      "side": 1,
+      "message": "Indications are that this works. Will give updates here or on the bug if not.",
+      "parentUuid": "3394421c_947a82fc",
+      "range": {
+        "startLine": 1268,
+        "startChar": 29,
+        "endLine": 1268,
+        "endChar": 60
+      },
+      "revId": "ec9a4e9ee75ae98c9bae38da5a12174c3243bb7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

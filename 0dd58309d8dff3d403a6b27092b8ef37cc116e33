@@ -33,6 +33,24 @@
       "message": "Suggest moving to inside the `if` right below it to avoid double-checks in the common `SubjectChanged` case.",
       "revId": "0dd58309d8dff3d403a6b27092b8ef37cc116e33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8602a2c_9703e968",
+        "filename": "src/libANGLE/Framebuffer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2274,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-06-10T20:02:31Z",
+      "side": 1,
+      "message": "Thanks, done.",
+      "parentUuid": "b1bc0773_279f1b47",
+      "revId": "0dd58309d8dff3d403a6b27092b8ef37cc116e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
