@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1adaedf_9a3c912c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-06-10T15:38:07Z",
+      "side": 1,
+      "message": "\u003e This is an improvement, but a better solution would be adjusting the gclient variables instead of GN args, so that we also speed up bot_update step.\n\nAck, will look at this approach and update this CL with it.\n\n\u003e One thing this doesn\u0027t address is point 3 of your plan - \"When new traces are added, run that trace on all bots presubmit.\"\n\nRight, planning to do that as a follow up.  I think we can safely reduce presubmit testing while new traces are on pause.",
+      "parentUuid": "e164c36c_300d5a72",
+      "revId": "b55faf76fe6c1112b5acf95bbe9f0d864212c804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c7206e5_6bcc29fb",
@@ -49,6 +67,30 @@
       "writtenOn": "2026-06-10T15:17:04Z",
       "side": 1,
       "message": "I guess this should be used for the CI bot, to ensure it\u0027s in sync with the CQ?",
+      "range": {
+        "startLine": 321,
+        "startChar": 12,
+        "endLine": 321,
+        "endChar": 37
+      },
+      "revId": "b55faf76fe6c1112b5acf95bbe9f0d864212c804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5161624e_542c04f1",
+        "filename": "infra/config/gn_args.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-06-10T15:38:07Z",
+      "side": 1,
+      "message": "Whoops, yes, apparently forgot to save that.",
+      "parentUuid": "4c7206e5_6bcc29fb",
       "range": {
         "startLine": 321,
         "startChar": 12,
