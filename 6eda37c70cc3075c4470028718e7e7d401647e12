@@ -34,6 +34,24 @@
       "parentUuid": "078a5a2e_4088cf61",
       "revId": "6eda37c70cc3075c4470028718e7e7d401647e12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37d32ebd_eca8fac6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-06-10T14:47:17Z",
+      "side": 1,
+      "message": "I\u0027d say it refers to non-zero buffers being unsupported rather than the zero buffer being required.\n\nIf all draw buffers are disabled, blending state should generally have no effect.",
+      "parentUuid": "e0e97369_f5217f7b",
+      "revId": "6eda37c70cc3075c4470028718e7e7d401647e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
