@@ -98,6 +98,47 @@
       "parentUuid": "28ee3e31_ab6a2f14",
       "revId": "61e6d373968913b4de57c130a4904157f3de94cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02a16e9e_410435e3",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1900,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-06-10T18:10:42Z",
+      "side": 1,
+      "message": "nit: `\\\u0027` could be used here instead of using `\"` for the string",
+      "range": {
+        "startLine": 1900,
+        "startChar": 57,
+        "endLine": 1900,
+        "endChar": 58
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "59c09e9d_6600050f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tests/restricted_traces/restricted_trace_perf.py",
+              "range": {
+                "startLine": 1900,
+                "startChar": 0,
+                "endLine": 1901,
+                "endChar": 0
+              },
+              "replacement": "        help\u003d\u0027Include cpu instruction count of process: [\\\u0027user\\\u0027, \\\u0027user_and_kernel\\\u0027]\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "61e6d373968913b4de57c130a4904157f3de94cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
