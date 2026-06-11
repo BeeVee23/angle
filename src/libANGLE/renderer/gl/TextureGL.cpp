@@ -469,11 +469,11 @@ angle::Result TextureGL::setSubImageRowByRowWorkaround(const gl::Context *contex
     {
         for (GLint image = 0; image < area.depth; ++image)
         {
-            GLint imageByteOffset = image * imageBytes;
+            size_t imageByteOffset = image * imageBytes;
             for (GLint row = 0; row < area.height; row += rowsPerChunk)
             {
                 GLint height             = std::min(rowsPerChunk, area.height - row);
-                GLint byteOffset         = imageByteOffset + row * rowBytes;
+                size_t byteOffset        = imageByteOffset + row * rowBytes;
                 const GLubyte *rowPixels = pixelsWithSkip + byteOffset;
                 ANGLE_GL_TRY(context,
                              functions->texSubImage3D(
@@ -489,7 +489,7 @@ angle::Result TextureGL::setSubImageRowByRowWorkaround(const gl::Context *contex
         for (GLint row = 0; row < area.height; row += rowsPerChunk)
         {
             GLint height             = std::min(rowsPerChunk, area.height - row);
-            GLint byteOffset         = row * rowBytes;
+            size_t byteOffset        = row * rowBytes;
             const GLubyte *rowPixels = pixelsWithSkip + byteOffset;
             ANGLE_GL_TRY(context, functions->texSubImage2D(
                                       ToGLenum(target), static_cast<GLint>(level), area.x,
