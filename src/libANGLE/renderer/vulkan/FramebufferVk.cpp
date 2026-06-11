@@ -1755,6 +1755,18 @@ angle::Result FramebufferVk::blit(const gl::Context *context,
                 !renderPassDesc.hasDepthStencilResolveAttachment() &&
                 AllowAddingResolveAttachmentsToSubpass(renderPassDesc);
         }
+
+        // Additionally, if not using dynamic rendering, the framebuffer attachments must all be at
+        // least as large as the framebuffer extent.  So the resolve attachment cannot be smaller
+        // even if it matches the (scissored) render area.
+        if (canResolveWithSubpass && !contextVk->getFeatures().preferDynamicRendering.enabled)
+        {
+            const gl::Extents drawExtents = drawRenderTarget->getExtents();
+            const gl::Extents readExtents = readRenderTarget->getExtents();
+            canResolveWithSubpass =
+                drawExtents.width >= readExtents.width && drawExtents.height >= readExtents.height;
+        }
+
         if (canResolveWithSubpass)
         {
             return resolveDepthStencilWithSubpass(contextVk, params, resolveAspects);
