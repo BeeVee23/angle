@@ -1536,6 +1536,65 @@ void main()
     }
 }
 
+// Test that referencing the implicitly sized built-in as a whole array (initializer, assignment,
+// or function argument) while also indexing it with a smaller constant index works correctly.
+TEST_P(ClipCullDistanceTest, ImplicitlySizedWholeArrayUse)
+{
+    ANGLE_SKIP_TEST_IF(!EnsureGLExtensionEnabled(kExtensionName));
+
+    auto vs = [this](std::string name, std::string maxName) {
+        std::stringstream vertexSource;
+        vertexSource << "#version 300 es\n"
+                     << "#extension " << kExtensionName << " : require\n"
+                     << "in vec4 a_position;\n"
+                     << "out highp float v_out;\n"
+                     << "highp float f(highp float a[" << maxName << "])\n"
+                     << "{\n"
+                     << "    return a[" << maxName << " - 1];\n"
+                     << "}\n"
+                     << "void main()\n"
+                     << "{\n"
+                     << "    gl_Position = a_position;\n"
+                     << "    " << name << "[0] = 1.0;\n"
+                     << "    highp float b[" << maxName << "] = " << name << ";\n"
+                     << "    b = " << name << ";\n"
+                     << "    " << name << " = b;\n"
+                     << "    v_out = f(" << name << ");\n"
+                     << "}";
+        return vertexSource.str();
+    };
+
+    constexpr char kFS[] = R"(#version 300 es
+in highp float v_out;
+out highp vec4 my_FragColor;
+void main()
+{
+    my_FragColor = vec4(v_out, 0.0, 0.0, 1.0);
+})";
+
+    auto checkProgram = [this, vs, kFS](std::string name, std::string maxName) {
+        GLProgram program;
+        program.makeRaster(vs(name, maxName).c_str(), kFS);
+        ASSERT_TRUE(program.valid()) << name;
+
+        glClear(GL_COLOR_BUFFER_BIT);
+        drawQuad(program, "a_position", 0);
+        EXPECT_GL_NO_ERROR();
+    };
+
+    GLint maxClipDistances = 0;
+    glGetIntegerv(GL_MAX_CLIP_DISTANCES_EXT, &maxClipDistances);
+    ASSERT_GT(maxClipDistances, 0);
+    checkProgram("gl_ClipDistance", "gl_MaxClipDistances");
+
+    GLint maxCullDistances = 0;
+    glGetIntegerv(GL_MAX_CULL_DISTANCES_EXT, &maxCullDistances);
+    if (maxCullDistances > 0)
+    {
+        checkProgram("gl_CullDistance", "gl_MaxCullDistances");
+    }
+}
+
 // Test that pruning clip/cull distance variables does not cause a translator crash
 TEST_P(ClipCullDistanceTest, Pruned)
 {

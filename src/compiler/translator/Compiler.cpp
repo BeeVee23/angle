@@ -803,14 +803,14 @@ bool TCompiler::checkAndSimplifyAST(TIntermBlock *root,
         // applies the actual sizes if needed.
         if (mClipDistanceSize > 0 && !parseContext.isClipDistanceRedeclared() &&
             !SizeClipCullDistance(this, root, ImmutableString("gl_ClipDistance"),
-                                  mClipDistanceSize))
+                                  &mClipDistanceSize))
         {
 
             return false;
         }
         if (mCullDistanceSize > 0 && !parseContext.isCullDistanceRedeclared() &&
             !SizeClipCullDistance(this, root, ImmutableString("gl_CullDistance"),
-                                  mCullDistanceSize))
+                                  &mCullDistanceSize))
         {
             return false;
         }

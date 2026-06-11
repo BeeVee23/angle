@@ -21,7 +21,7 @@ class TIntermBlock;
 bool SizeClipCullDistance(TCompiler *compiler,
                           TIntermBlock *root,
                           const ImmutableString &name,
-                          uint8_t size);
+                          uint8_t *size);
 
 }  // namespace sh
 
