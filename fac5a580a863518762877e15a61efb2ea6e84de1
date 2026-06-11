@@ -130,6 +130,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "13981bb5_eae2cad8",
+        "filename": "src/libANGLE/ResourceMap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2026-06-11T09:28:26Z",
+      "side": 1,
+      "message": "Since `\"GL_CHROMIUM_bind_generates_resource\"` is enabled by default I think we have a real race condition problem in the base code.",
+      "parentUuid": "d8cd33f9_091236f3",
+      "range": {
+        "startLine": 282,
+        "startChar": 64,
+        "endLine": 283,
+        "endChar": 51
+      },
+      "revId": "fac5a580a863518762877e15a61efb2ea6e84de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "093476b8_9d8e1ccb",
         "filename": "src/libANGLE/ResourceMap.h",
         "patchSetId": 4
@@ -355,6 +379,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4991a684_9c859b99",
+        "filename": "src/libANGLE/ResourceMap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2026-06-11T09:28:26Z",
+      "side": 1,
+      "message": "\u003e scratch what I said above, I just aware that mBindGeneratesResource is true by default. So we do need atomic here.\n\n```\nbool GetBindGeneratesResource(const egl::AttributeMap \u0026attribs)\n{\n    return (attribs.get(EGL_CONTEXT_BIND_GENERATES_RESOURCE_CHROMIUM, EGL_TRUE) \u003d\u003d EGL_TRUE);\n}\n```\n\nOops, sorry! I missed this default `EGL_TRUE`... I assumed it is only for chromium when `ANGLE_ENABLE_SHARE_CONTEXT_LOCK` is not defined.\n\nIn such case we need atomic release/acquire and can\u0027t rely on `SCOPED_SHARE_CONTEXT_LOCK` and use `mMutex` as Shahbaz suggested in the first comment. Except I think the first load should use acquire memory order and only can use relaxed second time inside the mutex lock.",
+      "parentUuid": "31a42885_2af5dc09",
+      "revId": "fac5a580a863518762877e15a61efb2ea6e84de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4d7b3df_6d7cf8f1",
         "filename": "src/libANGLE/ResourceMap.h",
         "patchSetId": 4
@@ -420,6 +462,24 @@
       "side": 1,
       "message": "Relaxed should be fine, as long as allocation and cleanup of `mAdditionalFlatResources` happens under the same mutex (currently `SCOPED_SHARE_CONTEXT_LOCK`). So we only need to focus on code paths that may access `mAdditionalFlatResources` without the lock.\n\nIf allocation can be done without `SCOPED_SHARE_CONTEXT_LOCK` - then this entire change is not safe.",
       "parentUuid": "25acfaf3_e75316d7",
+      "revId": "fac5a580a863518762877e15a61efb2ea6e84de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da3fe4fe_abc1f2ec",
+        "filename": "src/libANGLE/ResourceMap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2026-06-11T09:28:26Z",
+      "side": 1,
+      "message": "\u003e If allocation can be done without SCOPED_SHARE_CONTEXT_LOCK - then this entire change is not safe.\n\nIt can be, because allocation can happen in `glBindBuffer()` which does not use `SCOPED_SHARE_CONTEXT_LOCK`. I just realized that `mBindGeneratesResource` is true by default...\n\nWe need to allocate `mAdditionalFlatResources` under the `mMutex` and use atomic release/acquire ordering in other places.",
+      "parentUuid": "6512d7a3_aa970037",
       "revId": "fac5a580a863518762877e15a61efb2ea6e84de1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
