@@ -16,6 +16,24 @@
       "message": "Shabi, I vaguely remember you fixing bugs like this in other backends, do you remember if there was test coverage?",
       "revId": "e025fbf25b3cd23bee8efd01660147d27294503c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f07c7fa_c1ca9874",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-11T19:20:38Z",
+      "side": 1,
+      "message": "It was in the front-end and I added a test: https://chromium-review.git.corp.google.com/c/angle/angle/+/7799786\n\nI don\u0027t recall the shape of the failure though, maybe it was only asan / valgrind only or something.",
+      "parentUuid": "a33b63ae_49b4160b",
+      "revId": "e025fbf25b3cd23bee8efd01660147d27294503c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
