@@ -1877,6 +1877,20 @@ angle::Result WindowSurfaceVk::createSwapchain(vk::ErrorContext *context)
         member.frameNumber = 0;
     }
 
+    if (hasAncillaryColor())
+    {
+        mAncillaryColorImage.stageRobustResourceClear(gl::ImageIndex::Make2D(0),
+                                                      VK_IMAGE_ASPECT_COLOR_BIT);
+    }
+    else
+    {
+        for (uint32_t imageIndex = 0; imageIndex < imageCount; ++imageIndex)
+        {
+            mSwapchainImages[imageIndex].image->stageRobustResourceClear(gl::ImageIndex::Make2D(0),
+                                                                         VK_IMAGE_ASPECT_COLOR_BIT);
+        }
+    }
+
     // Initialize depth/stencil if requested.
     if (mState.config->depthStencilFormat != GL_NONE)
     {
@@ -3612,14 +3626,7 @@ angle::Result WindowSurfaceVk::initializeContents(const gl::Context *context,
     switch (binding)
     {
         case GL_BACK:
-        {
-            vk::ImageHelper *image =
-                hasAncillaryColor() ? &mAncillaryColorImage
-                                    : mSwapchainImages[mCurrentSwapchainImageIndex].image.get();
-            image->stageRobustResourceClear(imageIndex, VK_IMAGE_ASPECT_COLOR_BIT);
-            ANGLE_TRY(image->flushAllStagedUpdates(contextVk));
             break;
-        }
         case GL_DEPTH:
         case GL_STENCIL:
             ASSERT(mDepthStencilImage.valid());
