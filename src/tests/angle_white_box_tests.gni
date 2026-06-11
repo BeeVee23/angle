@@ -10,6 +10,7 @@ angle_white_box_tests_sources = [
   "test_utils/ANGLETest.h",
   "util_tests/PrintSystemInfoTest.cpp",
 ]
+angle_white_box_tests_gl_sources = [ "gl_tests/GLBackendBlitTest.cpp" ]
 angle_white_box_tests_win_sources = [
   "egl_tests/EGLDirectCompositionTest.cpp",
   "gl_tests/D3D11FormatTablesTest.cpp",

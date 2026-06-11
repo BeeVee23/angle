@@ -844,6 +844,10 @@ angle::Result BlitGL::copySubTextureCPUReadback(const gl::Context *context,
     ANGLE_CHECK_GL_ALLOC(contextGL,
                          context->getScratchBuffer(sourceBufferSize + destBufferSize, &buffer));
 
+    // Initialize the buffer to 0. The native driver may not write to it if glReadPixels
+    // fails for any reason.
+    buffer->fill(0);
+
     uint8_t *sourceMemory = buffer->data();
     uint8_t *destMemory   = buffer->data() + sourceBufferSize;
 
@@ -865,9 +869,10 @@ angle::Result BlitGL::copySubTextureCPUReadback(const gl::Context *context,
     pack.alignment = 1;
     ANGLE_TRY(mStateManager->setPixelPackState(context, pack));
     ANGLE_TRY(mStateManager->setPixelPackBuffer(context, nullptr));
-    ANGLE_GL_TRY(context, mFunctions->readPixels(readPixelsArea.x, readPixelsArea.y,
-                                                 readPixelsArea.width, readPixelsArea.height,
-                                                 readPixelsFormat, GL_UNSIGNED_BYTE, sourceMemory));
+    ANGLE_GL_TRY_ALWAYS_CHECK(
+        context, mFunctions->readPixels(readPixelsArea.x, readPixelsArea.y, readPixelsArea.width,
+                                        readPixelsArea.height, readPixelsFormat, GL_UNSIGNED_BYTE,
+                                        sourceMemory));
 
     angle::FormatID destFormatID =
         angle::Format::InternalFormatToID(destInternalFormatInfo.sizedInternalFormat);
