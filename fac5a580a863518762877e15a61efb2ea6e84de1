@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1f3940f_35e0f445",
+        "filename": "src/libANGLE/ResourceMap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2026-06-11T13:12:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e73ce0f_036e98df",
+      "range": {
+        "startLine": 73,
+        "startChar": 28,
+        "endLine": 73,
+        "endChar": 57
+      },
+      "revId": "fac5a580a863518762877e15a61efb2ea6e84de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35406889_be0e2a6b",
@@ -72,6 +96,30 @@
       "writtenOn": "2026-06-10T15:51:43Z",
       "side": 1,
       "message": "`assignInHashedResources()` is not used and not defined.\n\nIt was added in https://crrev.com/c/angle/angle/+/6174944\n\nPlease remove it in the next patchset, or define as suggested in the other comment.",
+      "range": {
+        "startLine": 259,
+        "startChar": 9,
+        "endLine": 259,
+        "endChar": 32
+      },
+      "revId": "fac5a580a863518762877e15a61efb2ea6e84de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "168ce2d2_450bf9b5",
+        "filename": "src/libANGLE/ResourceMap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2026-06-11T13:12:12Z",
+      "side": 1,
+      "message": "Removed. Done",
+      "parentUuid": "35406889_be0e2a6b",
       "range": {
         "startLine": 259,
         "startChar": 9,
@@ -188,6 +236,30 @@
       "writtenOn": "2026-06-10T15:51:43Z",
       "side": 1,
       "message": "Since `kAdditionalFlatResourcesSize` is not part of `mFlatResources` and `mFlatResourcesSize`, suggest moving this logic into `assignAboveCurrentFlatSize()`.\n\n```\ntemplate \u003ctypename ResourceType, typename IDType\u003e\nvoid ResourceMap\u003cResourceType, IDType\u003e::assignAboveCurrentFlatSize(GLuint handle,\n                                                                   ResourceType *resource)\n{\n    if (ANGLE_LIKELY(handle \u003c kFlatResourcesLimit))\n    {\n        //...\n    }\n    else\n    {\n        if constexpr (kAdditionalFlatResourcesSize \u003e 0)\n        {\n            static_assert(kNeedsLock)\n            if (handle \u003c kLocklessFlatResourcesLimit)\n            {\n                //...\n                return\n            }\n        }\n        // implement and call...\n        assignInHashedResources(handle, resource);\n    }\n}\n```",
+      "range": {
+        "startLine": 468,
+        "startChar": 3,
+        "endLine": 468,
+        "endChar": 51
+      },
+      "revId": "fac5a580a863518762877e15a61efb2ea6e84de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b5e022e_60fdbb7e",
+        "filename": "src/libANGLE/ResourceMap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2026-06-11T13:12:12Z",
+      "side": 1,
+      "message": "I want to keep `assignAboveCurrentFlatSize()` as the one responsible for handling handles that exceed the current flat size. \nThe else if{} is not for handles that exceed the current flat size. It\u0027s for handles that exceed the initial flat size but are still within the additional(secondary) flat range. I think it\u0027s better to keep assign() as it is.",
+      "parentUuid": "9949dea1_ae4bba4d",
       "range": {
         "startLine": 468,
         "startChar": 3,
@@ -397,6 +469,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2070b47b_d5c73799",
+        "filename": "src/libANGLE/ResourceMap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2026-06-11T13:12:12Z",
+      "side": 1,
+      "message": "So, in short, glBindBuffer needs a mutex for the following reasons:\n  - it doesn\u0027t have the shared group lock \n  - `mBindGeneratesResource` is true by default, \"context-\u003eisBufferGenerated(buffer)\" will be skipped in ValidateBindBuffer()\n  \n\u003e  ... Because the flat array is never freed, only allocated, then it\u0027s ok to do an atomic load, and only take the lock if it\u0027s nullptr ... So the lock is really only ever taken once,\n\nUnderstood. In most cases, there will be no cost from the mutex.\n\nI hope the new patchset looks alright.",
+      "parentUuid": "31a42885_2af5dc09",
+      "revId": "fac5a580a863518762877e15a61efb2ea6e84de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4d7b3df_6d7cf8f1",
         "filename": "src/libANGLE/ResourceMap.h",
         "patchSetId": 4
@@ -479,6 +569,24 @@
       "writtenOn": "2026-06-11T09:28:26Z",
       "side": 1,
       "message": "\u003e If allocation can be done without SCOPED_SHARE_CONTEXT_LOCK - then this entire change is not safe.\n\nIt can be, because allocation can happen in `glBindBuffer()` which does not use `SCOPED_SHARE_CONTEXT_LOCK`. I just realized that `mBindGeneratesResource` is true by default...\n\nWe need to allocate `mAdditionalFlatResources` under the `mMutex` and use atomic release/acquire ordering in other places.",
+      "parentUuid": "6512d7a3_aa970037",
+      "revId": "fac5a580a863518762877e15a61efb2ea6e84de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12735740_a06ead59",
+        "filename": "src/libANGLE/ResourceMap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2026-06-11T13:12:12Z",
+      "side": 1,
+      "message": "\u003e The operation that flushes the cache after store or invalidates it before load is called a memory barrier. ... it\u0027s not about competing threads (which don\u0027t exist on destruction).\n\nSeems like you want to mention cpu cache coherence problem which will be fixed with the memory barrier. The new patchset replaces memory_order_relaxed with  memory_order_acquire. Let me resolve this comment.",
       "parentUuid": "6512d7a3_aa970037",
       "revId": "fac5a580a863518762877e15a61efb2ea6e84de1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
