@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "566f3086_3110ad9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-06-11T04:21:12Z",
+      "side": 1,
+      "message": "PTAL - this was tricky to root cause, but I think the fix is good.",
+      "revId": "a7653a7e12c4c1180db23958091a1b5315315feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
