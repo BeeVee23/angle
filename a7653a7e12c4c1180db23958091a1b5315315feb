@@ -16,6 +16,63 @@
       "message": "PTAL - this was tricky to root cause, but I think the fix is good.",
       "revId": "a7653a7e12c4c1180db23958091a1b5315315feb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8c37813_d3ff78d4",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 8576,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-11T04:30:52Z",
+      "side": 1,
+      "message": "```suggestion\n    const gl::ImageIndex imageIndex \u003d gl::ImageIndex::MakeFromType(type, 0);\n```",
+      "range": {
+        "startLine": 8574,
+        "startChar": 0,
+        "endLine": 8576,
+        "endChar": 88
+      },
+      "revId": "a7653a7e12c4c1180db23958091a1b5315315feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "586d5529_86693718",
+        "filename": "src/tests/gl_tests/FramebufferTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3867,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-11T04:30:52Z",
+      "side": 1,
+      "message": "Nit: our style is `R\"(...)\"`, it makes editing the shader easier.",
+      "revId": "a7653a7e12c4c1180db23958091a1b5315315feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bdbe6bb_78a30f23",
+        "filename": "src/tests/gl_tests/FramebufferTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3889,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-11T04:30:52Z",
+      "side": 1,
+      "message": "To be extra sure, please fetch from different layers of the texture.",
+      "revId": "a7653a7e12c4c1180db23958091a1b5315315feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
