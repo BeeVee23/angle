@@ -33,6 +33,23 @@
       "message": "Thanks!",
       "revId": "785b06e3a888fde8da462e02c2ca7e1b8ab02bfe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee10f8b1_378a0f60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113941
+      },
+      "writtenOn": "2026-06-11T06:38:11Z",
+      "side": 1,
+      "message": "Thanks! +Quyen for second stamp",
+      "revId": "785b06e3a888fde8da462e02c2ca7e1b8ab02bfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
