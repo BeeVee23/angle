@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f7ca0ed_81188552",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-11T19:17:41Z",
+      "side": 1,
+      "message": "Please add a regression test!",
+      "revId": "ee6cb54461f4a9c188718442a4e1986bd556284a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "715213c8_01a8001b",
+        "filename": "src/libANGLE/renderer/gl/BlitGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1078,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-11T19:17:41Z",
+      "side": 1,
+      "message": "One thing to check here is the context version, if ES3+ is not supported, these clear calls are not accessible and a `clear()` has to be used. IIRC, int and unsigned int are not supported in ES2.\n\nSame with clearing depth and stencil.",
+      "revId": "ee6cb54461f4a9c188718442a4e1986bd556284a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd580aa6_d3985d14",
+        "filename": "src/libANGLE/renderer/gl/BlitGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1135,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-11T19:17:41Z",
+      "side": 1,
+      "message": "I suspect you don\u0027t need the unbind stuff anymore. Actually maybe we never did, AFAICT all attachments are always unbound from `mScratchFBO` at the end of the call. But anyway, it\u0027s harmless.",
+      "revId": "ee6cb54461f4a9c188718442a4e1986bd556284a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb1bc458_2a79457b",
+        "filename": "src/libANGLE/renderer/gl/BlitGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1145,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-11T19:17:41Z",
+      "side": 1,
+      "message": "nit: this could also be merged with the loop above it.",
+      "revId": "ee6cb54461f4a9c188718442a4e1986bd556284a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
