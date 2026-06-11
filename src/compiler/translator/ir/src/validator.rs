@@ -1809,13 +1809,30 @@ impl<'a> Validator<'a> {
     //     First operand is a pointer type, the result register is a pointer type.
     // Call:
     //   [%result =] Call %function %operands…
-    //   Operands pointer type, the result register is a pointer type.
+    //   All operands are pointer type, the result register is a pointer type.
     fn validate_pointer_types_in_load_store_access_and_call(
         &self,
         opcode: &OpCode,
         result: Option<TypedRegisterId>,
     ) {
         match *opcode {
+            OpCode::Load(ptr) => {
+                if !self.ir.meta.get_type(ptr.type_id).is_pointer() {
+                    self.on_error(format_args!(
+                        "invalid Load instruction: {:?}, operand must be a pointer type",
+                        opcode
+                    ));
+                }
+                if let Some(res) = result {
+                    if self.ir.meta.get_type(res.type_id).is_pointer() {
+                        self.on_error(format_args!(
+                            "invalid Load instruction: {:?}, result register must not be a \
+                             pointer type",
+                            opcode
+                        ));
+                    }
+                }
+            }
             OpCode::Store(ptr, value) => {
                 if !self.ir.meta.get_type(ptr.type_id).is_pointer() {
                     self.on_error(format_args!(
@@ -1831,18 +1848,23 @@ impl<'a> Validator<'a> {
                     ));
                 }
             }
-            OpCode::Load(ptr) => {
+            OpCode::AccessStructField(ptr, _)
+            | OpCode::AccessMatrixColumn(ptr, _)
+            | OpCode::AccessArrayElement(ptr, _)
+            | OpCode::AccessVectorComponent(ptr, _)
+            | OpCode::AccessVectorComponentMulti(ptr, _)
+            | OpCode::AccessVectorComponentDynamic(ptr, _) => {
                 if !self.ir.meta.get_type(ptr.type_id).is_pointer() {
                     self.on_error(format_args!(
-                        "invalid Load instruction: {:?}, operand must be a pointer type",
+                        "invalid Access instruction: {:?}, first operand must be a pointer type",
                         opcode
                     ));
                 }
                 if let Some(res) = result {
-                    if self.ir.meta.get_type(res.type_id).is_pointer() {
+                    if !self.ir.meta.get_type(res.type_id).is_pointer() {
                         self.on_error(format_args!(
-                            "invalid Store instruction: {:?}, result register must not be a \
-                             pointer type",
+                            "invalid Access instruction: {:?}, result register must be a pointer \
+                             type",
                             opcode
                         ));
                     }
