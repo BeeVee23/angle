@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a33b63ae_49b4160b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-06-11T17:57:58Z",
+      "side": 1,
+      "message": "Shabi, I vaguely remember you fixing bugs like this in other backends, do you remember if there was test coverage?",
+      "revId": "e025fbf25b3cd23bee8efd01660147d27294503c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
