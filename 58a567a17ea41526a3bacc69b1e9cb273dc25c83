@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9545ad8_1c926ff5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003154
+      },
+      "writtenOn": "2026-06-11T19:38:49Z",
+      "side": 1,
+      "message": "Geoff: I saw the failing test KHR-GLES3.clip_distance.functional is marked as fail on SwiftShader here:\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/tests/deqp_support/deqp_khr_gles3_test_expectations.txt;drc\u003dcf058e3bc58e4cb95b030944e1ac2e7b1edafcc1;l\u003d56\n\nSo why did it still turn bot red?",
+      "revId": "58a567a17ea41526a3bacc69b1e9cb273dc25c83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
