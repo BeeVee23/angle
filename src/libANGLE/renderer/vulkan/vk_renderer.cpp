@@ -6999,7 +6999,10 @@ void Renderer::initOpenCLFeatures(const vk::ExtensionNameList &deviceExtensionNa
                 kRequiredSubgroupBits);
 }
 
-void Renderer::appBasedFeatureOverrides(const vk::ExtensionNameList &extensions) {}
+void Renderer::appBasedFeatureOverrides(const vk::ExtensionNameList &extensions)
+{
+    ANGLE_FEATURE_CONDITION(&mFeatures, initializeColorAttachmentWithWhite, true);
+}
 
 angle::Result Renderer::initPipelineCache(vk::ErrorContext *context,
                                           vk::PipelineCache *pipelineCache,

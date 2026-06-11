@@ -2238,6 +2238,13 @@
             "description": [
                 "Avoid ghosting the image if it is not used in an active render pass."
             ]
+        },
+        {
+            "name": "initialize_color_attachment_with_white",
+            "category": "Workarounds",
+            "description": [
+                "Initialize color tetxure attachment with white color for app bug workaround."
+            ]
         }
     ]
 }
