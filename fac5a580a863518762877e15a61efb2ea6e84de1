@@ -547,6 +547,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bab76f99_e07cae21",
+        "filename": "src/libANGLE/ResourceMap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-06-11T22:16:43Z",
+      "side": 1,
+      "message": "I think relax should be enough - `memory_order_release` at line 489 already ensures by the time `mAdditionalFlatResources` is not null, `memset` is already done.",
+      "parentUuid": "fb8fd2d1_28543711",
+      "revId": "fac5a580a863518762877e15a61efb2ea6e84de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4d7b3df_6d7cf8f1",
         "filename": "src/libANGLE/ResourceMap.h",
         "patchSetId": 4
