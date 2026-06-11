@@ -140,6 +140,24 @@
       "parentUuid": "e36ed858_da65984d",
       "revId": "d853673c7cdce3751758f6c13f8f06e0001270c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29f1ee87_8a6137a7",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2244,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-11T13:37:39Z",
+      "side": 1,
+      "message": "Thanks that makes sense. I\u0027d say the correct fix is then to remove that pipeline from the cache on error. This has to be done on the main thread (not the warm up itself), since the cache isn\u0027t internally synchronized.\n\nI assume you see this warning, right? https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/vulkan/ProgramExecutableVk.cpp;l\u003d1149;drc\u003d193d7449ec6bd1851349fba5bb1a79fd6c17f74e\n\nSomething like this should do it:\n\n```\n+    bool anyTaskFailed \u003d false;\n     // Get results and clean up\n     for (const std::shared_ptr\u003crx::LinkSubTask\u003e \u0026task : postLinkSubTasks)\n     {\n         ...\n         angle::Result result \u003d warmUpTask-\u003egetResultImpl(contextVk, infoLog);\n         if (result !\u003d angle::Result::Continue)\n         {\n             ANGLE_PERF_WARNING(contextVk-\u003egetDebug(), GL_DEBUG_SEVERITY_LOW,\n                                \"Post-link task unexpectedly failed. Performance may degrade, or \"\n                                \"device may soon be lost\");\n+            anyTaskFailed \u003d true;\n         }\n     }\n\n+    if (anyTaskFailed)\n+    {\n+        removeFailadWarmUpPipelines();\n+    }\n```",
+      "parentUuid": "b3444e8c_1d5e683e",
+      "revId": "d853673c7cdce3751758f6c13f8f06e0001270c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
