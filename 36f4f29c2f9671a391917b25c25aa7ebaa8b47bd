@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c02294fe_7b181e55",
+        "filename": "src/libANGLE/renderer/metal/TextureMtl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-11T13:46:58Z",
+      "side": 1,
+      "message": "And another nit, we avoid default arguments. It makes it more misleading at call sites. Better be explicit about how many mips are requested at each call site.\n\n```suggestion\n        ImageMipLevels mipLevels);\n```",
+      "revId": "36f4f29c2f9671a391917b25c25aa7ebaa8b47bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
