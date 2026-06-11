@@ -33,6 +33,23 @@
       "message": "shabi - i recall you mentioned that you expected the change to be a small one but this is the internal change we have (\u003e ~500 lines)\n\nwe maybe missing some reuse that is bloating the code change, PTAL",
       "revId": "505d54d1e48ebb5c7c1a9f5329b9d2f3b1aeecb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c182f44c_13f48abc",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-11T02:10:39Z",
+      "side": 1,
+      "message": "I realize non-color-attachment input attachments are weird, but they _do_ exist and are supported in Vulkan. Could you give that a try? That is, I don\u0027t expect you\u0027d need to touch the shaders at all, just bind input attachments for dynamic rendering that are not part of the render pass.",
+      "revId": "505d54d1e48ebb5c7c1a9f5329b9d2f3b1aeecb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
