@@ -81,8 +81,7 @@ const TVariable *computeFiniteLoopVariable(TIntermLoop *loop)
     {
         return nullptr;
     }
-    if (!IsInteger(variable->getType().getBasicType()) ||
-        variable->getType().getQualifier() != EvqTemporary)
+    if (!variable->getType().isScalarInt() || variable->getType().getQualifier() != EvqTemporary)
     {
         return nullptr;
     }

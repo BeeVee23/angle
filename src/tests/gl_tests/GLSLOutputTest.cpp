@@ -558,6 +558,21 @@ void main() {
     verifyCountInTranslation(GL_FRAGMENT_SHADER, "loopForwardProgress", 2 + 1);
 }
 
+// Test that loopForwardProgress() is inserted when the loop variable is a vector.
+TEST_P(GLSLOutputMSLTest_EnsureLoopForwardProgress, InfiniteForWithVectorIndex)
+{
+    constexpr char kFS[] = R"(#version 300 es
+precision highp int;
+uniform uvec2 c;
+void main() {
+    for (uvec2 i = uvec2(0u); i != c; i++) { }
+    for (ivec2 i = ivec2(0); i != ivec2(10, 10); i += ivec2(1, -1)) { }
+})";
+    compileShader(GL_FRAGMENT_SHADER, kFS);
+    // One occurrence for defining |loopForwardProgress()|, and one call in each loop.
+    verifyCountInTranslation(GL_FRAGMENT_SHADER, "loopForwardProgress", 2 + 1);
+}
+
 // Test that loopForwardProgress() is not inserted when the for loop is not an infinite loop,
 // testing various tricky loops.
 TEST_P(GLSLOutputMSLTest_EnsureLoopForwardProgress, FiniteFors)
