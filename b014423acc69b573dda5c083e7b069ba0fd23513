@@ -33,6 +33,42 @@
       "message": "Also, shouldn\u0027t this need to check if blend is enabled?",
       "revId": "b014423acc69b573dda5c083e7b069ba0fd23513",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0afa774_9485451c",
+        "filename": "src/libANGLE/validationESEXT.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2002,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-06-11T10:02:02Z",
+      "side": 1,
+      "message": "That would allow apps to start PLS when advanced blending is set but disabled and then enable it afterwards. There\u0027s no spec or test support for that case so advanced equations are banned as early as possible. See `ValidateBlendEquation` that disallows setting advanced equations if PLS is already active.",
+      "parentUuid": "d715dab1_91772ade",
+      "revId": "b014423acc69b573dda5c083e7b069ba0fd23513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e0a9dee_a7b30da3",
+        "filename": "src/libANGLE/validationESEXT.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2002,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-06-11T10:02:02Z",
+      "side": 1,
+      "message": "This CL is supposed to only simplify the existing logic, switching to `any()` would require expanding tests. Also see the comment below.",
+      "parentUuid": "a14db56c_c3b6bf84",
+      "revId": "b014423acc69b573dda5c083e7b069ba0fd23513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
