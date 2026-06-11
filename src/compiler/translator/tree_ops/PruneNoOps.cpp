@@ -468,8 +468,9 @@ bool PruneNoOpsTraverser::visitBranch(Visit visit, TIntermBranch *node)
 
     mIsBranchVisited = true;
 
-    // Only possible child is the value of a return statement, which has nothing to prune.
-    return false;
+    // The only possible child is the value of a return statement, which may contain comma
+    // expressions that visitBinary needs to prune.
+    return true;
 }
 }  // namespace
 
