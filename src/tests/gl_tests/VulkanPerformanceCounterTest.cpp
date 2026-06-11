@@ -5037,6 +5037,10 @@ TEST_P(VulkanPerformanceCounterTest_DepthStencilLoadStoreOps,
     ANGLE_SKIP_TEST_IF(!EnsureGLExtensionEnabled("GL_EXT_multisampled_render_to_texture"));
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
 
+    // Skip in case of emulated MSRTT with dynamic rendering
+    ANGLE_SKIP_TEST_IF(isFeatureEnabled(Feature::PreferDynamicRendering) &&
+                       !isFeatureEnabled(Feature::SupportsMultisampledRenderToSingleSampled));
+
     angle::VulkanPerfCounters expected;
 
     // This test creates 4 render passes. In the first render pass, color, depth and stencil are
@@ -5161,6 +5165,10 @@ TEST_P(VulkanPerformanceCounterTest_DepthStencilLoadStoreOps, RenderToTextureInv
     ANGLE_SKIP_TEST_IF(!EnsureGLExtensionEnabled("GL_EXT_multisampled_render_to_texture"));
 
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
+
+    // Skip in case of emulated MSRTT with dynamic rendering
+    ANGLE_SKIP_TEST_IF(isFeatureEnabled(Feature::PreferDynamicRendering) &&
+                       !isFeatureEnabled(Feature::SupportsMultisampledRenderToSingleSampled));
 
     angle::VulkanPerfCounters expected;
 
@@ -5294,6 +5302,10 @@ TEST_P(VulkanPerformanceCounterTest_DepthStencilLoadStoreOps,
 
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
 
+    // Skip in case of emulated MSRTT with dynamic rendering
+    ANGLE_SKIP_TEST_IF(isFeatureEnabled(Feature::PreferDynamicRendering) &&
+                       !isFeatureEnabled(Feature::SupportsMultisampledRenderToSingleSampled));
+
     angle::VulkanPerfCounters expected;
 
     // Expect rpCount+1, no depth/stencil clear, load or store.
@@ -5365,6 +5377,10 @@ TEST_P(VulkanPerformanceCounterTest_DepthStencilLoadStoreOps,
     ANGLE_SKIP_TEST_IF(!EnsureGLExtensionEnabled("GL_EXT_multisampled_render_to_texture"));
 
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
+
+    // Skip in case of emulated MSRTT with dynamic rendering
+    ANGLE_SKIP_TEST_IF(isFeatureEnabled(Feature::PreferDynamicRendering) &&
+                       !isFeatureEnabled(Feature::SupportsMultisampledRenderToSingleSampled));
 
     angle::VulkanPerfCounters expected;
 

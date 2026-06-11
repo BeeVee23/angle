@@ -330,9 +330,6 @@ void DeriveRenderingInfo(Renderer *renderer,
                          bool *isReadOnlyDepthStencilOut)
 {
     ASSERT(renderer->getFeatures().preferDynamicRendering.enabled);
-    // MSRTT cannot be emulated over dynamic rendering.
-    ASSERT(!renderer->getFeatures().enableMultisampledRenderToTexture.enabled ||
-           renderer->getFeatures().supportsMultisampledRenderToSingleSampled.enabled);
 
 #if defined(ANGLE_ENABLE_ASSERTS)
     // Try to catch errors if the entire struct is not filled but uninitialized data is
@@ -343,6 +340,9 @@ void DeriveRenderingInfo(Renderer *renderer,
     const bool hasDitheringThroughExtension = desc.isLegacyDitherEnabled();
     ASSERT(!hasDitheringThroughExtension ||
            renderer->getFeatures().supportsLegacyDithering.enabled);
+    const bool isRenderToTextureThroughExtension =
+        desc.isRenderToTexture() &&
+        renderer->getFeatures().supportsMultisampledRenderToSingleSampled.enabled;
 
     // renderArea and layerCount are determined when beginning the render pass
     infoOut->renderingInfo       = {};
@@ -446,7 +446,7 @@ void DeriveRenderingInfo(Renderer *renderer,
             }
             infoOut->colorAttachmentInfo[attachmentCount.get()].imageView =
                 attachmentViews[attachmentCount.get()];
-            if (resolveMode != VK_RESOLVE_MODE_NONE && !desc.isRenderToTexture())
+            if (resolveMode != VK_RESOLVE_MODE_NONE && !isRenderToTextureThroughExtension)
             {
                 infoOut->colorAttachmentInfo[attachmentCount.get()].resolveImageView =
                     attachmentViews[RenderPassFramebuffer::kColorResolveAttachmentBegin +
@@ -549,7 +549,7 @@ void DeriveRenderingInfo(Renderer *renderer,
         infoOut->renderingInfo.renderArea.extent.height = static_cast<uint32_t>(renderArea.height);
         infoOut->renderingInfo.layerCount               = layerCount;
 
-        if (desc.isRenderToTexture())
+        if (isRenderToTextureThroughExtension)
         {
             ASSERT(renderer->getFeatures().supportsMultisampledRenderToSingleSampled.enabled);
 
@@ -2828,6 +2828,11 @@ void RenderPassDesc::packColorUnresolveAttachment(size_t colorIndexGL)
 void RenderPassDesc::removeColorUnresolveAttachment(size_t colorIndexGL)
 {
     mColorUnresolveAttachmentMask.reset(colorIndexGL);
+}
+
+void RenderPassDesc::resetColorUnresolveAttachments()
+{
+    mColorUnresolveAttachmentMask.reset();
 }
 
 void RenderPassDesc::packDepthResolveAttachment()
