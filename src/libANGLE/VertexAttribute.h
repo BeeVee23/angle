@@ -37,8 +37,8 @@ class VertexBinding final : angle::NonCopyable
     GLuint getDivisor() const { return mDivisor; }
     void setDivisor(GLuint divisorIn) { mDivisor = divisorIn; }
 
-    GLintptr getOffset() const { return mOffset; }
-    void setOffset(GLintptr offsetIn) { mOffset = offsetIn; }
+    uintptr_t getOffset() const { return mOffset; }
+    void setOffset(uintptr_t offsetIn) { mOffset = offsetIn; }
 
     const AttributesMask &getBoundAttributesMask() const { return mBoundAttributesMask; }
 
@@ -49,7 +49,7 @@ class VertexBinding final : angle::NonCopyable
   private:
     GLuint mStride;
     GLuint mDivisor;
-    GLintptr mOffset;
+    uintptr_t mOffset;
 
     // Mapping from this binding to all of the attributes that are using this binding.
     AttributesMask mBoundAttributesMask;
