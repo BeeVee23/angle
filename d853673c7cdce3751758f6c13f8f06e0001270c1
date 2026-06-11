@@ -194,6 +194,24 @@
       "parentUuid": "e148560a_df24ccd2",
       "revId": "d853673c7cdce3751758f6c13f8f06e0001270c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9c31d25_236c3599",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2244,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-11T19:24:12Z",
+      "side": 1,
+      "message": "\u003e Don\u0027t we want to cache failed pipelines?\n\nNot really. Sure an impossible failure due to driver bug leads to double-compilation before becoming fatal... I\u0027m not really worried about optimizing it :P\n\nHaving invalid pipelines in the cache though can become messy.",
+      "parentUuid": "258b4712_f3d0ccc0",
+      "revId": "d853673c7cdce3751758f6c13f8f06e0001270c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
