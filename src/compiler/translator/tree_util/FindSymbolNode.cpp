@@ -21,13 +21,17 @@ namespace
 class SymbolFinder : public TIntermTraverser
 {
   public:
-    SymbolFinder(const ImmutableString &symbolName)
-        : TIntermTraverser(true, false, false), mSymbolName(symbolName), mNodeFound(nullptr)
+    SymbolFinder(const ImmutableString &symbolName, const TQualifier *qualifier)
+        : TIntermTraverser(true, false, false),
+          mSymbolName(symbolName),
+          mQualifier(qualifier),
+          mNodeFound(nullptr)
     {}
 
     void visitSymbol(TIntermSymbol *node) override
     {
-        if (node->variable().symbolType() != SymbolType::Empty && node->getName() == mSymbolName)
+        if (node->variable().symbolType() != SymbolType::Empty && node->getName() == mSymbolName &&
+            (mQualifier == nullptr || node->getQualifier() == *mQualifier))
         {
             mNodeFound = node;
         }
@@ -38,6 +42,7 @@ class SymbolFinder : public TIntermTraverser
 
   private:
     ImmutableString mSymbolName;
+    const TQualifier *mQualifier;
     TIntermSymbol *mNodeFound;
 };
 
@@ -45,7 +50,16 @@ class SymbolFinder : public TIntermTraverser
 
 const TIntermSymbol *FindSymbolNode(TIntermNode *root, const ImmutableString &symbolName)
 {
-    SymbolFinder finder(symbolName);
+    SymbolFinder finder(symbolName, nullptr);
+    root->traverse(&finder);
+    return finder.getNode();
+}
+
+const TIntermSymbol *FindSymbolNode(TIntermNode *root,
+                                    const ImmutableString &symbolName,
+                                    TQualifier qualifier)
+{
+    SymbolFinder finder(symbolName, &qualifier);
     root->traverse(&finder);
     return finder.getNode();
 }

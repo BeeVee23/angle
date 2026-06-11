@@ -9,6 +9,8 @@
 #ifndef COMPILER_TRANSLATOR_TREEUTIL_FINDSYMBOLNODE_H_
 #define COMPILER_TRANSLATOR_TREEUTIL_FINDSYMBOLNODE_H_
 
+#include "compiler/translator/BaseTypes.h"
+
 namespace sh
 {
 
@@ -17,6 +19,13 @@ class TIntermNode;
 class TIntermSymbol;
 
 const TIntermSymbol *FindSymbolNode(TIntermNode *root, const ImmutableString &symbolName);
+
+// Restricts the search to symbols whose storage qualifier matches |qualifier|.  This is needed when
+// looking up a global variable by a user-defined name, since a function-local declaration may
+// otherwise shadow it.
+const TIntermSymbol *FindSymbolNode(TIntermNode *root,
+                                    const ImmutableString &symbolName,
+                                    TQualifier qualifier);
 
 }  // namespace sh
 

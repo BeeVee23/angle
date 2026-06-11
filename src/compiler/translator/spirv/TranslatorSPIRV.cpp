@@ -941,7 +941,8 @@ bool TranslatorSPIRV::translateImpl(TIntermBlock *root,
                 {
                     // We can only have one yuv output
                     ASSERT(yuvOutput == nullptr);
-                    yuvOutput = FindSymbolNode(root, ImmutableString(outputVar.name));
+                    yuvOutput =
+                        FindSymbolNode(root, ImmutableString(outputVar.name), EvqFragmentOut);
                     continue;
                 }
             }
