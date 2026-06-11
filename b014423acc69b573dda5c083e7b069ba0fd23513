@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a14db56c_c3b6bf84",
+        "filename": "src/libANGLE/validationESEXT.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2002,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-11T02:06:04Z",
+      "side": 1,
+      "message": "Functionally equivalent, but less dependent on the specifics of advanced blend?\n\n```suggestion\n    if (ANGLE_UNLIKELY(state.getBlendStateExt().getUsesAdvancedBlendEquationMask().any()))\n```",
+      "revId": "b014423acc69b573dda5c083e7b069ba0fd23513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d715dab1_91772ade",
+        "filename": "src/libANGLE/validationESEXT.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2002,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-11T02:06:04Z",
+      "side": 1,
+      "message": "Also, shouldn\u0027t this need to check if blend is enabled?",
+      "revId": "b014423acc69b573dda5c083e7b069ba0fd23513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
