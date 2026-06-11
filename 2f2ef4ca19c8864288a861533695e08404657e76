@@ -16,6 +16,24 @@
       "message": "PTAL\n\nThese two tests have failed the last 3 times on my CL here:\n\nhttps://chromium-review.git.corp.google.com/c/angle/angle/+/7910942?attempt\u003d7\u0026tab\u003dchecks\n\nNeither use transform feedback, so should be entirely unrelated to the change in that CL.",
       "revId": "2f2ef4ca19c8864288a861533695e08404657e76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3048a28_f738d3e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-06-11T18:35:55Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "31d0b0eb_46a0a4d3",
+      "revId": "2f2ef4ca19c8864288a861533695e08404657e76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
