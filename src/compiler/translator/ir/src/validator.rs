@@ -1708,13 +1708,14 @@ impl<'a> Validator<'a> {
             &mut (),
             &self.ir.function_entries,
             &|_, instruction| {
-                let (opcode, _result) = instruction.get_op_and_result(&self.ir.meta);
+                let (opcode, result) = instruction.get_op_and_result(&self.ir.meta);
                 self.validate_struct_field_in_bounds(opcode);
                 self.validate_if_condition_is_bool(opcode);
                 self.validate_case_values_are_int_or_uint_constants(opcode);
                 self.validate_switch_has_unique_case_values(opcode);
                 self.validate_no_constant_foldable_instruction(opcode);
                 self.validate_no_merge_input_opcode_in_block_instruction(opcode);
+                self.validate_pointer_types_in_load_store_access_and_call(opcode, result);
             },
         );
     }
@@ -1784,6 +1785,92 @@ impl<'a> Validator<'a> {
                 "invalid Switch instruction: {:?}, has duplicated case values",
                 opcode
             ));
+        }
+    }
+
+    // Load:
+    //   %result = Load %ptr
+    //     Operand is a pointer type, result register is not a pointer type.
+    // Store:
+    //   Store %ptr %value
+    //     First operand is a pointer type, second operand is not a pointer type.
+    // Access*:
+    //   %result = AccessVectorComponent %vector_ptr %index
+    //     First operand is a pointer type, result register is a pointer type.
+    //   %result = AccessVectorComponentMulti %vector_ptr %indices…
+    //     First operand is a pointer type, the result register is a pointer type.
+    //   %result = AccessVectorComponentDynamic %vector_ptr %index
+    //     First operand is a pointer type, the result register is a pointer type.
+    //   %result = AccessMatrixColumn %matrix_ptr %column
+    //     First operand is a pointer type, the result register is a pointer type.
+    //   %result = AccessStructField %struct_ptr %field_index
+    //     First operand is a pointer type, the result register is a pointer type.
+    //   %result = AccessArrayElement %array_ptr %element_index
+    //     First operand is a pointer type, the result register is a pointer type.
+    // Call:
+    //   [%result =] Call %function %operands…
+    //   All operands are pointer type, the result register is a pointer type.
+    fn validate_pointer_types_in_load_store_access_and_call(
+        &self,
+        opcode: &OpCode,
+        result: Option<TypedRegisterId>,
+    ) {
+        match *opcode {
+            OpCode::Load(ptr) => {
+                if !self.ir.meta.get_type(ptr.type_id).is_pointer() {
+                    self.on_error(format_args!(
+                        "invalid Load instruction: {:?}, operand must be a pointer type",
+                        opcode
+                    ));
+                }
+                if let Some(res) = result {
+                    if self.ir.meta.get_type(res.type_id).is_pointer() {
+                        self.on_error(format_args!(
+                            "invalid Load instruction: {:?}, result register must not be a \
+                             pointer type",
+                            opcode
+                        ));
+                    }
+                }
+            }
+            OpCode::Store(ptr, value) => {
+                if !self.ir.meta.get_type(ptr.type_id).is_pointer() {
+                    self.on_error(format_args!(
+                        "invalid Store instruction: {:?}, first operand must be a pointer type",
+                        opcode
+                    ));
+                }
+                if self.ir.meta.get_type(value.type_id).is_pointer() {
+                    self.on_error(format_args!(
+                        "invalid Store instruction: {:?}, second operand must not be a pointer \
+                         type",
+                        opcode
+                    ));
+                }
+            }
+            OpCode::AccessStructField(ptr, _)
+            | OpCode::AccessMatrixColumn(ptr, _)
+            | OpCode::AccessArrayElement(ptr, _)
+            | OpCode::AccessVectorComponent(ptr, _)
+            | OpCode::AccessVectorComponentMulti(ptr, _)
+            | OpCode::AccessVectorComponentDynamic(ptr, _) => {
+                if !self.ir.meta.get_type(ptr.type_id).is_pointer() {
+                    self.on_error(format_args!(
+                        "invalid Access instruction: {:?}, first operand must be a pointer type",
+                        opcode
+                    ));
+                }
+                if let Some(res) = result {
+                    if !self.ir.meta.get_type(res.type_id).is_pointer() {
+                        self.on_error(format_args!(
+                            "invalid Access instruction: {:?}, result register must be a pointer \
+                             type",
+                            opcode
+                        ));
+                    }
+                }
+            }
+            _ => (),
         }
     }
 }
