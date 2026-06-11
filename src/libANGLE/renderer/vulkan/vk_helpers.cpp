@@ -2910,7 +2910,7 @@ angle::Result DynamicBuffer::allocateNewBuffer(ErrorContext *context)
 
     // Allocate the buffer
     ASSERT(!mBuffer);
-    mBuffer = std::make_unique<BufferHelper>();
+    std::unique_ptr<BufferHelper> buffer = std::make_unique<BufferHelper>();
 
     VkBufferCreateInfo createInfo    = {};
     createInfo.sType                 = VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO;
@@ -2921,15 +2921,29 @@ angle::Result DynamicBuffer::allocateNewBuffer(ErrorContext *context)
     createInfo.queueFamilyIndexCount = 0;
     createInfo.pQueueFamilyIndices   = nullptr;
 
-    return mBuffer->init(context, createInfo, mMemoryPropertyFlags);
+    angle::Result result = buffer->init(context, createInfo, mMemoryPropertyFlags);
+    if (result != angle::Result::Continue)
+    {
+        buffer->release(context->getRenderer());
+        return result;
+    }
+
+    mBuffer = std::move(buffer);
+    return angle::Result::Continue;
 }
 
 bool DynamicBuffer::allocateFromCurrentBuffer(size_t sizeInBytes, BufferHelper **bufferHelperOut)
 {
+    ASSERT(bufferHelperOut);
+
+    if (mBuffer == nullptr)
+    {
+        return false;
+    }
+
     mNextAllocationOffset =
         roundUp<uint32_t>(mNextAllocationOffset, static_cast<uint32_t>(mAlignment));
 
-    ASSERT(bufferHelperOut);
     size_t sizeToAllocate                                      = roundUp(sizeInBytes, mAlignment);
     angle::base::CheckedNumeric<size_t> checkedNextWriteOffset = mNextAllocationOffset;
     checkedNextWriteOffset += sizeToAllocate;
@@ -2939,7 +2953,6 @@ bool DynamicBuffer::allocateFromCurrentBuffer(size_t sizeInBytes, BufferHelper *
         return false;
     }
 
-    ASSERT(mBuffer != nullptr);
     ASSERT(mHostVisible);
     ASSERT(mBuffer->getMappedMemory());
     mBuffer->setSuballocationOffsetAndSize(mNextAllocationOffset, sizeToAllocate);
@@ -2975,6 +2988,7 @@ angle::Result DynamicBuffer::allocate(Context *context,
         mInFlightBuffers.push_back(std::move(mBuffer));
         ASSERT(!mBuffer);
     }
+    mNextAllocationOffset = 0;
 
     Renderer *renderer = context->getRenderer();
 
@@ -3008,11 +3022,8 @@ angle::Result DynamicBuffer::allocate(Context *context,
         mBufferFreeList.pop_front();
     }
 
-    ASSERT(mBuffer->getBlockMemorySize() == mSize);
-
-    mNextAllocationOffset = 0;
-
     ASSERT(mBuffer != nullptr);
+    ASSERT(mBuffer->getBlockMemorySize() == mSize);
     mBuffer->setSuballocationOffsetAndSize(mNextAllocationOffset, sizeToAllocate);
     *bufferHelperOut = mBuffer.get();
 

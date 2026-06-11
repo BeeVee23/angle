@@ -88,7 +88,12 @@ class BufferBlock final : angle::NonCopyable
     int32_t getAndIncrementEmptyCounter();
     void calculateStats(vma::StatInfo *pStatInfo) const;
 
+    // For testing only!
+    static void SetMapFailureCountForTesting(uint32_t count);
+
   private:
+    static uint32_t mMapFailureCountForTesting;
+
     mutable angle::SimpleMutex mVirtualBlockMutex;
     VirtualBlock mVirtualBlock;
 

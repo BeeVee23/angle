@@ -18,6 +18,8 @@ namespace rx
 {
 namespace vk
 {
+uint32_t BufferBlock::mMapFailureCountForTesting = 0;
+
 // BufferBlock implementation.
 BufferBlock::BufferBlock()
     : mMemoryPropertyFlags(0),
@@ -138,7 +140,23 @@ void BufferBlock::initWithoutVirtualBlock(ErrorContext *context,
 VkResult BufferBlock::map(const VkDevice device)
 {
     ASSERT(mMappedMemory == nullptr);
-    return mDeviceMemory.map(device, 0, mAllocatedBufferSize, 0, &mMappedMemory);
+    if (ANGLE_UNLIKELY(mMapFailureCountForTesting > 0))
+    {
+        --mMapFailureCountForTesting;
+        return VK_ERROR_MEMORY_MAP_FAILED;
+    }
+    VkResult result = mDeviceMemory.map(device, 0, mAllocatedBufferSize, 0, &mMappedMemory);
+    if (result != VK_SUCCESS)
+    {
+        mMappedMemory = nullptr;
+    }
+    return result;
+}
+
+// For testing only!
+void BufferBlock::SetMapFailureCountForTesting(uint32_t count)
+{
+    mMapFailureCountForTesting = count;
 }
 
 void BufferBlock::unmap(const VkDevice device)
