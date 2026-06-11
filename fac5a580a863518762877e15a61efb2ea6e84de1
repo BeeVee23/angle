@@ -487,6 +487,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "507124b8_fce58282",
+        "filename": "src/libANGLE/ResourceMap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2026-06-11T13:24:39Z",
+      "side": 1,
+      "message": "\u003e Except I think the first load should use acquire memory order and only can use relaxed second time inside the mutex lock.\n\nI missed this comment while working on the previous comment. \nThe reason why I left `memory_order_relaxed` for the first load (out of mutex lock) is because we don\u0027t read the existing array here and simply overwrite them (additionalResources[handle - kInitialFlatResourcesSize] \u003d resource;)\nso it would not matter whether memset-initialized values are visible or not.",
+      "parentUuid": "2070b47b_d5c73799",
+      "revId": "fac5a580a863518762877e15a61efb2ea6e84de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4d7b3df_6d7cf8f1",
         "filename": "src/libANGLE/ResourceMap.h",
         "patchSetId": 4
