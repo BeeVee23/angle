@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6034983c_3d393191",
+        "filename": "src/tests/gl_tests/FramebufferTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 3959,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-11T19:27:17Z",
+      "side": 1,
+      "message": "I\u0027m not sure how this is expected to be green, if the texture is incomplete, all those `s*_l*` values should be 0.",
+      "revId": "19895c3eb2f3a1385dfcde755706e59df5aeda4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
