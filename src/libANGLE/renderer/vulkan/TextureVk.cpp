@@ -5025,6 +5025,13 @@ angle::Result TextureVk::ensureRenderableIfCopyTexImageCannotTransfer(
 
 void TextureVk::stageSelfAsSubresourceUpdates(ContextVk *contextVk)
 {
+    // ImageHelper::stageSelfAsSubresourceUpdates() finalizes the image layout in all shared
+    // contexts, which may re-entrantly call ContextVk::flushAndSubmitCommands() ->
+    // submitCommands(), which can dereference FramebufferVk::mRenderTargetCache pointers into this
+    // texture's mSingleLayerRenderTargets vectors. Finalize before releaseImageViews() frees those
+    // vectors.
+    contextVk->getShareGroup()->finalizeImageLayoutInAllSharedContexts(mImage);
+
     // If we are calling stageSelfAsSubresourceUpdates(), the current image will be swapped
     // to prevImage in stageSelfAsSubresourceUpdates(), therefore we need to release the
     // imageViews first as we want to use current image.mUse to keep track of imageViews' resource
