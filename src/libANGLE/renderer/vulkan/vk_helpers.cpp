@@ -2290,6 +2290,7 @@ angle::Result RenderPassCommandBufferHelper::beginRenderPassCommandBuffer(Contex
 
 angle::Result RenderPassCommandBufferHelper::endRenderPass(ContextVk *contextVk)
 {
+    ALOG("RenderPassCommandBufferHelper::endRenderPass enter");
     ANGLE_TRY(endRenderPassCommandBuffer(contextVk));
 
     for (PackedAttachmentIndex index = kAttachmentIndexZero; index < mColorAttachmentsCount;
@@ -2298,6 +2299,8 @@ angle::Result RenderPassCommandBufferHelper::endRenderPass(ContextVk *contextVk)
         if (mColorAttachments[index].getImage() != nullptr)
         {
             finalizeColorImageLayoutAndLoadStore(contextVk, index);
+            ALOG("\tcolorIndexVk=%u loadOp=%u storeOp=%u", index.get(),
+                 mAttachmentOps[index].loadOp, mAttachmentOps[index].storeOp);
         }
         if (mColorResolveAttachments[index].getImage() != nullptr)
         {
@@ -2326,6 +2329,7 @@ angle::Result RenderPassCommandBufferHelper::endRenderPass(ContextVk *contextVk)
         }
     }
 
+    ALOG("RenderPassCommandBufferHelper::endRenderPass exit");
     return angle::Result::Continue;
 }
 

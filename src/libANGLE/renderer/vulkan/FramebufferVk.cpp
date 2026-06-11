@@ -3718,6 +3718,7 @@ angle::Result FramebufferVk::startNewRenderPass(ContextVk *contextVk,
                                                 bool *renderPassDescChangedOut)
 {
     ANGLE_TRY(contextVk->flushCommandsAndEndRenderPass(RenderPassClosureReason::NewRenderPass));
+    ALOG("FramebufferVk::startNewRenderPass enter");
 
     // Initialize RenderPass info.
     vk::AttachmentOpsArray renderPassAttachmentOps;
@@ -3768,6 +3769,9 @@ angle::Result FramebufferVk::startNewRenderPass(ContextVk *contextVk,
             renderPassAttachmentOps.setOps(colorIndexVk, loadOp, storeOp);
             packedClearValues.storeColor(colorIndexVk, kUninitializedClearValue);
         }
+        ALOG("\tcolorIndexVk=%u loadOp=%u storeOp=%u", colorIndexVk.get(),
+             renderPassAttachmentOps[colorIndexVk].loadOp,
+             renderPassAttachmentOps[colorIndexVk].storeOp);
         renderPassAttachmentOps.setStencilOps(colorIndexVk, vk::RenderPassLoadOp::DontCare,
                                               vk::RenderPassStoreOp::DontCare);
 
@@ -4015,6 +4019,7 @@ angle::Result FramebufferVk::startNewRenderPass(ContextVk *contextVk,
         contextVk->onFragmentShadingRateRead(&mFragmentShadingRateImage);
     }
 
+    ALOG("FramebufferVk::startNewRenderPass exit");
     return angle::Result::Continue;
 }
 
