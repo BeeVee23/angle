@@ -2429,9 +2429,13 @@ angle::Result TextureGL::initializeContents(const gl::Context *context,
 
     // Clearing cube maps with EXT_clear_texture has inconsistent results. The drivers often clear
     // the entire level when only one face is specified.
+    //
+    // We also skip this path for depth textures because depth needs to be initialized to 1.0 and
+    // glClearTex*Image requires a raw data representing 1.0 depending on the internal format
+    // (depth24, depth16, depth32, etc). It's easier to just use the glClear path below.
     if (functions->clearTexImage && !internalFormatInfo.compressed &&
         getType() != gl::TextureType::CubeMap &&
-        !features.disableClearTexImageForRobustInit.enabled)
+        !features.disableClearTexImageForRobustInit.enabled && internalFormatInfo.depthBits == 0)
     {
         nativegl::TexSubImageFormat nativeSubImageFormat = nativegl::GetTexSubImageFormat(
             functions, features, internalFormatInfo.format, internalFormatInfo.type);
@@ -2463,7 +2467,11 @@ angle::Result TextureGL::initializeContents(const gl::Context *context,
 
     GLenum nativeInternalFormat =
         getLevelInfo(imageIndex.getTarget(), imageIndex.getLevelIndex()).nativeInternalFormat;
-    if ((features.allowClearForRobustResourceInit.enabled ||
+    // We force using the glClear path for depth/depth-stencil textures even if
+    // allowClearForRobustResourceInit is not enabled, because glClear correctly clears depth to 1.0
+    // regardless of the texture's internal format (depth16, depth24, depth24stencil8 or
+    // depth32stencil8).
+    if ((features.allowClearForRobustResourceInit.enabled || internalFormatInfo.depthBits > 0 ||
          !nativegl::SupportsTexImage(getType())) &&
         nativegl::SupportsNativeRendering(functions, mState.getType(), nativeInternalFormat))
     {
