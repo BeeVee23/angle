@@ -16,6 +16,75 @@
       "message": "Geoff: I saw the failing test KHR-GLES3.clip_distance.functional is marked as fail on SwiftShader here:\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/tests/deqp_support/deqp_khr_gles3_test_expectations.txt;drc\u003dcf058e3bc58e4cb95b030944e1ac2e7b1edafcc1;l\u003d56\n\nSo why did it still turn bot red?",
       "revId": "58a567a17ea41526a3bacc69b1e9cb273dc25c83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "522a669f_3a62d437",
+        "filename": "src/tests/gl_tests/RobustResourceInitTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3555,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-06-11T20:29:44Z",
+      "side": 1,
+      "message": "Reword: Set up an uninitilized texture.",
+      "range": {
+        "startLine": 3555,
+        "startChar": 7,
+        "endLine": 3555,
+        "endChar": 70
+      },
+      "revId": "58a567a17ea41526a3bacc69b1e9cb273dc25c83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "586f2b93_c6722d3b",
+        "filename": "src/tests/gl_tests/RobustResourceInitTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3571,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-06-11T20:29:44Z",
+      "side": 1,
+      "message": "nit: This is reading back only 1 pixel but the buffer is sized for the full window.",
+      "range": {
+        "startLine": 3571,
+        "startChar": 23,
+        "endLine": 3571,
+        "endChar": 28
+      },
+      "revId": "58a567a17ea41526a3bacc69b1e9cb273dc25c83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edc667f1_13290dde",
+        "filename": "src/tests/gl_tests/RobustResourceInitTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3588,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-06-11T20:29:44Z",
+      "side": 1,
+      "message": "same reword",
+      "range": {
+        "startLine": 3588,
+        "startChar": 4,
+        "endLine": 3588,
+        "endChar": 70
+      },
+      "revId": "58a567a17ea41526a3bacc69b1e9cb273dc25c83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
