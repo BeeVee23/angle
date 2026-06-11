@@ -404,6 +404,7 @@ angle_mac_parent_builder(
             target_bits = 64,
             target_platform = builder_config.target_platform.MAC,
         ),
+        test_trigger_cas_target = "infra/test_trigger_cas:test_trigger_cas_all",
     ),
     gn_args = gn_args.config(
         configs = [
@@ -1349,8 +1350,7 @@ ci.thin_tester(
             target_bits = 64,
             target_platform = builder_config.target_platform.MAC,
         ),
-        shallow = True,
-        run_tests_serially = True,
+        use_test_trigger_cas = True,
     ),
     console_view_entry = consoles.console_view_entry(
         category = "test|mac|arm64|rel",
