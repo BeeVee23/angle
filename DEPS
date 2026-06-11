@@ -1237,7 +1237,7 @@ deps = {
   },
 
   'third_party/vulkan-deps': {
-    'url': Var('chromium_git') + '/vulkan-deps@ed75180c1fca7ab046e8f92aac51d7e069c89fcb',
+    'url': Var('chromium_git') + '/vulkan-deps@20c7c5ee900c21688c930ea2d4e1c0cd8f8f0ff6',
     'condition': 'not build_with_chromium',
   },
 
@@ -1287,7 +1287,7 @@ deps = {
   },
 
   'third_party/vulkan-validation-layers/src': {
-    'url': '{chromium_git}/external/github.com/KhronosGroup/Vulkan-ValidationLayers@bf39ce20a1b37825293672a47f79c9ae1c0bb0a5',
+    'url': '{chromium_git}/external/github.com/KhronosGroup/Vulkan-ValidationLayers@aec4c1b908a1f24e1a5da4615e24b820fbd5482b',
     'condition': 'not build_with_chromium',
   },
 
