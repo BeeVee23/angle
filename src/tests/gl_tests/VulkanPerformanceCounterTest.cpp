@@ -289,6 +289,15 @@ class VulkanPerformanceCounterTest : public ANGLETest<>
             counters.stencilAttachmentResolves + incrementalStencilAttachmentResolves;
     }
 
+    void adjustExpectedCountersForInitializeColorAttachmentWithWhite(
+        angle::VulkanPerfCounters *expected) const
+    {
+        if (isFeatureEnabled(Feature::InitializeColorAttachmentWithWhite))
+        {
+            expected->colorLoadOpClears++;
+        }
+    }
+
     void maskedFramebufferFetchDraw(const GLColor &clearColor, GLBuffer &buffer);
     void maskedFramebufferFetchDrawVerify(const GLColor &expectedColor, GLBuffer &buffer);
 
@@ -1901,6 +1910,7 @@ TEST_P(VulkanPerformanceCounterTest_ES31, MultisampleResolveWithBlit)
 // Test resolving a multisampled texture with blit and then invalidate the msaa buffer
 TEST_P(VulkanPerformanceCounterTest_ES31, ResolveToFBOWithInvalidate)
 {
+    ANGLE_SKIP_TEST_IF(isFeatureEnabled(Feature::InitializeColorAttachmentWithWhite));
     angle::VulkanPerfCounters expected;
 
     // Expect rpCount+1, color(Clears+0, Loads+0, LoadNones+0, Stores+1, StoreNones+0)
@@ -2595,6 +2605,7 @@ TEST_P(VulkanPerformanceCounterTest, FenceSyncAndColorInvalidate)
 
     // Expect rpCount+1, color(Clears+0, Loads+0, LoadNones+0, Stores+0, StoreNones+0)
     setExpectedCountersForColorOps(getPerfCounters(), 1, 0, 0, 0, 0, 0, &expected);
+    adjustExpectedCountersForInitializeColorAttachmentWithWhite(&expected);
 
     GLFramebuffer framebuffer;
     GLTexture texture;
@@ -6599,6 +6610,7 @@ TEST_P(VulkanPerformanceCounterTest_MSAA, ResolveWhenRenderPassNotEntireArea)
     angle::VulkanPerfCounters expected;
     // Expect rpCount+1, color(Clears+0, Loads+1, LoadNones+0, Stores+2, StoreNones+0)
     setExpectedCountersForColorOps(getPerfCounters(), 1, 0, 1, 0, 2, 0, &expected);
+    adjustExpectedCountersForInitializeColorAttachmentWithWhite(&expected);
 
     uint64_t expectedResolvesSubpass = getPerfCounters().swapchainResolveInSubpass;
     uint64_t expectedResolvesOutside = getPerfCounters().swapchainResolveOutsideSubpass + 1;
@@ -7062,6 +7074,7 @@ TEST_P(VulkanPerformanceCounterTest, DisableThenMidRenderPassClear)
     // vkCmdClearAttachments should be used for color attachment 0.
     setExpectedCountersForColorOps(getPerfCounters(), 1, 1, 0, 0, 2, 0, &expected);
     expected.colorClearAttachments = getPerfCounters().colorClearAttachments + 1;
+    adjustExpectedCountersForInitializeColorAttachmentWithWhite(&expected);
 
     GLFramebuffer fbo;
     glBindFramebuffer(GL_FRAMEBUFFER, fbo);
@@ -7392,6 +7405,7 @@ TEST_P(VulkanPerformanceCounterTest_DepthStencilLoadStoreOps, ColorClearAfterInv
 TEST_P(VulkanPerformanceCounterTest_DepthStencilLoadStoreOps, DepthClearThenColorBlitThenDraw)
 {
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
+    ANGLE_SKIP_TEST_IF(isFeatureEnabled(Feature::InitializeColorAttachmentWithWhite));
 
     angle::VulkanPerfCounters expected;
 
@@ -7457,6 +7471,7 @@ TEST_P(VulkanPerformanceCounterTest_DepthStencilLoadStoreOps, DepthClearThenColo
 TEST_P(VulkanPerformanceCounterTest, InvalidateThenRepeatedClearThenBlitThenDraw)
 {
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
+    ANGLE_SKIP_TEST_IF(isFeatureEnabled(Feature::InitializeColorAttachmentWithWhite));
 
     angle::VulkanPerfCounters expected;
 
@@ -7587,6 +7602,7 @@ TEST_P(VulkanPerformanceCounterTest, InvalidateThenDraw)
 
     // Expect rpCount+1, color(Clears+0, Loads+0, LoadNones+0, Stores+1, StoreNones+0)
     setExpectedCountersForColorOps(getPerfCounters(), 1, 0, 0, 0, 1, 0, &expected);
+    adjustExpectedCountersForInitializeColorAttachmentWithWhite(&expected);
 
     ANGLE_GL_PROGRAM(blue, essl1_shaders::vs::Simple(), essl1_shaders::fs::Blue());
     drawQuad(blue, essl1_shaders::PositionAttrib(), 0);
@@ -7622,6 +7638,7 @@ TEST_P(VulkanPerformanceCounterTest, InvalidateThenMaskedDraw)
 
     // Expect rpCount+1, color(Clears+0, Loads+0, LoadNones+0, Stores+0, StoreNones+0)
     setExpectedCountersForColorOps(getPerfCounters(), 1, 0, 0, 0, 0, 0, &expected);
+    adjustExpectedCountersForInitializeColorAttachmentWithWhite(&expected);
 
     ANGLE_GL_PROGRAM(blue, essl1_shaders::vs::Simple(), essl1_shaders::fs::Blue());
     drawQuad(blue, essl1_shaders::PositionAttrib(), 0);
