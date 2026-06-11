@@ -176,6 +176,24 @@
       "parentUuid": "29f1ee87_8a6137a7",
       "revId": "d853673c7cdce3751758f6c13f8f06e0001270c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "258b4712_f3d0ccc0",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2244,
+      "author": {
+        "id": 1146485
+      },
+      "writtenOn": "2026-06-11T18:42:32Z",
+      "side": 1,
+      "message": "Yes, I do see the warning (https://b.corp.google.com/issues/476413298#comment32).",
+      "parentUuid": "e148560a_df24ccd2",
+      "revId": "d853673c7cdce3751758f6c13f8f06e0001270c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
