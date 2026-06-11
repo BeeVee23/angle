@@ -68,6 +68,24 @@
       "parentUuid": "c182f44c_13f48abc",
       "revId": "505d54d1e48ebb5c7c1a9f5329b9d2f3b1aeecb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61f7a058_5e9ebb68",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 4745960
+      },
+      "writtenOn": "2026-06-11T19:41:06Z",
+      "side": 1,
+      "message": "It looks like Swiftshader has a bug that causes a crash when binding non-attachment textures as input attachments.\nI see this assert being hit:\n`..\\..\\third_party\\SwiftShader\\src\\Device\\Context.cpp:296 ABORT: ASSERT((location \u003e\u003d 0) \u0026\u0026 (location \u003c sw::MAX_COLOR_BUFFERS))`\n\nI will disable the new emulation on Swiftshader for now.",
+      "parentUuid": "ae636a7e_b533a40d",
+      "revId": "505d54d1e48ebb5c7c1a9f5329b9d2f3b1aeecb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
