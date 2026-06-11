@@ -11,12 +11,9 @@
 #ifndef LIBANGLE_RESOURCE_MAP_H_
 #define LIBANGLE_RESOURCE_MAP_H_
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include <mutex>
 #include <type_traits>
+#include "common/unsafe_buffers.h"
 
 #include "common/SimpleMutex.h"
 #include "common/hash_containers.h"
@@ -126,7 +123,7 @@ class ResourceMap final : angle::NonCopyable
 
         if (ANGLE_LIKELY(handle < mFlatResourcesSize))
         {
-            ResourceType *value = mFlatResources[handle];
+            ResourceType *value = ANGLE_UNSAFE_TODO(mFlatResources[handle]);
             return (value == InvalidPointer() ? nullptr : value);
         }
 
@@ -273,7 +270,8 @@ ResourceMap<ResourceType, IDType>::ResourceMap()
     : mFlatResourcesSize(kInitialFlatResourcesSize),
       mFlatResources(new ResourceType *[kInitialFlatResourcesSize])
 {
-    memset(mFlatResources, kInvalidPointer, mFlatResourcesSize * sizeof(mFlatResources[0]));
+    ANGLE_UNSAFE_TODO(
+        memset(mFlatResources, kInvalidPointer, mFlatResourcesSize * sizeof(mFlatResources[0])));
 }
 
 template <typename ResourceType, typename IDType>
@@ -323,7 +321,7 @@ ANGLE_INLINE bool ResourceMap<ResourceType, IDType>::contains(IDType id) const
     GLuint handle = GetIDValue(id);
     if (ANGLE_LIKELY(handle < mFlatResourcesSize))
     {
-        return mFlatResources[handle] != InvalidPointer();
+        return ANGLE_UNSAFE_TODO(mFlatResources[handle]) != InvalidPointer();
     }
 
     return containsInHashedResources(handle);
@@ -335,7 +333,7 @@ bool ResourceMap<ResourceType, IDType>::erase(IDType id, ResourceType **resource
     GLuint handle = GetIDValue(id);
     if (ANGLE_LIKELY(handle < mFlatResourcesSize))
     {
-        auto &value = mFlatResources[handle];
+        auto &value = ANGLE_UNSAFE_TODO(mFlatResources[handle]);
         if (value == InvalidPointer())
         {
             return false;
@@ -367,15 +365,16 @@ void ResourceMap<ResourceType, IDType>::assignAboveCurrentFlatSize(GLuint handle
         ResourceType **oldResources = mFlatResources;
 
         mFlatResources = new ResourceType *[newSize];
-        memset(&mFlatResources[mFlatResourcesSize], kInvalidPointer,
-               (newSize - mFlatResourcesSize) * sizeof(mFlatResources[0]));
-        memcpy(mFlatResources, oldResources, mFlatResourcesSize * sizeof(mFlatResources[0]));
+        ANGLE_UNSAFE_TODO(memset(&mFlatResources[mFlatResourcesSize], kInvalidPointer,
+                                 (newSize - mFlatResourcesSize) * sizeof(mFlatResources[0])));
+        ANGLE_UNSAFE_TODO(
+            memcpy(mFlatResources, oldResources, mFlatResourcesSize * sizeof(mFlatResources[0])));
         mFlatResourcesSize = newSize;
         ASSERT(mFlatResourcesSize <= kFlatResourcesLimit);
         delete[] oldResources;
 
         ASSERT(mFlatResourcesSize > handle);
-        mFlatResources[handle] = resource;
+        ANGLE_UNSAFE_TODO(mFlatResources[handle]) = resource;
     }
     else
     {
@@ -390,7 +389,7 @@ ANGLE_INLINE void ResourceMap<ResourceType, IDType>::assign(IDType id, ResourceT
     GLuint handle = GetIDValue(id);
     if (ANGLE_LIKELY(handle < mFlatResourcesSize))
     {
-        mFlatResources[handle] = resource;
+        ANGLE_UNSAFE_TODO(mFlatResources[handle]) = resource;
     }
     else
     {
@@ -435,7 +434,8 @@ template <typename ResourceType, typename IDType>
 void ResourceMap<ResourceType, IDType>::clear()
 {
     // No need for a lock as this is only called on destruction.
-    memset(mFlatResources, kInvalidPointer, kInitialFlatResourcesSize * sizeof(mFlatResources[0]));
+    ANGLE_UNSAFE_TODO(memset(mFlatResources, kInvalidPointer,
+                             kInitialFlatResourcesSize * sizeof(mFlatResources[0])));
     mFlatResourcesSize = kInitialFlatResourcesSize;
     mHashedResources.clear();
 }
@@ -447,8 +447,8 @@ GLuint ResourceMap<ResourceType, IDType>::nextResource(size_t flatIndex, bool sk
     // UnsafeResourceMapIter.  Locking is the responsibility of the caller.
     for (size_t index = flatIndex; index < mFlatResourcesSize; index++)
     {
-        if ((mFlatResources[index] != nullptr || !skipNulls) &&
-            mFlatResources[index] != InvalidPointer())
+        if ((ANGLE_UNSAFE_TODO(mFlatResources[index]) != nullptr || !skipNulls) &&
+            ANGLE_UNSAFE_TODO(mFlatResources[index]) != InvalidPointer())
         {
             return static_cast<GLuint>(index);
         }
@@ -522,7 +522,7 @@ void ResourceMap<ResourceType, IDType>::Iterator::updateValue()
     if (mFlatIndex < static_cast<GLuint>(mOrigin.mFlatResourcesSize))
     {
         mValue.first  = mFlatIndex;
-        mValue.second = mOrigin.mFlatResources[mFlatIndex];
+        mValue.second = ANGLE_UNSAFE_TODO(mOrigin.mFlatResources[mFlatIndex]);
     }
     else if (mHashIndex != mOrigin.mHashedResources.end())
     {
