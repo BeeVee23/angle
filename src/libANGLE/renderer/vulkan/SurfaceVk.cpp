@@ -44,6 +44,8 @@ constexpr uint32_t kInvalidImageIndex = std::numeric_limits<uint32_t>::max();
 
 constexpr uint32_t kNeverPreserved = 0;
 
+constexpr VkClearValue kBlackClearValue = {.color{.float32{0, 0, 0, 1.0f}}};
+
 GLint GetSampleCount(const egl::Config *config)
 {
     GLint samples = 1;
@@ -1875,6 +1877,13 @@ angle::Result WindowSurfaceVk::createSwapchain(vk::ErrorContext *context)
             imageUsageFlags, 1, robustInit, imageFormats);
         member.imageViews.init(renderer);
         member.frameNumber = 0;
+
+        // Some applications render with letter boxed content without first call glClear. To avoid
+        // showing any random pixels outside letter box, we always stage one time clear to black.
+        // Since this is only done once, the overhead is low enough that we don't really need app
+        // detection.
+        member.image->stageClear(gl::ImageIndex::Make2D(0), VK_IMAGE_ASPECT_COLOR_BIT,
+                                 kBlackClearValue);
     }
 
     // Initialize depth/stencil if requested.
