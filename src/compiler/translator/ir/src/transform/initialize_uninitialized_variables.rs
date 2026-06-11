@@ -24,10 +24,13 @@ pub struct Options {
 
 struct State<'a> {
     ir_meta: &'a mut IRMeta,
+    uses_secondary_frag_data: bool,
 }
 
 pub fn run(ir: &mut IR, options: &Options) {
-    let mut state = State { ir_meta: &mut ir.meta };
+    let uses_secondary_frag_data =
+        ir.meta.get_built_in_variable(BuiltIn::SecondaryFragDataEXT).is_some();
+    let mut state = State { ir_meta: &mut ir.meta, uses_secondary_frag_data };
 
     traverser::transformer::for_each_function(
         &mut state,
@@ -46,7 +49,7 @@ pub fn run(ir: &mut IR, options: &Options) {
                             .then_some(param.variable_id)
                     })
                     .collect::<Vec<_>>();
-                make_init_block(state.ir_meta, to_initialize, entry, options);
+                make_init_block(state, to_initialize, entry, options);
             }
 
             traverser::transformer::for_each_block(
@@ -61,7 +64,7 @@ pub fn run(ir: &mut IR, options: &Options) {
                         })
                         .copied()
                         .collect::<Vec<_>>();
-                    make_init_block(state.ir_meta, to_initialize, block, options);
+                    make_init_block(state, to_initialize, block, options);
                     block
                 },
                 &|_, block| block,
@@ -80,7 +83,7 @@ pub fn run(ir: &mut IR, options: &Options) {
             .collect::<Vec<_>>();
         let main_id = state.ir_meta.get_main_function_id().unwrap();
         let main_entry = ir.function_entries[main_id.id as usize].as_mut().unwrap();
-        make_init_block(state.ir_meta, to_initialize, main_entry, options);
+        make_init_block(&mut state, to_initialize, main_entry, options);
     }
 }
 
@@ -235,7 +238,7 @@ fn initialize_with_zeros<'block>(
 }
 
 fn make_init_block(
-    ir_meta: &mut IRMeta,
+    state: &mut State,
     to_initialize: Vec<VariableId>,
     target_block: &mut Block,
     options: &Options,
@@ -250,11 +253,11 @@ fn make_init_block(
     let mut any_code_generated = false;
 
     for &id in to_initialize.iter() {
-        let variable = ir_meta.get_variable(id);
+        let variable = state.ir_meta.get_variable(id);
         debug_assert!(variable.initializer.is_none());
 
-        let type_id = ir_meta.get_pointee_type(variable.type_id);
-        let type_info = ir_meta.get_type(type_id);
+        let type_id = state.ir_meta.get_pointee_type(variable.type_id);
+        let type_info = state.ir_meta.get_type(type_id);
 
         debug_assert!(
             !type_info.is_image()
@@ -268,10 +271,15 @@ fn make_init_block(
 
         // If using an initializer is allowed and the type is simple, create a zero initializer and
         // set it as the initializer for the variable.
-        let is_initializer_allowed =
-            is_initializer_allowed(ir_meta, id, &variable.decorations, variable.built_in, options);
+        let is_initializer_allowed = is_initializer_allowed(
+            state.ir_meta,
+            id,
+            &variable.decorations,
+            variable.built_in,
+            options,
+        );
         let is_fragment_output_array = matches!(variable.built_in, Some(BuiltIn::FragData))
-            || (ir_meta.get_shader_type() == ShaderType::Fragment
+            || (state.ir_meta.get_shader_type() == ShaderType::Fragment
                 && variable.decorations.has(Decoration::Output));
 
         // TODO(http://anglebug.com/349994211): Eventually it's best for SPIR-V if
@@ -283,19 +291,30 @@ fn make_init_block(
         if is_initializer_allowed
             && (type_info.is_scalar() || type_info.is_vector() || type_info.is_matrix())
         {
-            let null_value = ir_meta.get_constant_null(type_id);
-            ir_meta.set_variable_initializer(id, null_value);
+            let null_value = state.ir_meta.get_constant_null(type_id);
+            state.ir_meta.set_variable_initializer(id, null_value);
         } else {
-            let variable = TypedId::from_variable_id(ir_meta, id);
+            let variable = TypedId::from_variable_id(state.ir_meta, id);
             // For gl_FragData, the array elements are assigned one by one to keep the AST
             // compatible with ESSL 1.00 which doesn't have array assignment.
-            current_block = initialize_with_zeros(
-                ir_meta,
-                current_block,
-                variable,
-                options.loops_allowed_when_initializing_variables && !is_fragment_output_array,
-            );
-            ir_meta.on_variable_zero_initialization_done(id);
+            //
+            // If dual source blending is enabled, only initialize element 0.
+            current_block = if is_fragment_output_array && state.uses_secondary_frag_data {
+                let element_zero = current_block.add_typed_instruction(instruction::index(
+                    state.ir_meta,
+                    variable,
+                    TYPED_CONSTANT_ID_INT_ZERO,
+                ));
+                initialize_with_zeros(state.ir_meta, current_block, element_zero, false)
+            } else {
+                initialize_with_zeros(
+                    state.ir_meta,
+                    current_block,
+                    variable,
+                    options.loops_allowed_when_initializing_variables && !is_fragment_output_array,
+                )
+            };
+            state.ir_meta.on_variable_zero_initialization_done(id);
             any_code_generated = true;
         }
     }
