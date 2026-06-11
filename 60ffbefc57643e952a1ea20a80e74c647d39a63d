@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee0650b5_bfa3815f",
+        "filename": "src/libANGLE/renderer/d3d/d3d11/Image11.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 4655997
+      },
+      "writtenOn": "2026-06-11T10:42:26Z",
+      "side": 1,
+      "message": "Done. It might be error prone. mRenderable might be used in a wrong place that expects color renderable. Though I have audit the code, the misuse is probably not present currently.",
+      "parentUuid": "c06c48c1_b5aff322",
+      "range": {
+        "startLine": 254,
+        "startChar": 22,
+        "endLine": 254,
+        "endChar": 67
+      },
+      "revId": "60ffbefc57643e952a1ea20a80e74c647d39a63d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ede28497_2b5b72ca",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-06-10T17:40:11Z",
       "side": 1,
       "message": "nit: `internalFormatInfo.isDepthOrStencil()`",
+      "range": {
+        "startLine": 253,
+        "startChar": 26,
+        "endLine": 253,
+        "endChar": 98
+      },
+      "revId": "60ffbefc57643e952a1ea20a80e74c647d39a63d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7377be8_e8b09939",
+        "filename": "src/libANGLE/renderer/d3d/d3d9/Image9.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 4655997
+      },
+      "writtenOn": "2026-06-11T10:42:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ede28497_2b5b72ca",
       "range": {
         "startLine": 253,
         "startChar": 26,
