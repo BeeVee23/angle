@@ -9,12 +9,9 @@
 #ifndef COMMON_COLOR_H_
 #define COMMON_COLOR_H_
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include <cstdint>
 #include <cstring>
+#include "common/unsafe_buffers.h"
 
 #include "common/debug.h"
 
@@ -30,13 +27,17 @@ struct Color
     const T *data() const { return &red; }
     T *ptr() { return &red; }
 
-    static Color fromData(const T *data) { return Color(data[0], data[1], data[2], data[3]); }
+    static Color fromData(const T *data)
+    {
+        return Color(data[0], ANGLE_UNSAFE_TODO(data[1]), ANGLE_UNSAFE_TODO(data[2]),
+                     ANGLE_UNSAFE_TODO(data[3]));
+    }
     void writeData(T *data) const
     {
         data[0] = red;
-        data[1] = green;
-        data[2] = blue;
-        data[3] = alpha;
+        ANGLE_UNSAFE_TODO(data[1]) = green;
+        ANGLE_UNSAFE_TODO(data[2]) = blue;
+        ANGLE_UNSAFE_TODO(data[3]) = alpha;
     }
 
     T red;
