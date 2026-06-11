@@ -158,6 +158,24 @@
       "parentUuid": "b3444e8c_1d5e683e",
       "revId": "d853673c7cdce3751758f6c13f8f06e0001270c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e148560a_df24ccd2",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2244,
+      "author": {
+        "id": 1146485
+      },
+      "writtenOn": "2026-06-11T18:41:03Z",
+      "side": 1,
+      "message": "Don\u0027t we want to cache failed pipelines? It will compile and fail again if we remove the failed pipelines.",
+      "parentUuid": "29f1ee87_8a6137a7",
+      "revId": "d853673c7cdce3751758f6c13f8f06e0001270c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
