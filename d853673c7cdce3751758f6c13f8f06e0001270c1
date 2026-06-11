@@ -122,6 +122,24 @@
       "parentUuid": "40135bef_6bb37d55",
       "revId": "d853673c7cdce3751758f6c13f8f06e0001270c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3444e8c_1d5e683e",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2244,
+      "author": {
+        "id": 1146485
+      },
+      "writtenOn": "2026-06-11T07:09:51Z",
+      "side": 1,
+      "message": "It is `getGraphicsPipeline`. `ContextVk::createGraphicsPipeline` calls `ProgramExecutableVk::getGraphicsPipeline` which does not fail. Instead, it returns a `vk::PipelineHelper` whose `valid()` returns false.\n\nThe invalid `vk::PipelineHelper` was created when `ProgramExecutableVk::getPipelineCacheWarmUpTasks` called `GraphicsPipelineCache\u003cHash\u003e::populate`. Because the `WarmUpGraphicsTask` failed, the pipeline stayed invalid.",
+      "parentUuid": "e36ed858_da65984d",
+      "revId": "d853673c7cdce3751758f6c13f8f06e0001270c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
