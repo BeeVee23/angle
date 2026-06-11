@@ -34,6 +34,24 @@
       "parentUuid": "6034983c_3d393191",
       "revId": "19895c3eb2f3a1385dfcde755706e59df5aeda4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6756b47d_3e8fd1d9",
+        "filename": "src/tests/gl_tests/FramebufferTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 3959,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-11T19:54:24Z",
+      "side": 1,
+      "message": "Ok, but then in the first draw `useArray` is false and `stencilTexArray` is not accessed.\n\nI mean it looks like the incomplete texture is never used by this test. You can test it in the `useArray \u003d\u003d 0` path e.g. and make sure it reads back 0 from any layer.",
+      "parentUuid": "9e13114c_e23ae386",
+      "revId": "19895c3eb2f3a1385dfcde755706e59df5aeda4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
