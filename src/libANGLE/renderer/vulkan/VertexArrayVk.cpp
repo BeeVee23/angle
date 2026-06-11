@@ -13,6 +13,7 @@
 
 #include "libANGLE/renderer/vulkan/VertexArrayVk.h"
 
+#include "common/base/anglebase/numerics/checked_math.h"
 #include "common/debug.h"
 #include "common/utilities.h"
 #include "libANGLE/Context.h"
@@ -353,7 +354,11 @@ angle::Result CalculateMaxVertexCountForConversion(ContextVk *contextVk,
     // with the dirtyRange.
     VkDeviceSize srcBufferSize = srcBuffer->getSize();
     size_t srcOffset  = conversion->getCacheKey().offset;
-    GLint64 srcLength          = static_cast<GLint64>(srcBufferSize) - srcOffset;
+    if (srcBufferSize < srcOffset)
+    {
+        return angle::Result::Continue;
+    }
+    GLint64 srcLength = static_cast<GLint64>(srcBufferSize - srcOffset);
 
     // The max number of vertices from binding to the end of the buffer
     size_t maxNumVertices = GetVertexCountForRange(srcLength, srcFormatSize, srcStride);
@@ -366,8 +371,17 @@ angle::Result CalculateMaxVertexCountForConversion(ContextVk *contextVk,
     vk::MemoryHostVisibility hostVisible = conversion->getCacheKey().hostVisible
                                                ? vk::MemoryHostVisibility::Visible
                                                : vk::MemoryHostVisibility::NonVisible;
-    ANGLE_TRY(contextVk->initBufferForVertexConversion(conversion, maxNumVertices * dstStride,
-                                                       hostVisible));
+
+    angle::CheckedNumeric<size_t> checkedDstBufferSize = maxNumVertices;
+    checkedDstBufferSize *= dstStride;
+    if (!checkedDstBufferSize.IsValid())
+    {
+        contextVk->handleError(VK_ERROR_OUT_OF_DEVICE_MEMORY, __FILE__, ANGLE_FUNCTION, __LINE__);
+        return angle::Result::Stop;
+    }
+
+    ANGLE_TRY(contextVk->initBufferForVertexConversion(
+        conversion, checkedDstBufferSize.ValueOrDie(), hostVisible));
 
     // Calculate numVertices to convert
     *maxNumVerticesOut = maxNumVertices;
@@ -375,14 +389,15 @@ angle::Result CalculateMaxVertexCountForConversion(ContextVk *contextVk,
     return angle::Result::Continue;
 }
 
-void CalculateOffsetAndVertexCountForDirtyRange(BufferVk *bufferVk,
-                                                VertexConversionBuffer *conversion,
-                                                const angle::Format &srcFormat,
-                                                const angle::Format &dstFormat,
-                                                const RangeDeviceSize &dirtyRange,
-                                                uint32_t *srcOffsetOut,
-                                                uint32_t *dstOffsetOut,
-                                                uint32_t *numVerticesOut)
+angle::Result CalculateOffsetAndVertexCountForDirtyRange(ContextVk *contextVk,
+                                                         BufferVk *bufferVk,
+                                                         VertexConversionBuffer *conversion,
+                                                         const angle::Format &srcFormat,
+                                                         const angle::Format &dstFormat,
+                                                         const RangeDeviceSize &dirtyRange,
+                                                         uint32_t *srcOffsetOut,
+                                                         uint32_t *dstOffsetOut,
+                                                         uint32_t *numVerticesOut)
 {
     ASSERT(!dirtyRange.empty());
     unsigned srcFormatSize = srcFormat.pixelBytes;
@@ -399,41 +414,100 @@ void CalculateOffsetAndVertexCountForDirtyRange(BufferVk *bufferVk,
     size_t srcOffset = conversion->getCacheKey().offset;
     size_t dstOffset = 0;
 
-    GLint64 srcLength = bufferVk->getSize() - srcOffset;
+    VkDeviceSize srcBufferSize = bufferVk->getSize();
+    if (srcBufferSize < srcOffset)
+    {
+        contextVk->handleError(VK_ERROR_OUT_OF_DEVICE_MEMORY, __FILE__, ANGLE_FUNCTION, __LINE__);
+        return angle::Result::Stop;
+    }
+    GLint64 srcLength = static_cast<GLint64>(srcBufferSize - srcOffset);
+
+    angle::CheckedNumeric<size_t> checkedSrcOffset  = srcOffset;
+    angle::CheckedNumeric<size_t> checkedDstOffset  = dstOffset;
+    angle::CheckedNumeric<GLint64> checkedSrcLength = srcLength;
 
     // Adjust offset to the beginning of the dirty range
     if (dirtyRange.low() > srcOffset)
     {
-        size_t vertexCountToSkip = (static_cast<size_t>(dirtyRange.low()) - srcOffset) / srcStride;
-        size_t srcBytesToSkip    = vertexCountToSkip * srcStride;
-        size_t dstBytesToSkip    = vertexCountToSkip * dstStride;
-        srcOffset += srcBytesToSkip;
-        srcLength -= srcBytesToSkip;
-        dstOffset += dstBytesToSkip;
+        angle::CheckedNumeric<size_t> checkedVertexCountToSkip =
+            (static_cast<size_t>(dirtyRange.low()) - checkedSrcOffset) / srcStride;
+        angle::CheckedNumeric<size_t> checkedSrcBytesToSkip = checkedVertexCountToSkip * srcStride;
+        angle::CheckedNumeric<size_t> checkedDstBytesToSkip = checkedVertexCountToSkip * dstStride;
+
+        checkedSrcOffset += checkedSrcBytesToSkip;
+        checkedSrcLength -= checkedSrcBytesToSkip;
+        checkedDstOffset += checkedDstBytesToSkip;
     }
+
+    if (!checkedSrcOffset.IsValid() || !checkedSrcLength.IsValid() || !checkedDstOffset.IsValid())
+    {
+        contextVk->handleError(VK_ERROR_OUT_OF_DEVICE_MEMORY, __FILE__, ANGLE_FUNCTION, __LINE__);
+        return angle::Result::Stop;
+    }
+
+    size_t alignedDstOffset  = checkedDstOffset.ValueOrDie();
+    size_t alignedSrcOffset  = checkedSrcOffset.ValueOrDie();
+    GLint64 alignedSrcLength = checkedSrcLength.ValueOrDie();
 
     // Adjust dstOffset to align to 4 bytes. The GPU convert code path always write a uint32_t and
     // must aligned at 4 bytes. We could possibly make it able to store at unaligned uint32_t but
     // performance will be worse than just convert a few extra data.
-    while ((dstOffset % 4) != 0)
+    while ((alignedDstOffset % 4) != 0)
     {
-        dstOffset -= dstStride;
-        srcOffset -= srcStride;
-        srcLength += srcStride;
+        if (alignedDstOffset < dstStride || alignedSrcOffset < srcStride)
+        {
+            contextVk->handleError(VK_ERROR_OUT_OF_DEVICE_MEMORY, __FILE__, ANGLE_FUNCTION,
+                                   __LINE__);
+            return angle::Result::Stop;
+        }
+        alignedDstOffset -= dstStride;
+        alignedSrcOffset -= srcStride;
+        alignedSrcLength += srcStride;
     }
 
+    checkedDstOffset = alignedDstOffset;
+    checkedSrcOffset = alignedSrcOffset;
+    checkedSrcLength = alignedSrcLength;
+
     // Adjust length
-    if (dirtyRange.high() < static_cast<VkDeviceSize>(bufferVk->getSize()))
+    if (dirtyRange.high() < srcBufferSize)
     {
-        srcLength = dirtyRange.high() - srcOffset;
+        if (dirtyRange.high() < checkedSrcOffset.ValueOrDie())
+        {
+            checkedSrcLength = 0;
+        }
+        else
+        {
+            checkedSrcLength = static_cast<GLint64>(dirtyRange.high()) - checkedSrcOffset;
+        }
+    }
+
+    if (!checkedSrcLength.IsValid())
+    {
+        contextVk->handleError(VK_ERROR_OUT_OF_DEVICE_MEMORY, __FILE__, ANGLE_FUNCTION, __LINE__);
+        return angle::Result::Stop;
     }
 
     // Calculate numVertices to convert
-    size_t numVertices = GetVertexCountForRange(srcLength, srcFormatSize, srcStride);
+    size_t numVertices =
+        GetVertexCountForRange(checkedSrcLength.ValueOrDie(), srcFormatSize, srcStride);
 
-    *numVerticesOut = static_cast<uint32_t>(numVertices);
-    *srcOffsetOut   = static_cast<uint32_t>(srcOffset);
-    *dstOffsetOut   = static_cast<uint32_t>(dstOffset);
+    angle::CheckedNumeric<uint32_t> checkedNumVerticesOut = numVertices;
+    angle::CheckedNumeric<uint32_t> checkedSrcOffsetOut   = checkedSrcOffset;
+    angle::CheckedNumeric<uint32_t> checkedDstOffsetOut   = checkedDstOffset;
+
+    if (!checkedNumVerticesOut.IsValid() || !checkedSrcOffsetOut.IsValid() ||
+        !checkedDstOffsetOut.IsValid())
+    {
+        contextVk->handleError(VK_ERROR_OUT_OF_DEVICE_MEMORY, __FILE__, ANGLE_FUNCTION, __LINE__);
+        return angle::Result::Stop;
+    }
+
+    *numVerticesOut = checkedNumVerticesOut.ValueOrDie();
+    *srcOffsetOut   = checkedSrcOffsetOut.ValueOrDie();
+    *dstOffsetOut   = checkedDstOffsetOut.ValueOrDie();
+
+    return angle::Result::Continue;
 }
 }  // anonymous namespace
 
@@ -785,9 +859,9 @@ angle::Result VertexArrayVk::convertVertexBufferGPU(ContextVk *contextVk,
             }
 
             uint32_t srcOffset, dstOffset, numVertices;
-            CalculateOffsetAndVertexCountForDirtyRange(srcBuffer, conversion, srcFormat, dstFormat,
-                                                       dirtyRange, &srcOffset, &dstOffset,
-                                                       &numVertices);
+            ANGLE_TRY(CalculateOffsetAndVertexCountForDirtyRange(
+                contextVk, srcBuffer, conversion, srcFormat, dstFormat, dirtyRange, &srcOffset,
+                &dstOffset, &numVertices));
             if (params.vertexCount == 0)
             {
                 params.vertexCount = numVertices;
@@ -858,9 +932,9 @@ angle::Result VertexArrayVk::convertVertexBufferCPU(ContextVk *contextVk,
             // Use numVertices instead of maxNumVertices to calculate bytesToCopy to avoid buffer
             // overrun.
             uint32_t srcOffset, dstOffset, numVertices;
-            CalculateOffsetAndVertexCountForDirtyRange(srcBuffer, conversion, srcFormat, dstFormat,
-                                                       dirtyRange, &srcOffset, &dstOffset,
-                                                       &numVertices);
+            ANGLE_TRY(CalculateOffsetAndVertexCountForDirtyRange(
+                contextVk, srcBuffer, conversion, srcFormat, dstFormat, dirtyRange, &srcOffset,
+                &dstOffset, &numVertices));
             ASSERT(numVertices <= maxNumVertices);
 
             if (numVertices > 0)
