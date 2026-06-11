@@ -632,6 +632,8 @@ angle::Result ProgramInfo::initProgram(vk::ErrorContext *context,
     options.isTransformFeedbackEmulated = context->getFeatures().emulateTransformFeedback.enabled;
     options.isMultisampledFramebufferFetch =
         optionBits.multiSampleFramebufferFetch && shaderType == gl::ShaderType::Fragment;
+    options.multisampledInputAttachments =
+        gl::AttachmentsMask(optionBits.multisampledInputAttachments);
     options.enableSampleShading = optionBits.enableSampleShading;
     options.removeDepthInput =
         optionBits.removeDepthInput && shaderType == gl::ShaderType::Fragment;
@@ -1505,6 +1507,36 @@ ProgramTransformOptions ProgramExecutableVk::getTransformOptions(
         mExecutable->usesColorFramebufferFetch() || hasDepthStencilFramebufferFetch;
     const bool isMultisampled                    = drawFrameBuffer->getSamples() > 1;
     transformOptions.multiSampleFramebufferFetch = hasFramebufferFetch && isMultisampled;
+
+    if (transformOptions.multiSampleFramebufferFetch)
+    {
+        uint16_t multisampledAttachments = 0;
+        if (drawFrameBuffer->getDepthStencilRenderTarget() != nullptr)
+        {
+            const RenderTargetVk *dsRT = drawFrameBuffer->getDepthStencilRenderTarget();
+            if (dsRT->getImageForRenderPass().getSamples() > 1)
+            {
+                if (mExecutable->usesDepthFramebufferFetch())
+                {
+                    multisampledAttachments |= (1 << vk::kUnpackedDepthIndex);
+                }
+                if (mExecutable->usesStencilFramebufferFetch())
+                {
+                    multisampledAttachments |= (1 << vk::kUnpackedStencilIndex);
+                }
+            }
+        }
+
+        for (size_t colorIndex : mExecutable->getFragmentInoutIndices())
+        {
+            const RenderTargetVk *colorRT = drawFrameBuffer->getColorDrawRenderTarget(colorIndex);
+            if (colorRT->getImageForRenderPass().getSamples() > 1)
+            {
+                multisampledAttachments |= (1 << colorIndex);
+            }
+        }
+        transformOptions.multisampledInputAttachments = multisampledAttachments;
+    }
     transformOptions.enableSampleShading =
         contextVk->getState().isSampleShadingEnabled() && isMultisampled;
     transformOptions.removeDepthInput =

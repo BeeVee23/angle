@@ -4776,6 +4776,50 @@ TEST_P(MSRTTES3Test, UnresolveWithAndWithoutStencil)
     EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::white);
 }
 
+// Test that framebuffer fetch works with GL_EXT_multisampled_render_to_texture.
+TEST_P(MSRTTES3Test, FramebufferFetch)
+{
+    ANGLE_SKIP_TEST_IF(!EnsureGLExtensionEnabled("GL_EXT_multisampled_render_to_texture"));
+    ANGLE_SKIP_TEST_IF(!EnsureGLExtensionEnabled("GL_EXT_shader_framebuffer_fetch"));
+
+    // Set up FBO with multisampled render to texture color attachment
+    GLTexture texture;
+    glBindTexture(GL_TEXTURE_2D, texture);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, 16, 16, 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
+
+    GLFramebuffer fbo;
+    glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+    glFramebufferTexture2DMultisampleEXT(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D,
+                                         texture, 0, 4);
+    ASSERT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
+
+    // Clear color to red
+    glClearColor(1.0f, 0.0f, 0.0f, 1.0f);
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    // Program with framebuffer fetch.
+    // It reads the current color and adds green to it.
+    // Red (1,0,0,1) + Green (0,1,0,0) = Yellow (1,1,0,1).
+    const char kFS[] =
+        "#version 300 es\n"
+        "#extension GL_EXT_shader_framebuffer_fetch : require\n"
+        "layout(location = 0) inout highp vec4 oColor;\n"
+        "void main()\n"
+        "{\n"
+        "    oColor.g += 1.0;\n"
+        "}\n";
+
+    ANGLE_GL_PROGRAM(program, essl3_shaders::vs::Simple(), kFS);
+    glUseProgram(program);
+
+    // Draw quad to trigger framebuffer fetch
+    drawQuad(program, essl3_shaders::PositionAttrib(), 0.0f);
+    ASSERT_GL_NO_ERROR();
+
+    // Verify result (should be yellow)
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::yellow);
+}
+
 ANGLE_INSTANTIATE_TEST_COMBINE_1(
     MSRTTTest,
     PrintToStringParamName,

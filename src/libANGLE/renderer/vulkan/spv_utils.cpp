@@ -2742,6 +2742,7 @@ class SpirvMultisampleTransformer final : angle::NonCopyable
     }
 
     void init(size_t indexBound);
+    void prepass(const spirv::Blob &blob);
 
     void visitDecorate(spirv::IdRef id,
                        spv::Decoration decoration,
@@ -2788,6 +2789,9 @@ class SpirvMultisampleTransformer final : angle::NonCopyable
                                           spirv::Blob *blobOut);
 
     TransformationState transformImageRead(const uint32_t *instruction, spirv::Blob *blobOut);
+    TransformationState transformLoad(spirv::IdResultType typeId,
+                                      spirv::IdResult id,
+                                      spirv::IdRef pointerId);
 
   private:
     void visitVarying(gl::ShaderType shaderType, spirv::IdRef id, spv::StorageClass storageClass);
@@ -2807,11 +2811,121 @@ class SpirvMultisampleTransformer final : angle::NonCopyable
         std::vector<bool> skipMemberSampleDecoration;
     };
     std::vector<VaryingInfo> mVaryingInfoById;
+
+    std::vector<spirv::IdRef> mPointerToTypeMap;
+    std::vector<spirv::IdRef> mImageTypeToVarMap;
+    std::vector<spirv::IdRef> mLoadIdToVarMap;
 };
 
 void SpirvMultisampleTransformer::init(size_t indexBound)
 {
     mVaryingInfoById.resize(indexBound);
+    mPointerToTypeMap.resize(indexBound);
+    mImageTypeToVarMap.resize(indexBound);
+    mLoadIdToVarMap.resize(indexBound);
+}
+
+void SpirvMultisampleTransformer::prepass(const spirv::Blob &blob)
+{
+    if (!mOptions.isMultisampledFramebufferFetch)
+    {
+        return;
+    }
+
+    size_t wordIndex = spirv::kHeaderIndexInstructions;
+    while (wordIndex < blob.size())
+    {
+        const uint32_t *instruction = &blob[wordIndex];
+        uint32_t wordCount          = instruction[0] >> spv::WordCountShift;
+        spv::Op opCode              = static_cast<spv::Op>(instruction[0] & spv::OpCodeMask);
+
+        if (opCode == spv::OpFunction)
+        {
+            break;
+        }
+
+        switch (opCode)
+        {
+            case spv::OpTypePointer:
+            {
+                spirv::IdResult id;
+                spv::StorageClass storageClass;
+                spirv::IdRef typeId;
+                spirv::ParseTypePointer(instruction, &id, &storageClass, &typeId);
+
+                ASSERT(id < mPointerToTypeMap.size());
+                mPointerToTypeMap[id] = typeId;
+                break;
+            }
+            case spv::OpVariable:
+            {
+                spirv::IdResultType typeId;
+                spirv::IdResult id;
+                spv::StorageClass storageClass;
+                spirv::ParseVariable(instruction, &typeId, &id, &storageClass, nullptr);
+
+                constexpr uint32_t kMaxColorAttachments = 8;
+                bool isInputAttachment                  = false;
+                if (id == sh::vk::spirv::kIdDepthInputAttachment ||
+                    id == sh::vk::spirv::kIdStencilInputAttachment)
+                {
+                    isInputAttachment = true;
+                }
+                else if (id >= sh::vk::spirv::kIdInputAttachment0 &&
+                         id < sh::vk::spirv::kIdInputAttachment0 + kMaxColorAttachments)
+                {
+                    isInputAttachment = true;
+                }
+
+                if (isInputAttachment)
+                {
+                    ASSERT(typeId < mPointerToTypeMap.size());
+                    spirv::IdRef imageTypeId = mPointerToTypeMap[typeId];
+                    if (imageTypeId.valid())
+                    {
+                        ASSERT(imageTypeId < mImageTypeToVarMap.size());
+                        mImageTypeToVarMap[imageTypeId] = id;
+                    }
+                }
+                break;
+            }
+            default:
+                break;
+        }
+
+        wordIndex += wordCount;
+    }
+}
+
+TransformationState SpirvMultisampleTransformer::transformLoad(spirv::IdResultType typeId,
+                                                               spirv::IdResult id,
+                                                               spirv::IdRef pointerId)
+{
+    if (!mOptions.isMultisampledFramebufferFetch)
+    {
+        return TransformationState::Unchanged;
+    }
+
+    constexpr uint32_t kMaxColorAttachments = 8;
+    bool isInputAttachment                  = false;
+    if (pointerId == sh::vk::spirv::kIdDepthInputAttachment ||
+        pointerId == sh::vk::spirv::kIdStencilInputAttachment)
+    {
+        isInputAttachment = true;
+    }
+    else if (pointerId >= sh::vk::spirv::kIdInputAttachment0 &&
+             pointerId < sh::vk::spirv::kIdInputAttachment0 + kMaxColorAttachments)
+    {
+        isInputAttachment = true;
+    }
+
+    if (isInputAttachment)
+    {
+        ASSERT(id < mLoadIdToVarMap.size());
+        mLoadIdToVarMap[id] = pointerId;
+    }
+
+    return TransformationState::Unchanged;
 }
 
 TransformationState SpirvMultisampleTransformer::transformImageRead(const uint32_t *instruction,
@@ -2838,6 +2952,36 @@ TransformationState SpirvMultisampleTransformer::transformImageRead(const uint32
 
     spirv::ParseImageRead(instruction, &idResultType, &idResult, &image, &coordinate,
                           &imageOperands, &imageOperandIdsList);
+
+    bool isMultisampled = false;
+    if (image < mLoadIdToVarMap.size())
+    {
+        spirv::IdRef varId = mLoadIdToVarMap[image];
+        if (varId.valid())
+        {
+            if (varId == sh::vk::spirv::kIdDepthInputAttachment)
+            {
+                isMultisampled =
+                    mOptions.multisampledInputAttachments.test(vk::kUnpackedDepthIndex);
+            }
+            else if (varId == sh::vk::spirv::kIdStencilInputAttachment)
+            {
+                isMultisampled =
+                    mOptions.multisampledInputAttachments.test(vk::kUnpackedStencilIndex);
+            }
+            else if (varId >= sh::vk::spirv::kIdInputAttachment0 &&
+                     varId < sh::vk::spirv::kIdInputAttachment0 + 8)
+            {
+                uint32_t index = varId - sh::vk::spirv::kIdInputAttachment0;
+                isMultisampled = mOptions.multisampledInputAttachments.test(index);
+            }
+        }
+    }
+
+    if (!isMultisampled)
+    {
+        return TransformationState::Unchanged;
+    }
 
     ASSERT(ID::Int.valid());
 
@@ -2908,7 +3052,32 @@ TransformationState SpirvMultisampleTransformer::transformTypeImage(const uint32
         return TransformationState::Unchanged;
     }
 
-    ms = spirv::LiteralInteger(1);
+    bool isMultisampled = false;
+    if (idResult < mImageTypeToVarMap.size())
+    {
+        spirv::IdRef varId = mImageTypeToVarMap[idResult];
+        if (varId.valid())
+        {
+            if (varId == sh::vk::spirv::kIdDepthInputAttachment)
+            {
+                isMultisampled =
+                    mOptions.multisampledInputAttachments.test(vk::kUnpackedDepthIndex);
+            }
+            else if (varId == sh::vk::spirv::kIdStencilInputAttachment)
+            {
+                isMultisampled =
+                    mOptions.multisampledInputAttachments.test(vk::kUnpackedStencilIndex);
+            }
+            else if (varId >= sh::vk::spirv::kIdInputAttachment0 &&
+                     varId < sh::vk::spirv::kIdInputAttachment0 + 8)
+            {
+                uint32_t index = varId - sh::vk::spirv::kIdInputAttachment0;
+                isMultisampled = mOptions.multisampledInputAttachments.test(index);
+            }
+        }
+    }
+
+    ms = spirv::LiteralInteger(isMultisampled ? 1 : 0);
     spirv::WriteTypeImage(blobOut, idResult, sampledType, dim, depth, arrayed, ms, sampled,
                           imageFormat, nullptr);
 
@@ -4062,6 +4231,7 @@ void SpirvTransformer::resolveVariableIds()
     if (mOptions.isMultisampledFramebufferFetch || mOptions.enableSampleShading)
     {
         mMultisampleTransformer.init(indexBound);
+        mMultisampleTransformer.prepass(mSpirvBlobIn);
     }
     if (mOptions.shaderType == gl::ShaderType::Fragment)
     {
@@ -4876,17 +5046,23 @@ TransformationState SpirvTransformer::transformExtInst(const uint32_t *instructi
 
 TransformationState SpirvTransformer::transformLoad(const uint32_t *instruction)
 {
-    if (!mOptions.removeDepthInput && !mOptions.removeStencilInput)
-    {
-        return TransformationState::Unchanged;
-    }
-
     spirv::IdResultType typeId;
     spirv::IdResult id;
     spirv::IdRef pointerId;
     ParseLoad(instruction, &typeId, &id, &pointerId, nullptr);
 
-    return mDepthStencilInputRemover.transformLoad(typeId, id, pointerId, mSpirvBlobOut);
+    TransformationState state = TransformationState::Unchanged;
+    if (mOptions.removeDepthInput || mOptions.removeStencilInput)
+    {
+        state = mDepthStencilInputRemover.transformLoad(typeId, id, pointerId, mSpirvBlobOut);
+    }
+
+    if (state == TransformationState::Unchanged)
+    {
+        state = mMultisampleTransformer.transformLoad(typeId, id, pointerId);
+    }
+
+    return state;
 }
 
 TransformationState SpirvTransformer::transformTypeStruct(const uint32_t *instruction)
