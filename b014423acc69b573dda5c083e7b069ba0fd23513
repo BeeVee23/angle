@@ -69,6 +69,24 @@
       "parentUuid": "a14db56c_c3b6bf84",
       "revId": "b014423acc69b573dda5c083e7b069ba0fd23513",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1713a95d_8c5e0234",
+        "filename": "src/libANGLE/validationESEXT.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2002,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-11T13:48:02Z",
+      "side": 1,
+      "message": "Acknowledged, though technically another validate function could make sure blend isn\u0027t _enabled_ when PLS is already active.",
+      "parentUuid": "c0afa774_9485451c",
+      "revId": "b014423acc69b573dda5c083e7b069ba0fd23513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
