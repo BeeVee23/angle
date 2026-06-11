@@ -247,6 +247,63 @@ TEST_F(HLSLOutputTest, SameNameArray)
     EXPECT_TRUE(m[0].str() != m[1].str());
 }
 
+// Test that a uniform block whose only field is a large array of a struct that contains a matrix
+// type that does not pack into full registers is translated to a cbuffer rather than a
+// StructuredBuffer. The std140 stride for such a struct does not match the natural HLSL struct
+// size, so the StructuredBuffer translation cannot be used.
+TEST_F(HLSLOutputTest, StructuredBufferFallbackForStructWithNonFullRegisterMatrix)
+{
+    constexpr char shaderString[] = R"(#version 300 es
+precision highp float;
+struct S
+{
+    vec4 a;
+    mat3 b;
+};
+layout(std140) uniform Block
+{
+    S buf[50];
+};
+out vec4 my_FragColor;
+void main()
+{
+    my_FragColor = buf[0].a + vec4(buf[1].b[0], 0.0);
+})";
+
+    ShCompileOptions compileOptions                             = {};
+    compileOptions.allowTranslateUniformBlockToStructuredBuffer = true;
+    compile(shaderString, compileOptions);
+    EXPECT_FALSE(foundInCode("StructuredBuffer"));
+    EXPECT_TRUE(foundInCode("cbuffer Block"));
+}
+
+// Test that a uniform block whose only field is a large array of a struct whose fields all pack
+// into full registers is still translated to a StructuredBuffer.
+TEST_F(HLSLOutputTest, StructuredBufferForStructWithFullRegisterFields)
+{
+    constexpr char shaderString[] = R"(#version 300 es
+precision highp float;
+struct S
+{
+    vec4 a;
+    mat4 b;
+};
+layout(std140) uniform Block
+{
+    S buf[50];
+};
+out vec4 my_FragColor;
+void main()
+{
+    my_FragColor = buf[0].a + buf[1].b[0];
+})";
+
+    ShCompileOptions compileOptions                             = {};
+    compileOptions.allowTranslateUniformBlockToStructuredBuffer = true;
+    compile(shaderString, compileOptions);
+    EXPECT_TRUE(foundInCode("StructuredBuffer"));
+}
+
 // Test that passing a non-struct member of a std140 structure to a function won't trigger the
 // struct mapping.
 TEST_F(HLSLOutputTest, NonStructMemberAsFunctionArgument)
