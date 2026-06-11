@@ -1739,6 +1739,9 @@ TEST_P(ClearTest, ChangeFramebufferAttachmentFromRGBAtoRGB)
 
     // http://anglebug.com/40644765
     ANGLE_SKIP_TEST_IF(IsMac() && IsDesktopOpenGL() && IsIntel());
+    // The staged clear will make final color white, which is expected
+    ANGLE_SKIP_TEST_IF(
+        getEGLWindow()->isFeatureEnabled(Feature::InitializeColorAttachmentWithWhite));
 
     ANGLE_GL_PROGRAM(program, angle::essl1_shaders::vs::Simple(),
                      angle::essl1_shaders::fs::UniformColor());
