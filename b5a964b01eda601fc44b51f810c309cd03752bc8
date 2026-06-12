@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ba4ea57_ef842a7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-06-12T21:47:29Z",
+      "side": 1,
+      "message": "PTAL\n\nConsistency between the old and new specs was confirmed with a script that only allowed the expected trailing slash change for `module_name` and the expected test renames (for the various perf tests that are really used as smoke tests).",
+      "revId": "b5a964b01eda601fc44b51f810c309cd03752bc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
