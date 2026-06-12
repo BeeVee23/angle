@@ -16,6 +16,24 @@
       "message": "IIRC, this is not needed on D3D11 because it guarantees OOB safety. Write ops to non-existing outputs should be no-ops.",
       "revId": "d7117215e494f476f79d20b67bc8894a024fb1bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bca48ff0_4188515e",
+        "filename": "src/libANGLE/renderer/d3d/ShaderD3D.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-12T19:43:36Z",
+      "side": 1,
+      "message": "I checked with Geoff, it\u0027s not a big deal to put it anyway. Otherwise I have little idea / interest in trying to add the clamp for gl_FragData only for this use case.\n\nI\u0027m not sure using of gl_SecondaryFragDataEXT is the only problem on HLSL by the way. If I do this:\n\n```\nfor (i \u003d 0 to 100)\n    gl_FragData[i] \u003d ...\n```\n\nIs HLSL making sure that `i` is made in bounds?",
+      "parentUuid": "0c4f5a58_a59dc8cf",
+      "revId": "d7117215e494f476f79d20b67bc8894a024fb1bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
