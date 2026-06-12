@@ -169,6 +169,24 @@
       "parentUuid": "f231d1d9_0025086f",
       "revId": "64ca9130b9d6b0f2e36ccf9e8e507b136d0224d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c001e26_db8569f8",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6277,
+      "author": {
+        "id": 1398953
+      },
+      "writtenOn": "2026-06-12T22:02:06Z",
+      "side": 1,
+      "message": "i also disabled the test for 32bit system to avoid the unstableness on 32bit system due to large allocations. but as mentioned above, because of the current angle 1gb limit and driver limit, the test is only exiting with GL_OUT_OF_MEMORY for all current setup (meaning the pixel verification path is not reached under normal conditions today.), it is more for future safety in case we increase the limit for angle, and driver also increases the limit. i am not sure if this is the standard way to handle such edge cases though. let me know if you prefer not adding this unit test since this could cause more maintenance trouble, and i am totally ok of removing it. :)",
+      "parentUuid": "88523d1a_b2dbe98a",
+      "revId": "64ca9130b9d6b0f2e36ccf9e8e507b136d0224d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
