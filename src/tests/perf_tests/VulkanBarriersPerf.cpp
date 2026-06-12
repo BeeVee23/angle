@@ -7,6 +7,8 @@
 //   Performance tests for ANGLE's Vulkan backend w.r.t barrier efficiency.
 //
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -88,13 +90,13 @@ class VulkanBarriersPerfBenchmark : public ANGLERenderTest,
     GLint mSamplerLoc;
 
     // Texture handles
-    GLTexture mTextures[4];
+    std::array<GLTexture, 4> mTextures;
 
     // Uniform buffer handles
-    GLBuffer mUniformBuffers[2];
+    std::array<GLBuffer, 2> mUniformBuffers;
 
     // Framebuffer handles
-    GLFramebuffer mFbos[2];
+    std::array<GLFramebuffer, 2> mFbos;
 
     // Buffer handle
     GLBuffer mVertexBuffer;

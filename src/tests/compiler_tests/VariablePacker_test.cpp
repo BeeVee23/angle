@@ -4,6 +4,8 @@
 // found in the LICENSE file.
 //
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -18,7 +20,7 @@
 namespace
 {
 
-static sh::GLenum types[] = {
+static auto types = std::to_array<sh::GLenum>({
     GL_FLOAT_MAT4,                     // 0
     GL_FLOAT_MAT2,                     // 1
     GL_FLOAT_VEC4,                     // 2
@@ -61,10 +63,11 @@ static sh::GLenum types[] = {
     GL_UNSIGNED_INT_SAMPLER_CUBE,      // 39
     GL_UNSIGNED_INT_SAMPLER_3D,        // 40
     GL_UNSIGNED_INT_SAMPLER_2D_ARRAY,  // 41
-};
+});
 
-static sh::GLenum nonSqMatTypes[] = {GL_FLOAT_MAT2x3, GL_FLOAT_MAT2x4, GL_FLOAT_MAT3x2,
-                                     GL_FLOAT_MAT3x4, GL_FLOAT_MAT4x2, GL_FLOAT_MAT4x3};
+static auto nonSqMatTypes =
+    std::to_array<sh::GLenum>({GL_FLOAT_MAT2x3, GL_FLOAT_MAT2x4, GL_FLOAT_MAT3x2, GL_FLOAT_MAT3x4,
+                               GL_FLOAT_MAT4x2, GL_FLOAT_MAT4x3});
 
 // Creates either a single variable or an array variable depending on numVars.
 sh::ShaderVariable CreateShaderVariable(sh::GLenum type, int numVars)

@@ -6,6 +6,8 @@
 
 // StateManagerGL.h: Defines a class for caching applied OpenGL state
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -3016,8 +3018,8 @@ void StateManagerGL::get(GLenum name, bool *value)
 template <>
 void StateManagerGL::get(GLenum name, std::array<bool, 4> *values)
 {
-    GLboolean v[4];
-    get(name, v);
+    std::array<GLboolean, 4> v;
+    get(name, v.data());
     for (size_t i = 0; i < 4; i++)
     {
         (*values)[i] = (v[i] == GL_TRUE);

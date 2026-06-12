@@ -7,6 +7,8 @@
 //    Implements the class methods for Renderer.
 //
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -1913,7 +1915,7 @@ VkResult RetrieveDeviceLostInfoFromDevice(VkDevice device,
                                           VkPhysicalDeviceFaultFeaturesEXT faultFeatures)
 {
     // For VkDeviceFaultAddressTypeEXT in VK_EXT_device_fault
-    constexpr const char *kDeviceFaultAddressTypeMessage[] = {
+    constexpr auto kDeviceFaultAddressTypeMessage = std::to_array<const char *>({
         "None",
         "InvalidRead",
         "InvalidWrite",
@@ -1921,7 +1923,7 @@ VkResult RetrieveDeviceLostInfoFromDevice(VkDevice device,
         "InstructionPointerUnknown",
         "InstructionPointerInvalid",
         "InstructionPointerFault",
-    };
+    });
 
     // At first, the data regarding the number of faults is collected, so the proper allocations can
     // be made to store the incoming data.

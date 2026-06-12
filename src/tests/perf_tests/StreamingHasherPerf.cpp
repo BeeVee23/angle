@@ -7,6 +7,8 @@
 //   Performance benchmark for streaming hashers
 //
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -104,7 +106,8 @@ void StreamingHasherPerfTest<T>::step()
 
 using TestTypes = Types<angle::base::SecureHashAlgorithm, angle::StreamingHasher>;
 
-constexpr const char *kTestTypeNames[] = {"SecureHashAlgorithm", "StreamingHasher"};
+constexpr auto kTestTypeNames =
+    std::to_array<const char *>({"SecureHashAlgorithm", "StreamingHasher"});
 
 class StreamingHasherNames
 {

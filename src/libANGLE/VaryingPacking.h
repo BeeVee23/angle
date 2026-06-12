@@ -12,6 +12,8 @@
 #ifndef LIBANGLE_VARYINGPACKING_H_
 #define LIBANGLE_VARYINGPACKING_H_
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -251,7 +253,7 @@ class VaryingPacking final : angle::NonCopyable
         bool &operator[](unsigned int index) { return data[index]; }
         bool operator[](unsigned int index) const { return data[index]; }
 
-        bool data[4];
+        std::array<bool, 4> data;
     };
 
     Register &operator[](unsigned int index) { return mRegisterMap[index]; }

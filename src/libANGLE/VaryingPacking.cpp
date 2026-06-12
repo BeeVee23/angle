@@ -9,6 +9,8 @@
 //   allocation list for the D3D renderer.
 //
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -429,9 +431,9 @@ bool VaryingPacking::packVaryingIntoRegisterMap(PackMode packMode,
     // first. Each variable is placed in the column that leaves the least amount of space in the
     // column and aligned to the lowest available rows within that column."
     ASSERT(varyingColumns == 1);
-    unsigned int contiguousSpace[4]     = {0};
-    unsigned int bestContiguousSpace[4] = {0};
-    unsigned int totalSpace[4]          = {0};
+    std::array<unsigned int, 4> contiguousSpace     = {0};
+    std::array<unsigned int, 4> bestContiguousSpace = {0};
+    std::array<unsigned int, 4> totalSpace          = {0};
 
     for (unsigned int row = 0; row < maxVaryingVectors; ++row)
     {

@@ -11,6 +11,8 @@
 #ifndef LIBANGLE_RENDERER_VULKAN_VK_CACHE_UTILS_H_
 #define LIBANGLE_RENDERER_VULKAN_VK_CACHE_UTILS_H_
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -513,7 +515,7 @@ static_assert(kPackedAttribDescSize == 4, "Size mismatch");
 
 struct PackedVertexInputAttributes final
 {
-    PackedAttribDesc attribs[gl::MAX_VERTEX_ATTRIBS];
+    std::array<PackedAttribDesc, gl::MAX_VERTEX_ATTRIBS> attribs;
 
     // Component type of the corresponding input in the program.  Used to adjust the format if
     // necessary.  Takes values from gl::ComponentType.
@@ -667,7 +669,7 @@ static_assert(kPackedColorBlendAttachmentStateSize == 4, "Size check failed");
 struct PackedColorBlendState final
 {
     uint8_t colorWriteMaskBits[gl::IMPLEMENTATION_MAX_DRAW_BUFFERS / 2];
-    PackedColorBlendAttachmentState attachments[gl::IMPLEMENTATION_MAX_DRAW_BUFFERS];
+    std::array<PackedColorBlendAttachmentState, gl::IMPLEMENTATION_MAX_DRAW_BUFFERS> attachments;
 };
 
 constexpr size_t kPackedColorBlendStateSize = sizeof(PackedColorBlendState);

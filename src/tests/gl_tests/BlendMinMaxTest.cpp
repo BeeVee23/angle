@@ -4,6 +4,7 @@
 // found in the LICENSE file.
 //
 
+#include <array>
 #include "test_utils/ANGLETest.h"
 
 #ifdef UNSAFE_BUFFERS_BUILD
@@ -33,7 +34,7 @@ class BlendMinMaxTest : public ANGLETest<>
 
     struct Color
     {
-        float values[4];
+        std::array<float, 4> values;
     };
 
     static float getExpected(bool blendMin, float curColor, float prevColor)
@@ -57,7 +58,7 @@ class BlendMinMaxTest : public ANGLETest<>
         }
 
         const size_t colorCount = 128;
-        Color colors[colorCount];
+        std::array<Color, colorCount> colors;
         for (size_t i = 0; i < colorCount; i++)
         {
             for (size_t j = 0; j < 4; j++)
@@ -67,7 +68,7 @@ class BlendMinMaxTest : public ANGLETest<>
             }
         }
 
-        float prevColor[4];
+        std::array<float, 4> prevColor;
         for (size_t i = 0; i < colorCount; i++)
         {
             const Color &color = colors[i];
@@ -83,8 +84,8 @@ class BlendMinMaxTest : public ANGLETest<>
             float pixel[4];
             if (type == GL_UNSIGNED_BYTE)
             {
-                GLubyte ubytePixel[4];
-                glReadPixels(0, 0, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, ubytePixel);
+                std::array<GLubyte, 4> ubytePixel;
+                glReadPixels(0, 0, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, ubytePixel.data());
                 for (size_t componentIdx = 0; componentIdx < ArraySize(pixel); componentIdx++)
                 {
                     pixel[componentIdx] = ubytePixel[componentIdx] / 255.0f;
@@ -119,7 +120,7 @@ class BlendMinMaxTest : public ANGLETest<>
                 }
             }
 
-            memcpy(prevColor, pixel, sizeof(pixel));
+            memcpy(prevColor.data(), pixel, sizeof(pixel));
         }
     }
 

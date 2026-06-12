@@ -7,6 +7,8 @@
 //   Tests that malformed shaders fail compilation, and that correct shaders pass compilation.
 //
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -4019,7 +4021,7 @@ TEST_F(ComputeShaderValidationTest, InvalidEarlyFragmentTests)
 // Test that layout(x) in; only accepts x=early_fragment_tests.
 TEST_F(FragmentShaderValidationTest, NothingButEarlyFragmentTestsWithInWithoutVariableDecl)
 {
-    const char *noValueQualifiers[] = {
+    auto noValueQualifiers = std::to_array<const char *>({
         "shared",      "packed",
         "std140",      "std430",
         "row_major",   "col_major",
@@ -4034,12 +4036,20 @@ TEST_F(FragmentShaderValidationTest, NothingButEarlyFragmentTestsWithInWithoutVa
         "lines",       "lines_adjacency",
         "triangles",   "triangles_adjacency",
         "line_strip",  "triangle_strip",
-    };
+    });
 
-    const char *withValueQualifiers[] = {
-        "location",     "binding",   "offset",      "local_size_x", "local_size_y",
-        "local_size_z", "num_views", "invocations", "max_vertices", "index",
-    };
+    auto withValueQualifiers = std::to_array<const char *>({
+        "location",
+        "binding",
+        "offset",
+        "local_size_x",
+        "local_size_y",
+        "local_size_z",
+        "num_views",
+        "invocations",
+        "max_vertices",
+        "index",
+    });
 
     constexpr char kShaderStringPre[] =
         R"(#version 310 es

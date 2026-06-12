@@ -5,6 +5,8 @@
 //
 // AstcDecompressorTestUtils.h: Utility functions for ASTC decompression tests
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -30,7 +32,7 @@ std::vector<Rgba> makeCheckerboard(int width, int height)
 
     const Rgba white    = {0xFF, 0xFF, 0xFF, 0xFF};
     const Rgba black    = {0, 0, 0, 0xFF};
-    const Rgba colors[] = {white, black};
+    const auto colors   = std::to_array<Rgba>({white, black});
 
     std::vector<Rgba> result;
     result.reserve(width * height);

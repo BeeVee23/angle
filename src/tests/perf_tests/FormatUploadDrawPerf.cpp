@@ -7,6 +7,8 @@
 //   Performance of texture upload and draw using various formats.
 //
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -29,11 +31,11 @@ enum class TestedFormat
     RGB565,
 };
 
-constexpr const char *kTestedFormatString[] = {
+constexpr auto kTestedFormatString = std::to_array<const char *>({
     "rgba8",
     "rgb8",
     "rgb565",
-};
+});
 
 template <typename E>
 constexpr auto ToUnderlying(E e) noexcept

@@ -8,6 +8,8 @@
 //   This extension allows rendering to a framebuffer that has different
 //   sample counts for different render buffers (stencil, depth, color)
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -193,7 +195,7 @@ TEST_P(CHROMIUMFramebufferMixedSamplesTest, CoverageModulation)
     }
     static const float kBlue[]  = {0.0f, 0.0f, 1.0f, 1.0f};
     static const float kGreen[] = {0.0f, 1.0f, 0.0f, 1.0f};
-    std::unique_ptr<uint8_t[]> results[3];
+    std::array<std::unique_ptr<uint8_t[]>, 3> results;
     const GLint kResultSize = kWidth * kHeight * 4;
 
     for (int pass = 0; pass < 3; ++pass)
@@ -238,7 +240,7 @@ TEST_P(CHROMIUMFramebufferMixedSamplesTest, MultisampleStencilEffective)
     static const float kBlue[]  = {0.0f, 0.0f, 1.0f, 1.0f};
     static const float kGreen[] = {0.0f, 1.0f, 0.0f, 1.0f};
 
-    std::unique_ptr<uint8_t[]> results[3];
+    std::array<std::unique_ptr<uint8_t[]>, 3> results;
     const GLint kResultSize = kWidth * kHeight * 4;
 
     for (int pass = 0; pass < 3; ++pass)

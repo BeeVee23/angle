@@ -4,6 +4,8 @@
 // found in the LICENSE file.
 //
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -130,7 +132,7 @@ TEST(ImageIndexTest, Iterator2DArray)
 
 TEST(ImageIndexTest, LayerIterator2DArray)
 {
-    GLsizei layerCounts[] = {1, 3, 5, 2};
+    auto layerCounts = std::to_array<GLsizei>({1, 3, 5, 2});
 
     ASSERT_GE(0, minMip);
     ASSERT_EQ(ArraySize(layerCounts), static_cast<size_t>(maxMip));

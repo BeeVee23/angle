@@ -7,6 +7,8 @@
 //   Tests for indexed draws.
 //
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -170,8 +172,8 @@ TEST_P(DrawElementsTest, LineLoopTriangles)
     GLint posLocation = glGetAttribLocation(programDrawRed, essl3_shaders::PositionAttrib());
     ASSERT_NE(-1, posLocation);
 
-    GLVertexArray vertexArray[2];
-    GLBuffer vertexBuffer[2];
+    std::array<GLVertexArray, 2> vertexArray;
+    std::array<GLBuffer, 2> vertexBuffer;
 
     glBindVertexArray(vertexArray[0]);
 
@@ -231,8 +233,8 @@ TEST_P(DrawElementsTest, LineLoopTriangles2)
     GLint posLocation = glGetAttribLocation(programDrawRed, essl3_shaders::PositionAttrib());
     ASSERT_NE(-1, posLocation);
 
-    GLVertexArray vertexArray[2];
-    GLBuffer vertexBuffer[2];
+    std::array<GLVertexArray, 2> vertexArray;
+    std::array<GLBuffer, 2> vertexBuffer;
 
     GLBuffer indexBuffer;
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, indexBuffer);

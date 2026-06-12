@@ -46,7 +46,7 @@ enum class MemoryAllocationType
     EnumCount   = InvalidEnum,
 };
 
-constexpr const char *kMemoryAllocationTypeMessage[] = {
+constexpr auto kMemoryAllocationTypeMessage = std::to_array<const char *>({
     "Unspecified",
     "ImageExternal",
     "OffscreenSurfaceAttachmentImage",
@@ -61,7 +61,7 @@ constexpr const char *kMemoryAllocationTypeMessage[] = {
     "BufferExternal",
     "ImplicitYuvTargetImage",
     "Invalid",
-};
+});
 constexpr const uint32_t kMemoryAllocationTypeCount =
     static_cast<uint32_t>(MemoryAllocationType::EnumCount);
 

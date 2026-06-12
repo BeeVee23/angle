@@ -7,6 +7,8 @@
 //   Performance test for glBindVertexArray.
 //
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -43,7 +45,7 @@ struct VertexArrayParams final : public RenderTestParams
 
     int numVertexArrays  = 2000;
     int numBuffers       = 5;
-    GLuint bufferSize[5] = {384, 1028, 192, 384, 192};
+    std::array<GLuint, 5> bufferSize = {384, 1028, 192, 384, 192};
     TestMode testMode    = TestMode::BufferData;
 };
 

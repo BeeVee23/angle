@@ -7,6 +7,8 @@
 //   Performance tests for glBlitFramebuffer and glInvalidateFramebuffer where the framebuffer is
 //   multisampled.
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -89,8 +91,8 @@ class MultisampleResolvePerf : public ANGLERenderTest,
     GLuint mMSAAFramebuffer       = 0;
     GLuint mMSAAColor[2]          = {};
     GLuint mMSAADepthStencil      = 0;
-    GLuint mResolveFramebuffer[2] = {};
-    GLuint mResolveColor[2]       = {};
+    std::array<GLuint, 2> mResolveFramebuffer = {};
+    std::array<GLuint, 2> mResolveColor       = {};
     GLuint mResolveDepthStencil   = 0;
     GLuint mReferenceFramebuffer  = 0;
     GLuint mProgram               = 0;
@@ -101,13 +103,13 @@ void MultisampleResolvePerf::initializeBenchmark()
     const MultisampleResolveParams &param = GetParam();
 
     glGenFramebuffers(1, &mMSAAFramebuffer);
-    glGenFramebuffers(2, mResolveFramebuffer);
+    glGenFramebuffers(2, mResolveFramebuffer.data());
     glGenFramebuffers(1, &mReferenceFramebuffer);
 
     // Create source and destination Renderbuffers.
     glGenRenderbuffers(2, mMSAAColor);
     glGenRenderbuffers(1, &mMSAADepthStencil);
-    glGenRenderbuffers(2, mResolveColor);
+    glGenRenderbuffers(2, mResolveColor.data());
     glGenRenderbuffers(1, &mResolveDepthStencil);
 
     ASSERT_GL_NO_ERROR();
@@ -223,12 +225,12 @@ void main()
 void MultisampleResolvePerf::destroyBenchmark()
 {
     glDeleteFramebuffers(1, &mMSAAFramebuffer);
-    glDeleteFramebuffers(2, mResolveFramebuffer);
+    glDeleteFramebuffers(2, mResolveFramebuffer.data());
     glDeleteFramebuffers(1, &mReferenceFramebuffer);
 
     glDeleteRenderbuffers(2, mMSAAColor);
     glDeleteRenderbuffers(1, &mMSAADepthStencil);
-    glDeleteRenderbuffers(2, mResolveColor);
+    glDeleteRenderbuffers(2, mResolveColor.data());
     glDeleteRenderbuffers(1, &mResolveDepthStencil);
 
     glDeleteProgram(mProgram);

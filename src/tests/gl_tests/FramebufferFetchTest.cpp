@@ -8,6 +8,8 @@
 //   EXT_shader_framebuffer_fetch_non_coherent extensions.
 //
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -919,7 +921,7 @@ class FramebufferFetchES31 : public ANGLETest<>
         std::vector<GLColor> color1(kViewportWidth * kViewportHeight, GLColor::green);
         std::vector<GLColor> color2(kViewportWidth * kViewportHeight, GLColor::blue);
         std::vector<GLColor> color3(kViewportWidth * kViewportHeight, GLColor::black);
-        GLTexture colorBufferTex[kMaxColorBuffer];
+        std::array<GLTexture, kMaxColorBuffer> colorBufferTex;
         GLenum colorAttachments[kMaxColorBuffer] = {GL_COLOR_ATTACHMENT0, GL_COLOR_ATTACHMENT1,
                                                     GL_COLOR_ATTACHMENT2, GL_COLOR_ATTACHMENT3};
         glBindTexture(GL_TEXTURE_2D, colorBufferTex[0]);
@@ -999,7 +1001,7 @@ class FramebufferFetchES31 : public ANGLETest<>
         std::vector<GLColor> color1(kViewportWidth * kViewportHeight, GLColor::green);
         std::vector<GLColor> color2(kViewportWidth * kViewportHeight, GLColor::blue);
         std::vector<GLColor> color3(kViewportWidth * kViewportHeight, GLColor::cyan);
-        GLTexture colorBufferTex[kMaxColorBuffer];
+        std::array<GLTexture, kMaxColorBuffer> colorBufferTex;
         GLenum colorAttachments[kMaxColorBuffer] = {GL_COLOR_ATTACHMENT0, GL_COLOR_ATTACHMENT1,
                                                     GL_COLOR_ATTACHMENT2, GL_COLOR_ATTACHMENT3};
         glBindTexture(GL_TEXTURE_2D, colorBufferTex[0]);
@@ -1345,7 +1347,7 @@ class FramebufferFetchES31 : public ANGLETest<>
         glBindFramebuffer(GL_FRAMEBUFFER, framebufferMRT1);
         std::vector<GLColor> color1(kViewportWidth * kViewportHeight, GLColor::green);
         std::vector<GLColor> color2(kViewportWidth * kViewportHeight, GLColor::blue);
-        GLTexture colorBufferTex1[kMaxColorBuffer];
+        std::array<GLTexture, kMaxColorBuffer> colorBufferTex1;
         GLenum colorAttachments[kMaxColorBuffer] = {GL_COLOR_ATTACHMENT0, GL_COLOR_ATTACHMENT1,
                                                     GL_COLOR_ATTACHMENT2, GL_COLOR_ATTACHMENT3};
         glBindTexture(GL_TEXTURE_2D, colorBufferTex1[0]);
@@ -1389,7 +1391,7 @@ class FramebufferFetchES31 : public ANGLETest<>
 
         GLFramebuffer framebufferMRT2;
         glBindFramebuffer(GL_FRAMEBUFFER, framebufferMRT2);
-        GLTexture colorBufferTex2[kMaxColorBuffer];
+        std::array<GLTexture, kMaxColorBuffer> colorBufferTex2;
         glBindTexture(GL_TEXTURE_2D, colorBufferTex2[0]);
         glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, kViewportWidth, kViewportHeight, 0, GL_RGBA,
                      GL_UNSIGNED_BYTE, color2.data());
@@ -1463,7 +1465,7 @@ class FramebufferFetchES31 : public ANGLETest<>
         GLFramebuffer framebufferMRT1;
         glBindFramebuffer(GL_FRAMEBUFFER, framebufferMRT1);
         std::vector<GLColor> color1(kViewportWidth * kViewportHeight, GLColor::green);
-        GLTexture colorBufferTex1[kMaxColorBuffer];
+        std::array<GLTexture, kMaxColorBuffer> colorBufferTex1;
         GLenum colorAttachments[kMaxColorBuffer] = {GL_COLOR_ATTACHMENT0, GL_COLOR_ATTACHMENT1,
                                                     GL_COLOR_ATTACHMENT2, GL_COLOR_ATTACHMENT3};
         for (unsigned int i = 0; i < kMaxColorBuffer; i++)
@@ -1529,7 +1531,7 @@ class FramebufferFetchES31 : public ANGLETest<>
         GLFramebuffer framebufferMRT1;
         glBindFramebuffer(GL_FRAMEBUFFER, framebufferMRT1);
         std::vector<GLColor> color1(kViewportWidth * kViewportHeight, GLColor::green);
-        GLTexture colorBufferTex1[kMaxColorBuffer];
+        std::array<GLTexture, kMaxColorBuffer> colorBufferTex1;
         GLenum colorAttachments[kMaxColorBuffer] = {GL_COLOR_ATTACHMENT0, GL_COLOR_ATTACHMENT1,
                                                     GL_COLOR_ATTACHMENT2, GL_COLOR_ATTACHMENT3};
         for (unsigned int i = 0; i < kMaxColorBuffer; i++)
@@ -1595,7 +1597,7 @@ class FramebufferFetchES31 : public ANGLETest<>
         glBindFramebuffer(GL_FRAMEBUFFER, framebufferMRT1);
         std::vector<GLColor> color1(kViewportWidth * kViewportHeight, GLColor::green);
         std::vector<GLColor> color2(kViewportWidth * kViewportHeight, GLColor::blue);
-        GLTexture colorBufferTex1[kMaxColorBuffer];
+        std::array<GLTexture, kMaxColorBuffer> colorBufferTex1;
         GLenum colorAttachments[kMaxColorBuffer] = {GL_COLOR_ATTACHMENT0, GL_COLOR_ATTACHMENT1,
                                                     GL_COLOR_ATTACHMENT2, GL_COLOR_ATTACHMENT3};
         glBindTexture(GL_TEXTURE_2D, colorBufferTex1[0]);
@@ -2200,10 +2202,10 @@ void main()
     bool sampleCountSupported(GLenum target, GLenum format, int sampleCount)
     {
         GLint numSupportedSampleCounts = 0;
-        GLint supportedSampleCounts[8] = {0};
+        std::array<GLint, 8> supportedSampleCounts = {0};
         glGetInternalformativ(target, format, GL_NUM_SAMPLE_COUNTS, 1, &numSupportedSampleCounts);
         glGetInternalformativ(target, format, GL_SAMPLES, numSupportedSampleCounts,
-                              supportedSampleCounts);
+                              supportedSampleCounts.data());
         for (int i = 0; i < numSupportedSampleCounts; ++i)
         {
             if (supportedSampleCounts[i] == sampleCount || sampleCount == 0)
@@ -3086,8 +3088,8 @@ TEST_P(FramebufferFetchES31, ReopenRenderPass)
                        !IsGLExtensionEnabled("GL_EXT_shader_framebuffer_fetch_non_coherent"));
 
     // Create two framebuffers
-    GLRenderbuffer color[2];
-    GLFramebuffer fbo[2];
+    std::array<GLRenderbuffer, 2> color;
+    std::array<GLFramebuffer, 2> fbo;
     for (uint32_t i = 0; i < 2; ++i)
     {
         glBindRenderbuffer(GL_RENDERBUFFER, color[i]);
@@ -3394,7 +3396,7 @@ void main()
     std::vector<GLColor> color1(kViewportWidth * kViewportHeight, GLColor::green);
     std::vector<GLColor> color2(kViewportWidth * kViewportHeight, GLColor::blue);
     std::vector<GLColor> color3(kViewportWidth * kViewportHeight, GLColor::black);
-    GLTexture colorBufferTex[kMaxColorBuffer];
+    std::array<GLTexture, kMaxColorBuffer> colorBufferTex;
     GLenum colorAttachments[kMaxColorBuffer] = {GL_COLOR_ATTACHMENT0, GL_COLOR_ATTACHMENT1,
                                                 GL_COLOR_ATTACHMENT2, GL_COLOR_ATTACHMENT3};
     glBindTexture(GL_TEXTURE_2D, colorBufferTex[0]);

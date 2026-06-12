@@ -7,6 +7,8 @@
 //   Performance test for draws using interleaved attribute data in vertex buffers.
 //
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -64,7 +66,7 @@ class InterleavedAttributeDataBenchmark
 
   private:
     GLuint mPointSpriteProgram;
-    GLuint mPositionColorBuffer[2];
+    std::array<GLuint, 2> mPositionColorBuffer;
 
     // The buffers contain two floats and 3 unsigned bytes per point sprite
     // Has to be aligned for float access on arm

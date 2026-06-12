@@ -7,6 +7,8 @@
 //   Tests for sRGB DXT textures (GL_EXT_texture_compression_s3tc_srgb)
 //
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -68,11 +70,11 @@ class DXTSRGBCompressedTextureTest : public ANGLETest<>
 
     void runTestChecks(const TestCase &test)
     {
-        GLColor actual[kWindowSize * kWindowSize] = {0};
+        std::array<GLColor, kWindowSize * kWindowSize> actual = {0};
         drawQuad(mTextureProgram, "position", 0.5f);
         ASSERT_GL_NO_ERROR();
         glReadPixels(0, 0, kWindowSize, kWindowSize, GL_RGBA, GL_UNSIGNED_BYTE,
-                     reinterpret_cast<void *>(actual));
+                     reinterpret_cast<void *>(actual.data()));
         ASSERT_GL_NO_ERROR();
         for (GLsizei y = 0; y < test.height; ++y)
         {
