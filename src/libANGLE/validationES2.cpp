@@ -1581,7 +1581,6 @@ bool ValidateES2TexImageParameters(const Context *context,
                     {
                         nonEqualFormatsAllowed = true;
                     }
-                    // TODO: Import from below?
 
                     break;
 
@@ -1880,15 +1879,11 @@ bool ValidateES2TexImageParameters(const Context *context,
             return false;
         }
 
-        bool formatsMatch = format == textureInternalFormat.format;
-        if (!formatsMatch && textureInternalFormat.sizedInternalFormat == GL_RGBX8_ANGLE)
-        {
-            // ANGLE_rgbx_internal_format allows GL_RGBA to be uploaded to GL_RGBX8_ANGLE textures
-            // even if the base format is GL_RGB.
-            formatsMatch = format == GL_RGBA;
-        }
-
-        if (!formatsMatch)
+        // ANGLE_rgbx_internal_format allows GL_RGBA to be uploaded to GL_RGBX8_ANGLE textures
+        // even if the base format is GL_RGB.
+        const GLenum textureSizedInternalFormat = textureInternalFormat.sizedInternalFormat;
+        bool isFormatSpecialCase                = textureSizedInternalFormat == GL_RGBX8_ANGLE;
+        if (!isFormatSpecialCase && format != textureInternalFormat.format)
         {
             ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kTextureFormatMismatch);
             return false;
@@ -1896,38 +1891,16 @@ bool ValidateES2TexImageParameters(const Context *context,
 
         if (context->isWebGL())
         {
-            const GLenum textureSizedInternalFormat = textureInternalFormat.sizedInternalFormat;
-            bool isValid                            = false;
-
-            if (textureSizedInternalFormat == GL_RGBX8_ANGLE)
-            {
-                // TODO: Looks redundant?
-                // Special case: As per extension ANGLE_rgbx_internal_format,
-                // ANGLE_rgbx_internal_format allows GL_RGB/GL_UNSIGNED_BYTE and
-                // GL_RGBA/GL_UNSIGNED_BYTE to be uploaded to GL_RGBX8_ANGLE textures even if sized
-                // internal formats mismatch.
-                isValid = (type == GL_UNSIGNED_BYTE && (format == GL_RGB || format == GL_RGBA));
-            }
-            else
-            {
-                if (format == GL_BGRA_EXT)
-                {
-                    // GL_BGRA_EXT is registered as a sized format in ANGLE, which can cause
-                    // GetInternalFormatInfo to return it as an alias for GL_BGRA8_EXT. We
-                    // check both GetSizedFormatInternal (which resolves to the canonical
-                    // sized format) and GetInternalFormatInfo (which might return GL_BGRA_EXT
-                    // itself) to handle all cases.
-                    isValid = (GetSizedFormatInternal(format, type) == textureSizedInternalFormat ||
-                               GetInternalFormatInfo(format, type).sizedInternalFormat ==
-                                   textureSizedInternalFormat);
-                }
-                else
-                {
-                    isValid = (GetInternalFormatInfo(format, type).sizedInternalFormat ==
-                               textureSizedInternalFormat);
-                }
-            }
-            if (!isValid)
+            // GL_BGRA_EXT is registered as a sized format in ANGLE, which can cause
+            // GetInternalFormatInfo to return it as an alias for GL_BGRA8_EXT. We
+            // check both GetSizedFormatInternal (which resolves to the canonical
+            // sized format) and GetInternalFormatInfo (which might return GL_BGRA_EXT
+            // itself) to handle all cases.
+            bool isSizedFormatSpecialCase =
+                isFormatSpecialCase || textureSizedInternalFormat == GL_BGRA8_EXT;
+            if (!isSizedFormatSpecialCase &&
+                textureSizedInternalFormat !=
+                    GetInternalFormatInfo(format, type).sizedInternalFormat)
             {
                 ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kTextureTypeMismatch);
                 return false;
