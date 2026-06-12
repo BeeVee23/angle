@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa3ae99e_d2069889",
+        "filename": "src/tests/gl_tests/FramebufferTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 9048,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-12T01:51:34Z",
+      "side": 1,
+      "message": "This is not the best way to end the test. These bugs exist because functionality has never been tested in this way, which means regardless of whether there is an internal validation error / crash etc, which the CL fixes, it\u0027s unknown if this scenario actually _functionally_ works correctly.\n\nInstead of `glFinish`, this test should go on to verify that the result of the blit is actually correct.",
+      "revId": "711a9a513d79e673b4d10207c6177c661a1a605b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
