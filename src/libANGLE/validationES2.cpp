@@ -904,6 +904,93 @@ bool ValidateDstBlendFunc(const PrivateState &state,
     return ValidateSrcBlendFunc(state, errors, entryPoint, val);
 }
 
+// The original valid combinations for ES 2.0 come from Table 3.4 in the spec, where the internal
+// format is expected to match the base format. However, some extensions allow additional internal
+// formats which do not necessarily match the base format, and more valid combinations. Some such
+// extensions are as follows:
+// - GL_ANGLE_rgbx_internal_format
+// - GL_OES_required_internalformat
+// - GL_EXT_sRGB
+// - GL_EXT_texture_format_BGRA8888
+// - GL_EXT_texture_storage
+// - GL_EXT_texture_type_2_10_10_10_REV
+bool ValidES2FormatCombination(InternalFormat internalFormat, GLenum format, GLenum type)
+{
+    const GLenum sizedInternalFormat = internalFormat.sizedInternalFormat;
+    switch (sizedInternalFormat)
+    {
+        case GL_RGB565_OES:
+            // Core 2.0: Accepts R5G6B5 short.
+            // GL_OES_required_internalformat: Accepts unsigned byte and RGB10A2_REV.
+            if (format == GL_RGB && (type == GL_UNSIGNED_BYTE || type == GL_UNSIGNED_SHORT_5_6_5 ||
+                                     GL_UNSIGNED_INT_2_10_10_10_REV_EXT))
+            {
+                return true;
+            }
+            break;
+
+        case GL_RGB8_OES:
+            // Core 2.0: Accepts unsigned byte.
+            // GL_OES_required_internalformat: Accepts RGB10A2_REV.
+            if (format == GL_RGB &&
+                (type == GL_UNSIGNED_BYTE || GL_UNSIGNED_INT_2_10_10_10_REV_EXT))
+            {
+                return true;
+            }
+            break;
+
+        case GL_RGBA4_OES:
+            // Core 2.0: Accepts RGBA4 short.
+            // GL_OES_required_internalformat: Accepts unsigned byte.
+            if (format == GL_RGBA && (type == GL_UNSIGNED_BYTE || GL_UNSIGNED_SHORT_4_4_4_4))
+            {
+                return true;
+            }
+            break;
+
+        case GL_RGB5_A1:
+            // Core 2.0: Accepts RGB5A1 short.
+            // GL_OES_required_internalformat: Accepts unsigned byte.
+            if (format == GL_RGBA && (type == GL_UNSIGNED_BYTE || GL_UNSIGNED_SHORT_5_5_5_1 ||
+                                      GL_UNSIGNED_INT_2_10_10_10_REV_EXT))
+            {
+                return true;
+            }
+            break;
+
+        case GL_DEPTH_COMPONENT16_OES:
+            // GL_OES_required_internalformat: Accepts unsigned short and int.
+            if (format == GL_DEPTH_COMPONENT &&
+                (type == GL_UNSIGNED_SHORT || type == GL_UNSIGNED_INT))
+            {
+                return true;
+            }
+            break;
+
+        case GL_RGBX8_ANGLE:
+            // GL_ANGLE_rgbx_internal_format: Accepts RGB/RGBA and unsigned byte.
+            if ((format == GL_RGB || format == GL_RGBA) && type == GL_UNSIGNED_BYTE)
+            {
+                return true;
+            }
+            break;
+
+        case GL_BGRA_EXT:
+        case GL_BGRA8_EXT:
+            // GL_EXT_texture_format_BGRA8888: Accepts unsigned byte.
+            if (format == GL_BGRA_EXT && type == GL_UNSIGNED_BYTE)
+            {
+                return true;
+            }
+            break;
+
+        default:
+            return internalFormat.format == format && internalFormat.type == type;
+    }
+
+    return false;
+}
+
 bool ValidateES2TexImageParameters(const Context *context,
                                    angle::EntryPoint entryPoint,
                                    TextureTarget target,
@@ -1556,6 +1643,23 @@ bool ValidateES2TexImageParameters(const Context *context,
                     }
                     break;
 
+                case GL_RGB10_EXT:
+                    if (!context->getExtensions().textureType2101010REVEXT)
+                    {
+                        ANGLE_VALIDATION_ERRORF(GL_INVALID_ENUM, kEnumNotSupported, internalformat);
+                        return false;
+                    }
+
+                    if (type != GL_UNSIGNED_INT_2_10_10_10_REV_EXT || format != GL_RGB)
+                    {
+                        ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kMismatchedTypeAndFormat);
+                        return false;
+                    }
+
+                    nonEqualFormatsAllowed = true;
+
+                    break;
+
                 case GL_RGB10_A2_EXT:
                     if (!context->getExtensions().textureType2101010REVEXT)
                     {
@@ -1589,6 +1693,21 @@ bool ValidateES2TexImageParameters(const Context *context,
                     return false;
             }
         }
+        else
+        {
+            // Checking format combination also applies to TexSubImage commands, albeit with the
+            // existing texture's internalformat arg instead of an input.
+            // From the ES 2.0 spec:
+            // The same constraints and errors apply to the TexSubImage commands' argument format
+            // and the internalformat of the texture array being respecified as apply to the format
+            // and internalformat arguments of its TexImage counterparts.
+            const InternalFormat &textureInternalFormat = *texture->getFormat(target, level).info;
+            if (!ValidES2FormatCombination(textureInternalFormat, format, type))
+            {
+                ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kInvalidFormatCombination);
+                return false;
+            }
+        }
     }
 
     if (isSubImage)
@@ -1617,7 +1736,7 @@ bool ValidateES2TexImageParameters(const Context *context,
         if (context->isWebGL())
         {
             const GLenum textureSizedInternalFormat = textureInternalFormat.sizedInternalFormat;
-            auto isValid                            = false;
+            bool isValid                            = false;
 
             if (textureSizedInternalFormat == GL_RGBX8_ANGLE)
             {
