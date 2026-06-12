@@ -22,6 +22,30 @@
       },
       "revId": "3b4fcb3f735b8ba71f387b3f5bc9849ec70b4698",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95f714ba_38b754fe",
+        "filename": "src/libANGLE/ResourceMap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2026-06-12T05:02:51Z",
+      "side": 1,
+      "message": "Right.\nBut reading a pointer value is a separate concern from correctly observing the initialization state of the object it points to. Let\u0027s say that we have the following situation.\n- ThreadA : assign() -\u003e array allocation -\u003e memset -\u003e store(release)\n- ThreadB : contains() -\u003e load(relaxed) -\u003e check non-null -\u003e read the array\n\nIf we have `memory_order_relaxed`, ptr will be one of the followings.\n- auto ptr \u003d mAdditionalFlatResources.load(std::memory_order_acquire);\n   - ptr \u003d\u003d nullptr\n   - ptr \u003d\u003d some valid address\n   \nptr won\u0027t be torn, but this does not mean that we can guarantee that ThreadB will see the memset results from ThreadA. To ensure that all writes before release are visible, using `memory_order_acquire` here and on line407 will be safe.",
+      "parentUuid": "538149a7_4b3548f8",
+      "range": {
+        "startLine": 377,
+        "startChar": 47,
+        "endLine": 377,
+        "endChar": 67
+      },
+      "revId": "3b4fcb3f735b8ba71f387b3f5bc9849ec70b4698",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
