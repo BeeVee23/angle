@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51c39312_8d0c5e89",
+        "filename": "src/compiler/translator/tree_util/FindSymbolNode.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-12T02:05:36Z",
+      "side": 1,
+      "message": "Avoid overloads per our style. \n\n```suggestion\nconst TIntermSymbol *FindSymbolNodeWithQualifier(TIntermNode *root,\n```",
+      "revId": "4251bdc758a3460b84038892cdb959289be79aed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c484944_76726621",
+        "filename": "src/tests/compiler_tests/ReswizzleYUVOps_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-12T02:05:36Z",
+      "side": 1,
+      "message": "Tests under `compiler_tests/` are deprecated, do not add to them.\n\nThis could have been a functional test, where the existence of the shadow variable shouldn\u0027t have messed up the output.",
+      "revId": "4251bdc758a3460b84038892cdb959289be79aed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
