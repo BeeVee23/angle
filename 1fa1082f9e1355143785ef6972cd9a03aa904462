@@ -16,6 +16,23 @@
       "message": "The `clampIndirectArrayBounds` compiler option is not enabled on D3D11 because it\u0027s generally not needed there.\n\nTo pass the new test on D3D11, the `OutputHLSL::header` should be adjusted a bit.",
       "revId": "1fa1082f9e1355143785ef6972cd9a03aa904462",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "894b5f7e_dc1de6a2",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 24249,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-06-12T05:51:47Z",
+      "side": 1,
+      "message": "To ensure that clamp conditions are correct in all backends, please consider adding tests that enable both extensions in the shader and\n- do not write to `gl_SecondaryFragDataEXT` but have the symbol used\n- same but in code that\u0027s always pruned\n- write to `gl_SecondaryFragDataEXT` in code that\u0027s always pruned\n- do not use `gl_SecondaryFragDataEXT` at all",
+      "revId": "1fa1082f9e1355143785ef6972cd9a03aa904462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
