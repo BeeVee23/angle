@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0799c67a_2a57408b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-06-12T21:06:47Z",
+      "side": 1,
+      "message": "Reorganized the code in BindFramebufferTextureAttachment to have exactly the same organization as before, and changed the workaround code to always directly bind the 0 ID as a TEXTURE_2D type texture first.",
+      "revId": "933853155f0ab4d93d2d301ec9f8ffb7a0aa18c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
