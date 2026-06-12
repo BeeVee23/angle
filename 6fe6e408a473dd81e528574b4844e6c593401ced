@@ -63,6 +63,30 @@
       },
       "revId": "6fe6e408a473dd81e528574b4844e6c593401ced",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f08b70e6_08d36827",
+        "filename": "infra/specs/waterfalls.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-06-12T21:15:07Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ed39c0f8_a9f57135",
+      "range": {
+        "startLine": 22,
+        "startChar": 7,
+        "endLine": 22,
+        "endChar": 28
+      },
+      "revId": "6fe6e408a473dd81e528574b4844e6c593401ced",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
