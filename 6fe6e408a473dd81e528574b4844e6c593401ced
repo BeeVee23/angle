@@ -39,6 +39,30 @@
       },
       "revId": "6fe6e408a473dd81e528574b4844e6c593401ced",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed39c0f8_a9f57135",
+        "filename": "infra/specs/waterfalls.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-06-12T15:44:14Z",
+      "side": 1,
+      "message": "Yeah, looks like it was missed due to some confusion in anglebug.com/42264993#comment37.\n\nWe lived without it for a long time without issues, so it should be OK to skip it.\nSwS is on it\u0027s way out anyway.",
+      "parentUuid": "aed3758b_519188a6",
+      "range": {
+        "startLine": 22,
+        "startChar": 7,
+        "endLine": 22,
+        "endChar": 28
+      },
+      "revId": "6fe6e408a473dd81e528574b4844e6c593401ced",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
