@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5312b54b_d726523e",
+        "filename": "src/libANGLE/renderer/vulkan/Suballocation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-12T01:47:22Z",
+      "side": 1,
+      "message": "Please don\u0027t invent an ad-hoc fault injection mechanism. See go/angle-security-bugs?tab\u003dt.0#heading\u003dh.196zxa6r9g61\n\nFor these bugs, relying on the driver to fail in places that practically _never_ actually fail, I think a theoretical fix without a test is just fine. It\u0027s better to restructure the code to be obviously correct instead, like by using vk::RendererScoped per the other comment, helper functions etc.",
+      "revId": "97663e05ea032920f065bc7425e6813b64aaceb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6242a020_a2b54678",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2913,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-12T01:47:22Z",
+      "side": 1,
+      "message": "Use `vk::RendererScoped` instead to avoid manual clean up.",
+      "revId": "97663e05ea032920f065bc7425e6813b64aaceb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
