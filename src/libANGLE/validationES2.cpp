@@ -1389,6 +1389,8 @@ bool ValidateES2TexImageParameters(const Context *context,
                         ANGLE_VALIDATION_ERROR(GL_INVALID_ENUM, kInvalidFormat);
                         return false;
                     }
+                    // TODO: Import the code from below?
+                    // nonEqualFormatsAllowed = true;
                     break;
 
                 case GL_DEPTH_COMPONENT:
@@ -1579,6 +1581,7 @@ bool ValidateES2TexImageParameters(const Context *context,
                     {
                         nonEqualFormatsAllowed = true;
                     }
+                    // TODO: Import from below?
 
                     break;
 
@@ -1587,6 +1590,283 @@ bool ValidateES2TexImageParameters(const Context *context,
                     ANGLE_VALIDATION_ERRORF(GL_INVALID_VALUE, kInvalidInternalFormat,
                                             internalformat);
                     return false;
+            }
+        }
+        else
+        {
+            // Checking format combination also applies to TexSubImage commands, albeit with the
+            // existing texture's internalformat arg instead of an input.
+            // From the ES 2.0 spec:
+            // The same constraints and errors apply to the TexSubImage commands' argument format
+            // and the internalformat of the texture array being respecified as apply to the format
+            // and internalformat arguments of its TexImage counterparts.
+            bool isValidCombo = false;
+            GLenum actualSizedInternalFormat =
+                texture->getFormat(target, level).info->sizedInternalFormat;
+
+            // internal format
+            switch (actualSizedInternalFormat)
+            {
+                case GL_R8_EXT:
+                    if (format == GL_RED_EXT && type == GL_UNSIGNED_BYTE)
+                    {
+                        isValidCombo = true;
+                    }
+                    break;
+
+                case GL_RG8_EXT:
+                    if (format == GL_RG_EXT && type == GL_UNSIGNED_BYTE)
+                    {
+                        isValidCombo = true;
+                    }
+                    break;
+
+                case GL_R16F_EXT:
+                    if (format == GL_RED_EXT && type == GL_HALF_FLOAT_OES)
+                    {
+                        isValidCombo = true;
+                    }
+                    break;
+
+                case GL_RG16F_EXT:
+                    if (format == GL_RG_EXT && type == GL_HALF_FLOAT_OES)
+                    {
+                        isValidCombo = true;
+                    }
+                    break;
+
+                case GL_R32F_EXT:
+                    if (format == GL_RED_EXT && type == GL_FLOAT)
+                    {
+                        isValidCombo = true;
+                    }
+                    break;
+
+                case GL_RG32F_EXT:
+                    if (format == GL_RG_EXT && type == GL_FLOAT)
+                    {
+                        isValidCombo = true;
+                    }
+                    break;
+
+                case GL_RGBA32F:
+                    if (format == GL_RGBA && type == GL_FLOAT)
+                    {
+                        isValidCombo = true;
+                    }
+                    break;
+
+                case GL_RGB32F:
+                    if (format == GL_RGB && type == GL_FLOAT)
+                    {
+                        isValidCombo = true;
+                    }
+                    break;
+
+                case GL_RGBA16F:
+                    if (format == GL_RGBA && type == GL_HALF_FLOAT_OES)
+                    {
+                        isValidCombo = true;
+                    }
+                    break;
+
+                case GL_RGB16F:
+                    if (format == GL_RGB && type == GL_HALF_FLOAT_OES)
+                    {
+                        isValidCombo = true;
+                    }
+                    break;
+
+                case GL_ALPHA8_OES:
+                    if (format == GL_ALPHA && type == GL_UNSIGNED_BYTE)
+                    {
+                        isValidCombo = true;
+                    }
+                    break;
+
+                case GL_LUMINANCE8_OES:
+                    if (format == GL_LUMINANCE && type == GL_UNSIGNED_BYTE)
+                    {
+                        isValidCombo = true;
+                    }
+                    break;
+
+                case GL_LUMINANCE8_ALPHA8_OES:
+                    if (format == GL_LUMINANCE_ALPHA && type == GL_UNSIGNED_BYTE)
+                    {
+                        isValidCombo = true;
+                    }
+                    break;
+
+                case GL_ALPHA16F_EXT:
+                    if (format == GL_ALPHA && type == GL_HALF_FLOAT_OES)
+                    {
+                        isValidCombo = true;
+                    }
+                    break;
+
+                case GL_LUMINANCE16F_EXT:
+                    if (format == GL_LUMINANCE && type == GL_HALF_FLOAT_OES)
+                    {
+                        isValidCombo = true;
+                    }
+                    break;
+
+                case GL_LUMINANCE_ALPHA16F_EXT:
+                    if (format == GL_LUMINANCE_ALPHA && type == GL_HALF_FLOAT_OES)
+                    {
+                        isValidCombo = true;
+                    }
+                    break;
+
+                case GL_LUMINANCE4_ALPHA4_OES:
+                    if (format == GL_LUMINANCE_ALPHA && type == GL_UNSIGNED_BYTE)
+                    {
+                        isValidCombo = true;
+                    }
+                    break;
+
+                case GL_ALPHA32F_EXT:
+                    if (format == GL_ALPHA && type == GL_FLOAT)
+                    {
+                        isValidCombo = true;
+                    }
+                    break;
+
+                case GL_LUMINANCE32F_EXT:
+                    if (format == GL_LUMINANCE && type == GL_FLOAT)
+                    {
+                        isValidCombo = true;
+                    }
+                    break;
+
+                case GL_LUMINANCE_ALPHA32F_EXT:
+                    if (format == GL_LUMINANCE_ALPHA && type == GL_FLOAT)
+                    {
+                        isValidCombo = true;
+                    }
+                    break;
+
+                case GL_RGB565_OES:
+                    if (format == GL_RGB &&
+                        (type == GL_UNSIGNED_BYTE || type == GL_UNSIGNED_SHORT_5_6_5 ||
+                         GL_UNSIGNED_INT_2_10_10_10_REV_EXT))
+                    {
+                        // TODO: Test for GL_UNSIGNED_INT_2_10_10_10_REV_EXT?
+                        isValidCombo = true;
+                    }
+                    break;
+
+                case GL_RGB8_OES:
+                    if (format == GL_RGB &&
+                        (type == GL_UNSIGNED_BYTE || GL_UNSIGNED_INT_2_10_10_10_REV_EXT))
+                    {
+                        // TODO: Test for GL_UNSIGNED_INT_2_10_10_10_REV_EXT?
+                        isValidCombo = true;
+                    }
+                    break;
+
+                case GL_RGBA4_OES:
+                    if (format == GL_RGBA &&
+                        (type == GL_UNSIGNED_BYTE || GL_UNSIGNED_SHORT_4_4_4_4))
+                    {
+                        isValidCombo = true;
+                    }
+                    break;
+
+                case GL_RGB5_A1:
+                    if (format == GL_RGBA &&
+                        (type == GL_UNSIGNED_BYTE || GL_UNSIGNED_SHORT_5_5_5_1 ||
+                         GL_UNSIGNED_INT_2_10_10_10_REV_EXT))
+                    {
+                        isValidCombo = true;
+                    }
+                    break;
+
+                case GL_RGBA8_OES:
+                    if (format == GL_RGBA && type == GL_UNSIGNED_BYTE)
+                    {
+                        isValidCombo = true;
+                    }
+                    break;
+
+                    // TODO: GL_RGB10 should also accept GL_UNSIGNED_INT_2_10_10_10_REV_EXT
+                    // (Part of the same extension)
+
+                case GL_RGB10_A2_EXT:
+                    if (format == GL_RGBA && type == GL_UNSIGNED_INT_2_10_10_10_REV_EXT)
+                    {
+                        isValidCombo = true;
+                    }
+                    break;
+
+                case GL_DEPTH_COMPONENT16_OES:
+                    if (format == GL_DEPTH_COMPONENT &&
+                        (type == GL_UNSIGNED_SHORT || type == GL_UNSIGNED_INT))
+                    {
+                        isValidCombo = true;
+                    }
+                    break;
+
+                case GL_DEPTH_COMPONENT24_OES:
+                    if (format == GL_DEPTH_COMPONENT && type == GL_UNSIGNED_INT)
+                    {
+                        isValidCombo = true;
+                    }
+                    break;
+
+                case GL_DEPTH_COMPONENT32_OES:
+                    if (format == GL_DEPTH_COMPONENT && type == GL_UNSIGNED_INT)
+                    {
+                        isValidCombo = true;
+                    }
+                    break;
+
+                case GL_DEPTH24_STENCIL8_OES:
+                    if (format == GL_UNSIGNED_INT_24_8_OES && type == GL_DEPTH_STENCIL_OES)
+                    {
+                        isValidCombo = true;
+                    }
+                    break;
+
+                case GL_RGBX8_ANGLE:
+                    // TODO: From below?
+                    if ((format == GL_RGB || format == GL_RGBA) && type == GL_UNSIGNED_BYTE)
+                    {
+                        isValidCombo = true;
+                    }
+                    break;
+
+                case GL_BGRA_EXT:
+                case GL_BGRA8_EXT:
+                    if (format == GL_BGRA_EXT && type == GL_UNSIGNED_BYTE)
+                    {
+                        isValidCombo = true;
+                    }
+                    break;
+
+                case GL_SRGB8:
+                    if (format == GL_SRGB_EXT && type == GL_UNSIGNED_BYTE)
+                    {
+                        isValidCombo = true;
+                    }
+                    break;
+
+                case GL_SRGB8_ALPHA8_EXT:
+                    if (format == GL_SRGB_ALPHA_EXT && type == GL_UNSIGNED_BYTE)
+                    {
+                        isValidCombo = true;
+                    }
+                    break;
+
+                default:
+                    break;
+            }
+
+            if (!isValidCombo)
+            {
+                ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kInvalidFormatCombination);
+                return false;
             }
         }
     }
@@ -1614,15 +1894,14 @@ bool ValidateES2TexImageParameters(const Context *context,
             return false;
         }
 
-        // TODO: It looks like the combination check here is flawed (Combination of RGB565 with
-        // RGB/UNSIGNED_BYTE is deemed invalid. But should it be valid?)
-        if (context->isWebGL())  // TODO: Remove?
+        if (context->isWebGL())
         {
             const GLenum textureSizedInternalFormat = textureInternalFormat.sizedInternalFormat;
             bool isValid                            = false;
 
             if (textureSizedInternalFormat == GL_RGBX8_ANGLE)
             {
+                // TODO: Looks redundant?
                 // Special case: As per extension ANGLE_rgbx_internal_format,
                 // ANGLE_rgbx_internal_format allows GL_RGB/GL_UNSIGNED_BYTE and
                 // GL_RGBA/GL_UNSIGNED_BYTE to be uploaded to GL_RGBX8_ANGLE textures even if sized
