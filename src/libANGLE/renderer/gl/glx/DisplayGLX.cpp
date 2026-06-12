@@ -169,6 +169,12 @@ egl::Error DisplayGLX::initialize(egl::Display *display)
     if (attribMap.contains(EGL_X11_VISUAL_ID_ANGLE))
     {
         mRequestedVisual = static_cast<EGLint>(attribMap.get(EGL_X11_VISUAL_ID_ANGLE, -1));
+        WARN() << "Has visial ID. Requested: " << mRequestedVisual;
+        if (mRequestedVisual == -1)
+        {
+            WARN() << "  Expected to be invalid";
+        }
+
         // There is no direct way to get the GLXFBConfig matching an X11 visual ID
         // so we have to iterate over all the GLXFBConfigs to find the right one.
         int nConfigs;
@@ -176,11 +182,23 @@ egl::Error DisplayGLX::initialize(egl::Display *display)
             None,
         };
         glx::FBConfig *allConfigs = mGLX.chooseFBConfig(attribList, &nConfigs);
+        WARN() << "  Got " << nConfigs << " configs";
+        for (int i = 0; i < nConfigs; ++i)
+        {
+            WARN() << "    Config " << i << ": " << allConfigs[i];
+            WARN() << "      visual ID " << getGLXFBConfigAttrib(allConfigs[i], GLX_VISUAL_ID);
+            WARN() << "      visual type " << getGLXFBConfigAttrib(allConfigs[i], GLX_X_VISUAL_TYPE) << " rgba "
+                << getGLXFBConfigAttrib(allConfigs[i], GLX_RED_SIZE)
+                << getGLXFBConfigAttrib(allConfigs[i], GLX_GREEN_SIZE)
+                << getGLXFBConfigAttrib(allConfigs[i], GLX_BLUE_SIZE)
+                << getGLXFBConfigAttrib(allConfigs[i], GLX_ALPHA_SIZE);
+        }
 
         for (int i = 0; i < nConfigs; ++i)
         {
             if (getGLXFBConfigAttrib(allConfigs[i], GLX_VISUAL_ID) == mRequestedVisual)
             {
+                WARN() << "  Matched " << i;
                 mContextConfig = allConfigs[i];
                 break;
             }

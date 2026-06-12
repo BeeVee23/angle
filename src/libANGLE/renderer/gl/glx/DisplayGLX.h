@@ -102,6 +102,8 @@ class DisplayGLX : public DisplayGL
 
     angle::NativeWindowSystem getWindowSystem() const override;
 
+    const char *backend() override { return "GLX"; }
+
   private:
     egl::Error initializeContext(glx::Context shareContext,
                                  glx::FBConfig config,

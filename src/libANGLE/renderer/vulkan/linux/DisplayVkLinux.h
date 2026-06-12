@@ -35,6 +35,7 @@ class DisplayVkLinux : public DisplayVk
                                     EGLBoolean *externalOnly,
                                     EGLint *numModifiers) override;
 
+    const char *backend() override { return "other Linux"; }
   private:
     std::vector<VkDrmFormatModifierPropertiesEXT> getDrmModifiers(const DisplayVk *displayVk,
                                                                   VkFormat vkFormat);

@@ -136,6 +136,8 @@ class DisplayImpl : public EGLImplFactory, public angle::Subject
                                                       EGLint rate_size,
                                                       EGLint *num_rates) const;
 
+    virtual const char *backend() { return "other"; }
+
   protected:
     const egl::DisplayState &mState;
 
