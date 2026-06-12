@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4fa86fe_31da5f76",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3801,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-12T15:15:46Z",
+      "side": 1,
+      "message": "Do we need this? Wouldn\u0027t the Vulkan render pass be the same with or without unresolve, given unresolve is in a separate pass anyway?",
+      "revId": "034898533c4260963028cb07a7cdc6f866ad34a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee153155_0cb241db",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3934,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-12T15:15:46Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "034898533c4260963028cb07a7cdc6f866ad34a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8b508c1_6677db94",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3969,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-12T15:15:46Z",
+      "side": 1,
+      "message": "I think if you call `contextVk-\u003ebeginNewRenderPass()` here, you don\u0027t need `setupUnresolveRenderPass` in UtilsVk. If you also close the render pass after `unresolve()` here, basically you don\u0027t need any changes to UtilsVk.",
+      "revId": "034898533c4260963028cb07a7cdc6f866ad34a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d78ee2bd_114b668b",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6683,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-12T15:15:46Z",
+      "side": 1,
+      "message": "nit: This is always the same as `isSwiftShader`, so might as well use `\u0026\u0026 !isSwiftShader` directly in the condition below.",
+      "range": {
+        "startLine": 6681,
+        "startChar": 0,
+        "endLine": 6683,
+        "endChar": 88
+      },
+      "revId": "034898533c4260963028cb07a7cdc6f866ad34a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa83cbab_b21fc05a",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 5042,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-12T15:15:46Z",
+      "side": 1,
+      "message": "You could also consider adjusting the expected counters instead of skipping.",
+      "revId": "034898533c4260963028cb07a7cdc6f866ad34a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
