@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdde0065_08d3dc3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-06-12T22:39:31Z",
+      "side": 1,
+      "message": "Turns out I jumped the gun after all. I\u0027ll hold off on actually landing this until the recipe code lands, but it would still be nice to have it stamped ahead of time so we can start switching to this codepath ASAP.",
+      "revId": "6e0b6d8e665e68d3b129284e907b0b96ce1d40fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
