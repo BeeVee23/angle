@@ -32,7 +32,10 @@ const EGLint contextAttribs[] = {EGL_CONTEXT_CLIENT_VERSION, 2, EGL_NONE};
 class EGLX11VisualHintTest : public ANGLETest<>
 {
   public:
-    void testSetUp() override { mDisplay = XOpenDisplay(nullptr); }
+    void testSetUp() override {
+        mDisplay = XOpenDisplay(nullptr);
+        std::cout << "XOpenDisplay returned " << mDisplay << std::endl;
+    }
 
     std::vector<EGLAttrib> getDisplayAttributes(int visualId) const
     {
@@ -91,7 +94,12 @@ TEST_P(EGLX11VisualHintTest, InvalidVisualID)
         GetEglPlatform(), reinterpret_cast<_XDisplay *>(EGL_DEFAULT_DISPLAY), attributes.data());
     ASSERT_TRUE(display != EGL_NO_DISPLAY);
 
-    ASSERT_TRUE(EGL_FALSE == eglInitialize(display, nullptr, nullptr));
+    bool failed = EGL_FALSE == eglInitialize(display, nullptr, nullptr);
+    if (!failed)
+    {
+        std::cout << "Display is " << eglQueryStringiANGLE(display, 0x1234, 0) << std::endl;
+    }
+    ASSERT_TRUE(failed);
     ASSERT_EGL_ERROR(EGL_NOT_INITIALIZED);
 
     OSWindow::Delete(&osWindow);
@@ -119,6 +127,7 @@ TEST_P(EGLX11VisualHintTest, ValidVisualIDAndClear)
     ASSERT_NE(EGL_NO_DISPLAY, display);
 
     ASSERT_TRUE(EGL_TRUE == eglInitialize(display, nullptr, nullptr));
+    std::cout << "Display is " << eglQueryStringiANGLE(display, 0x1234, 0) << " window visual " << visualId << std::endl;
 
     int nConfigs = 0;
     ASSERT_TRUE(EGL_TRUE == eglGetConfigs(display, nullptr, 0, &nConfigs));
@@ -134,6 +143,7 @@ TEST_P(EGLX11VisualHintTest, ValidVisualIDAndClear)
         EGLint eglNativeId;
         ASSERT_TRUE(EGL_TRUE ==
                     eglGetConfigAttrib(display, config, EGL_NATIVE_VISUAL_ID, &eglNativeId));
+        std::cout << " - config visual " << eglNativeId << std::endl;
         ASSERT_EQ(visualId, eglNativeId);
 
         // Finally, try to do a clear on the window.

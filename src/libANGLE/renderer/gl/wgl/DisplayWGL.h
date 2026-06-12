@@ -82,6 +82,8 @@ class DisplayWGL : public DisplayGL
 
     RendererGL *getRenderer() const override;
 
+    const char *backend() override { return "WGL"; }
+
   private:
     egl::Error initializeImpl(egl::Display *display);
     void destroy();

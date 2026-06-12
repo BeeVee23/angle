@@ -2639,6 +2639,9 @@ const char *Display::queryStringi(const EGLint name, const EGLint index)
         case EGL_FEATURE_STATUS_ANGLE:
             result = angle::FeatureStatusToString(mFeatures[index]->enabled);
             break;
+        case 0x1234:
+            result = mImplementation->backend();
+            break;
         default:
             UNREACHABLE();
             return nullptr;

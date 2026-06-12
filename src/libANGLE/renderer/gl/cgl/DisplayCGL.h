@@ -103,6 +103,8 @@ class DisplayCGL : public DisplayGL
     egl::Error handleGPUSwitch() override;
     egl::Error forceGPUSwitch(EGLint gpuIDHigh, EGLint gpuIDLow) override;
 
+    const char *backend() override { return "CGL"; }
+
   private:
     egl::Error makeCurrentSurfaceless(gl::Context *context) override;
 

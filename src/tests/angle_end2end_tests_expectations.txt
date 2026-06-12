@@ -2855,7 +2855,7 @@
 520248049 LINUX OPENGL : EGLSurfacelessContextTest.CheckFramebufferStatus/* = SKIP
 
 // Wayland vs X11 mixup when creating displays
-520829539 LINUX : EGLX11VisualHintTest.InvalidVisualID/* = SKIP
+//520829539 LINUX : EGLX11VisualHintTest.InvalidVisualID/* = SKIP
 
 // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 // Slow tests, should appear last in this file

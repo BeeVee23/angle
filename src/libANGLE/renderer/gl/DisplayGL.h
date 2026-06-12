@@ -66,6 +66,8 @@ class DisplayGL : public DisplayImpl
     std::string getVendorString() override;
     std::string getVersionString(bool includeFullVersion) override;
 
+    const char *backend() override { return "other GL"; }
+
   protected:
     void generateExtensions(egl::DisplayExtensions *outExtensions) const override;
 
