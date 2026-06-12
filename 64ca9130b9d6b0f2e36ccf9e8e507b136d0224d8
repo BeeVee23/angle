@@ -56,6 +56,41 @@
       "message": "Instead of checked math, I suggest using 64-bit numbers. Checked math has overhead, and we don\u0027t need to pay it in all these calculations; at the end you can `CheckedMath\u003csize_t\u003e(the 64 bit value)` and check that once",
       "revId": "64ca9130b9d6b0f2e36ccf9e8e507b136d0224d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2a032b0_dbb3eefb",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-12T14:50:47Z",
+      "side": 1,
+      "message": "Actually given the checks in `CalculateMaxVertexCountForConversion`, do we really need to do anything in this function? Aren\u0027t we already protected against overflow before getting here?",
+      "parentUuid": "e50ff93f_3523b118",
+      "revId": "64ca9130b9d6b0f2e36ccf9e8e507b136d0224d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f231d1d9_0025086f",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6277,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-12T14:50:47Z",
+      "side": 1,
+      "message": "Beware that we may have to disable this test if it causes instability, or if downstream testers complain.\n\nAlso, how long does the test take to run? IIUC, we\u0027re converting 512MB worth of data from one format to another.",
+      "revId": "64ca9130b9d6b0f2e36ccf9e8e507b136d0224d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
