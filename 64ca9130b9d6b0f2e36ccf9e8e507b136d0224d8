@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a83eb9d0_5e702e01",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-12T14:47:10Z",
+      "side": 1,
+      "message": "Is this possible? Could it be in a dedicated CL with a test that doesn\u0027t use huge buffers?",
+      "revId": "64ca9130b9d6b0f2e36ccf9e8e507b136d0224d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99176c91_344084c9",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-12T14:47:10Z",
+      "side": 1,
+      "message": "We have `ANGLE_VK_CHECK` for this. There\u0027s even `ANGLE_VK_CHECK_MATH`.",
+      "range": {
+        "startLine": 377,
+        "startChar": 0,
+        "endLine": 381,
+        "endChar": 5
+      },
+      "revId": "64ca9130b9d6b0f2e36ccf9e8e507b136d0224d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e50ff93f_3523b118",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-12T14:47:10Z",
+      "side": 1,
+      "message": "Instead of checked math, I suggest using 64-bit numbers. Checked math has overhead, and we don\u0027t need to pay it in all these calculations; at the end you can `CheckedMath\u003csize_t\u003e(the 64 bit value)` and check that once",
+      "revId": "64ca9130b9d6b0f2e36ccf9e8e507b136d0224d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
