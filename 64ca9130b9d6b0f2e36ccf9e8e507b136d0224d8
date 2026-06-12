@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6693cbd_7e1ccadf",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1398953
+      },
+      "writtenOn": "2026-06-12T20:24:26Z",
+      "side": 1,
+      "message": "i will submit a separate cl for the test",
+      "parentUuid": "a83eb9d0_5e702e01",
+      "revId": "64ca9130b9d6b0f2e36ccf9e8e507b136d0224d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99176c91_344084c9",
@@ -31,6 +49,30 @@
       "writtenOn": "2026-06-12T14:47:10Z",
       "side": 1,
       "message": "We have `ANGLE_VK_CHECK` for this. There\u0027s even `ANGLE_VK_CHECK_MATH`.",
+      "range": {
+        "startLine": 377,
+        "startChar": 0,
+        "endLine": 381,
+        "endChar": 5
+      },
+      "revId": "64ca9130b9d6b0f2e36ccf9e8e507b136d0224d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd0ff351_e33d3d3f",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1398953
+      },
+      "writtenOn": "2026-06-12T20:24:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99176c91_344084c9",
       "range": {
         "startLine": 377,
         "startChar": 0,
@@ -78,6 +120,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "67e89a1a_4a165dfd",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1398953
+      },
+      "writtenOn": "2026-06-12T20:24:26Z",
+      "side": 1,
+      "message": "Thanks for the suggestion, applied the change. \n\nfor 64bit system, `CalculateMaxVertexCountForConversion` could return a `maxNumVertices` that is larger than 2^32, and `CalculateOffsetAndVertexCountForDirtyRange` returns offsets in `uint32_t` (i guess due to shader input limitation), so still possible overflow without checks in this func",
+      "parentUuid": "e2a032b0_dbb3eefb",
+      "revId": "64ca9130b9d6b0f2e36ccf9e8e507b136d0224d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f231d1d9_0025086f",
         "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
         "patchSetId": 1
@@ -89,6 +149,24 @@
       "writtenOn": "2026-06-12T14:50:47Z",
       "side": 1,
       "message": "Beware that we may have to disable this test if it causes instability, or if downstream testers complain.\n\nAlso, how long does the test take to run? IIUC, we\u0027re converting 512MB worth of data from one format to another.",
+      "revId": "64ca9130b9d6b0f2e36ccf9e8e507b136d0224d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88523d1a_b2dbe98a",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6277,
+      "author": {
+        "id": 1398953
+      },
+      "writtenOn": "2026-06-12T20:24:26Z",
+      "side": 1,
+      "message": "vk: \n`commandBuffer-\u003edispatch(UnsignedCeilDivide(shaderParams.outputCount, 64), 1, 1);` and the `shaderParams.outputCount` is the output (`numVerticesOut`) from `CalculateOffsetAndVertexCountForDirtyRange`:\n```\nsize_t numVertices \u003d GetVertexCountForRange(currentSrcLength, srcFormatSize, srcStride);\n```\n\nAnd note that there is this block:\n```\n    if (dirtyRange.low() \u003e srcOffset)\n    {\n        uint64_t vertexCountToSkip \u003d\n            (static_cast\u003cuint64_t\u003e(dirtyRange.low()) - srcOffset) / srcStride;\n        uint64_t srcBytesToSkip \u003d vertexCountToSkip * srcStride;\n        uint64_t dstBytesToSkip \u003d vertexCountToSkip * dstStride;\n\n        currentSrcOffset +\u003d srcBytesToSkip;\n        currentSrcLength -\u003d static_cast\u003cint64_t\u003e(srcBytesToSkip);\n        currentDstOffset +\u003d dstBytesToSkip;\n    }\n```\nin the test case, dirtyRange.low() is 536870912 which is larger than srcOffset(0), so we actually skip the 512mb, and numVerticesOut is 1 in this test case which means we only dispatch (64, 1, 1) for 1 elem.\n\n\nd3d11:\n\nin `VertexBuffer11::storeVertexAttributes`, we use `vertexFormatInfo.copyFunction(input, inputStride, count, output);`. both `input` and `output` already take offset into account, so it only converts 1 elem.\n\n\nBut to be clear, the conversion code (requires 4gb allocation) wont be triggered for now. currently angle limit the max allocation size (kMemoryAllocationSizeLimit) to 1gb (in vk_renderer.cpp) And i did some tests even by removing this limit, vk driver has a limit per allocation, and for most of the current gpus, this limit is smaller than 4gb. I added this test just in case in the future we bump the limit to 4gb or higher.",
+      "parentUuid": "f231d1d9_0025086f",
       "revId": "64ca9130b9d6b0f2e36ccf9e8e507b136d0224d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
