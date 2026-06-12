@@ -111,6 +111,8 @@ class DisplayEGL : public DisplayGL
                                     EGLBoolean *externalOnly,
                                     EGLint *numModifiers) override;
 
+    const char *backend() override { return "EGL"; }
+
   protected:
     virtual EGLint fixSurfaceType(EGLint surfaceType) const;
 

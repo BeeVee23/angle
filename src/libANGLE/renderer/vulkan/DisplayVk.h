@@ -119,6 +119,8 @@ class DisplayVk : public DisplayImpl, public vk::ErrorContext, public vk::Global
                                               EGLint rate_size,
                                               EGLint *num_rates) const override;
 
+    const char *backend() override { return "other VK"; }
+
   protected:
     void generateExtensions(egl::DisplayExtensions *outExtensions) const override;
 

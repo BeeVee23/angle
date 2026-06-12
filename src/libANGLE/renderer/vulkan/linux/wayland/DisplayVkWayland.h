@@ -37,6 +37,7 @@ class DisplayVkWayland : public DisplayVkLinux
 
     angle::NativeWindowSystem getWindowSystem() const override;
 
+    const char *backend() override { return "VK Wayland"; }
   private:
     bool mOwnDisplay;
     wl_display *mWaylandDisplay;

@@ -6576,6 +6576,7 @@ bool ValidateQueryStringiANGLE(const ValidationContext *val,
         case EGL_FEATURE_NAME_ANGLE:
         case EGL_FEATURE_CATEGORY_ANGLE:
         case EGL_FEATURE_STATUS_ANGLE:
+        case 0x1234:
             break;
         default:
             val->setError(EGL_BAD_PARAMETER, "name is not valid.");

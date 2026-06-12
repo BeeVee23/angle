@@ -41,6 +41,7 @@ class DisplayVkXcb : public DisplayVkLinux
         return angle::NativeWindowSystem::X11;
     }
 
+    const char *backend() override { return "VK XCB"; }
   private:
     xcb_connection_t *mXcbConnection;
     // If there is no X Display, obviously it's impossible to connect to it with Xcb,
