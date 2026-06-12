@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "845bef97_9e57d0b4",
+        "filename": "src/libANGLE/ProgramExecutable.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2366,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-06-12T06:16:27Z",
+      "side": 1,
+      "message": "We should consider aligning all `ProgramExecutable::get*` commands wrt null `name`. Some treat that as `INVALID_VALUE`, some as no-op, others may crash.",
+      "revId": "3d5f9abd5aa2dd824117e43eb1e62f61052276dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
