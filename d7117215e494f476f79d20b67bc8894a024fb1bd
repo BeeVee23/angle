@@ -34,6 +34,24 @@
       "parentUuid": "0c4f5a58_a59dc8cf",
       "revId": "d7117215e494f476f79d20b67bc8894a024fb1bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2baa5cf5_4c12826b",
+        "filename": "src/libANGLE/renderer/d3d/ShaderD3D.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-06-12T19:53:05Z",
+      "side": 1,
+      "message": "My understanding is that OOB writes are ignored on D3D11 in cases like this. It does not clamp anything, just does nothing.\n\nIf this is needed to pass the new tests instead of suppressing them, we can leave it like this for now and follow up with a more targeted fix afterwards.",
+      "parentUuid": "bca48ff0_4188515e",
+      "revId": "d7117215e494f476f79d20b67bc8894a024fb1bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
