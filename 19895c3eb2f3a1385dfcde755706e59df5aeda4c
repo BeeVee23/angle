@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f555d1a_88598bac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-12T16:54:59Z",
+      "side": 1,
+      "message": "Re-LGTM",
+      "revId": "19895c3eb2f3a1385dfcde755706e59df5aeda4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02b3b736_7d6c9660",
+        "filename": "src/tests/gl_tests/FramebufferTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 3900,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-12T16:54:59Z",
+      "side": 1,
+      "message": "```suggestion\n        // Make sure incomplete texture is black\n        uint s3_l0 \u003d texelFetch(stencilTexArray, ivec3(0, 0, 0), 3).r;\n        uint s0_l1 \u003d texelFetch(stencilTexArray, ivec3(0, 0, 1), 0).r;\n        if (s0 \u003d\u003d 64u \u0026\u0026 s1 \u003d\u003d 128u \u0026\u0026 s2 \u003d\u003d 192u \u0026\u0026 s3 \u003d\u003d 255u \u0026\u0026 s3_l0 \u003d\u003d 0u \u0026\u0026 s0_l1 \u003d\u003d 0u)\n```",
+      "range": {
+        "startLine": 3900,
+        "startChar": 0,
+        "endLine": 3900,
+        "endChar": 64
+      },
+      "revId": "19895c3eb2f3a1385dfcde755706e59df5aeda4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6034983c_3d393191",
@@ -86,6 +126,24 @@
       "side": 1,
       "message": "Shabi - marking this resolved.  Let me know if you have any other questions.  It is a weird scenario.",
       "parentUuid": "4243a64a_36c39efc",
+      "revId": "19895c3eb2f3a1385dfcde755706e59df5aeda4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7055a97_91697403",
+        "filename": "src/tests/gl_tests/FramebufferTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 3959,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-12T16:54:59Z",
+      "side": 1,
+      "message": "I think the test would be more complete if you add what I suggested in the other comment.",
+      "parentUuid": "821387a8_06ed4bb1",
       "revId": "19895c3eb2f3a1385dfcde755706e59df5aeda4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
