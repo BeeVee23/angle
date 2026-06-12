@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a5f2f89_bafc4ca9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-06-12T00:53:36Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "6fe6e408a473dd81e528574b4844e6c593401ced",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aed3758b_519188a6",
+        "filename": "infra/specs/waterfalls.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-06-12T00:53:36Z",
+      "side": 1,
+      "message": "Looks like this was never actually set up fully. Do we want Win/x64/SwS test coverage?",
+      "range": {
+        "startLine": 22,
+        "startChar": 7,
+        "endLine": 22,
+        "endChar": 28
+      },
+      "revId": "6fe6e408a473dd81e528574b4844e6c593401ced",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
