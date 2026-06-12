@@ -135,9 +135,11 @@
 521956634 WIN INTEL OPENGL : CopyTextureTestES3.PBOSynchronization/* = SKIP
 521956634 WIN INTEL OPENGL : UniformBufferTest.BufferBlockBindingChange/* = SKIP
 521956634 WIN INTEL OPENGL : UniformBufferTest.BlockContainingArrayOfStructsContainingArrays/* = SKIP
+521956634 WIN INTEL OPENGL : UniformBufferTest.SameBufferDifferentMetalSize/* = SKIP
 521956634 WIN INTEL OPENGL : UniformBufferTest.Std140UniformBlockWithRowMajorQualifierOnStruct/* = SKIP
 521956634 WIN INTEL OPENGL : UniformBufferTest31.UniformBufferBindingRangeChangeWithACB/* = SKIP
 521956634 WIN INTEL OPENGL : UniformTestES31.PackUniformFP16Test/* = SKIP
+521956634 WIN INTEL OPENGL : VertexAttributeTestES31.ChangeAttribFormatAfterVertexAttribPointer/* = SKIP
 521956634 WIN INTEL OPENGL : VertexAttributeTestES31.MixedComputeAndRenderPipelines/* = SKIP
 
 42266241 PIXEL6 VULKAN : VertexAttributeTestES31.MismatchingSignsChangingAttributeType/* = SKIP
