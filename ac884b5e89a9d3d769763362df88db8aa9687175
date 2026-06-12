@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd33a3b7_bcf417f8",
+        "filename": "src/compiler/translator/tree_ops/msl/EnsureLoopForwardProgress.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-12T02:09:07Z",
+      "side": 1,
+      "message": "Need to apply the same fix for the IR in `matches_finite_loop_condition()`. See the failing IR bot.",
+      "revId": "ac884b5e89a9d3d769763362df88db8aa9687175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
