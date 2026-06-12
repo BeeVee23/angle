@@ -7,6 +7,8 @@
 //   Tests of the FastVector class
 //
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -216,7 +218,7 @@ TEST(FastVector, Resize)
 TEST(FastVector, resetWithRawData)
 {
     FastVector<int, 5> vec;
-    int data[] = {1, 2, 3, 4, 5, 6, 7, 8, 9};
+    auto data = std::to_array<int>({1, 2, 3, 4, 5, 6, 7, 8, 9});
 
     vec.resetWithRawData(9, reinterpret_cast<uint8_t *>(&data[0]));
     EXPECT_EQ(9u, vec.size());

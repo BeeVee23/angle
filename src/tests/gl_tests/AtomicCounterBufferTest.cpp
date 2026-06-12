@@ -7,6 +7,8 @@
 //   Various tests related for atomic counter buffers.
 //
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -590,7 +592,7 @@ TEST_P(AtomicCounterBufferTest31, AtomicCounterBufferRepeatedBindUnbind)
     constexpr int32_t kBufferCount = 16;
     // The initial value of counter 'ac' is 3u.
     unsigned int bufferData[3] = {11u, 3u, 1u};
-    GLBuffer atomicCounterBuffer[kBufferCount];
+    std::array<GLBuffer, kBufferCount> atomicCounterBuffer;
     // Populate atomicCounterBuffer[0] with valid data and the rest with nullptr
     for (int32_t bufferIndex = 0; bufferIndex < kBufferCount; bufferIndex++)
     {
@@ -605,8 +607,8 @@ TEST_P(AtomicCounterBufferTest31, AtomicCounterBufferRepeatedBindUnbind)
     // Cycle through multiple buffers
     for (int32_t i = 0; i < kBufferCount; i++)
     {
-        constexpr int32_t kBufferIndices[kBufferCount] = {7, 12, 15, 5, 13, 14, 1, 2,
-                                                          0, 6,  4,  9, 8,  11, 3, 10};
+        constexpr std::array<int32_t, kBufferCount> kBufferIndices = {7, 12, 15, 5, 13, 14, 1, 2,
+                                                                      0, 6,  4,  9, 8,  11, 3, 10};
         int32_t bufferIndex                            = kBufferIndices[i];
 
         // Randomly bind/unbind buffers to/from different binding points,
@@ -614,8 +616,8 @@ TEST_P(AtomicCounterBufferTest31, AtomicCounterBufferRepeatedBindUnbind)
         for (int32_t bufferCount = 0; bufferCount < maxAtomicCounterBuffers; bufferCount++)
         {
             constexpr uint32_t kBindingSlotsSize                = kBufferCount;
-            constexpr uint32_t kBindingSlots[kBindingSlotsSize] = {1,  3,  4, 14, 15, 9, 0, 6,
-                                                                   12, 11, 8, 5,  10, 2, 7, 13};
+            constexpr std::array<uint32_t, kBindingSlotsSize> kBindingSlots = {
+                1, 3, 4, 14, 15, 9, 0, 6, 12, 11, 8, 5, 10, 2, 7, 13};
 
             uint32_t bindingSlotIndex = bufferCount % kBindingSlotsSize;
             uint32_t bindingSlot      = kBindingSlots[bindingSlotIndex];
@@ -701,7 +703,7 @@ void main()
 
     glUseProgram(program);
 
-    GLBuffer atomicCounterBuffers[kBufferCount];
+    std::array<GLBuffer, kBufferCount> atomicCounterBuffers;
 
     for (unsigned int ii = 0; ii < kBufferCount; ++ii)
     {
@@ -857,11 +859,11 @@ void main()
 
     glMemoryBarrier(GL_BUFFER_UPDATE_BARRIER_BIT);
 
-    unsigned int result[kAtomicCounterCount] = {};
+    std::array<unsigned int, kAtomicCounterCount> result = {};
     glBindBuffer(GL_ATOMIC_COUNTER_BUFFER, atomicCounterBuffer);
     void *mappedBuffer =
         glMapBufferRange(GL_ATOMIC_COUNTER_BUFFER, 0, sizeof(bufferData), GL_MAP_READ_BIT);
-    memcpy(result, mappedBuffer, sizeof(bufferData));
+    memcpy(result.data(), mappedBuffer, sizeof(bufferData));
     glUnmapBuffer(GL_ATOMIC_COUNTER_BUFFER);
 
     for (uint32_t index = 0; index < kAtomicCounterCount; ++index)
@@ -980,17 +982,17 @@ void main()
     GLenum activeVariablesProperty = GL_ACTIVE_VARIABLES;
     const char *activeACNames[] = {"ac", "acArray[0]", "acArrayArray[0][0]", "acArrayArray[1][0]"};
     const int numACs            = sizeof(activeACNames) / sizeof(activeACNames[0]);
-    GLuint uniformsIndices[numACs];
+    std::array<GLuint, numACs> uniformsIndices;
 
     // Getting the uniform indices for the later queries.
     glGetProgramResourceiv(program, GL_ATOMIC_COUNTER_BUFFER, 0, 1, &activeVariablesProperty,
-                           numACs, &length, (GLint *)&uniformsIndices[0]);
+                           numACs, &length, (GLint *)uniformsIndices.data());
     EXPECT_EQ(length, numACs);
 
     // If <pname> is UNIFORM_OFFSET, then the returned value will be its offset
     // relative to the beginning of its active atomic counter buffer.
     GLint queryOffsets[numACs] = {0};
-    glGetActiveUniformsiv(program, numACs, uniformsIndices, GL_UNIFORM_OFFSET, queryOffsets);
+    glGetActiveUniformsiv(program, numACs, uniformsIndices.data(), GL_UNIFORM_OFFSET, queryOffsets);
 
     GLint maxLength;
     glGetProgramiv(program, GL_ACTIVE_UNIFORM_MAX_LENGTH, &maxLength);
@@ -1060,7 +1062,8 @@ void main()
     // acArrayArray[1][0] = 600 - 1 = 599
     // acArrayArray[1][1] = 700 + 1 = 701
     // acArrayArray[1][2] = 800 + 1 = 801
-    const GLuint kExpectedResults[kAtomicCounterCount] = {1, 99, 201, 301, 399, 501, 599, 701, 801};
+    const std::array<GLuint, kAtomicCounterCount> kExpectedResults = {1,   99,  201, 301, 399,
+                                                                      501, 599, 701, 801};
     for (uint32_t i = 0; i < kAtomicCounterCount; ++i)
     {
         EXPECT_EQ(results[i], kExpectedResults[i]) << "at index " << i;

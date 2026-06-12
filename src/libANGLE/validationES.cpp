@@ -6,6 +6,8 @@
 
 // validationES.cpp: Validation functions for generic OpenGL ES entry point parameters
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -1812,8 +1814,8 @@ bool ValidateBlitFramebufferParameters(const Context *context,
         }
     }
 
-    GLenum masks[]       = {GL_DEPTH_BUFFER_BIT, GL_STENCIL_BUFFER_BIT};
-    GLenum attachments[] = {GL_DEPTH_ATTACHMENT, GL_STENCIL_ATTACHMENT};
+    auto masks       = std::to_array<GLenum>({GL_DEPTH_BUFFER_BIT, GL_STENCIL_BUFFER_BIT});
+    auto attachments = std::to_array<GLenum>({GL_DEPTH_ATTACHMENT, GL_STENCIL_ATTACHMENT});
     for (size_t i = 0; i < 2; i++)
     {
         if (mask & masks[i])

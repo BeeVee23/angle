@@ -7,6 +7,8 @@
 //   Various tests related for Frambuffers.
 //
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -1753,7 +1755,7 @@ void main()
     glGetIntegerv(GL_MAX_DRAW_BUFFERS, &maxDrawBuffers);
     ASSERT_GE(maxDrawBuffers, kDrawBufferCount);
 
-    GLTexture textures[kDrawBufferCount];
+    std::array<GLTexture, kDrawBufferCount> textures;
 
     for (GLint texIndex = 0; texIndex < kDrawBufferCount; ++texIndex)
     {
@@ -2698,8 +2700,8 @@ TEST_P(FramebufferTestWithFormatFallback, RGBA4444_BlitCopyTexImage)
 void FramebufferTestWithFormatFallback::cubeTexImageFollowedByFBORead(GLenum internalFormat,
                                                                       GLenum type)
 {
-    const GLColor kColors[6] = {GLColor::red,  GLColor::green,  GLColor::blue,
-                                GLColor::cyan, GLColor::yellow, GLColor::magenta};
+    const std::array<GLColor, 6> kColors = {GLColor::red,  GLColor::green,  GLColor::blue,
+                                            GLColor::cyan, GLColor::yellow, GLColor::magenta};
     GLTexture cubeTex2D;
     glBindTexture(GL_TEXTURE_CUBE_MAP, cubeTex2D);
     for (GLenum target = GL_TEXTURE_CUBE_MAP_POSITIVE_X; target <= GL_TEXTURE_CUBE_MAP_NEGATIVE_Z;
@@ -6134,14 +6136,17 @@ TEST_P(FramebufferTest_ES3, AttachmentsWithUnequalDimensions)
     glBindRenderbuffer(GL_RENDERBUFFER, stencil);
     glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, kSizeSmall, kSizeLarge);
 
-    struct
+    struct Attachment2
     {
         GLenum attachment;
         GLuint renderbuffer;
-    } attachment2[4] = {{GL_COLOR_ATTACHMENT1, 0},
-                        {GL_COLOR_ATTACHMENT1, color},
-                        {GL_DEPTH_ATTACHMENT, depth},
-                        {GL_STENCIL_ATTACHMENT, stencil}};
+    };
+    std::array<Attachment2, 4> attachment2 = {{
+        {GL_COLOR_ATTACHMENT1, 0},
+        {GL_COLOR_ATTACHMENT1, color},
+        {GL_DEPTH_ATTACHMENT, depth},
+        {GL_STENCIL_ATTACHMENT, stencil},
+    }};
     for (int i = 0; i < 4; i++)
     {
         GLFramebuffer fbo;
@@ -9612,8 +9617,8 @@ TEST_P(FramebufferTest_ES3FBOWorkaround, FBOAndFenceSync)
     constexpr char kBufferCount = 10;
 
     // Allocate and clear two textures
-    GLTexture textures[2];
-    constexpr uint32_t kTextureSize[2] = {40, 43};
+    std::array<GLTexture, 2> textures;
+    constexpr std::array<uint32_t, 2> kTextureSize = {40, 43};
     for (uint32_t i = 0; i < 2; ++i)
     {
         glBindTexture(GL_TEXTURE_2D, textures[i]);
@@ -9695,7 +9700,7 @@ TEST_P(FramebufferTest_ES3FBOWorkaround, FBOAndFenceSync)
     glPixelStorei(GL_PACK_ROW_LENGTH, 0);
     glPixelStorei(GL_PACK_ROW_LENGTH, kTextureSize[1]);
 
-    GLBuffer buffers[kBufferCount];
+    std::array<GLBuffer, kBufferCount> buffers;
     glBindBuffer(GL_PIXEL_PACK_BUFFER, buffer2);
     glBufferData(GL_PIXEL_PACK_BUFFER, 0x4000, pixels.data(), GL_STATIC_COPY);
     glFinish();

@@ -6,6 +6,8 @@
 
 // ProgramInterfaceTest: Tests of program interfaces.
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -236,8 +238,8 @@ void main()
         GLenum iface;
         const GLchar *resourceName;
     };
-    InterfaceProperties kInterfaceProps[kInterfaceCount] = {
-        {programTCS, GL_PROGRAM_OUTPUT, "tt[0][0]"}, {programTES, GL_PROGRAM_INPUT, "tt[0][0]"}};
+    std::array<InterfaceProperties, kInterfaceCount> kInterfaceProps = {
+        {{programTCS, GL_PROGRAM_OUTPUT, "tt[0][0]"}, {programTES, GL_PROGRAM_INPUT, "tt[0][0]"}}};
 
     // Table of queries to perform on resource.
     constexpr GLsizei kPropCount                = 3;

@@ -4,6 +4,8 @@
 // found in the LICENSE file.
 //
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -62,10 +64,14 @@ class CubeMapTextureTest : public ANGLETest<>
 // face.
 TEST_P(CubeMapTextureTest, UploadToFacesConsecutively)
 {
-    const GLColor faceColors[] = {
-        GLColor::red,    GLColor::green,   GLColor::blue,
-        GLColor::yellow, GLColor::magenta, GLColor::cyan,
-    };
+    const auto faceColors = std::to_array<GLColor>({
+        GLColor::red,
+        GLColor::green,
+        GLColor::blue,
+        GLColor::yellow,
+        GLColor::magenta,
+        GLColor::cyan,
+    });
 
     GLuint tex = 0;
     glGenTextures(1, &tex);
@@ -175,7 +181,7 @@ void CubeMapTextureTest::runSampleCoordinateTransformTest(const char *shader, co
     constexpr GLsizei kCubeFaceSectionCount     = 4;
     constexpr GLsizei kCubeFaceSectionCountSqrt = 2;
 
-    constexpr GLColor faceColors[kCubeFaceCount][kCubeFaceSectionCount] = {
+    constexpr std::array<std::array<GLColor, kCubeFaceSectionCount>, kCubeFaceCount> faceColors = {{
         {GLColor(255, 0, 0, 255), GLColor(191, 0, 0, 255), GLColor(127, 0, 0, 255),
          GLColor(63, 0, 0, 255)},
         {GLColor(0, 255, 0, 255), GLColor(0, 191, 0, 255), GLColor(0, 127, 0, 255),
@@ -188,7 +194,7 @@ void CubeMapTextureTest::runSampleCoordinateTransformTest(const char *shader, co
          GLColor(0, 63, 255, 255)},
         {GLColor(63, 0, 255, 255), GLColor(127, 0, 191, 255), GLColor(191, 0, 127, 255),
          GLColor(255, 0, 63, 255)},
-    };
+    }};
 
     constexpr GLsizei kTextureSize = 32;
 
@@ -264,9 +270,15 @@ void CubeMapTextureTest::runSampleCoordinateTransformTest(const char *shader, co
         // always generates (row,col) coordinates (0, 0), (0, 1), (1, 0), (1, 1) which is the order
         // the data is uploaded to the faces, but based on the table above, the sample order would
         // be different.
-        constexpr size_t faceSampledSections[kCubeFaceCount][kCubeFaceSectionCount] = {
-            {3, 2, 1, 0}, {2, 3, 0, 1}, {0, 1, 2, 3}, {2, 3, 0, 1}, {2, 3, 0, 1}, {3, 2, 1, 0},
-        };
+        constexpr std::array<std::array<size_t, kCubeFaceSectionCount>, kCubeFaceCount>
+            faceSampledSections = {{
+                {3, 2, 1, 0},
+                {2, 3, 0, 1},
+                {0, 1, 2, 3},
+                {2, 3, 0, 1},
+                {2, 3, 0, 1},
+                {3, 2, 1, 0},
+            }};
 
         for (size_t section = 0; section < kCubeFaceSectionCount; ++section)
         {

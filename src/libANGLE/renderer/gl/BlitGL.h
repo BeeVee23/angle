@@ -9,6 +9,7 @@
 #ifndef LIBANGLE_RENDERER_GL_BLITGL_H_
 #define LIBANGLE_RENDERER_GL_BLITGL_H_
 
+#include <array>
 #include "angle_gl.h"
 #include "common/angleutils.h"
 #include "libANGLE/Error.h"
@@ -210,7 +211,7 @@ class BlitGL : angle::NonCopyable
     using BlitProgramType = std::tuple<gl::TextureType, GLenum, GLenum>;
     std::map<BlitProgramType, BlitProgram> mBlitPrograms;
 
-    GLuint mScratchTextures[2] = {0};
+    std::array<GLuint, 2> mScratchTextures = {0};
     GLuint mScratchFBO         = 0;
 
     GLuint mVAO                   = 0;

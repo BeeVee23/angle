@@ -6,6 +6,8 @@
 
 // TextureParameterTest.cpp: Tests GLES1-specific usage of glTexParameter.
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -95,22 +97,22 @@ TEST_P(TextureParameterTest, NegativeEnum)
 // Checks that GLES1-specific texture parameters can be set.
 TEST_P(TextureParameterTest, Set)
 {
-    GLint params[4] = {};
+    std::array<GLint, 4> params = {};
 
     glTexParameteri(GL_TEXTURE_2D, GL_GENERATE_MIPMAP, GL_TRUE);
     EXPECT_GL_NO_ERROR();
 
-    glGetTexParameteriv(GL_TEXTURE_2D, GL_GENERATE_MIPMAP, params);
+    glGetTexParameteriv(GL_TEXTURE_2D, GL_GENERATE_MIPMAP, params.data());
     EXPECT_GL_NO_ERROR();
 
     EXPECT_GL_TRUE(params[0]);
 
-    GLint cropRect[4] = {10, 20, 30, 40};
+    std::array<GLint, 4> cropRect = {10, 20, 30, 40};
 
-    glTexParameteriv(GL_TEXTURE_2D, GL_TEXTURE_CROP_RECT_OES, cropRect);
+    glTexParameteriv(GL_TEXTURE_2D, GL_TEXTURE_CROP_RECT_OES, cropRect.data());
     EXPECT_GL_NO_ERROR();
 
-    glGetTexParameteriv(GL_TEXTURE_2D, GL_TEXTURE_CROP_RECT_OES, params);
+    glGetTexParameteriv(GL_TEXTURE_2D, GL_TEXTURE_CROP_RECT_OES, params.data());
     EXPECT_GL_NO_ERROR();
 
     for (int i = 0; i < 4; i++)

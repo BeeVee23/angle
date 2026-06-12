@@ -11,6 +11,7 @@
 #include <webgpu/webgpu.h>
 #include <limits>
 
+#include <array>
 #include "libANGLE/Constants.h"
 #include "libANGLE/Error.h"
 #include "libANGLE/angletypes.h"
@@ -173,8 +174,8 @@ class RenderPipelineDesc final
                                  RenderPipelineHandle *pipelineOut) const;
 
   private:
-    PackedVertexAttribute mVertexAttributes[gl::MAX_VERTEX_ATTRIBS];
-    PackedColorTargetState mColorTargetStates[gl::IMPLEMENTATION_MAX_DRAW_BUFFERS];
+    std::array<PackedVertexAttribute, gl::MAX_VERTEX_ATTRIBS> mVertexAttributes;
+    std::array<PackedColorTargetState, gl::IMPLEMENTATION_MAX_DRAW_BUFFERS> mColorTargetStates;
     PackedDepthStencilState mDepthStencilState;
     PackedPrimitiveState mPrimitiveState;
     uint8_t mPad0[3];

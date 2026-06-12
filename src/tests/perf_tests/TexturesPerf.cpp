@@ -7,6 +7,7 @@
 //   Performance test for setting texture state.
 //
 
+#include <array>
 #include "ANGLEPerfTest.h"
 
 #include <iostream>
@@ -283,29 +284,29 @@ void TexturesBenchmark::drawBenchmark()
                 size_t updateTexture = firstTexture + updateTextureIdx;
                 glActiveTexture(static_cast<GLenum>(GL_TEXTURE0 + updateTexture));
 
-                const GLenum minFilters[] = {
+                const auto minFilters = std::to_array<GLenum>({
                     GL_NEAREST,
                     GL_LINEAR,
                     GL_NEAREST_MIPMAP_NEAREST,
                     GL_LINEAR_MIPMAP_NEAREST,
                     GL_NEAREST_MIPMAP_LINEAR,
                     GL_LINEAR_MIPMAP_LINEAR,
-                };
+                });
                 glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER,
                                 minFilters[stateUpdateCount % ArraySize(minFilters)]);
 
-                const GLenum magFilters[] = {
+                const auto magFilters = std::to_array<GLenum>({
                     GL_NEAREST,
                     GL_LINEAR,
-                };
+                });
                 glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER,
                                 magFilters[stateUpdateCount % ArraySize(magFilters)]);
 
-                const GLenum wrapParameters[] = {
+                const auto wrapParameters = std::to_array<GLenum>({
                     GL_CLAMP_TO_EDGE,
                     GL_REPEAT,
                     GL_MIRRORED_REPEAT,
-                };
+                });
                 glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S,
                                 wrapParameters[stateUpdateCount % ArraySize(wrapParameters)]);
                 glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T,

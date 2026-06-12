@@ -6,6 +6,8 @@
 
 // MSRTTTest: Tests of EXT_multisampled_render_to_texture extension
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -4017,19 +4019,23 @@ void MSRTTES31Test::drawCopyThenBlendAllAttachmentsMixed(bool useRenderbuffer)
     // have the same sample count for all attachments.
     const GLint sampleCount = std::min(mTestSampleCount, mMaxIntegerSamples);
 
-    constexpr const char *kDecl[kImplMaxDrawBuffers] = {
+    constexpr std::array<const char *, kImplMaxDrawBuffers> kDecl = {
         "layout(location = 0) out vec4 out0;",  "layout(location = 1) out ivec4 out1;",
         "layout(location = 2) out uvec4 out2;", "layout(location = 3) out vec4 out3;",
         "layout(location = 4) out uvec4 out4;", "layout(location = 5) out ivec4 out5;",
         "layout(location = 6) out ivec4 out6;", "layout(location = 7) out vec4 out7;",
     };
 
-    constexpr GLType kGLType[kImplMaxDrawBuffers] = {
-        {GL_RGBA8, GL_RGBA, GL_UNSIGNED_BYTE},           {GL_RGBA32I, GL_RGBA_INTEGER, GL_INT},
-        {GL_RGBA32UI, GL_RGBA_INTEGER, GL_UNSIGNED_INT}, {GL_RGBA8, GL_RGBA, GL_UNSIGNED_BYTE},
-        {GL_RGBA32UI, GL_RGBA_INTEGER, GL_UNSIGNED_INT}, {GL_RGBA32I, GL_RGBA_INTEGER, GL_INT},
-        {GL_RGBA32I, GL_RGBA_INTEGER, GL_INT},           {GL_RGBA8, GL_RGBA, GL_UNSIGNED_BYTE},
-    };
+    constexpr std::array<GLType, kImplMaxDrawBuffers> kGLType = {{
+        {GL_RGBA8, GL_RGBA, GL_UNSIGNED_BYTE},
+        {GL_RGBA32I, GL_RGBA_INTEGER, GL_INT},
+        {GL_RGBA32UI, GL_RGBA_INTEGER, GL_UNSIGNED_INT},
+        {GL_RGBA8, GL_RGBA, GL_UNSIGNED_BYTE},
+        {GL_RGBA32UI, GL_RGBA_INTEGER, GL_UNSIGNED_INT},
+        {GL_RGBA32I, GL_RGBA_INTEGER, GL_INT},
+        {GL_RGBA32I, GL_RGBA_INTEGER, GL_INT},
+        {GL_RGBA8, GL_RGBA, GL_UNSIGNED_BYTE},
+    }};
 
     constexpr const char *kAssign1[kImplMaxDrawBuffers] = {
         "out0 = vec4(1.0f, 0.0f, 0.0f, 1.0f);",
@@ -4054,7 +4060,7 @@ void MSRTTES31Test::drawCopyThenBlendAllAttachmentsMixed(bool useRenderbuffer)
     };
 
     // Generate the shaders, [0] for first draw and [1] for second.
-    std::stringstream fsStr[2];
+    std::array<std::stringstream, 2> fsStr;
     for (unsigned int index = 0; index < 2; ++index)
     {
         fsStr[index] << R"(#version 300 es
@@ -4087,8 +4093,8 @@ precision highp float;
     GLFramebuffer fboMS;
     glBindFramebuffer(GL_FRAMEBUFFER, fboMS);
 
-    GLTexture textureMS[kImplMaxDrawBuffers];
-    GLRenderbuffer renderbufferMS[kImplMaxDrawBuffers];
+    std::array<GLTexture, kImplMaxDrawBuffers> textureMS;
+    std::array<GLRenderbuffer, kImplMaxDrawBuffers> renderbufferMS;
     for (GLint drawBuffer = 0; drawBuffer < maxDrawBuffers; ++drawBuffer)
     {
         createAndAttachColorAttachment(useRenderbuffer, kSize, GL_COLOR_ATTACHMENT0 + drawBuffer,

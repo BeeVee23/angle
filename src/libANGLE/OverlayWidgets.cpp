@@ -9,6 +9,8 @@
 //    could respect them too, if they implement the overlay.
 //
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -83,12 +85,12 @@ struct GraphWidgetData
 
 struct TextWidgets
 {
-    TextWidgetData widgets[kMaxRenderableTextWidgets];
+    std::array<TextWidgetData, kMaxRenderableTextWidgets> widgets;
 };
 
 struct GraphWidgets
 {
-    GraphWidgetData widgets[kMaxRenderableGraphWidgets];
+    std::array<GraphWidgetData, kMaxRenderableGraphWidgets> widgets;
 };
 
 ANGLE_DISABLE_STRUCT_PADDING_WARNINGS

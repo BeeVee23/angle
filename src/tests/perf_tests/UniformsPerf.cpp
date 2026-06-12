@@ -421,7 +421,7 @@ void UniformsBenchmark::drawBenchmark()
             auto setFunc = [=](const std::vector<GLuint> &locations, const MatrixData &matrixData,
                                size_t uniform, size_t frameIndex) {
                 glUniformMatrix4fv(locations[uniform], 1, transpose,
-                                   matrixData[frameIndex][uniform].data);
+                                   matrixData[frameIndex][uniform].data.data());
             };
 
             drawLoop<false>(setFunc);
@@ -432,7 +432,7 @@ void UniformsBenchmark::drawBenchmark()
             auto setFunc = [=](const std::vector<GLuint> &locations, const MatrixData &matrixData,
                                size_t uniform, size_t frameIndex) {
                 glUniformMatrix3x4fv(locations[uniform], 1, transpose,
-                                     matrixData[frameIndex][uniform].data);
+                                     matrixData[frameIndex][uniform].data.data());
             };
 
             drawLoop<false>(setFunc);
@@ -443,7 +443,7 @@ void UniformsBenchmark::drawBenchmark()
             auto setFunc = [=](const std::vector<GLuint> &locations, const MatrixData &matrixData,
                                size_t uniform, size_t frameIndex) {
                 glUniformMatrix3fv(locations[uniform], 1, transpose,
-                                   matrixData[frameIndex][uniform].data);
+                                   matrixData[frameIndex][uniform].data.data());
             };
 
             drawLoop<false>(setFunc);

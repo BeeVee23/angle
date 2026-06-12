@@ -13,6 +13,7 @@
 // URLs:      http://safari.informit.com/9780321563835
 //            http://www.opengles-book.com
 
+#include <array>
 #include "SampleApplication.h"
 
 #include "util/shader_utils.h"
@@ -41,31 +42,52 @@ class TriangleFanBenchSample : public SampleApplication
         mNumFanVerts = numFanVertices;
 
         const GLfloat halfDim = 0.0625;
-        GLfloat fanVertices[] = {
-            0.0f,     0.0f,     0.0f,  // center
-            -halfDim, -halfDim, 0.0f,  // LL
-            -halfDim, 0.0f,     0.0f,  // CL
-            -halfDim, halfDim,  0.0f,  // UL
-            0.0f,     halfDim,  0.0f,  // UC
-            halfDim,  halfDim,  0.0f,  // UR
-            halfDim,  0.0f,     0.0f,  // CR
-            halfDim,  -halfDim, 0.0f,  // LR
-            0.0f,     -halfDim, 0.0f,  // LC
-            -halfDim, -halfDim, 0.0f   // LL (closes the fan)
-        };
+        auto fanVertices      = std::to_array<GLfloat>({
+            0.0f,
+            0.0f,
+            0.0f,  // center
+            -halfDim,
+            -halfDim,
+            0.0f,  // LL
+            -halfDim,
+            0.0f,
+            0.0f,  // CL
+            -halfDim,
+            halfDim,
+            0.0f,  // UL
+            0.0f,
+            halfDim,
+            0.0f,  // UC
+            halfDim,
+            halfDim,
+            0.0f,  // UR
+            halfDim,
+            0.0f,
+            0.0f,  // CR
+            halfDim,
+            -halfDim,
+            0.0f,  // LR
+            0.0f,
+            -halfDim,
+            0.0f,  // LC
+            -halfDim,
+            -halfDim,
+            0.0f  // LL (closes the fan)
+            ,
+        });
 
         const GLfloat xMin = -1.0f;  // We leave viewport/worldview untransformed in this sample
         const GLfloat xMax = 1.0f;
         const GLfloat yMin = -1.0f;
         // const GLfloat yMax = 1.0f;
 
-        glGenBuffers(mNumSquares, mFanBufId);
+        glGenBuffers(mNumSquares, mFanBufId.data());
 
         GLfloat xOffset = xMin;
         GLfloat yOffset = yMin;
         for (unsigned int i = 0; i < mNumSquares; ++i)
         {
-            GLfloat tempVerts[fanFloats] = {0};
+            std::array<GLfloat, fanFloats> tempVerts = {0};
             for (unsigned int j = 0; j < numFanVertices; ++j)
             {
                 tempVerts[j * 3]     = fanVertices[j * 3] + xOffset;
@@ -74,7 +96,8 @@ class TriangleFanBenchSample : public SampleApplication
             }
 
             glBindBuffer(GL_ARRAY_BUFFER, mFanBufId[i]);
-            glBufferData(GL_ARRAY_BUFFER, fanFloats * sizeof(GLfloat), tempVerts, GL_STATIC_DRAW);
+            glBufferData(GL_ARRAY_BUFFER, fanFloats * sizeof(GLfloat), tempVerts.data(),
+                         GL_STATIC_DRAW);
 
             xOffset += 2 * halfDim;
             if (xOffset > xMax)
@@ -93,7 +116,7 @@ class TriangleFanBenchSample : public SampleApplication
 
         for (unsigned int i = 0; i < slices; ++i)
         {
-            memcpy(triPointer, fanVertices,
+            memcpy(triPointer, fanVertices.data(),
                    3 * sizeof(GLfloat));  // copy center point as first vertex for this slice
             triPointer += 3;
             for (unsigned int j = 1; j < 3; ++j)
@@ -106,14 +129,14 @@ class TriangleFanBenchSample : public SampleApplication
         }
 
         // GLfloat triVertices2[triFloats];
-        glGenBuffers(mNumSquares, mTriBufId);
+        glGenBuffers(mNumSquares, mTriBufId.data());
         xOffset = xMin;
         yOffset = yMin;
 
         for (unsigned int i = 0; i < mNumSquares; ++i)
         {
             triPointer = triVertices;
-            GLfloat tempVerts[triFloats];
+            std::array<GLfloat, triFloats> tempVerts;
             for (unsigned int j = 0; j < numTriVertices; ++j)
             {
                 tempVerts[j * 3]     = triPointer[0] + xOffset;
@@ -123,7 +146,8 @@ class TriangleFanBenchSample : public SampleApplication
             }
 
             glBindBuffer(GL_ARRAY_BUFFER, mTriBufId[i]);
-            glBufferData(GL_ARRAY_BUFFER, triFloats * sizeof(GLfloat), tempVerts, GL_STATIC_DRAW);
+            glBufferData(GL_ARRAY_BUFFER, triFloats * sizeof(GLfloat), tempVerts.data(),
+                         GL_STATIC_DRAW);
             xOffset += 2 * halfDim;
             if (xOffset > xMax)
             {
@@ -227,8 +251,8 @@ void main()
     unsigned int mNumFanVerts;
     unsigned int mNumTriVerts;
     GLuint mProgram;
-    GLuint mFanBufId[mNumSquares];
-    GLuint mTriBufId[mNumSquares];
+    std::array<GLuint, mNumSquares> mFanBufId;
+    std::array<GLuint, mNumSquares> mTriBufId;
 
     Timer mFanTimer;
     Timer mTriTimer;

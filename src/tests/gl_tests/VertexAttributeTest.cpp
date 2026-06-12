@@ -4,6 +4,8 @@
 // found in the LICENSE file.
 //
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -966,9 +968,9 @@ void main() {
         // Setup current attributes for all columns except one
         for (size_t col = 0; col < 4; ++col)
         {
-            GLfloat v[4] = {0.0, 0.0, 0.0, 0.0};
+            std::array<GLfloat, 4> v = {0.0, 0.0, 0.0, 0.0};
             v[col]       = col == i ? 0.0 : 1.0;
-            glVertexAttrib4fv(1 + col, v);
+            glVertexAttrib4fv(1 + col, v.data());
             glDisableVertexAttribArray(1 + col);
         }
 
@@ -2335,7 +2337,7 @@ void main() {
     constexpr size_t kDataSize = 12;
 
     // Initialize vertex attribute data with 1u32s, but shifted right by a variable number of bytes
-    GLubyte colorTestData[(kDataSize + 1) * sizeof(GLuint)];
+    std::array<GLubyte, (kDataSize + 1) * sizeof(GLuint)> colorTestData;
 
     for (size_t offset = 0; offset < sizeof(GLuint); offset++)
     {
@@ -2488,7 +2490,7 @@ void main() {
     constexpr size_t kDataSize = 24;
 
     // Initialize vertex attribute data with 1s.
-    GLuint kColorTestData[kDataSize];
+    std::array<GLuint, kDataSize> kColorTestData;
     for (size_t dataIndex = 0; dataIndex < kDataSize; dataIndex++)
     {
         kColorTestData[dataIndex] = 1u;
@@ -2496,7 +2498,8 @@ void main() {
 
     GLBuffer buffer;
     glBindBuffer(GL_ARRAY_BUFFER, buffer);
-    glBufferData(GL_ARRAY_BUFFER, sizeof(GLuint) * kDataSize, kColorTestData, GL_STATIC_DRAW);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(GLuint) * kDataSize, kColorTestData.data(),
+                 GL_STATIC_DRAW);
 
     glVertexAttribIPointer(1, 1, GL_UNSIGNED_INT, 4 * sizeof(GLuint),
                            reinterpret_cast<const void *>(0));
@@ -2559,7 +2562,7 @@ void main() {
     constexpr size_t kDataSize = 24;
 
     // Initialize vertex attribute data with 1s.
-    GLuint kColorTestData[kDataSize];
+    std::array<GLuint, kDataSize> kColorTestData;
     for (size_t dataIndex = 0; dataIndex < kDataSize; dataIndex++)
     {
         kColorTestData[dataIndex] = 1u;
@@ -2567,7 +2570,8 @@ void main() {
 
     GLBuffer buffer;
     glBindBuffer(GL_ARRAY_BUFFER, buffer);
-    glBufferData(GL_ARRAY_BUFFER, sizeof(GLuint) * kDataSize, kColorTestData, GL_STATIC_DRAW);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(GLuint) * kDataSize, kColorTestData.data(),
+                 GL_STATIC_DRAW);
 
     GLint colorLocation = glGetAttribLocation(program, "a_ColorTest");
     ASSERT_NE(colorLocation, -1);
@@ -2888,7 +2892,7 @@ void main() {
         0.0, 1.0, 0.0, 1.0,  // Green
         1.0, 0.0, 0.0, 1.0,  // Red
     };
-    GLBuffer colorBuffers[2];
+    std::array<GLBuffer, 2> colorBuffers;
     glBindBuffer(GL_ARRAY_BUFFER, colorBuffers[0]);
     glBufferData(GL_ARRAY_BUFFER, colors0.size() * sizeof(GLfloat), colors0.data(), GL_STATIC_DRAW);
     glBindBuffer(GL_ARRAY_BUFFER, colorBuffers[1]);
@@ -2902,7 +2906,7 @@ void main() {
                  GL_STATIC_DRAW);
 
     const int kInstanceCount = 4;
-    GLVertexArray vao[2];
+    std::array<GLVertexArray, 2> vao;
     for (size_t i = 0u; i < 2u; ++i)
     {
         glBindVertexArray(vao[i]);
@@ -4418,10 +4422,10 @@ TEST_P(VertexAttributeTestES31, MismatchingSignsChangingProgramType)
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_ANGLE_relaxed_vertex_attribute_type"));
 
     // GL supports a minimum of 16 vertex attributes, and gl_VertexID is counted as one.
-    constexpr uint32_t kAttribCount[4]      = {12, 9, 15, 7};
-    constexpr uint32_t kAttribSignedMask[4] = {0x94f, 0x6A, 0x765B, 0x29};
+    constexpr std::array<uint32_t, 4> kAttribCount      = {12, 9, 15, 7};
+    constexpr std::array<uint32_t, 4> kAttribSignedMask = {0x94f, 0x6A, 0x765B, 0x29};
 
-    GLProgram programs[4];
+    std::array<GLProgram, 4> programs;
 
     for (uint32_t progIndex = 0; progIndex < 4; ++progIndex)
     {

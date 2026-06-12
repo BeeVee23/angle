@@ -4,6 +4,8 @@
 // found in the LICENSE file.
 //
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -3389,7 +3391,7 @@ TEST_P(BlitFramebufferTest, BlitWithDifferentSizesColorAttachments)
     glBindFramebuffer(GL_FRAMEBUFFER, srcFramebuffer);
     constexpr GLint kWidth  = 32;
     constexpr GLint kHeight = 48;
-    GLColor texture_pattern[kWidth * kHeight];
+    std::array<GLColor, kWidth * kHeight> texture_pattern;
 
     // Prepare texture pattern
     for (int y = 0; y < kHeight; y++)
@@ -3416,7 +3418,7 @@ TEST_P(BlitFramebufferTest, BlitWithDifferentSizesColorAttachments)
     GLTexture largeColorBuffer;
     glBindTexture(GL_TEXTURE_2D, largeColorBuffer);
     glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, kWidth, kHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE,
-                 texture_pattern);
+                 texture_pattern.data());
     glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, largeColorBuffer,
                            0);
     EXPECT_GL_NO_ERROR();
@@ -3926,8 +3928,8 @@ TEST_P(BlitFramebufferTestES31, PartialResolve)
 // Test that a draw call to a small FBO followed by a resolve of a large FBO works.
 TEST_P(BlitFramebufferTestES31, DrawToSmallFBOThenResolveLargeFBO)
 {
-    GLFramebuffer fboMS[2];
-    GLTexture textureMS[2];
+    std::array<GLFramebuffer, 2> fboMS;
+    std::array<GLTexture, 2> textureMS;
     GLFramebuffer fboSS;
     GLTexture textureSS;
 
@@ -4262,11 +4264,11 @@ TEST_P(BlitFramebufferTestES31, MultisampleFlippedResolveWithBlitAndNonFlippedDr
 // Test resolving into smaller framebuffer.
 TEST_P(BlitFramebufferTest, ResolveIntoSmallerFramebuffer)
 {
-    constexpr GLuint kSize[2] = {40, 32};
+    constexpr std::array<GLuint, 2> kSize = {40, 32};
     glViewport(0, 0, kSize[0], kSize[0]);
 
-    GLRenderbuffer rbo[2];
-    GLFramebuffer fbo[2];
+    std::array<GLRenderbuffer, 2> rbo;
+    std::array<GLFramebuffer, 2> fbo;
 
     for (int i = 0; i < 2; ++i)
     {
@@ -4300,11 +4302,11 @@ TEST_P(BlitFramebufferTest, ResolveIntoSmallerFramebuffer)
 // Test resolving into bigger framebuffer.
 TEST_P(BlitFramebufferTest, ResolveIntoBiggerFramebuffer)
 {
-    constexpr GLuint kSize[2] = {32, 40};
+    constexpr std::array<GLuint, 2> kSize = {32, 40};
     glViewport(0, 0, kSize[0], kSize[0]);
 
-    GLRenderbuffer rbo[2];
-    GLFramebuffer fbo[2];
+    std::array<GLRenderbuffer, 2> rbo;
+    std::array<GLFramebuffer, 2> fbo;
 
     for (int i = 0; i < 2; ++i)
     {

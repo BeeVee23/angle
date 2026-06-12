@@ -4,6 +4,8 @@
 // found in the LICENSE file.
 //
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -130,11 +132,14 @@ TEST(ConfigSetTest, FilteringBitSizes)
         EGLint(egl::Config::*ConfigMember);
     };
 
-    VariableConfigBitSize testMembers[] = {
-        {EGL_RED_SIZE, &egl::Config::redSize},     {EGL_GREEN_SIZE, &egl::Config::greenSize},
-        {EGL_BLUE_SIZE, &egl::Config::blueSize},   {EGL_ALPHA_SIZE, &egl::Config::alphaSize},
-        {EGL_DEPTH_SIZE, &egl::Config::depthSize}, {EGL_STENCIL_SIZE, &egl::Config::stencilSize},
-    };
+    auto testMembers = std::to_array<VariableConfigBitSize>({
+        {EGL_RED_SIZE, &egl::Config::redSize},
+        {EGL_GREEN_SIZE, &egl::Config::greenSize},
+        {EGL_BLUE_SIZE, &egl::Config::blueSize},
+        {EGL_ALPHA_SIZE, &egl::Config::alphaSize},
+        {EGL_DEPTH_SIZE, &egl::Config::depthSize},
+        {EGL_STENCIL_SIZE, &egl::Config::stencilSize},
+    });
 
     // Generate configsPerType configs with varying bit sizes of each type
     size_t configsPerType = 4;

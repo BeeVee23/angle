@@ -6,6 +6,8 @@
 // BuildSPIRV: Helper for OutputSPIRV to build SPIR-V.
 //
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -1058,12 +1060,13 @@ void SPIRVBuilder::predefineCommonTypes()
     // A few type pointers that are helpful for the SPIR-V transformer
     if (mShaderType != gl::ShaderType::Compute)
     {
-        struct
+        struct Infos
         {
             ReservedIds typeId;
             ReservedIds typePointerId;
             spv::StorageClass storageClass;
-        } infos[] = {
+        };
+        auto infos = std::to_array<Infos>({
             {
                 kIdInt,
                 kIdIntInputTypePointer,
@@ -1089,7 +1092,7 @@ void SPIRVBuilder::predefineCommonTypes()
                 kIdIVec4FunctionTypePointer,
                 spv::StorageClassFunction,
             },
-        };
+        });
 
         for (size_t index = 0; index < ArraySize(infos); ++index)
         {

@@ -13,6 +13,7 @@
 // URLs:      http://safari.informit.com/9780321563835
 //            http://www.opengles-book.com
 
+#include <array>
 #include "SampleApplication.h"
 
 #include "util/shader_utils.h"
@@ -100,7 +101,7 @@ void main()
             {1.0f, 1.0f, 0.0f, 0.0f},
         };
 
-        GLuint stencilValues[testCount] = {
+        std::array<GLuint, testCount> stencilValues = {
             0x7,  // Result of test 0
             0x0,  // Result of test 1
             0x2,  // Result of test 2

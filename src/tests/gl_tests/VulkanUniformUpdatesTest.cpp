@@ -7,6 +7,8 @@
 //   Tests to validate our Vulkan dynamic uniform updates are working as expected.
 //
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -428,7 +430,8 @@ TEST_P(VulkanUniformUpdatesTest, TextureStagingBufferRecycling)
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
 
-    const GLColor kColors[4] = {GLColor::red, GLColor::green, GLColor::blue, GLColor::yellow};
+    const std::array<GLColor, 4> kColors = {GLColor::red, GLColor::green, GLColor::blue,
+                                            GLColor::yellow};
 
     // Repeatedly update the staging buffer to trigger multiple recyclings.
     const GLsizei kHalfX      = getWindowWidth() / 2;

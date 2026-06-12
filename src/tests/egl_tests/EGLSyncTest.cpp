@@ -6,6 +6,8 @@
 // EGLSyncTest.cpp:
 //   Tests of EGL_KHR_fence_sync and EGL_KHR_wait_sync extensions.
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -760,11 +762,11 @@ TEST_P(EGLSyncTest, NegativeValidationBadAttributes)
 {
     EGLDisplay display = getEGLWindow()->getDisplay();
     EGLSyncKHR sync;
-    const EGLint invalidCreateSyncAttributeList[][3] = {
+    const auto invalidCreateSyncAttributeList = std::to_array<std::array<const EGLint, 3>>({
         {EGL_SYNC_CONDITION_KHR, EGL_NONE, 0},
         {EGL_SYNC_CONDITION_KHR, EGL_RENDERABLE_TYPE, EGL_NONE},
         {EGL_SYNC_CONDITION_KHR, EGL_SYNC_PRIOR_COMMANDS_COMPLETE_KHR, EGL_RENDERABLE_TYPE},
-    };
+    });
 
     for (size_t i = 0; i < 3; i++)
     {

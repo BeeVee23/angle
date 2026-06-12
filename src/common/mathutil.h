@@ -9,6 +9,8 @@
 #ifndef COMMON_MATHUTIL_H_
 #define COMMON_MATHUTIL_H_
 
+#include <array>
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -1000,7 +1002,7 @@ inline int8_t ToPackedSnorm8(float f)
 // unsigned integer starting from the least significant bits.
 inline uint32_t PackUnorm4x8(float f1, float f2, float f3, float f4)
 {
-    uint8_t bits[4];
+    std::array<uint8_t, 4> bits;
     bits[0]         = priv::ToPackedUnorm8(f1);
     bits[1]         = priv::ToPackedUnorm8(f2);
     bits[2]         = priv::ToPackedUnorm8(f3);
@@ -1032,7 +1034,7 @@ inline void UnpackUnorm4x8(uint32_t u, float *f)
 // significant bits.
 inline uint32_t PackSnorm4x8(float f1, float f2, float f3, float f4)
 {
-    int8_t bits[4];
+    std::array<int8_t, 4> bits;
     bits[0]         = priv::ToPackedSnorm8(f1);
     bits[1]         = priv::ToPackedSnorm8(f2);
     bits[2]         = priv::ToPackedSnorm8(f3);
