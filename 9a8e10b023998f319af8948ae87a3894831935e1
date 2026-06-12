@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee934ebb_7a36cdc7",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 10490,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-12T01:59:10Z",
+      "side": 1,
+      "message": "It\u0027s fine for the tests to make sure there is no crash internally, but FWIW, both this and `RedefineSharedDepthTextureWithOpenRenderPasses` are also incorrect programs per the GL spec. The application is not allowed to write to the same resource in multiple contexts without using sync objects to synchronize them.",
+      "revId": "9a8e10b023998f319af8948ae87a3894831935e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d365549_057c0e5e",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 10607,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-12T01:59:10Z",
+      "side": 1,
+      "message": "```suggestion\n        GLTexture depthTex;\n```",
+      "range": {
+        "startLine": 10606,
+        "startChar": 0,
+        "endLine": 10607,
+        "endChar": 36
+      },
+      "revId": "9a8e10b023998f319af8948ae87a3894831935e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bc0c0de_2e43b434",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 10636,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-12T01:59:10Z",
+      "side": 1,
+      "message": "```suggestion\n        depthTex.reset();\n```",
+      "range": {
+        "startLine": 10636,
+        "startChar": 0,
+        "endLine": 10636,
+        "endChar": 39
+      },
+      "revId": "9a8e10b023998f319af8948ae87a3894831935e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
