@@ -607,6 +607,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "31f6d1fe_8b4cefc7",
+        "filename": "src/libANGLE/ResourceMap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-06-12T17:12:21Z",
+      "side": 1,
+      "message": "Thanks for the pointer. I am convinced that acquire indeed needed.",
+      "parentUuid": "1a538d60_f2aea3c6",
+      "revId": "fac5a580a863518762877e15a61efb2ea6e84de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4d7b3df_6d7cf8f1",
         "filename": "src/libANGLE/ResourceMap.h",
         "patchSetId": 4
