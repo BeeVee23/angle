@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78281d7c_80090f8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-06-12T22:16:13Z",
+      "side": 1,
+      "message": "Upon further thought, undid most changes to FramebufferGL.cpp.",
+      "revId": "be9ec40668165ee272fc949219ee2cdccee4b1a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
