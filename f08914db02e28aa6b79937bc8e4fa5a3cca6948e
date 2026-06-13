@@ -33,6 +33,29 @@
       "message": "FYI Geoff, with the tests Alexey came up with, basically this:\n\n```\nGLTexture t0;\nGLTexture t1;\n\nglBindTexture(GL_TEXTURE_2D, t1);\nglTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, 1, 1, 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);\nEXPECT_GL_NO_ERROR();\n\nglBindTexture(GL_TEXTURE_2D, t0);\nglTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, 1, 1, 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);\nEXPECT_GL_NO_ERROR();\n\nglCopySubTextureCHROMIUM(t1, 0, GL_TEXTURE_2D, t0, 0, 0, 0, 0, 0, 1, 1,\n                         false, false, false);\nEXPECT_GL_NO_ERROR();\n\nstd::vector\u003cuint8_t\u003e readData(16*16*4);\nglReadPixels(0, 0, 16, 16, GL_RGBA, GL_UNSIGNED_BYTE, readData.data());\n```\n\nGallium (mesa) complains in glReadPixels that the default framebuffer is incomplete (with no attachments). It happens when the draw framebuffer is BlitGL\u0027s scratch fbo but the read fbo is the default framebuffer. If I make FramebufferGL::syncState bind the framebuffer before early out for default framebuffer, the issue goes away.\n\nAnyway, not related to this (and not fixed by it either), but given Gallium has a problem with this too... it hints at maybe ANGLE doing something wrong.",
       "revId": "f08914db02e28aa6b79937bc8e4fa5a3cca6948e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe298947_eec75b0a",
+        "filename": "src/libANGLE/renderer/gl/renderergl_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2591,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-06-13T10:45:17Z",
+      "side": 1,
+      "message": "We don\u0027t know this yet but the issue might also exist in NV\u0027s Linux drivers.",
+      "range": {
+        "startLine": 2591,
+        "startChar": 50,
+        "endLine": 2591,
+        "endChar": 61
+      },
+      "revId": "f08914db02e28aa6b79937bc8e4fa5a3cca6948e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
