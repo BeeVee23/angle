@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a983002_08979a68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-06-13T18:28:21Z",
+      "side": 1,
+      "message": "There seem to be no real issue with Mesa here. Calling `ReadPixels` causes it to refresh the internal state and, during that process, it checks completeness of both draw and read framebuffers. The debug message is just a message and it should not cause any test failures.",
+      "parentUuid": "7501c8b3_884c0e8f",
+      "revId": "f08914db02e28aa6b79937bc8e4fa5a3cca6948e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe298947_eec75b0a",
