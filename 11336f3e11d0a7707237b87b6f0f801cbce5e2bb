@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cafb44a2_f241c935",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 4655997
+      },
+      "writtenOn": "2026-06-13T08:11:42Z",
+      "side": 1,
+      "message": "```suggestion\nMetal: only allocate native texture storage for defined levels.\n```\n\nCould you provide more details in the description",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 50
+      },
+      "revId": "11336f3e11d0a7707237b87b6f0f801cbce5e2bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce9d9134_58f508dc",
