@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cfedcee_ccac7b23",
+        "filename": "src/libANGLE/renderer/vulkan/ProgramExecutableVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1146485
+      },
+      "writtenOn": "2026-06-14T02:15:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "362c8155_bc0dae72",
+      "revId": "1a4ae43bcd3668b19079b2aa8eaa517673ed21cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63fe3b49_fd223d0c",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-06-12T15:36:35Z",
       "side": 1,
       "message": "Maybe use a `virtual` function in `WarmUpTask` so the logic here is more straightforward (no check, no cast).",
+      "revId": "1a4ae43bcd3668b19079b2aa8eaa517673ed21cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fe2f3b8_d01ebcb1",
+        "filename": "src/libANGLE/renderer/vulkan/ProgramExecutableVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1167,
+      "author": {
+        "id": 1146485
+      },
+      "writtenOn": "2026-06-14T02:15:23Z",
+      "side": 1,
+      "message": "Good suggestion!",
+      "parentUuid": "63fe3b49_fd223d0c",
       "revId": "1a4ae43bcd3668b19079b2aa8eaa517673ed21cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
