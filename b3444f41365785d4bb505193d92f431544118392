@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fb6405c_c4ae5f26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-06-15T23:05:54Z",
+      "side": 1,
+      "message": "You can add the following gn arg in your local out/\u003cbuild_output_dir\u003e/args.gn file:\n\n```\nenable_rust_clippy \u003d true\n```\n\nThen when you run command `autoninja -C out/\u003cbuild_output_dir\u003e/angle_end2end_tests`, the compiler will show you the any rust code style errors that the bot will also run into. See https://chromium.googlesource.com/chromium/src/+/HEAD/docs/rust/clippy.md#how-to-run-clippy-lints-against-rust-code-in-chromium.",
+      "revId": "b3444f41365785d4bb505193d92f431544118392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
