@@ -44,6 +44,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4486b9d9_635c7ee8",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 4313932
+      },
+      "writtenOn": "2026-06-15T03:21:11Z",
+      "side": 1,
+      "message": "I\u0027ve modified it. Thanks.",
+      "parentUuid": "5a52c68d_76314647",
+      "range": {
+        "startLine": 648,
+        "startChar": 11,
+        "endLine": 648,
+        "endChar": 12
+      },
+      "revId": "61e6d373968913b4de57c130a4904157f3de94cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "28ee3e31_ab6a2f14",
         "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
         "patchSetId": 5
@@ -102,6 +126,48 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "22e0b993_a565fb32",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 4313932
+      },
+      "writtenOn": "2026-06-15T03:21:11Z",
+      "side": 1,
+      "message": "Sorry for uploading the patch without testing it.\nI\u0027ve modified it.\nThanks.",
+      "parentUuid": "adbda2fe_321478db",
+      "revId": "61e6d373968913b4de57c130a4904157f3de94cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0252c450_d5b5440a",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 4313932
+      },
+      "writtenOn": "2026-06-15T03:21:11Z",
+      "side": 1,
+      "message": "Yeah, it should be \"and\". Thanks!",
+      "parentUuid": "01c20bdc_a96bc3fe",
+      "range": {
+        "startLine": 706,
+        "startChar": 65,
+        "endLine": 706,
+        "endChar": 67
+      },
+      "revId": "61e6d373968913b4de57c130a4904157f3de94cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "02a16e9e_410435e3",
         "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
         "patchSetId": 5
@@ -137,6 +203,30 @@
           ]
         }
       ],
+      "revId": "61e6d373968913b4de57c130a4904157f3de94cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3eacad33_ab067abd",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1900,
+      "author": {
+        "id": 4313932
+      },
+      "writtenOn": "2026-06-15T03:21:11Z",
+      "side": 1,
+      "message": "I\u0027ve modified it.\nThanks.",
+      "parentUuid": "02a16e9e_410435e3",
+      "range": {
+        "startLine": 1900,
+        "startChar": 57,
+        "endLine": 1900,
+        "endChar": 58
+      },
       "revId": "61e6d373968913b4de57c130a4904157f3de94cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

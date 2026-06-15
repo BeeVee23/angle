@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a4adb88_a539a307",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4313932
+      },
+      "writtenOn": "2026-06-15T03:21:11Z",
+      "side": 1,
+      "message": "Please check the update patch set. Thanks!",
+      "revId": "5425fbeb9d15b1688d7e0db0e6951edf40885932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
