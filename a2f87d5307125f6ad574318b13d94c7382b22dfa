@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3b02658_e83ceac3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-15T20:45:09Z",
+      "side": 1,
+      "message": "LGTM, swapping reviewers to Charlie for the Vulkan backend",
+      "revId": "a2f87d5307125f6ad574318b13d94c7382b22dfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2ad8dc7_672bfc2f",
+        "filename": "src/tests/gl_tests/RobustResourceInitTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2771,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-15T20:45:09Z",
+      "side": 1,
+      "message": "```suggestion\n    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);\n```",
+      "range": {
+        "startLine": 2769,
+        "startChar": 0,
+        "endLine": 2771,
+        "endChar": 35
+      },
+      "revId": "a2f87d5307125f6ad574318b13d94c7382b22dfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60bbaae9_61b3ce3b",
+        "filename": "src/tests/gl_tests/RobustResourceInitTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2783,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-15T20:45:09Z",
+      "side": 1,
+      "message": "No big deal, but this could use the existing framebuffer\n\n```suggestion\n    glFramebufferTextureLayer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, texture, 0, 0);\n```",
+      "range": {
+        "startLine": 2781,
+        "startChar": 0,
+        "endLine": 2783,
+        "endChar": 83
+      },
+      "revId": "a2f87d5307125f6ad574318b13d94c7382b22dfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8db7936_8e496ba8",
+        "filename": "src/tests/gl_tests/RobustResourceInitTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2787,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-15T20:45:09Z",
+      "side": 1,
+      "message": "```suggestion\n    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::transparentBlack);\n```",
+      "range": {
+        "startLine": 2786,
+        "startChar": 0,
+        "endLine": 2787,
+        "endChar": 48
+      },
+      "revId": "a2f87d5307125f6ad574318b13d94c7382b22dfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df123e57_23580220",
+        "filename": "src/tests/gl_tests/RobustResourceInitTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2799,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-15T20:45:09Z",
+      "side": 1,
+      "message": "This is implicitly checking 128x128 pixels I think. Best at least make sure it doesn\u0027t go out of bounds:\n\n```suggestion\n        static_assert(kWidth \u003c\u003d kLargeWidth \u0026\u0026 kHeight \u003c\u003d kLargeHeight);\n        checkNonZeroPixels3D(\u0026texture, 0, 0, 0, 0, layer, GLColor::transparentBlack);\n```",
+      "revId": "a2f87d5307125f6ad574318b13d94c7382b22dfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
