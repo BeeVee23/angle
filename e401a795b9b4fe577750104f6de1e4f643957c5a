@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8524218f_35e5ba9d",
+        "filename": "src/libANGLE/validationES3.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-06-15T15:01:58Z",
+      "side": 1,
+      "message": "This seems like a good validation to apply to hardened contexts as well. Can you change this to `(context-\u003eisWebGL() || context-\u003eisHardenedContext())`?",
+      "range": {
+        "startLine": 806,
+        "startChar": 25,
+        "endLine": 806,
+        "endChar": 73
+      },
+      "revId": "e401a795b9b4fe577750104f6de1e4f643957c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
