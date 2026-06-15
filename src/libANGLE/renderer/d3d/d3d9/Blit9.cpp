@@ -6,11 +6,8 @@
 
 // Blit9.cpp: Surface copy utility class.
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include "libANGLE/renderer/d3d/d3d9/Blit9.h"
+#include "common/unsafe_buffers.h"
 
 #include "libANGLE/Context.h"
 #include "libANGLE/Framebuffer.h"
@@ -70,7 +67,7 @@ Blit9::Blit9(Renderer9 *renderer)
       mSavedRenderTarget(nullptr),
       mSavedDepthStencil(nullptr)
 {
-    memset(mCompiledShaders, 0, sizeof(mCompiledShaders));
+    ANGLE_UNSAFE_TODO(memset(mCompiledShaders, 0, sizeof(mCompiledShaders)));
 }
 
 Blit9::~Blit9()
@@ -81,7 +78,7 @@ Blit9::~Blit9()
 
     for (int i = 0; i < SHADER_COUNT; i++)
     {
-        SafeRelease(mCompiledShaders[i]);
+        SafeRelease(ANGLE_UNSAFE_TODO(mCompiledShaders[i]));
     }
 }
 
@@ -107,7 +104,7 @@ angle::Result Blit9::initialize(Context9 *context9)
     ANGLE_TRY_HR(context9, result, "Failed to lock internal blit vertex shader");
     ASSERT(lockPtr);
 
-    memcpy(lockPtr, quad, sizeof(quad));
+    ANGLE_UNSAFE_TODO(memcpy(lockPtr, quad, sizeof(quad)));
     mQuadVertexBuffer->Unlock();
 
     static const D3DVERTEXELEMENT9 elements[] = {
@@ -134,17 +131,17 @@ angle::Result Blit9::setShader(Context9 *context9,
 
     D3DShaderType *shader = nullptr;
 
-    if (mCompiledShaders[source] != nullptr)
+    if (ANGLE_UNSAFE_TODO(mCompiledShaders[source]) != nullptr)
     {
-        shader = static_cast<D3DShaderType *>(mCompiledShaders[source]);
+        shader = static_cast<D3DShaderType *>(ANGLE_UNSAFE_TODO(mCompiledShaders[source]));
     }
     else
     {
-        const BYTE *shaderCode = g_shaderCode[source];
-        size_t shaderSize      = g_shaderSize[source];
+        const BYTE *shaderCode = ANGLE_UNSAFE_TODO(g_shaderCode[source]);
+        size_t shaderSize      = ANGLE_UNSAFE_TODO(g_shaderSize[source]);
         ANGLE_TRY((mRenderer->*createShader)(context9, reinterpret_cast<const DWORD *>(shaderCode),
                                              shaderSize, &shader));
-        mCompiledShaders[source] = shader;
+        ANGLE_UNSAFE_TODO(mCompiledShaders[source]) = shader;
     }
 
     HRESULT hr = (device->*setShader)(shader);
@@ -498,80 +495,80 @@ angle::Result Blit9::setFormatConvertShaders(Context9 *context9,
     {
         case GL_RGBA:
         case GL_BGRA_EXT:
-            multConst[X] = 1;
-            multConst[Y] = 1;
-            multConst[Z] = 1;
-            multConst[W] = 1;
-            addConst[X]  = 0;
-            addConst[Y]  = 0;
-            addConst[Z]  = 0;
-            addConst[W]  = 0;
+            ANGLE_UNSAFE_TODO(multConst[X]) = 1;
+            ANGLE_UNSAFE_TODO(multConst[Y]) = 1;
+            ANGLE_UNSAFE_TODO(multConst[Z]) = 1;
+            ANGLE_UNSAFE_TODO(multConst[W]) = 1;
+            ANGLE_UNSAFE_TODO(addConst[X])  = 0;
+            ANGLE_UNSAFE_TODO(addConst[Y])  = 0;
+            ANGLE_UNSAFE_TODO(addConst[Z])  = 0;
+            ANGLE_UNSAFE_TODO(addConst[W])  = 0;
             break;
 
         case GL_RGB:
-            multConst[X] = 1;
-            multConst[Y] = 1;
-            multConst[Z] = 1;
-            multConst[W] = 0;
-            addConst[X]  = 0;
-            addConst[Y]  = 0;
-            addConst[Z]  = 0;
-            addConst[W]  = 1;
+            ANGLE_UNSAFE_TODO(multConst[X]) = 1;
+            ANGLE_UNSAFE_TODO(multConst[Y]) = 1;
+            ANGLE_UNSAFE_TODO(multConst[Z]) = 1;
+            ANGLE_UNSAFE_TODO(multConst[W]) = 0;
+            ANGLE_UNSAFE_TODO(addConst[X])  = 0;
+            ANGLE_UNSAFE_TODO(addConst[Y])  = 0;
+            ANGLE_UNSAFE_TODO(addConst[Z])  = 0;
+            ANGLE_UNSAFE_TODO(addConst[W])  = 1;
             break;
 
         case GL_RG_EXT:
-            multConst[X] = 1;
-            multConst[Y] = 1;
-            multConst[Z] = 0;
-            multConst[W] = 0;
-            addConst[X]  = 0;
-            addConst[Y]  = 0;
-            addConst[Z]  = 0;
-            addConst[W]  = 1;
+            ANGLE_UNSAFE_TODO(multConst[X]) = 1;
+            ANGLE_UNSAFE_TODO(multConst[Y]) = 1;
+            ANGLE_UNSAFE_TODO(multConst[Z]) = 0;
+            ANGLE_UNSAFE_TODO(multConst[W]) = 0;
+            ANGLE_UNSAFE_TODO(addConst[X])  = 0;
+            ANGLE_UNSAFE_TODO(addConst[Y])  = 0;
+            ANGLE_UNSAFE_TODO(addConst[Z])  = 0;
+            ANGLE_UNSAFE_TODO(addConst[W])  = 1;
             break;
 
         case GL_RED_EXT:
-            multConst[X] = 1;
-            multConst[Y] = 0;
-            multConst[Z] = 0;
-            multConst[W] = 0;
-            addConst[X]  = 0;
-            addConst[Y]  = 0;
-            addConst[Z]  = 0;
-            addConst[W]  = 1;
+            ANGLE_UNSAFE_TODO(multConst[X]) = 1;
+            ANGLE_UNSAFE_TODO(multConst[Y]) = 0;
+            ANGLE_UNSAFE_TODO(multConst[Z]) = 0;
+            ANGLE_UNSAFE_TODO(multConst[W]) = 0;
+            ANGLE_UNSAFE_TODO(addConst[X])  = 0;
+            ANGLE_UNSAFE_TODO(addConst[Y])  = 0;
+            ANGLE_UNSAFE_TODO(addConst[Z])  = 0;
+            ANGLE_UNSAFE_TODO(addConst[W])  = 1;
             break;
 
         case GL_ALPHA:
-            multConst[X] = 0;
-            multConst[Y] = 0;
-            multConst[Z] = 0;
-            multConst[W] = 1;
-            addConst[X]  = 0;
-            addConst[Y]  = 0;
-            addConst[Z]  = 0;
-            addConst[W]  = 0;
+            ANGLE_UNSAFE_TODO(multConst[X]) = 0;
+            ANGLE_UNSAFE_TODO(multConst[Y]) = 0;
+            ANGLE_UNSAFE_TODO(multConst[Z]) = 0;
+            ANGLE_UNSAFE_TODO(multConst[W]) = 1;
+            ANGLE_UNSAFE_TODO(addConst[X])  = 0;
+            ANGLE_UNSAFE_TODO(addConst[Y])  = 0;
+            ANGLE_UNSAFE_TODO(addConst[Z])  = 0;
+            ANGLE_UNSAFE_TODO(addConst[W])  = 0;
             break;
 
         case GL_LUMINANCE:
-            multConst[X] = 1;
-            multConst[Y] = 0;
-            multConst[Z] = 0;
-            multConst[W] = 0;
-            addConst[X]  = 0;
-            addConst[Y]  = 0;
-            addConst[Z]  = 0;
-            addConst[W]  = 1;
+            ANGLE_UNSAFE_TODO(multConst[X]) = 1;
+            ANGLE_UNSAFE_TODO(multConst[Y]) = 0;
+            ANGLE_UNSAFE_TODO(multConst[Z]) = 0;
+            ANGLE_UNSAFE_TODO(multConst[W]) = 0;
+            ANGLE_UNSAFE_TODO(addConst[X])  = 0;
+            ANGLE_UNSAFE_TODO(addConst[Y])  = 0;
+            ANGLE_UNSAFE_TODO(addConst[Z])  = 0;
+            ANGLE_UNSAFE_TODO(addConst[W])  = 1;
             break;
 
         case GL_LUMINANCE_ALPHA:
-            multConst[X] = 1;
-            multConst[Y] = 0;
-            multConst[Z] = 0;
-            multConst[W] = 1;
-            addConst[X]  = 0;
-            addConst[Y]  = 0;
-            addConst[Z]  = 0;
-            addConst[W]  = 0;
+            ANGLE_UNSAFE_TODO(multConst[X]) = 1;
+            ANGLE_UNSAFE_TODO(multConst[Y]) = 0;
+            ANGLE_UNSAFE_TODO(multConst[Z]) = 0;
+            ANGLE_UNSAFE_TODO(multConst[W]) = 1;
+            ANGLE_UNSAFE_TODO(addConst[X])  = 0;
+            ANGLE_UNSAFE_TODO(addConst[Y])  = 0;
+            ANGLE_UNSAFE_TODO(addConst[Z])  = 0;
+            ANGLE_UNSAFE_TODO(addConst[W])  = 0;
             break;
 
         default:
