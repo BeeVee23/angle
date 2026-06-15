@@ -143,6 +143,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "97b4a004_679a0a2b",
+        "filename": "src/tests/gl_tests/WebGLCompatibilityTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 4776,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-06-15T22:18:31Z",
+      "side": 1,
+      "message": "As this change is not backend-specific, it should be tested with all ANGLE backends. OK to do that in a follow-up, though.",
+      "parentUuid": "6f581a31_0e92aa41",
+      "revId": "afe505567801b698ddebd4d9fed40d9568fa51d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9804bc22_3c73963e",
         "filename": "src/tests/gl_tests/WebGLCompatibilityTest.cpp",
         "patchSetId": 4

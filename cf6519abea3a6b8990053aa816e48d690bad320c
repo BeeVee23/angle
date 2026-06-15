@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62c3cc2b_4931932a",
+        "filename": "src/libANGLE/Framebuffer.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 2413,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-06-15T22:18:31Z",
+      "side": 1,
+      "message": "This getter returns the app-set state, which may not reflect whether the texture is actually using the mode, e.g., when it\u0027s a depth-only or a stencil-only texture.\n\nUse `isStencilMode()` here and below instead.",
+      "range": {
+        "startLine": 2413,
+        "startChar": 31,
+        "endLine": 2413,
+        "endChar": 57
+      },
+      "revId": "cf6519abea3a6b8990053aa816e48d690bad320c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b504376d_704423b5",
+        "filename": "src/libANGLE/Framebuffer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-06-15T22:18:31Z",
+      "side": 1,
+      "message": "Please rename to\n```\nenum class AllowedFeedbackLoop : bool\n{\n    None,\n    ReadOnlyDepthStencil,\n};\n```\n\nSo that the symbols are more readable at call sites and members directly map to bool.",
+      "revId": "cf6519abea3a6b8990053aa816e48d690bad320c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
