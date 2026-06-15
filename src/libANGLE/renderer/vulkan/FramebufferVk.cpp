@@ -3547,6 +3547,9 @@ void FramebufferVk::clearWithCommand(ContextVk *contextVk,
 
     const bool optimizeWithLoadOp = behavior == ClearWithCommand::OptimizeWithLoadOp;
 
+    uint32_t cmdCountAfterClear = renderPassCommands->getRenderPassWriteCommandCount() + 1;
+    gl::AttachmentsMask redundantClearAttachmentMask;
+
     // Go through deferred clears and add them to the list of attachments to clear.  If any
     // attachment is unused, skip the clear.  clearWithLoadOp will follow and move the remaining
     // clears up to loadOp.
@@ -3557,6 +3560,14 @@ void FramebufferVk::clearWithCommand(ContextVk *contextVk,
     {
         if (clears->getColorMask().test(colorIndexGL))
         {
+            if (renderPassCommands->isColorClearRedundant(colorIndexVk, (*clears)[colorIndexGL]))
+            {
+                clears->reset(colorIndexGL);
+                ++colorIndexVk;
+                redundantClearAttachmentMask.set(colorIndexGL);
+                continue;
+            }
+
             if (renderPassCommands->hasAnyColorAccess(colorIndexVk) ||
                 renderPassCommands->hasColorAttachmentFinalized(colorIndexVk) ||
                 renderPassCommands->getRenderPassDesc().hasColorUnresolveAttachment(colorIndexGL) ||
@@ -3571,10 +3582,13 @@ void FramebufferVk::clearWithCommand(ContextVk *contextVk,
 
                 attachments.emplace_back(VkClearAttachment{
                     VK_IMAGE_ASPECT_COLOR_BIT, clearAttachmentIndex, (*clears)[colorIndexGL]});
-                clears->reset(colorIndexGL);
-                ++contextVk->getPerfCounters().colorClearAttachments;
 
                 renderPassCommands->onColorAccess(colorIndexVk, vk::ResourceAccess::ReadWrite);
+                renderPassCommands->setColorAttachmentCleared(colorIndexVk, cmdCountAfterClear,
+                                                              (*clears)[colorIndexGL]);
+
+                clears->reset(colorIndexGL);
+                ++contextVk->getPerfCounters().colorClearAttachments;
             }
             else
             {
@@ -3598,11 +3612,20 @@ void FramebufferVk::clearWithCommand(ContextVk *contextVk,
          renderPassCommands->getRenderPassDesc().hasDepthUnresolveAttachment() ||
          !optimizeWithLoadOp))
     {
-        dsAspectFlags |= VK_IMAGE_ASPECT_DEPTH_BIT;
-        // Explicitly mark a depth write because we are clearing the depth buffer.
-        renderPassCommands->onDepthAccess(vk::ResourceAccess::ReadWrite);
-        clears->reset(vk::kUnpackedDepthIndex);
-        ++contextVk->getPerfCounters().depthClearAttachments;
+        if (renderPassCommands->isDepthClearRedundant(dsClearValue))
+        {
+            clears->reset(vk::kUnpackedDepthIndex);
+            redundantClearAttachmentMask.set(vk::kUnpackedDepthIndex);
+        }
+        else
+        {
+            dsAspectFlags |= VK_IMAGE_ASPECT_DEPTH_BIT;
+            // Explicitly mark a depth write because we are clearing the depth buffer.
+            renderPassCommands->onDepthAccess(vk::ResourceAccess::ReadWrite);
+            renderPassCommands->setDepthAttachmentCleared(cmdCountAfterClear, dsClearValue);
+            clears->reset(vk::kUnpackedDepthIndex);
+            ++contextVk->getPerfCounters().depthClearAttachments;
+        }
     }
 
     if (clears->testStencil() &&
@@ -3611,11 +3634,20 @@ void FramebufferVk::clearWithCommand(ContextVk *contextVk,
          renderPassCommands->getRenderPassDesc().hasStencilUnresolveAttachment() ||
          !optimizeWithLoadOp))
     {
-        dsAspectFlags |= VK_IMAGE_ASPECT_STENCIL_BIT;
-        // Explicitly mark a stencil write because we are clearing the stencil buffer.
-        renderPassCommands->onStencilAccess(vk::ResourceAccess::ReadWrite);
-        clears->reset(vk::kUnpackedStencilIndex);
-        ++contextVk->getPerfCounters().stencilClearAttachments;
+        if (renderPassCommands->isStencilClearRedundant(dsClearValue))
+        {
+            clears->reset(vk::kUnpackedStencilIndex);
+            redundantClearAttachmentMask.set(vk::kUnpackedStencilIndex);
+        }
+        else
+        {
+            dsAspectFlags |= VK_IMAGE_ASPECT_STENCIL_BIT;
+            // Explicitly mark a stencil write because we are clearing the stencil buffer.
+            renderPassCommands->onStencilAccess(vk::ResourceAccess::ReadWrite);
+            renderPassCommands->setStencilAttachmentCleared(cmdCountAfterClear, dsClearValue);
+            clears->reset(vk::kUnpackedStencilIndex);
+            ++contextVk->getPerfCounters().stencilClearAttachments;
+        }
     }
 
     if (dsAspectFlags != 0)
@@ -3631,8 +3663,9 @@ void FramebufferVk::clearWithCommand(ContextVk *contextVk,
     if (attachments.empty())
     {
         // If called with the intent to definitely clear something with vkCmdClearAttachments, there
-        // must have been something to clear!
-        ASSERT(optimizeWithLoadOp);
+        // must have been something to clear. They either handled by loadOp or skipped due to
+        // redundancy!
+        ASSERT(optimizeWithLoadOp || redundantClearAttachmentMask.any());
         return;
     }
 
