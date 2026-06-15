@@ -39,6 +39,57 @@
       "message": "Please rename to\n```\nenum class AllowedFeedbackLoop : bool\n{\n    None,\n    ReadOnlyDepthStencil,\n};\n```\n\nSo that the symbols are more readable at call sites and members directly map to bool.",
       "revId": "cf6519abea3a6b8990053aa816e48d690bad320c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5dfe23e_cd68c284",
+        "filename": "src/tests/gl_tests/WebGLCompatibilityTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 4787,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-06-15T22:30:14Z",
+      "side": 1,
+      "message": "This shader cannot be reliably used for reading stencil textures or stencil component of combined depth/stencil textures because reading stencil data requires an integer sampler type.",
+      "revId": "cf6519abea3a6b8990053aa816e48d690bad320c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb0a30db_f09763d1",
+        "filename": "src/tests/gl_tests/WebGLCompatibilityTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 4817,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-06-15T22:30:14Z",
+      "side": 1,
+      "message": "Might also test stencil-only textures (`GL_STENCIL_INDEX8`) gated behind the `GL_OES_texture_stencil8` extension.",
+      "revId": "cf6519abea3a6b8990053aa816e48d690bad320c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "650f2c87_6df7914a",
+        "filename": "src/tests/gl_tests/WebGLCompatibilityTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 4832,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-06-15T22:30:14Z",
+      "side": 1,
+      "message": "This toggle can only be used if the `GL_ANGLE_stencil_texturing` extension is enabled. Please organize the test sections appropriately.\n\nAlso it looks like the draw command should be called _after_ `glTexParameteri`.",
+      "revId": "cf6519abea3a6b8990053aa816e48d690bad320c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
