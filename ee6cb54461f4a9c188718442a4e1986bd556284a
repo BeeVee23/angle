@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6afa7d01_b71af3c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3600181
+      },
+      "writtenOn": "2026-06-15T16:07:04Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "6f7ca0ed_81188552",
+      "revId": "ee6cb54461f4a9c188718442a4e1986bd556284a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cc9efd8_c287db4e",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-06-15T14:48:48Z",
       "side": 1,
       "message": "nit: remove this line. I get bitten all the time by editors doing automatic includes.",
+      "revId": "ee6cb54461f4a9c188718442a4e1986bd556284a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76a3ab93_280ac404",
+        "filename": "src/libANGLE/renderer/gl/BlitGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3600181
+      },
+      "writtenOn": "2026-06-15T16:07:04Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "4cc9efd8_c287db4e",
       "revId": "ee6cb54461f4a9c188718442a4e1986bd556284a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "67bf8b1d_63df2c5a",
+        "filename": "src/libANGLE/renderer/gl/BlitGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1078,
+      "author": {
+        "id": 3600181
+      },
+      "writtenOn": "2026-06-15T16:07:04Z",
+      "side": 1,
+      "message": "Okay, I added a check for ES3+ which redirects to clear(). It would bypass checking int / unsigned int. Let me know if the logic is correct.",
+      "parentUuid": "715213c8_01a8001b",
+      "revId": "ee6cb54461f4a9c188718442a4e1986bd556284a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fd580aa6_d3985d14",
         "filename": "src/libANGLE/renderer/gl/BlitGL.cpp",
         "patchSetId": 2
@@ -65,6 +119,24 @@
       "writtenOn": "2026-06-11T19:17:41Z",
       "side": 1,
       "message": "I suspect you don\u0027t need the unbind stuff anymore. Actually maybe we never did, AFAICT all attachments are always unbound from `mScratchFBO` at the end of the call. But anyway, it\u0027s harmless.",
+      "revId": "ee6cb54461f4a9c188718442a4e1986bd556284a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc71b20f_d1079f5e",
+        "filename": "src/libANGLE/renderer/gl/BlitGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1135,
+      "author": {
+        "id": 3600181
+      },
+      "writtenOn": "2026-06-15T16:07:04Z",
+      "side": 1,
+      "message": "Ok, I\u0027m not going to mess with it because I don\u0027t really feel like I understand exactly what\u0027s going on haha.",
+      "parentUuid": "fd580aa6_d3985d14",
       "revId": "ee6cb54461f4a9c188718442a4e1986bd556284a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "037ece36_a5d6b8de",
+        "filename": "src/libANGLE/renderer/gl/BlitGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1145,
+      "author": {
+        "id": 3600181
+      },
+      "writtenOn": "2026-06-15T16:07:04Z",
+      "side": 1,
+      "message": "Merged with function above it.",
+      "parentUuid": "cb1bc458_2a79457b",
+      "revId": "ee6cb54461f4a9c188718442a4e1986bd556284a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b61bc06_3828199b",
@@ -99,6 +189,30 @@
       "writtenOn": "2026-06-15T14:48:48Z",
       "side": 1,
       "message": "Shabi mentioned it above, but we need to check if glClearBuffer* is available here. I suggest:\n\n```\nif (mFunctions-\u003eclearBufferfv) // If clearBufferfv is available, the others are too\n{\n   .. this loop over bindTargets ..\n}\nelse\n{\n   .. The old call to glClear\n}\n```",
+      "range": {
+        "startLine": 1144,
+        "startChar": 0,
+        "endLine": 1148,
+        "endChar": 5
+      },
+      "revId": "ee6cb54461f4a9c188718442a4e1986bd556284a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27eb7df5_3708906c",
+        "filename": "src/libANGLE/renderer/gl/BlitGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1148,
+      "author": {
+        "id": 3600181
+      },
+      "writtenOn": "2026-06-15T16:07:04Z",
+      "side": 1,
+      "message": "Okay - I edited the above function to protect the clearBufferfv/iv/uiv functions behind a ES3 verion check, hopefully that is functionally the same thing.",
+      "parentUuid": "7b61bc06_3828199b",
       "range": {
         "startLine": 1144,
         "startChar": 0,
