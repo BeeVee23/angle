@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abb0fb17_4031ca63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-15T17:04:39Z",
+      "side": 1,
+      "message": "I\u0027ll give you a +2 ahead of time, while you figure out what suppressions to remove and keep.",
+      "revId": "2e43cddde8aad9b3ee58e66f8f8695d420a13d94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
