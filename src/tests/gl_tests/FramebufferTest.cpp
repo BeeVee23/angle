@@ -7,11 +7,8 @@
 //   Various tests related for Frambuffers.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include "common/mathutil.h"
+#include "common/unsafe_buffers.h"
 #include "platform/autogen/FeaturesD3D_autogen.h"
 #include "test_utils/ANGLETest.h"
 #include "test_utils/angle_test_configs.h"
@@ -1757,7 +1754,7 @@ void main()
 
     for (GLint texIndex = 0; texIndex < kDrawBufferCount; ++texIndex)
     {
-        glBindTexture(GL_TEXTURE_2D, textures[texIndex]);
+        glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(textures[texIndex]));
         glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, getWindowWidth(), getWindowHeight(), 0, GL_RGBA,
                      GL_UNSIGNED_BYTE, nullptr);
     }
@@ -1771,9 +1768,9 @@ void main()
     // Enable all draw buffers.
     for (GLint texIndex = 0; texIndex < kDrawBufferCount; ++texIndex)
     {
-        glBindTexture(GL_TEXTURE_2D, textures[texIndex]);
+        glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(textures[texIndex]));
         glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0 + texIndex, GL_TEXTURE_2D,
-                               textures[texIndex], 0);
+                               ANGLE_UNSAFE_TODO(textures[texIndex]), 0);
     }
     glDrawBuffers(kDrawBufferCount, allBufs);
 
@@ -2706,7 +2703,8 @@ void FramebufferTestWithFormatFallback::cubeTexImageFollowedByFBORead(GLenum int
          target++)
     {
         int j                   = target - GL_TEXTURE_CUBE_MAP_POSITIVE_X;
-        const GLushort u16Color = convertGLColorToUShort(internalFormat, kColors[j]);
+        const GLushort u16Color =
+            convertGLColorToUShort(internalFormat, ANGLE_UNSAFE_TODO(kColors[j]));
         std::vector<GLushort> pixels(kTexWidth * kTexHeight, u16Color);
         glTexImage2D(target, 0, internalFormat, kTexWidth, kTexHeight, 0, GL_RGBA, type,
                      pixels.data());
@@ -2723,7 +2721,8 @@ void FramebufferTestWithFormatFallback::cubeTexImageFollowedByFBORead(GLenum int
         GLint j = target - GL_TEXTURE_CUBE_MAP_POSITIVE_X;
         glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, target, cubeTex2D, 0);
         EXPECT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
-        EXPECT_PIXEL_COLOR_EQ(kTexWidth / 2, kTexHeight / 2, kColors[j]) << "face " << j;
+        ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(kTexWidth / 2, kTexHeight / 2, kColors[j]))
+            << "face " << j;
     }
     ASSERT_GL_NO_ERROR();
 }
@@ -5285,7 +5284,7 @@ TEST_P(FramebufferTest_ES31, ClearWithColorMasksRGB5A1)
     std::vector<uint8_t> epsilon = {0, 0, 0, 0};
     for (int i = 0; i < 4; ++i)
     {
-        glGetIntegerv(GL_RED_BITS + i, bits.data() + i);
+        glGetIntegerv(GL_RED_BITS + i, ANGLE_UNSAFE_TODO(bits.data() + i));
         epsilon[i] =
             std::min(255u, static_cast<unsigned int>(
                                ceil(1.0 + 255.0 * (1.0 / pow(2.0, static_cast<double>(bits[i]))))));
@@ -5367,7 +5366,7 @@ void clearColorMorePrecisionThanFBOFormatNoDithering(const GLint &fboInternalFor
     std::vector<uint8_t> epsilon = {0, 0, 0, 0};
     for (int i = 0; i < 4; ++i)
     {
-        glGetIntegerv(GL_RED_BITS + i, bits.data() + i);
+        glGetIntegerv(GL_RED_BITS + i, ANGLE_UNSAFE_TODO(bits.data() + i));
         epsilon[i] =
             std::min(255u, static_cast<unsigned int>(
                                ceil(1.0 + 255.0 * (1.0 / pow(2.0, static_cast<double>(bits[i]))))));
@@ -6148,10 +6147,11 @@ TEST_P(FramebufferTest_ES3, AttachmentsWithUnequalDimensions)
         glBindFramebuffer(GL_FRAMEBUFFER, fbo);
         glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, colorTexture,
                                0);
-        if (attachment2[i].renderbuffer)
+        if (ANGLE_UNSAFE_TODO(attachment2[i]).renderbuffer)
         {
-            glFramebufferRenderbuffer(GL_FRAMEBUFFER, attachment2[i].attachment, GL_RENDERBUFFER,
-                                      attachment2[i].renderbuffer);
+            glFramebufferRenderbuffer(GL_FRAMEBUFFER, ANGLE_UNSAFE_TODO(attachment2[i]).attachment,
+                                      GL_RENDERBUFFER,
+                                      ANGLE_UNSAFE_TODO(attachment2[i]).renderbuffer);
         }
         ASSERT_GL_NO_ERROR();
         ASSERT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
@@ -7939,7 +7939,7 @@ void main()
 
         if (invalidate == Invalidate::AfterEachResolve)
         {
-            glInvalidateFramebuffer(GL_READ_FRAMEBUFFER, 1, discards + 1);
+            glInvalidateFramebuffer(GL_READ_FRAMEBUFFER, 1, ANGLE_UNSAFE_TODO(discards + 1));
         }
         else if (invalidate == Invalidate::AllAtEnd)
         {
@@ -9616,12 +9616,14 @@ TEST_P(FramebufferTest_ES3FBOWorkaround, FBOAndFenceSync)
     constexpr uint32_t kTextureSize[2] = {40, 43};
     for (uint32_t i = 0; i < 2; ++i)
     {
-        glBindTexture(GL_TEXTURE_2D, textures[i]);
-        glTexStorage2D(GL_TEXTURE_2D, 1, GL_RGBA8, kTextureSize[i], kTextureSize[i]);
+        glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(textures[i]));
+        glTexStorage2D(GL_TEXTURE_2D, 1, GL_RGBA8, ANGLE_UNSAFE_TODO(kTextureSize[i]),
+                       ANGLE_UNSAFE_TODO(kTextureSize[i]));
 
         GLFramebuffer clearFbo;
         glBindFramebuffer(GL_FRAMEBUFFER, clearFbo);
-        glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, textures[i], 0);
+        glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D,
+                               ANGLE_UNSAFE_TODO(textures[i]), 0);
         glClear(GL_COLOR_BUFFER_BIT);
     }
 
@@ -9706,14 +9708,14 @@ TEST_P(FramebufferTest_ES3FBOWorkaround, FBOAndFenceSync)
     char kUninitializedData[16];
     for (uint32_t i = 0; i < kBufferCount; i++)
     {
-        glBindBuffer(GL_ARRAY_BUFFER, buffers[i]);
+        glBindBuffer(GL_ARRAY_BUFFER, ANGLE_UNSAFE_TODO(buffers[i]));
         glBufferData(GL_ARRAY_BUFFER, 16, kUninitializedData, GL_DYNAMIC_DRAW);
     }
 
     glBindBuffer(GL_ARRAY_BUFFER, 0);
     for (uint32_t i = 0; i < kBufferCount; i++)
     {
-        buffers[i].reset();
+        ANGLE_UNSAFE_TODO(buffers[i]).reset();
 
         glActiveTexture(GL_TEXTURE0);
         glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA16F, 0x25, 1, 0, GL_RGBA, GL_FLOAT, 0);
