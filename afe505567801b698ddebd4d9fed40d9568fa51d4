@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "63536043_0d315340",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116015
+      },
+      "writtenOn": "2026-06-15T20:18:39Z",
+      "side": 1,
+      "message": "Thank you for your reviews.",
+      "revId": "afe505567801b698ddebd4d9fed40d9568fa51d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a6296d76_f53c3e13",
         "filename": "src/libANGLE/Framebuffer.cpp",
         "patchSetId": 4
@@ -37,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9639711c_50338293",
+        "filename": "src/libANGLE/Framebuffer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1116015
+      },
+      "writtenOn": "2026-06-15T20:18:39Z",
+      "side": 1,
+      "message": "Fixed. It\u0027s rather verbose now; bikeshedding welcome. 😊",
+      "parentUuid": "943fc91e_f73cfc48",
+      "revId": "afe505567801b698ddebd4d9fed40d9568fa51d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "71bac39d_526926b1",
         "filename": "src/tests/gl_tests/WebGLCompatibilityTest.cpp",
         "patchSetId": 4
@@ -54,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fa85ef5c_9b35b811",
+        "filename": "src/tests/gl_tests/WebGLCompatibilityTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 4776,
+      "author": {
+        "id": 1116015
+      },
+      "writtenOn": "2026-06-15T20:18:39Z",
+      "side": 1,
+      "message": "Ack. OK to do that in a followup? This is a rather high-priority fix for Dawn.",
+      "parentUuid": "71bac39d_526926b1",
+      "revId": "afe505567801b698ddebd4d9fed40d9568fa51d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9804bc22_3c73963e",
         "filename": "src/tests/gl_tests/WebGLCompatibilityTest.cpp",
         "patchSetId": 4
@@ -65,6 +118,24 @@
       "writtenOn": "2026-06-15T13:43:04Z",
       "side": 1,
       "message": "There should also be a test when a shader reads stencil values from a combined depth/stencil texture. This is toggled by the `GL_DEPTH_STENCIL_TEXTURE_MODE` texture parameter (available in ES 3.0 with `GL_ANGLE_stencil_texturing`).",
+      "revId": "afe505567801b698ddebd4d9fed40d9568fa51d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d51edb31_404d03b6",
+        "filename": "src/tests/gl_tests/WebGLCompatibilityTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 4853,
+      "author": {
+        "id": 1116015
+      },
+      "writtenOn": "2026-06-15T20:18:39Z",
+      "side": 1,
+      "message": "This is a good point. In fact, WebGPU requires this to work: if you\u0027re writing depth and sampling stencil (or vice versa), a loop is allowed.\n\nI tried allowing it here in the validation, and it works on GLES. However, it triggered the following assert in ANGLE\u0027s Vulkan backend:\n\n        // We should not in the actual feedback mode\n        ASSERT((mDepthStencilAttachmentFlags \u0026 vk::kDepthStencilFeedbackModeBits).none());\n\nRemoving that assert makes it pass, and doesn\u0027t seem to have any other adverse effects. I leave it up to the team to decide if this is kosher.",
+      "parentUuid": "9804bc22_3c73963e",
       "revId": "afe505567801b698ddebd4d9fed40d9568fa51d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
