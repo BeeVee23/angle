@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43757baf_dd102bf3",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1398953
+      },
+      "writtenOn": "2026-06-15T16:07:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "478fc0a2_143b1a32",
+      "revId": "d5f3b277b2c89e3cd74069eca320a8ca60d7ff15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6736ce94_07893607",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "659721fb_46b2f4f0",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1398953
+      },
+      "writtenOn": "2026-06-15T16:07:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6736ce94_07893607",
+      "revId": "d5f3b277b2c89e3cd74069eca320a8ca60d7ff15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd02ce05_22578db9",
@@ -48,6 +84,24 @@
       "writtenOn": "2026-06-15T14:31:43Z",
       "side": 1,
       "message": "Not sure about this one, could this also be ASSERT? In general, we don\u0027t add runtime checks \"just in case\".",
+      "revId": "d5f3b277b2c89e3cd74069eca320a8ca60d7ff15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2667cae6_eec470c5",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1398953
+      },
+      "writtenOn": "2026-06-15T16:07:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd02ce05_22578db9",
       "revId": "d5f3b277b2c89e3cd74069eca320a8ca60d7ff15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
