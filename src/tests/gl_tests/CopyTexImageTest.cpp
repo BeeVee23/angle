@@ -4,10 +4,7 @@
 // found in the LICENSE file.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
+#include "common/unsafe_buffers.h"
 #include "test_utils/ANGLETest.h"
 #include "test_utils/gl_raii.h"
 
@@ -48,27 +45,27 @@ class CopyTexImageTest : public ANGLETest<>
     {
         for (size_t i = 0; i < kFboCount; ++i)
         {
-            glBindTexture(GL_TEXTURE_2D, mFboTextures[i]);
-            glTexImage2D(GL_TEXTURE_2D, 0, internalFormat, kFboSizes[i], kFboSizes[i], 0, format,
-                         type, nullptr);
+            glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(mFboTextures[i]));
+            glTexImage2D(GL_TEXTURE_2D, 0, internalFormat, ANGLE_UNSAFE_TODO(kFboSizes[i]),
+                         ANGLE_UNSAFE_TODO(kFboSizes[i]), 0, format, type, nullptr);
 
             // Disable mipmapping
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
 
-            glBindFramebuffer(GL_FRAMEBUFFER, mFbos[i]);
+            glBindFramebuffer(GL_FRAMEBUFFER, ANGLE_UNSAFE_TODO(mFbos[i]));
             glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D,
-                                   mFboTextures[i], 0);
+                                   ANGLE_UNSAFE_TODO(mFboTextures[i]), 0);
 
             if (solidColor)
             {
-                glClearColor(kSolidColors[i][0], kSolidColors[i][1], kSolidColors[i][2],
-                             kSolidColors[i][3]);
+                ANGLE_UNSAFE_TODO(glClearColor(kSolidColors[i][0], kSolidColors[i][1],
+                                               kSolidColors[i][2], kSolidColors[i][3]));
             }
             else
             {
-                glClearColor(kFboColors[i][0], kFboColors[i][1], kFboColors[i][2],
-                             kFboColors[i][3]);
+                ANGLE_UNSAFE_TODO(glClearColor(kFboColors[i][0], kFboColors[i][1], kFboColors[i][2],
+                                               kFboColors[i][3]));
             }
             glClear(GL_COLOR_BUFFER_BIT);
         }
@@ -102,12 +99,16 @@ class CopyTexImageTest : public ANGLETest<>
         drawQuad(mTextureProgram, essl1_shaders::PositionAttrib(), 0.5f);
 
         // Expect that the rendered quad has the same color as the source texture
-        EXPECT_PIXEL_NEAR(xs, ys, data[0], data[1], data[2], data[3], errorBounds);
-        EXPECT_PIXEL_NEAR(xs, ye - 1, data[0], data[1], data[2], data[3], errorBounds);
-        EXPECT_PIXEL_NEAR(xe - 1, ys, data[0], data[1], data[2], data[3], errorBounds);
-        EXPECT_PIXEL_NEAR(xe - 1, ye - 1, data[0], data[1], data[2], data[3], errorBounds);
-        EXPECT_PIXEL_NEAR((xs + xe) / 2, (ys + ye) / 2, data[0], data[1], data[2], data[3],
-                          errorBounds);
+        ANGLE_UNSAFE_TODO(
+            EXPECT_PIXEL_NEAR(xs, ys, data[0], data[1], data[2], data[3], errorBounds));
+        ANGLE_UNSAFE_TODO(
+            EXPECT_PIXEL_NEAR(xs, ye - 1, data[0], data[1], data[2], data[3], errorBounds));
+        ANGLE_UNSAFE_TODO(
+            EXPECT_PIXEL_NEAR(xe - 1, ys, data[0], data[1], data[2], data[3], errorBounds));
+        ANGLE_UNSAFE_TODO(
+            EXPECT_PIXEL_NEAR(xe - 1, ye - 1, data[0], data[1], data[2], data[3], errorBounds));
+        ANGLE_UNSAFE_TODO(EXPECT_PIXEL_NEAR((xs + xe) / 2, (ys + ye) / 2, data[0], data[1], data[2],
+                                            data[3], errorBounds));
         ASSERT_GL_NO_ERROR();
     }
 
@@ -131,11 +132,14 @@ class CopyTexImageTest : public ANGLETest<>
         drawQuad(mTextureProgram, essl1_shaders::PositionAttrib(), 0.5f);
 
         // Expect that the rendered quad has the same color as the source texture
-        EXPECT_PIXEL_EQ(fboWidth / 4, fboHeight / 4, data0[0], data0[1], data0[2], data0[3]);
-        EXPECT_PIXEL_EQ(fboWidth / 4, 3 * fboHeight / 4, data1[0], data1[1], data1[2], data1[3]);
-        EXPECT_PIXEL_EQ(3 * fboWidth / 4, fboHeight / 4, data2[0], data2[1], data2[2], data2[3]);
-        EXPECT_PIXEL_EQ(3 * fboWidth / 4, 3 * fboHeight / 4, data3[0], data3[1], data3[2],
-                        data3[3]);
+        ANGLE_UNSAFE_TODO(
+            EXPECT_PIXEL_EQ(fboWidth / 4, fboHeight / 4, data0[0], data0[1], data0[2], data0[3]));
+        ANGLE_UNSAFE_TODO(EXPECT_PIXEL_EQ(fboWidth / 4, 3 * fboHeight / 4, data1[0], data1[1],
+                                          data1[2], data1[3]));
+        ANGLE_UNSAFE_TODO(EXPECT_PIXEL_EQ(3 * fboWidth / 4, fboHeight / 4, data2[0], data2[1],
+                                          data2[2], data2[3]));
+        ANGLE_UNSAFE_TODO(EXPECT_PIXEL_EQ(3 * fboWidth / 4, 3 * fboHeight / 4, data3[0], data3[1],
+                                          data3[2], data3[3]));
     }
 
     void runCopyTexImageTest(GLenum format, GLubyte expected[3][4], double errorBounds = 1.0)
@@ -155,13 +159,16 @@ class CopyTexImageTest : public ANGLETest<>
         // - The third time, the fbo size is different, so a new texture is created.
         for (size_t i = 0; i < kFboCount; ++i)
         {
-            glBindFramebuffer(GL_FRAMEBUFFER, mFbos[i]);
+            glBindFramebuffer(GL_FRAMEBUFFER, ANGLE_UNSAFE_TODO(mFbos[i]));
 
-            glCopyTexImage2D(GL_TEXTURE_2D, 0, format, 0, 0, kFboSizes[i], kFboSizes[i], 0);
+            glCopyTexImage2D(GL_TEXTURE_2D, 0, format, 0, 0, ANGLE_UNSAFE_TODO(kFboSizes[i]),
+                             ANGLE_UNSAFE_TODO(kFboSizes[i]), 0);
             ASSERT_GL_NO_ERROR();
 
-            verifyResults(tex, expected[i], kFboSizes[i], 0, 0, kFboSizes[i], kFboSizes[i],
-                          errorBounds);
+            ANGLE_UNSAFE_TODO({
+                verifyResults(tex, expected[i], kFboSizes[i], 0, 0, kFboSizes[i], kFboSizes[i],
+                              errorBounds);
+            })
         }
     }
 
@@ -195,8 +202,8 @@ class CopyTexImageTest : public ANGLETest<>
         glCopyTexImage2D(GL_TEXTURE_2D, 0, format, 0, 0, kFboSizes[1], kFboSizes[1], 0);
         ASSERT_GL_NO_ERROR();
 
-        verifyResults(tex1, expected[1], kFboSizes[1], 0, 0, kFboSizes[1], kFboSizes[1],
-                      errorBounds);
+        verifyResults(tex1, ANGLE_UNSAFE_TODO(expected[1]), kFboSizes[1], 0, 0, kFboSizes[1],
+                      kFboSizes[1], errorBounds);
 
         GLTexture tex2;
         glBindTexture(GL_TEXTURE_2D, tex2);
@@ -211,8 +218,8 @@ class CopyTexImageTest : public ANGLETest<>
         glCopyTexImage2D(GL_TEXTURE_2D, 0, format, 0, 0, kFboSizes[2], kFboSizes[2], 0);
         ASSERT_GL_NO_ERROR();
 
-        verifyResults(tex2, expected[2], kFboSizes[2], 0, 0, kFboSizes[2], kFboSizes[2],
-                      errorBounds);
+        verifyResults(tex2, ANGLE_UNSAFE_TODO(expected[2]), kFboSizes[2], 0, 0, kFboSizes[2],
+                      kFboSizes[2], errorBounds);
     }
 
     // x, y, width, height specify the portion of fbo to be copied into tex.
@@ -238,8 +245,8 @@ class CopyTexImageTest : public ANGLETest<>
         // Perform the copy multiple times.
         for (size_t i = 0; i < kFboCount; ++i)
         {
-            glViewport(0, 0, kFboSizes[i], kFboSizes[i]);
-            glBindFramebuffer(GL_FRAMEBUFFER, mFbos[i]);
+            ANGLE_UNSAFE_TODO(glViewport(0, 0, kFboSizes[i], kFboSizes[i]));
+            glBindFramebuffer(GL_FRAMEBUFFER, ANGLE_UNSAFE_TODO(mFbos[i]));
 
             ANGLE_GL_PROGRAM(checkerProgram, essl1_shaders::vs::Passthrough(),
                              essl1_shaders::fs::Checkered());
@@ -248,11 +255,13 @@ class CopyTexImageTest : public ANGLETest<>
 
             if (mesaFlipY)
                 glFramebufferParameteriMESA(GL_FRAMEBUFFER, GL_FRAMEBUFFER_FLIP_Y_MESA, 1);
-            glCopyTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, x[i], y[i], width[i], height[i], 0);
+            ANGLE_UNSAFE_TODO(
+                glCopyTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, x[i], y[i], width[i], height[i], 0));
             ASSERT_GL_NO_ERROR();
 
             verifyCheckeredResults(tex, expectedData0, expectedData1, expectedData2, expectedData3,
-                                   kFboSizes[i], kFboSizes[i]);
+                                   ANGLE_UNSAFE_TODO(kFboSizes[i]),
+                                   ANGLE_UNSAFE_TODO(kFboSizes[i]));
         }
     }
 
@@ -296,8 +305,8 @@ class CopyTexImageTest : public ANGLETest<>
                             extent, extent);
         ASSERT_GL_NO_ERROR();
 
-        verifyResults(tex, expected[1], kFboSizes[0], offset, offset, kFboSizes[0], kFboSizes[0],
-                      errorBounds);
+        verifyResults(tex, ANGLE_UNSAFE_TODO(expected[1]), kFboSizes[0], offset, offset,
+                      kFboSizes[0], kFboSizes[0], errorBounds);
 
         // The rest of the image should be untouched
         verifyResults(tex, expected[0], kFboSizes[0], 0, 0, offset, offset, errorBounds);
@@ -318,14 +327,14 @@ class CopyTexImageTest : public ANGLETest<>
         glCopyTexSubImage2D(GL_TEXTURE_2D, 0, offset, offset, srcOffset, srcOffset, extent, extent);
         ASSERT_GL_NO_ERROR();
 
-        verifyResults(tex, expected[2], kFboSizes[0], offset, offset, effectiveExtent,
-                      effectiveExtent, errorBounds);
+        verifyResults(tex, ANGLE_UNSAFE_TODO(expected[2]), kFboSizes[0], offset, offset,
+                      effectiveExtent, effectiveExtent, errorBounds);
 
         // The rest of the image should be untouched
-        verifyResults(tex, expected[1], kFboSizes[0], offset + effectiveExtent, kFboSizes[0] / 2,
-                      kFboSizes[0], kFboSizes[0], errorBounds);
-        verifyResults(tex, expected[1], kFboSizes[0], kFboSizes[0] / 2, offset + effectiveExtent,
-                      kFboSizes[0], kFboSizes[0], errorBounds);
+        verifyResults(tex, ANGLE_UNSAFE_TODO(expected[1]), kFboSizes[0], offset + effectiveExtent,
+                      kFboSizes[0] / 2, kFboSizes[0], kFboSizes[0], errorBounds);
+        verifyResults(tex, ANGLE_UNSAFE_TODO(expected[1]), kFboSizes[0], kFboSizes[0] / 2,
+                      offset + effectiveExtent, kFboSizes[0], kFboSizes[0], errorBounds);
 
         verifyResults(tex, expected[0], kFboSizes[0], 0, 0, kFboSizes[0], offset, errorBounds);
         verifyResults(tex, expected[0], kFboSizes[0], 0, 0, offset, kFboSizes[0], errorBounds);
@@ -717,7 +726,8 @@ TEST_P(CopyTexImageTest, CopyTexSubImageFromCubeMap)
     {
         GLsizei faceIndex = face - GL_TEXTURE_CUBE_MAP_POSITIVE_X;
 
-        glTexImage2D(face, 0, GL_RGBA, 1, 1, 0, GL_RGBA, GL_UNSIGNED_BYTE, &fboPixels[faceIndex]);
+        glTexImage2D(face, 0, GL_RGBA, 1, 1, 0, GL_RGBA, GL_UNSIGNED_BYTE,
+                     &ANGLE_UNSAFE_TODO(fboPixels[faceIndex]));
     }
 
     GLTexture dstTex;
@@ -750,7 +760,7 @@ TEST_P(CopyTexImageTest, CopyTexSubImageFromCubeMap)
 
     for (GLsizei faceIndex = 0; faceIndex < kCubeMapFaceCount; ++faceIndex)
     {
-        EXPECT_PIXEL_COLOR_EQ(faceIndex, 0, fboPixels[faceIndex]);
+        ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(faceIndex, 0, fboPixels[faceIndex]));
     }
 }
 
@@ -804,7 +814,7 @@ TEST_P(CopyTexImageTest, CopyTexSubImageToNonCubeCompleteDestination)
         ASSERT_GL_NO_ERROR();
         ASSERT_GLENUM_EQ(GL_FRAMEBUFFER_COMPLETE, glCheckFramebufferStatus(GL_FRAMEBUFFER));
 
-        EXPECT_PIXEL_COLOR_EQ(0, 0, fboPixels[faceIndex]);
+        ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(0, 0, fboPixels[faceIndex]));
     }
 }
 
@@ -982,7 +992,7 @@ TEST_P(CopyTexImageTest, CopyTexSubImageFromTexture3D)
 
     for (GLsizei slice = 0; slice < kDepth; ++slice)
     {
-        EXPECT_PIXEL_COLOR_EQ(slice, 0, fboPixels[slice]);
+        ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(slice, 0, fboPixels[slice]));
     }
 }
 
@@ -994,7 +1004,7 @@ TEST_P(CopyTexImageTest, CopyTexImageMesaYFlip)
     std::array<uint32_t, 3> copyOrigin{0};
     std::array<uint32_t, 3> copySize;
     for (size_t i = 0; i < kFboCount; i++)
-        copySize[i] = kFboSizes[i];
+        copySize[i] = ANGLE_UNSAFE_TODO(kFboSizes[i]);
 
     initializeResources(GL_RGBA, GL_UNSIGNED_BYTE);
     runCopyTexImageTestCheckered(GL_RGBA, copyOrigin.data(), copyOrigin.data(), copySize.data(),
@@ -1015,8 +1025,8 @@ TEST_P(CopyTexImageTest, CopyTexImageMesaYFlipPartial)
 
     for (size_t i = 0; i < kFboCount; i++)
     {
-        copyX[i]      = kFboSizes[i] / 2;
-        copyHeight[i] = kFboSizes[i];
+        copyX[i]      = ANGLE_UNSAFE_TODO(kFboSizes[i]) / 2;
+        copyHeight[i] = ANGLE_UNSAFE_TODO(kFboSizes[i]);
     }
     copyWidth = copyX;
 
