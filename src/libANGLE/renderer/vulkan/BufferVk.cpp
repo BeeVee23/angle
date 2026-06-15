@@ -543,9 +543,18 @@ angle::Result BufferVk::setDataWithMemoryType(const gl::Context *context,
         ANGLE_TRY(GetMemoryTypeIndex(contextVk, size, memoryPropertyFlags, &mMemoryTypeIndex));
         ANGLE_TRY(acquireBufferHelper(contextVk, size, mUsageType, feedback));
     }
-    else if (size != static_cast<size_t>(mState.getSize()))
+    else
     {
-        if (mBuffer.onBufferUserSizeChange(renderer))
+        if (data == nullptr && context->isRobustResourceInitEnabled())
+        {
+            std::vector<uint8_t> zeroData(size, 0);
+            BufferDataSource zeroSource = {};
+            zeroSource.data             = zeroData.data();
+            ANGLE_TRY(setDataImpl(contextVk, size, zeroSource, size, 0, updateType, feedback));
+        }
+
+        if (size != static_cast<size_t>(mState.getSize()) &&
+            mBuffer.onBufferUserSizeChange(renderer))
         {
             // If we have a dedicated VkBuffer created with user size, even if the storage is
             // reused, we have to recreate that VkBuffer with user size when user size changes.
