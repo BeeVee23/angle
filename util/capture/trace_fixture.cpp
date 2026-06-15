@@ -7,11 +7,8 @@
 //   Common code for the ANGLE trace replays.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include "trace_fixture.h"
+#include "common/unsafe_buffers.h"
 
 #include "angle_trace_gl.h"
 
@@ -23,8 +20,8 @@ namespace
 void UpdateResourceMap(GLuint *resourceMap, GLuint id, GLsizei readBufferOffset)
 {
     GLuint returnedID;
-    memcpy(&returnedID, &gReadBuffer[readBufferOffset], sizeof(GLuint));
-    resourceMap[id] = returnedID;
+    ANGLE_UNSAFE_TODO(memcpy(&returnedID, &gReadBuffer[readBufferOffset], sizeof(GLuint)));
+    ANGLE_UNSAFE_TODO(resourceMap[id]) = returnedID;
 }
 
 void UpdateResourceMapPerContext(GLuint **resourceArray,
@@ -33,8 +30,8 @@ void UpdateResourceMapPerContext(GLuint **resourceArray,
                                  GLsizei readBufferOffset)
 {
     GLuint returnedID;
-    memcpy(&returnedID, &gReadBuffer[readBufferOffset], sizeof(GLuint));
-    resourceArray[contextId][id] = returnedID;
+    ANGLE_UNSAFE_TODO(memcpy(&returnedID, &gReadBuffer[readBufferOffset], sizeof(GLuint)));
+    ANGLE_UNSAFE_TODO(resourceArray[contextId][id]) = returnedID;
 }
 
 uint32_t gMaxContexts                  = 1;
@@ -54,12 +51,12 @@ EGLClientBuffer GetClientBuffer(EGLenum target, uintptr_t key)
         case EGL_GL_TEXTURE_CUBE_MAP_NEGATIVE_Z:
         case EGL_GL_TEXTURE_3D:
         {
-            uintptr_t id = static_cast<uintptr_t>(gTextureMap[key]);
+            uintptr_t id = static_cast<uintptr_t>(ANGLE_UNSAFE_TODO(gTextureMap[key]));
             return reinterpret_cast<EGLClientBuffer>(id);
         }
         case EGL_GL_RENDERBUFFER:
         {
-            uintptr_t id = static_cast<uintptr_t>(gRenderbufferMap[key]);
+            uintptr_t id = static_cast<uintptr_t>(ANGLE_UNSAFE_TODO(gRenderbufferMap[key]));
             return reinterpret_cast<EGLClientBuffer>(id);
         }
         default:
@@ -116,13 +113,13 @@ void UpdateUniformLocation(GLuint program, const char *name, GLint location, GLi
     {
         programLocations.resize(location + count, 0);
     }
-    GLuint mappedProgramID = gShaderProgramMap[program];
+    GLuint mappedProgramID = ANGLE_UNSAFE_TODO(gShaderProgramMap[program]);
     for (GLint arrayIndex = 0; arrayIndex < count; ++arrayIndex)
     {
         programLocations[location + arrayIndex] =
             glGetUniformLocation(mappedProgramID, name) + arrayIndex;
     }
-    gUniformLocations[program] = programLocations.data();
+    ANGLE_UNSAFE_TODO(gUniformLocations[program]) = programLocations.data();
 }
 
 void DeleteUniformLocations(GLuint program)
@@ -137,9 +134,10 @@ void UpdateUniformBlockIndex(GLuint program, const char *name, GLuint index)
 
 void UniformBlockBinding(GLuint program, GLuint uniformblockIndex, GLuint binding)
 {
-    glUniformBlockBinding(gShaderProgramMap[program],
-                          gUniformBlockIndexes[gShaderProgramMap[program]][uniformblockIndex],
-                          binding);
+    glUniformBlockBinding(
+        ANGLE_UNSAFE_TODO(gShaderProgramMap[program]),
+        gUniformBlockIndexes[ANGLE_UNSAFE_TODO(gShaderProgramMap[program])][uniformblockIndex],
+        binding);
 }
 
 void UpdateCurrentProgram(GLuint program)
@@ -156,7 +154,7 @@ void UpdateCurrentContext(GLuint context)
 
 void UpdateCurrentProgramPerContext(GLuint program)
 {
-    gCurrentProgramPerContext[gCurrentContext] = program;
+    ANGLE_UNSAFE_TODO(gCurrentProgramPerContext[gCurrentContext]) = program;
 }
 
 uint8_t *gBinaryData;
@@ -203,7 +201,7 @@ template <typename T>
 T *AllocateZeroedValues(size_t count)
 {
     T *mem = new T[count + 1];
-    memset(mem, 0, sizeof(T) * (count + 1));
+    ANGLE_UNSAFE_TODO(memset(mem, 0, sizeof(T) * (count + 1)));
     return mem;
 }
 
@@ -345,7 +343,7 @@ void InitializeReplay2(const char *binaryDataFileName,
 
     gContextMap2[0]         = EGL_NO_CONTEXT;
     gShareContextId         = contextId;
-    gContextMap2[contextId] = eglGetCurrentContext();
+    ANGLE_UNSAFE_TODO(gContextMap2[contextId]) = eglGetCurrentContext();
 }
 
 void InitializeReplay(const char *binaryDataFileName,
@@ -392,16 +390,17 @@ void InitializeReplay(const char *binaryDataFileName,
     gVertexArrayMap       = AllocateZeroedUints(maxVertexArray);
 
     gUniformLocations = new GLint *[maxShaderProgram + 1];
-    memset(gUniformLocations, 0, sizeof(GLint *) * (maxShaderProgram + 1));
+    ANGLE_UNSAFE_TODO(memset(gUniformLocations, 0, sizeof(GLint *) * (maxShaderProgram + 1)));
 
     gContextMap[0] = EGL_NO_CONTEXT;
 
     gCurrentProgramPerContext = new GLuint[gMaxContexts];
     gFramebufferMapPerContext = new GLuint *[gMaxContexts];
-    memset(gFramebufferMapPerContext, 0, sizeof(GLuint *) * (gMaxContexts));
+    ANGLE_UNSAFE_TODO(memset(gFramebufferMapPerContext, 0, sizeof(GLuint *) * (gMaxContexts)));
     for (uint8_t i = 0; i < gMaxContexts; i++)
     {
-        gFramebufferMapPerContext[i] = AllocateZeroedValues<GLuint>(maxFramebuffer);
+        ANGLE_UNSAFE_TODO(gFramebufferMapPerContext[i]) =
+            AllocateZeroedValues<GLuint>(maxFramebuffer);
     }
 
     // Pull in requested extension list from file created by ANGLEPerfTest
@@ -439,7 +438,7 @@ void FinishReplay()
 
     for (uint8_t i = 0; i < gMaxContexts; i++)
     {
-        delete[] gFramebufferMapPerContext[i];
+        delete[] ANGLE_UNSAFE_TODO(gFramebufferMapPerContext[i]);
     }
     delete[] gFramebufferMapPerContext;
     delete[] gCurrentProgramPerContext;
@@ -494,13 +493,13 @@ void SetupEntryPoints(angle::TraceCallbacks *traceCallbacks, angle::TraceFunctio
 
 void UpdateClientArrayPointer(int arrayIndex, const void *data, uint64_t size)
 {
-    memcpy(gClientArrays[arrayIndex], data, static_cast<size_t>(size));
+    ANGLE_UNSAFE_TODO(memcpy(gClientArrays[arrayIndex], data, static_cast<size_t>(size)));
 }
 BufferHandleMap gMappedBufferData;
 
 void UpdateClientBufferData(GLuint bufferID, const void *source, GLsizei size)
 {
-    memcpy(gMappedBufferData[gBufferMap[bufferID]], source, size);
+    ANGLE_UNSAFE_TODO(memcpy(gMappedBufferData[gBufferMap[bufferID]], source, size));
 }
 
 void UpdateClientBufferDataWithOffset(GLuint bufferID,
@@ -508,13 +507,15 @@ void UpdateClientBufferDataWithOffset(GLuint bufferID,
                                       GLsizei size,
                                       GLsizei offset)
 {
-    uintptr_t dest = reinterpret_cast<uintptr_t>(gMappedBufferData[gBufferMap[bufferID]]) + offset;
-    memcpy(reinterpret_cast<void *>(dest), source, size);
+    uintptr_t dest =
+        reinterpret_cast<uintptr_t>(gMappedBufferData[ANGLE_UNSAFE_TODO(gBufferMap[bufferID])]) +
+        offset;
+    ANGLE_UNSAFE_TODO(memcpy(reinterpret_cast<void *>(dest), source, size));
 }
 
 void UpdateResourceIDBuffer(int resourceIndex, GLuint id)
 {
-    gResourceIDBuffer[resourceIndex] = id;
+    ANGLE_UNSAFE_TODO(gResourceIDBuffer[resourceIndex]) = id;
 }
 
 void UpdateBufferID(GLuint id, GLsizei readBufferOffset)
@@ -589,27 +590,27 @@ void UpdateVertexArrayID(GLuint id, GLsizei readBufferOffset)
 
 void SetFramebufferID(GLuint id)
 {
-    glGenFramebuffers(1, &gFramebufferMap[id]);
+    glGenFramebuffers(1, &ANGLE_UNSAFE_TODO(gFramebufferMap[id]));
 }
 
 void SetFramebufferID2(GLuint contextID, GLuint id)
 {
-    glGenFramebuffers(1, &gFramebufferMapPerContext[contextID][id]);
+    glGenFramebuffers(1, &ANGLE_UNSAFE_TODO(gFramebufferMapPerContext[contextID][id]));
 }
 
 void SetBufferID(GLuint id)
 {
-    glGenBuffers(1, &gBufferMap[id]);
+    glGenBuffers(1, &ANGLE_UNSAFE_TODO(gBufferMap[id]));
 }
 
 void SetRenderbufferID(GLuint id)
 {
-    glGenRenderbuffers(1, &gRenderbufferMap[id]);
+    glGenRenderbuffers(1, &ANGLE_UNSAFE_TODO(gRenderbufferMap[id]));
 }
 
 void SetTextureID(GLuint id)
 {
-    glGenTextures(1, &gTextureMap[id]);
+    glGenTextures(1, &ANGLE_UNSAFE_TODO(gTextureMap[id]));
 }
 
 void ValidateSerializedState(const char *serializedState, const char *fileName, uint32_t line)
@@ -626,7 +627,8 @@ void MapBufferRange(GLenum target,
                     GLbitfield access,
                     GLuint buffer)
 {
-    gMappedBufferData[gBufferMap[buffer]] = glMapBufferRange(target, offset, length, access);
+    gMappedBufferData[ANGLE_UNSAFE_TODO(gBufferMap[buffer])] =
+        glMapBufferRange(target, offset, length, access);
 }
 
 void MapBufferRangeEXT(GLenum target,
@@ -635,22 +637,23 @@ void MapBufferRangeEXT(GLenum target,
                        GLbitfield access,
                        GLuint buffer)
 {
-    gMappedBufferData[gBufferMap[buffer]] = glMapBufferRangeEXT(target, offset, length, access);
+    gMappedBufferData[ANGLE_UNSAFE_TODO(gBufferMap[buffer])] =
+        glMapBufferRangeEXT(target, offset, length, access);
 }
 
 void MapBufferOES(GLenum target, GLbitfield access, GLuint buffer)
 {
-    gMappedBufferData[gBufferMap[buffer]] = glMapBufferOES(target, access);
+    gMappedBufferData[ANGLE_UNSAFE_TODO(gBufferMap[buffer])] = glMapBufferOES(target, access);
 }
 
 void CreateShader(GLenum shaderType, GLuint shaderProgram)
 {
-    gShaderProgramMap[shaderProgram] = glCreateShader(shaderType);
+    ANGLE_UNSAFE_TODO(gShaderProgramMap[shaderProgram]) = glCreateShader(shaderType);
 }
 
 void CreateProgram(GLuint shaderProgram)
 {
-    gShaderProgramMap[shaderProgram] = glCreateProgram();
+    ANGLE_UNSAFE_TODO(gShaderProgramMap[shaderProgram]) = glCreateProgram();
 }
 
 void CreateShaderProgramv(GLenum type,
@@ -658,7 +661,8 @@ void CreateShaderProgramv(GLenum type,
                           const GLchar *const *strings,
                           GLuint shaderProgram)
 {
-    gShaderProgramMap[shaderProgram] = glCreateShaderProgramv(type, count, strings);
+    ANGLE_UNSAFE_TODO(gShaderProgramMap[shaderProgram]) =
+        glCreateShaderProgramv(type, count, strings);
 }
 
 void FenceSync(GLenum condition, GLbitfield flags, uintptr_t fenceSync)
@@ -668,7 +672,7 @@ void FenceSync(GLenum condition, GLbitfield flags, uintptr_t fenceSync)
 
 void FenceSync2(GLenum condition, GLbitfield flags, uintptr_t fenceSync)
 {
-    gSyncMap2[fenceSync] = glFenceSync(condition, flags);
+    ANGLE_UNSAFE_TODO(gSyncMap2[fenceSync]) = glFenceSync(condition, flags);
 }
 
 GLuint CreateEGLImageResource(GLsizei width, GLsizei height)
@@ -709,10 +713,10 @@ void UpdateEGLImageData(GLuint imageID, GLsizei width, GLsizei height, const voi
     glGetIntegerv(GL_TEXTURE_BINDING_2D, &restoreTexture);
     glGetIntegerv(GL_UNPACK_ALIGNMENT, &restoreAlignment);
 
-    if (gEGLImageMap2[imageID] != nullptr)
+    if (ANGLE_UNSAFE_TODO(gEGLImageMap2[imageID]) != nullptr)
     {
         // EGLImage already exists, update backing texture if there is imageData
-        GLuint textureID = gEGLImageMap2Resources[imageID];
+        GLuint textureID = ANGLE_UNSAFE_TODO(gEGLImageMap2Resources[imageID]);
         if ((textureID != 0) && (imageData != nullptr))
         {
             glBindTexture(GL_TEXTURE_2D, textureID);
@@ -741,8 +745,8 @@ void UpdateEGLImageData(GLuint imageID, GLsizei width, GLsizei height, const voi
             stagingTexture = CreateEGLImageResource(width, height);
         }
 
-        gEGLImageMap2Resources[imageID] = stagingTexture;
-        gEGLImageMap2[imageID] =
+        ANGLE_UNSAFE_TODO(gEGLImageMap2Resources[imageID]) = stagingTexture;
+        ANGLE_UNSAFE_TODO(gEGLImageMap2[imageID]) =
             eglCreateImageKHR(gEGLDisplay, eglGetCurrentContext(), EGL_GL_TEXTURE_2D,
                               reinterpret_cast<EGLClientBuffer>(stagingTexture), nullptr);
     }
@@ -766,15 +770,17 @@ void CreateEGLImage(EGLDisplay dpy,
         // texture to use instead, which will be filled in an UpdateEGLImageData call we insert just
         // before the bind call. Substituting a regular texture for the AHB allows the trace to run
         // on non-Android systems.
-        gEGLImageMap2Resources[imageID] = CreateEGLImageResource(width, height);
-        gEGLImageMap2[imageID]          = eglCreateImage(
+        ANGLE_UNSAFE_TODO(gEGLImageMap2Resources[imageID]) = CreateEGLImageResource(width, height);
+        ANGLE_UNSAFE_TODO(gEGLImageMap2[imageID])          = eglCreateImage(
             dpy, eglGetCurrentContext(), EGL_GL_TEXTURE_2D,
-            reinterpret_cast<EGLClientBuffer>(gEGLImageMap2Resources[imageID]), attrib_list);
+            reinterpret_cast<EGLClientBuffer>(ANGLE_UNSAFE_TODO(gEGLImageMap2Resources[imageID])),
+            attrib_list);
     }
     else
     {
         EGLClientBuffer clientBuffer = GetClientBuffer(target, buffer);
-        gEGLImageMap2[imageID]       = eglCreateImage(dpy, ctx, target, clientBuffer, attrib_list);
+        ANGLE_UNSAFE_TODO(gEGLImageMap2[imageID]) =
+            eglCreateImage(dpy, ctx, target, clientBuffer, attrib_list);
     }
 }
 
@@ -791,46 +797,48 @@ void CreateEGLImageKHR(EGLDisplay dpy,
     // because of a unique function signature. See comments above.
     if (target == EGL_NATIVE_BUFFER_ANDROID || buffer == 0)
     {
-        gEGLImageMap2Resources[imageID] = CreateEGLImageResource(width, height);
-        gEGLImageMap2[imageID]          = eglCreateImageKHR(
+        ANGLE_UNSAFE_TODO(gEGLImageMap2Resources[imageID]) = CreateEGLImageResource(width, height);
+        ANGLE_UNSAFE_TODO(gEGLImageMap2[imageID])          = eglCreateImageKHR(
             dpy, eglGetCurrentContext(), EGL_GL_TEXTURE_2D,
-            reinterpret_cast<EGLClientBuffer>(gEGLImageMap2Resources[imageID]), attrib_list);
+            reinterpret_cast<EGLClientBuffer>(ANGLE_UNSAFE_TODO(gEGLImageMap2Resources[imageID])),
+            attrib_list);
     }
     else
     {
         EGLClientBuffer clientBuffer = GetClientBuffer(target, buffer);
-        gEGLImageMap2[imageID] = eglCreateImageKHR(dpy, ctx, target, clientBuffer, attrib_list);
+        ANGLE_UNSAFE_TODO(gEGLImageMap2[imageID]) =
+            eglCreateImageKHR(dpy, ctx, target, clientBuffer, attrib_list);
     }
 }
 
 void DestroyEGLImage(EGLDisplay dpy, EGLImage image, GLuint imageID)
 {
-    if (gEGLImageMap2Resources[imageID])
+    if (ANGLE_UNSAFE_TODO(gEGLImageMap2Resources[imageID]))
     {
-        glDeleteTextures(1, &gEGLImageMap2Resources[imageID]);
-        gEGLImageMap2Resources[imageID] = 0;
+        glDeleteTextures(1, &ANGLE_UNSAFE_TODO(gEGLImageMap2Resources[imageID]));
+        ANGLE_UNSAFE_TODO(gEGLImageMap2Resources[imageID]) = 0;
     }
     eglDestroyImage(dpy, image);
 }
 
 void DestroyEGLImageKHR(EGLDisplay dpy, EGLImageKHR image, GLuint imageID)
 {
-    if (gEGLImageMap2Resources[imageID])
+    if (ANGLE_UNSAFE_TODO(gEGLImageMap2Resources[imageID]))
     {
-        glDeleteTextures(1, &gEGLImageMap2Resources[imageID]);
-        gEGLImageMap2Resources[imageID] = 0;
+        glDeleteTextures(1, &ANGLE_UNSAFE_TODO(gEGLImageMap2Resources[imageID]));
+        ANGLE_UNSAFE_TODO(gEGLImageMap2Resources[imageID]) = 0;
     }
     eglDestroyImageKHR(dpy, image);
 }
 
 void CreateEGLSyncKHR(EGLDisplay dpy, EGLenum type, const EGLint *attrib_list, GLuint syncID)
 {
-    gEGLSyncMap[syncID] = eglCreateSyncKHR(dpy, type, attrib_list);
+    ANGLE_UNSAFE_TODO(gEGLSyncMap[syncID]) = eglCreateSyncKHR(dpy, type, attrib_list);
 }
 
 void CreateEGLSync(EGLDisplay dpy, EGLenum type, const EGLAttrib *attrib_list, GLuint syncID)
 {
-    gEGLSyncMap[syncID] = eglCreateSync(dpy, type, attrib_list);
+    ANGLE_UNSAFE_TODO(gEGLSyncMap[syncID]) = eglCreateSync(dpy, type, attrib_list);
 }
 
 void CreatePbufferSurface(EGLDisplay dpy,
@@ -838,7 +846,7 @@ void CreatePbufferSurface(EGLDisplay dpy,
                           const EGLint *attrib_list,
                           GLuint surfaceID)
 {
-    gSurfaceMap2[surfaceID] = eglCreatePbufferSurface(dpy, config, attrib_list);
+    ANGLE_UNSAFE_TODO(gSurfaceMap2[surfaceID]) = eglCreatePbufferSurface(dpy, config, attrib_list);
 }
 
 void CreateNativeClientBufferANDROID(const EGLint *attrib_list, uintptr_t clientBuffer)
@@ -853,21 +861,21 @@ void EnableSideContextExtensions(GLuint contextID)
     if (gRequestedExtensions)
     {
         // Change to newly-created side-context
-        eglMakeCurrent(NULL, NULL, NULL, gContextMap2[contextID]);
+        eglMakeCurrent(NULL, NULL, NULL, ANGLE_UNSAFE_TODO(gContextMap2[contextID]));
         for (auto &ext : *gRequestedExtensions)
         {
             glRequestExtensionANGLE(ext.c_str());
         }
         // Switch back to main context
-        eglMakeCurrent(NULL, NULL, NULL, gContextMap2[gShareContextId]);
+        eglMakeCurrent(NULL, NULL, NULL, ANGLE_UNSAFE_TODO(gContextMap2[gShareContextId]));
     }
 }
 
 void CreateContext(GLuint contextID)
 {
-    EGLContext shareContext = gContextMap2[gShareContextId];
+    EGLContext shareContext = ANGLE_UNSAFE_TODO(gContextMap2[gShareContextId]);
     EGLContext context      = eglCreateContext(nullptr, nullptr, shareContext, nullptr);
-    gContextMap2[contextID] = context;
+    ANGLE_UNSAFE_TODO(gContextMap2[contextID]) = context;
 
     // Extensions set using --request-extensions must be propagated to side-contexts
     if (gRequestedExtensions)
@@ -878,7 +886,7 @@ void CreateContext(GLuint contextID)
 
 void SetCurrentContextID(GLuint id)
 {
-    gContextMap2[id] = eglGetCurrentContext();
+    ANGLE_UNSAFE_TODO(gContextMap2[id]) = eglGetCurrentContext();
 }
 
 const uint8_t *GetBinaryData(const size_t offset)
