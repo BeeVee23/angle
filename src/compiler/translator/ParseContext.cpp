@@ -6415,7 +6415,12 @@ bool TParseContext::checkUnsizedArrayConstructorArgumentDimensionality(
 //
 TIntermTyped *TParseContext::addConstructor(TFunctionLookup *fnCall, const TSourceLoc &line)
 {
-    TType type                 = fnCall->constructorType();
+    TType type = fnCall->constructorType();
+    if (!checkVariableSize(line, ImmutableString(""), &type))
+    {
+        return CreateZeroNode(type);
+    }
+
     TIntermSequence &arguments = fnCall->arguments();
     if (type.isUnsizedArray())
     {
