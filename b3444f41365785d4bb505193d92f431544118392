@@ -16,6 +16,165 @@
       "message": "You can add the following gn arg in your local out/\u003cbuild_output_dir\u003e/args.gn file:\n\n```\nenable_rust_clippy \u003d true\n```\n\nThen when you run command `autoninja -C out/\u003cbuild_output_dir\u003e/angle_end2end_tests`, the compiler will show you the any rust code style errors that the bot will also run into. See https://chromium.googlesource.com/chromium/src/+/HEAD/docs/rust/clippy.md#how-to-run-clippy-lints-against-rust-code-in-chromium.",
       "revId": "b3444f41365785d4bb505193d92f431544118392",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96957243_d0067939",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-06-15T23:28:11Z",
+      "side": 1,
+      "message": "Please move this comment from `TODO` section to `Types` section above.",
+      "range": {
+        "startLine": 55,
+        "startChar": 7,
+        "endLine": 55,
+        "endChar": 68
+      },
+      "revId": "b3444f41365785d4bb505193d92f431544118392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e745ef0_7e5bf530",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 1822,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-06-15T23:28:11Z",
+      "side": 1,
+      "message": "Suggest also printing the operand to provide clearer information in the debug message:\n\n```\nformat_args!(\n\"invalid Load instruction: {:?}, operand {:?} must be a pointer type\", opcode, ptr)\n\n```",
+      "revId": "b3444f41365785d4bb505193d92f431544118392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2ab0838_39a5cfc0",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 1829,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-06-15T23:28:11Z",
+      "side": 1,
+      "message": "Suggest also printing the res to provide clearer information in the debug message:\n\n```\nformat_args!(\"invalid Load instruction: {:?}, result register {:?} must not be a pointer type\", opcode, res)\n```",
+      "revId": "b3444f41365785d4bb505193d92f431544118392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8475fb1_fa281b3a",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 1839,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-06-15T23:28:11Z",
+      "side": 1,
+      "message": "Suggest also printing the first operand to provide clearer information in the debug message:\n\n```\nformat_args!(\"invalid Store instruction: {:?}, first operand {:?} must be a pointer type\", opcode, ptr)\n```",
+      "revId": "b3444f41365785d4bb505193d92f431544118392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "700062ec_c90523ed",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 1845,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-06-15T23:28:11Z",
+      "side": 1,
+      "message": "Suggest also printing the second operand to provide clearer information in the debug message:\n\n```\nformat_args!(\"invalid Store instruction: {:?}, second operand {:?} must not be a pointer type\", opcode, value)\n```",
+      "revId": "b3444f41365785d4bb505193d92f431544118392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02910f98_1665a265",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 1859,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-06-15T23:28:11Z",
+      "side": 1,
+      "message": "Suggest also printing the first operand to provide clearer information in the debug message:\n\n```\nformat_args!(\n\"invalid Access instruction: {:?}, first operand {:?} must be a pointer type\", opcode, ptr)\n```",
+      "revId": "b3444f41365785d4bb505193d92f431544118392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61fc63f0_eb07b6c1",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 1866,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-06-15T23:28:11Z",
+      "side": 1,
+      "message": "Suggest also printing the res to provide clearer information in the debug message:\n\n```\nformat_args!(\"invalid Access instruction: {:?}, result register {:?} must be a pointer type\", opcode, res)\n```",
+      "revId": "b3444f41365785d4bb505193d92f431544118392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d122811d_0952b162",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 1877,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-06-15T23:28:11Z",
+      "side": 1,
+      "message": "Suggest also printing the operand to provide clearer information in the debug message:\n\n```\nformat_args!(\"invalid Call instruction: {:?}, operand {:?} at index {} must be a pointer type\", opcode, operand, index)\n```",
+      "revId": "b3444f41365785d4bb505193d92f431544118392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dda05c4e_ebc0572b",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 1886,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-06-15T23:28:11Z",
+      "side": 1,
+      "message": "Suggest also printing the res to provide clearer information in the debug message:\n\n```\nformat_args!(\"invalid Call instruction: {:?}, result register {:?} must be a pointer type\", opcode, res)\n```",
+      "revId": "b3444f41365785d4bb505193d92f431544118392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
