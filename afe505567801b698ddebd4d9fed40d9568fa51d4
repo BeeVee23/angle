@@ -107,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f581a31_0e92aa41",
+        "filename": "src/tests/gl_tests/WebGLCompatibilityTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 4776,
+      "author": {
+        "id": 1116015
+      },
+      "writtenOn": "2026-06-15T20:34:38Z",
+      "side": 1,
+      "message": "(Note that these cases are already being exercised by Dawn\u0027s WebGPU CTS bots with actual pixels on Linux/NV and Android/Mali, as well as by Dawn\u0027s end2end tests. e.g., https://ci.chromium.org/ui/p/chromium/builders/try/linux-dawn-rel/57699/overview\nhttps://ci.chromium.org/ui/p/chromium/builders/try/android-dawn-arm64-rel/35027/overview.)",
+      "parentUuid": "fa85ef5c_9b35b811",
+      "revId": "afe505567801b698ddebd4d9fed40d9568fa51d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9804bc22_3c73963e",
         "filename": "src/tests/gl_tests/WebGLCompatibilityTest.cpp",
         "patchSetId": 4
