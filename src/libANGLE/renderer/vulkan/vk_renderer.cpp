@@ -7,11 +7,8 @@
 //    Implements the class methods for Renderer.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include "libANGLE/renderer/vulkan/vk_renderer.h"
+#include "common/unsafe_buffers.h"
 
 // Placing this first seems to solve an intellisense bug.
 #include "libANGLE/angletypes.h"
@@ -206,7 +203,7 @@ bool IsRADV(uint32_t vendorId, uint32_t driverId, const char *deviceName)
 
     // Otherwise, look for RADV in the device name.  This works for both RADV
     // and Venus-over-RADV.
-    return IsAMD(vendorId) && strstr(deviceName, "RADV") != nullptr;
+    return IsAMD(vendorId) && ANGLE_UNSAFE_TODO(strstr(deviceName, "RADV")) != nullptr;
 }
 
 bool IsMesaPanVK(uint32_t driverId)
@@ -229,7 +226,8 @@ bool IsQualcommOpenSource(uint32_t vendorId, uint32_t driverId, const char *devi
     }
 
     // Otherwise, look for Venus or Turnip in the device name.
-    return strstr(deviceName, "Venus") != nullptr || strstr(deviceName, "Turnip") != nullptr;
+    return ANGLE_UNSAFE_TODO(strstr(deviceName, "Venus")) != nullptr ||
+           ANGLE_UNSAFE_TODO(strstr(deviceName, "Turnip")) != nullptr;
 }
 
 bool IsXclipse()
@@ -246,13 +244,13 @@ bool IsXclipse()
     }
 
     // Improve this when more Xclipse devices are available
-    return strstr(modelName.c_str(), "SM-S901B") != nullptr ||
-           strstr(modelName.c_str(), "SM-S926B") != nullptr;
+    return ANGLE_UNSAFE_TODO(strstr(modelName.c_str(), "SM-S901B")) != nullptr ||
+           ANGLE_UNSAFE_TODO(strstr(modelName.c_str(), "SM-S926B")) != nullptr;
 }
 
 bool StrLess(const char *a, const char *b)
 {
-    return strcmp(a, b) < 0;
+    return ANGLE_UNSAFE_TODO(strcmp(a, b)) < 0;
 }
 
 bool ExtensionFound(const char *needle, const vk::ExtensionNameList &haystack)
@@ -808,11 +806,11 @@ bool IsMessageInSkipList(const char *messageId,
 {
     for (size_t index = 0; index < skippedListSize; ++index)
     {
-        if (strstr(messageId, skippedList[index]) != nullptr)
+        if (ANGLE_UNSAFE_TODO(strstr(messageId, skippedList[index])) != nullptr)
         {
             return true;
         }
-        if (strstr(message, skippedList[index]) != nullptr)
+        if (ANGLE_UNSAFE_TODO(strstr(message, skippedList[index])) != nullptr)
         {
             return true;
         }
@@ -829,7 +827,7 @@ bool SyncvalMessageMatchesSkip(const char *messageId,
     // The skip should include at least one extraProperty
     ASSERT(skip.extraProperties[0]);
 
-    if (strstr(messageId, skip.messageId) == nullptr)
+    if (ANGLE_UNSAFE_TODO(strstr(messageId, skip.messageId)) == nullptr)
     {
         return false;
     }
@@ -837,11 +835,11 @@ bool SyncvalMessageMatchesSkip(const char *messageId,
     bool mismatch = false;
     for (uint32_t i = 0; i < kMaxSyncValExtraProperties; i++)
     {
-        if (skip.extraProperties[i] == nullptr)
+        if (ANGLE_UNSAFE_TODO(skip.extraProperties[i]) == nullptr)
         {
             break;
         }
-        if (strstr(message, skip.extraProperties[i]) == nullptr)
+        if (ANGLE_UNSAFE_TODO(strstr(message, skip.extraProperties[i])) == nullptr)
         {
             mismatch = true;
             break;
@@ -1023,8 +1021,8 @@ DebugUtilsMessenger(VkDebugUtilsMessageSeverityFlagBitsEXT messageSeverity,
         log << std::string(indent++, ' ') << "<Queue Label Hierarchy:>" << std::endl;
         for (uint32_t i = 0; i < callbackData->queueLabelCount; ++i)
         {
-            log << std::string(indent++, ' ') << callbackData->pQueueLabels[i].pLabelName
-                << std::endl;
+            log << std::string(indent++, ' ')
+                << ANGLE_UNSAFE_TODO(callbackData->pQueueLabels[i]).pLabelName << std::endl;
         }
     }
     if (callbackData->cmdBufLabelCount > 0)
@@ -1032,8 +1030,8 @@ DebugUtilsMessenger(VkDebugUtilsMessageSeverityFlagBitsEXT messageSeverity,
         log << std::string(indent++, ' ') << "<Command Buffer Label Hierarchy:>" << std::endl;
         for (uint32_t i = 0; i < callbackData->cmdBufLabelCount; ++i)
         {
-            log << std::string(indent++, ' ') << callbackData->pCmdBufLabels[i].pLabelName
-                << std::endl;
+            log << std::string(indent++, ' ')
+                << ANGLE_UNSAFE_TODO(callbackData->pCmdBufLabels[i]).pLabelName << std::endl;
         }
     }
     // Output the objects involved in this error message.
@@ -1041,9 +1039,10 @@ DebugUtilsMessenger(VkDebugUtilsMessageSeverityFlagBitsEXT messageSeverity,
     {
         for (uint32_t i = 0; i < callbackData->objectCount; ++i)
         {
-            const char *objectName = callbackData->pObjects[i].pObjectName;
-            const char *objectType = GetVkObjectTypeName(callbackData->pObjects[i].objectType);
-            uint64_t objectHandle  = callbackData->pObjects[i].objectHandle;
+            const char *objectName = ANGLE_UNSAFE_TODO(callbackData->pObjects[i]).pObjectName;
+            const char *objectType =
+                GetVkObjectTypeName(ANGLE_UNSAFE_TODO(callbackData->pObjects[i]).objectType);
+            uint64_t objectHandle = ANGLE_UNSAFE_TODO(callbackData->pObjects[i]).objectHandle;
             log << std::string(indent, ' ') << "Object: ";
             if (objectHandle == 0)
             {
@@ -1053,7 +1052,8 @@ DebugUtilsMessenger(VkDebugUtilsMessageSeverityFlagBitsEXT messageSeverity,
             {
                 log << "0x" << std::hex << objectHandle << std::dec;
             }
-            log << " (type = " << objectType << "(" << callbackData->pObjects[i].objectType << "))";
+            log << " (type = " << objectType << "("
+                << ANGLE_UNSAFE_TODO(callbackData->pObjects[i]).objectType << "))";
             if (objectName)
             {
                 log << " [" << objectName << "]";
@@ -1277,7 +1277,7 @@ void ComputePipelineCacheVkChunkKey(const VkPhysicalDeviceProperties &physicalDe
 
     ASSERT(hashOut);
     hasher.Final();
-    memcpy(hashOut->data(), hasher.Digest(), angle::kBlobCacheKeyLength);
+    ANGLE_UNSAFE_TODO(memcpy(hashOut->data(), hasher.Digest(), angle::kBlobCacheKeyLength));
 }
 
 struct PipelineCacheVkChunkInfo
@@ -1424,7 +1424,7 @@ PipelineCacheVkChunkInfos GetPipelineCacheVkChunkInfos(Renderer *renderer,
     for (size_t chunkIndex = 0; chunkIndex < numChunks; ++chunkIndex)
     {
         const size_t compressedOffset = chunkIndex * chunkSize;
-        const uint8_t *data           = compressedData.data() + compressedOffset;
+        const uint8_t *data           = ANGLE_UNSAFE_TODO(compressedData.data() + compressedOffset);
         const size_t dataSize = std::min(chunkSize, compressedData.size() - compressedOffset);
 
         // Create unique hash key.
@@ -1531,8 +1531,10 @@ size_t StorePipelineCacheVkChunks(vk::GlobalOps *globalOps,
         PackHeaderDataForPipelineCache(compressedDataCRC, static_cast<uint32_t>(cacheDataSize),
                                        chunkInfos.size(), chunkIndex, chunkInfo.crc, &headerData);
         keyData.setSize(sizeof(CacheDataHeader) + chunkInfo.dataSize);
-        memcpy(keyData.data(), &headerData, sizeof(CacheDataHeader));
-        memcpy(keyData.data() + sizeof(CacheDataHeader), chunkInfo.data, chunkInfo.dataSize);
+        ANGLE_UNSAFE_TODO({
+            memcpy(keyData.data(), &headerData, sizeof(CacheDataHeader));
+            memcpy(keyData.data() + sizeof(CacheDataHeader), chunkInfo.data, chunkInfo.dataSize);
+        })
 
         globalOps->putBlob(chunkInfo.cacheHash, keyData);
     }
@@ -1557,7 +1559,7 @@ void ErasePipelineCacheVkChunks(vk::GlobalOps *globalOps,
         renderer->getFeatures().useEmptyBlobsToEraseOldPipelineCacheFromBlobCache.enabled ? 0 : 1);
 
     // Fill data (if any) with zeroes for security.
-    memset(keyData.data(), 0, keyData.size());
+    ANGLE_UNSAFE_TODO(memset(keyData.data(), 0, keyData.size()));
 
     for (size_t chunkIndex = startChunk; chunkIndex < numChunks; ++chunkIndex)
     {
@@ -1645,7 +1647,7 @@ angle::Result GetAndDecompressPipelineCacheVk(vk::ErrorContext *context,
     uint32_t chunkCRC;
 
     CacheDataHeader headerData = {};
-    memcpy(&headerData, keyData.data(), sizeof(CacheDataHeader));
+    ANGLE_UNSAFE_TODO(memcpy(&headerData, keyData.data(), sizeof(CacheDataHeader)));
     UnpackHeaderDataForPipelineCache(&headerData, &cacheVersion, &compressedDataCRC,
                                      &uncompressedCacheDataSize, &numChunks, &chunkIndex0,
                                      &chunkCRC);
@@ -1706,7 +1708,7 @@ angle::Result GetAndDecompressPipelineCacheVk(vk::ErrorContext *context,
             size_t checkNumChunks;
             size_t checkChunkIndex;
 
-            memcpy(&headerData, keyData.data(), sizeof(CacheDataHeader));
+            ANGLE_UNSAFE_TODO(memcpy(&headerData, keyData.data(), sizeof(CacheDataHeader)));
             UnpackHeaderDataForPipelineCache(
                 &headerData, &checkCacheVersion, &checkCompressedDataCRC,
                 &checkUncompressedCacheDataSize, &checkNumChunks, &checkChunkIndex, &chunkCRC);
@@ -1739,7 +1741,8 @@ angle::Result GetAndDecompressPipelineCacheVk(vk::ErrorContext *context,
         if (kEnableCRCForPipelineCache)
         {
             computedChunkCRC = angle::UpdateCRC32(
-                computedChunkCRC, keyData.data() + sizeof(CacheDataHeader), chunkSize);
+                computedChunkCRC, ANGLE_UNSAFE_TODO(keyData.data() + sizeof(CacheDataHeader)),
+                chunkSize);
             if (computedChunkCRC != chunkCRC)
             {
                 if (chunkCRC == 0)
@@ -1766,8 +1769,8 @@ angle::Result GetAndDecompressPipelineCacheVk(vk::ErrorContext *context,
             }
         }
 
-        memcpy(compressedData.data() + compressedSize, keyData.data() + sizeof(CacheDataHeader),
-               chunkSize);
+        ANGLE_UNSAFE_TODO(memcpy(compressedData.data() + compressedSize,
+                                 keyData.data() + sizeof(CacheDataHeader), chunkSize));
         compressedSize += chunkSize;
     }
 
@@ -1971,7 +1974,8 @@ VkResult RetrieveDeviceLostInfoFromDevice(VkDevice device,
                     << addressFault.reportedAddress << " | Precision range: 0x"
                     << addressFault.addressPrecision << " (" << std::dec
                     << std::log2(addressFault.addressPrecision) << " bits) | Operation: "
-                    << kDeviceFaultAddressTypeMessage[addressFault.addressType] << std::endl;
+                    << ANGLE_UNSAFE_TODO(kDeviceFaultAddressTypeMessage[addressFault.addressType])
+                    << std::endl;
     }
 
     for (auto &vendorFault : vendorInfos)
@@ -2316,9 +2320,10 @@ angle::Result Renderer::enableInstanceExtensions(vk::ErrorContext *context,
         {
             ANGLE_SCOPED_DISABLE_LSAN();
             ANGLE_SCOPED_DISABLE_MSAN();
-            ANGLE_VK_TRY(context, vkEnumerateInstanceExtensionProperties(
-                                      layerName, &instanceLayerExtensionCount,
-                                      instanceExtensionProps.data() + previousExtensionCount));
+            ANGLE_UNSAFE_TODO(
+                ANGLE_VK_TRY(context, vkEnumerateInstanceExtensionProperties(
+                                          layerName, &instanceLayerExtensionCount,
+                                          instanceExtensionProps.data() + previousExtensionCount)));
         }
         // In case fewer items were returned than requested, resize instanceExtensionProps to the
         // number of extensions returned (i.e. instanceLayerExtensionCount).
@@ -4388,9 +4393,10 @@ angle::Result Renderer::enableDeviceExtensions(vk::ErrorContext *context,
         ANGLE_VK_TRY(context, vkEnumerateDeviceExtensionProperties(
                                   mPhysicalDevice, layerName, &deviceLayerExtensionCount, nullptr));
         deviceExtensionProps.resize(previousExtensionCount + deviceLayerExtensionCount);
-        ANGLE_VK_TRY(context, vkEnumerateDeviceExtensionProperties(
-                                  mPhysicalDevice, layerName, &deviceLayerExtensionCount,
-                                  deviceExtensionProps.data() + previousExtensionCount));
+        ANGLE_UNSAFE_TODO(
+            ANGLE_VK_TRY(context, vkEnumerateDeviceExtensionProperties(
+                                      mPhysicalDevice, layerName, &deviceLayerExtensionCount,
+                                      deviceExtensionProps.data() + previousExtensionCount)));
         // In case fewer items were returned than requested, resize deviceExtensionProps to the
         // number of extensions returned (i.e. deviceLayerExtensionCount).
         deviceExtensionProps.resize(previousExtensionCount + deviceLayerExtensionCount);
@@ -4405,7 +4411,8 @@ angle::Result Renderer::enableDeviceExtensions(vk::ErrorContext *context,
         {
             deviceExtensionNames.push_back(prop.extensionName);
 
-            if (strcmp(prop.extensionName, VK_EXT_LEGACY_DITHERING_EXTENSION_NAME) == 0)
+            if (ANGLE_UNSAFE_TODO(
+                    strcmp(prop.extensionName, VK_EXT_LEGACY_DITHERING_EXTENSION_NAME)) == 0)
             {
                 mLegacyDitheringVersion = prop.specVersion;
             }
@@ -4831,7 +4838,7 @@ void Renderer::calculatePendingGarbageSizeLimit()
     VkDeviceSize maxHeapSize = memoryProperties.memoryHeaps[0].size;
     for (size_t i = 0; i < memoryProperties.memoryHeapCount; i++)
     {
-        VkDeviceSize heapSize = memoryProperties.memoryHeaps[i].size;
+        VkDeviceSize heapSize = ANGLE_UNSAFE_TODO(memoryProperties.memoryHeaps[i]).size;
         if (maxHeapSize < heapSize)
         {
             maxHeapSize = heapSize;
@@ -4847,49 +4854,55 @@ void Renderer::calculatePendingGarbageSizeLimit()
 void Renderer::initializeValidationMessageSuppressions()
 {
     // Build the list of validation errors that are currently expected and should be skipped.
-    mSkippedValidationMessages.insert(mSkippedValidationMessages.end(), kSkippedMessages,
-                                      kSkippedMessages + ArraySize(kSkippedMessages));
+    mSkippedValidationMessages.insert(
+        mSkippedValidationMessages.end(), kSkippedMessages,
+        ANGLE_UNSAFE_TODO(kSkippedMessages + ArraySize(kSkippedMessages)));
     if (!getFeatures().supportsPrimitiveTopologyListRestart.enabled)
     {
         mSkippedValidationMessages.insert(
             mSkippedValidationMessages.end(), kNoListRestartSkippedMessages,
-            kNoListRestartSkippedMessages + ArraySize(kNoListRestartSkippedMessages));
+            ANGLE_UNSAFE_TODO(kNoListRestartSkippedMessages +
+                              ArraySize(kNoListRestartSkippedMessages)));
     }
 
     if (getFeatures().exposeES32ForTesting.enabled)
     {
         mSkippedValidationMessages.insert(
             mSkippedValidationMessages.end(), kExposeNonConformantSkippedMessages,
-            kExposeNonConformantSkippedMessages + ArraySize(kExposeNonConformantSkippedMessages));
+            ANGLE_UNSAFE_TODO(kExposeNonConformantSkippedMessages +
+                              ArraySize(kExposeNonConformantSkippedMessages)));
     }
 
     if (!getFeatures().supportsMaintenance5.enabled)
     {
         mSkippedValidationMessages.insert(
             mSkippedValidationMessages.end(), kNoMaintenance5SkippedMessages,
-            kNoMaintenance5SkippedMessages + ArraySize(kNoMaintenance5SkippedMessages));
+            ANGLE_UNSAFE_TODO(kNoMaintenance5SkippedMessages +
+                              ArraySize(kNoMaintenance5SkippedMessages)));
     }
 
     if (!getFeatures().supportsMaintenance9.enabled)
     {
         mSkippedValidationMessages.insert(
             mSkippedValidationMessages.end(), kNoMaintenance9SkippedMessages,
-            kNoMaintenance9SkippedMessages + ArraySize(kNoMaintenance9SkippedMessages));
+            ANGLE_UNSAFE_TODO(kNoMaintenance9SkippedMessages +
+                              ArraySize(kNoMaintenance9SkippedMessages)));
     }
 
     if (!getFeatures().supportsSwapchainMaintenance1.enabled)
     {
-        mSkippedValidationMessages.insert(mSkippedValidationMessages.end(),
-                                          kNoSwapchainMaintenance1SkippedMessages,
-                                          kNoSwapchainMaintenance1SkippedMessages +
-                                              ArraySize(kNoSwapchainMaintenance1SkippedMessages));
+        mSkippedValidationMessages.insert(
+            mSkippedValidationMessages.end(), kNoSwapchainMaintenance1SkippedMessages,
+            ANGLE_UNSAFE_TODO(kNoSwapchainMaintenance1SkippedMessages +
+                              ArraySize(kNoSwapchainMaintenance1SkippedMessages)));
     }
 
     if (getFeatures().preferBGR565ToRGB565.enabled)
     {
         mSkippedValidationMessages.insert(
             mSkippedValidationMessages.end(), kPreferBGR565SkippedMessages,
-            kPreferBGR565SkippedMessages + ArraySize(kPreferBGR565SkippedMessages));
+            ANGLE_UNSAFE_TODO(kPreferBGR565SkippedMessages +
+                              ArraySize(kPreferBGR565SkippedMessages)));
     }
 
     if (getFeatures().useVkEventForImageBarrier.enabled &&
@@ -4898,8 +4911,8 @@ void Renderer::initializeValidationMessageSuppressions()
     {
         mSkippedValidationMessages.insert(
             mSkippedValidationMessages.end(), kSkippedMessagesWithVulkanSecondaryCommandBuffer,
-            kSkippedMessagesWithVulkanSecondaryCommandBuffer +
-                ArraySize(kSkippedMessagesWithVulkanSecondaryCommandBuffer));
+            ANGLE_UNSAFE_TODO(kSkippedMessagesWithVulkanSecondaryCommandBuffer +
+                              ArraySize(kSkippedMessagesWithVulkanSecondaryCommandBuffer)));
     }
 
     if (!getFeatures().preferDynamicRendering.enabled &&
@@ -4907,41 +4920,43 @@ void Renderer::initializeValidationMessageSuppressions()
     {
         mSkippedValidationMessages.insert(
             mSkippedValidationMessages.end(), kSkippedMessagesWithRenderPassObjectsAndVulkanSCB,
-            kSkippedMessagesWithRenderPassObjectsAndVulkanSCB +
-                ArraySize(kSkippedMessagesWithRenderPassObjectsAndVulkanSCB));
+            ANGLE_UNSAFE_TODO(kSkippedMessagesWithRenderPassObjectsAndVulkanSCB +
+                              ArraySize(kSkippedMessagesWithRenderPassObjectsAndVulkanSCB)));
     }
 
     if (getFeatures().preferDynamicRendering.enabled)
     {
         mSkippedValidationMessages.insert(
             mSkippedValidationMessages.end(), kSkippedMessagesWithDynamicRendering,
-            kSkippedMessagesWithDynamicRendering + ArraySize(kSkippedMessagesWithDynamicRendering));
+            ANGLE_UNSAFE_TODO(kSkippedMessagesWithDynamicRendering +
+                              ArraySize(kSkippedMessagesWithDynamicRendering)));
     }
 
     // Build the list of syncval errors that are currently expected and should be skipped.
-    mSkippedSyncvalMessages.insert(mSkippedSyncvalMessages.end(), kSkippedSyncvalMessages,
-                                   kSkippedSyncvalMessages + ArraySize(kSkippedSyncvalMessages));
+    mSkippedSyncvalMessages.insert(
+        mSkippedSyncvalMessages.end(), kSkippedSyncvalMessages,
+        ANGLE_UNSAFE_TODO(kSkippedSyncvalMessages + ArraySize(kSkippedSyncvalMessages)));
     if (!getFeatures().forceSizePointerForBoundVertexBuffers.enabled)
     {
         mSkippedSyncvalMessages.insert(
             mSkippedSyncvalMessages.end(), kSkippedSyncvalMessagesWithoutForcedSizePointer,
-            kSkippedSyncvalMessagesWithoutForcedSizePointer +
-                ArraySize(kSkippedSyncvalMessagesWithoutForcedSizePointer));
+            ANGLE_UNSAFE_TODO(kSkippedSyncvalMessagesWithoutForcedSizePointer +
+                              ArraySize(kSkippedSyncvalMessagesWithoutForcedSizePointer)));
     }
     if (!getFeatures().supportsRenderPassLoadStoreOpNone.enabled)
     {
         mSkippedSyncvalMessages.insert(
             mSkippedSyncvalMessages.end(), kSkippedSyncvalMessagesWithoutLoadStoreOpNone,
-            kSkippedSyncvalMessagesWithoutLoadStoreOpNone +
-                ArraySize(kSkippedSyncvalMessagesWithoutLoadStoreOpNone));
+            ANGLE_UNSAFE_TODO(kSkippedSyncvalMessagesWithoutLoadStoreOpNone +
+                              ArraySize(kSkippedSyncvalMessagesWithoutLoadStoreOpNone)));
     }
     if (getFeatures().enableMultisampledRenderToTexture.enabled &&
         !getFeatures().supportsMultisampledRenderToSingleSampled.enabled)
     {
-        mSkippedSyncvalMessages.insert(mSkippedSyncvalMessages.end(),
-                                       kSkippedSyncvalMessagesWithMSRTTEmulation,
-                                       kSkippedSyncvalMessagesWithMSRTTEmulation +
-                                           ArraySize(kSkippedSyncvalMessagesWithMSRTTEmulation));
+        mSkippedSyncvalMessages.insert(
+            mSkippedSyncvalMessages.end(), kSkippedSyncvalMessagesWithMSRTTEmulation,
+            ANGLE_UNSAFE_TODO(kSkippedSyncvalMessagesWithMSRTTEmulation +
+                              ArraySize(kSkippedSyncvalMessagesWithMSRTTEmulation)));
     }
 }
 
@@ -8014,7 +8029,7 @@ VkResult ImageMemorySuballocator::mapMemoryAndInitWithNonZeroValue(Renderer *ren
         return result;
     }
 
-    memset(mappedMemoryData, value, static_cast<size_t>(size));
+    ANGLE_UNSAFE_TODO(memset(mappedMemoryData, value, static_cast<size_t>(size)));
     vma::UnmapMemory(allocator.getHandle(), allocation->mHandle);
 
     // If the memory type is not host coherent, we perform an explicit flush.
