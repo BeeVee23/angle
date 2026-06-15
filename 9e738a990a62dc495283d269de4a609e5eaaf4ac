@@ -22,6 +22,30 @@
       },
       "revId": "9e738a990a62dc495283d269de4a609e5eaaf4ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ee71220_83024148",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-06-15T08:49:52Z",
+      "side": 1,
+      "message": "NV is addressed by CL 7929540.",
+      "parentUuid": "f58b099c_4a372786",
+      "range": {
+        "startLine": 135,
+        "startChar": 14,
+        "endLine": 135,
+        "endChar": 19
+      },
+      "revId": "9e738a990a62dc495283d269de4a609e5eaaf4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
