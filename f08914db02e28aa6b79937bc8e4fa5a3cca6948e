@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cac10cb2_c6559312",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-06-15T19:03:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b435655_1d7a3fdd",
+      "revId": "f08914db02e28aa6b79937bc8e4fa5a3cca6948e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe298947_eec75b0a",
@@ -83,6 +101,30 @@
       "writtenOn": "2026-06-13T10:45:17Z",
       "side": 1,
       "message": "We don\u0027t know this yet but the issue might also exist in NV\u0027s Linux drivers.",
+      "range": {
+        "startLine": 2591,
+        "startChar": 50,
+        "endLine": 2591,
+        "endChar": 61
+      },
+      "revId": "f08914db02e28aa6b79937bc8e4fa5a3cca6948e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "660c2983_71c5552c",
+        "filename": "src/libANGLE/renderer/gl/renderergl_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2591,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-06-15T19:03:11Z",
+      "side": 1,
+      "message": "Yea, don\u0027t have evidence of it yet though.",
+      "parentUuid": "fe298947_eec75b0a",
       "range": {
         "startLine": 2591,
         "startChar": 50,
