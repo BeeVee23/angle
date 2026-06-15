@@ -7,11 +7,8 @@
 //   Various tests related for Frambuffers.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include "common/mathutil.h"
+#include "common/unsafe_buffers.h"
 #include "platform/autogen/FeaturesD3D_autogen.h"
 #include "test_utils/ANGLETest.h"
 #include "test_utils/angle_test_configs.h"
@@ -1757,7 +1754,7 @@ void main()
 
     for (GLint texIndex = 0; texIndex < kDrawBufferCount; ++texIndex)
     {
-        glBindTexture(GL_TEXTURE_2D, textures[texIndex]);
+        glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(textures[texIndex]));
         glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, getWindowWidth(), getWindowHeight(), 0, GL_RGBA,
                      GL_UNSIGNED_BYTE, nullptr);
     }
@@ -1771,9 +1768,9 @@ void main()
     // Enable all draw buffers.
     for (GLint texIndex = 0; texIndex < kDrawBufferCount; ++texIndex)
     {
-        glBindTexture(GL_TEXTURE_2D, textures[texIndex]);
+        glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(textures[texIndex]));
         glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0 + texIndex, GL_TEXTURE_2D,
-                               textures[texIndex], 0);
+                               ANGLE_UNSAFE_TODO(textures[texIndex]), 0);
     }
     glDrawBuffers(kDrawBufferCount, allBufs);
 
@@ -2706,7 +2703,8 @@ void FramebufferTestWithFormatFallback::cubeTexImageFollowedByFBORead(GLenum int
          target++)
     {
         int j                   = target - GL_TEXTURE_CUBE_MAP_POSITIVE_X;
-        const GLushort u16Color = convertGLColorToUShort(internalFormat, kColors[j]);
+        const GLushort u16Color =
+            convertGLColorToUShort(internalFormat, ANGLE_UNSAFE_TODO(kColors[j]));
         std::vector<GLushort> pixels(kTexWidth * kTexHeight, u16Color);
         glTexImage2D(target, 0, internalFormat, kTexWidth, kTexHeight, 0, GL_RGBA, type,
                      pixels.data());
@@ -2723,7 +2721,8 @@ void FramebufferTestWithFormatFallback::cubeTexImageFollowedByFBORead(GLenum int
         GLint j = target - GL_TEXTURE_CUBE_MAP_POSITIVE_X;
         glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, target, cubeTex2D, 0);
         EXPECT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
-        EXPECT_PIXEL_COLOR_EQ(kTexWidth / 2, kTexHeight / 2, kColors[j]) << "face " << j;
+        ANGLE_UNSAFE_TODO(EXPECT_PIXEL_COLOR_EQ(kTexWidth / 2, kTexHeight / 2, kColors[j]))
+            << "face " << j;
     }
     ASSERT_GL_NO_ERROR();
 }
@@ -5285,7 +5284,7 @@ TEST_P(FramebufferTest_ES31, ClearWithColorMasksRGB5A1)
     std::vector<uint8_t> epsilon = {0, 0, 0, 0};
     for (int i = 0; i < 4; ++i)
     {
-        glGetIntegerv(GL_RED_BITS + i, bits.data() + i);
+        glGetIntegerv(GL_RED_BITS + i, ANGLE_UNSAFE_TODO(bits.data() + i));
         epsilon[i] =
             std::min(255u, static_cast<unsigned int>(
                                ceil(1.0 + 255.0 * (1.0 / pow(2.0, static_cast<double>(bits[i]))))));
@@ -5367,7 +5366,7 @@ void clearColorMorePrecisionThanFBOFormatNoDithering(const GLint &fboInternalFor
     std::vector<uint8_t> epsilon = {0, 0, 0, 0};
     for (int i = 0; i < 4; ++i)
     {
-        glGetIntegerv(GL_RED_BITS + i, bits.data() + i);
+        glGetIntegerv(GL_RED_BITS + i, ANGLE_UNSAFE_TODO(bits.data() + i));
         epsilon[i] =
             std::min(255u, static_cast<unsigned int>(
                                ceil(1.0 + 255.0 * (1.0 / pow(2.0, static_cast<double>(bits[i]))))));
@@ -6148,10 +6147,11 @@ TEST_P(FramebufferTest_ES3, AttachmentsWithUnequalDimensions)
         glBindFramebuffer(GL_FRAMEBUFFER, fbo);
         glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, colorTexture,
                                0);
-        if (attachment2[i].renderbuffer)
+        if (ANGLE_UNSAFE_TODO(attachment2[i]).renderbuffer)
         {
-            glFramebufferRenderbuffer(GL_FRAMEBUFFER, attachment2[i].attachment, GL_RENDERBUFFER,
-                                      attachment2[i].renderbuffer);
+            glFramebufferRenderbuffer(GL_FRAMEBUFFER, ANGLE_UNSAFE_TODO(attachment2[i]).attachment,
+                                      GL_RENDERBUFFER,
+                                      ANGLE_UNSAFE_TODO(attachment2[i]).renderbuffer);
         }
         ASSERT_GL_NO_ERROR();
         ASSERT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
@@ -7939,7 +7939,7 @@ void main()
 
         if (invalidate == Invalidate::AfterEachResolve)
         {
-            glInvalidateFramebuffer(GL_READ_FRAMEBUFFER, 1, discards + 1);
+            glInvalidateFramebuffer(GL_READ_FRAMEBUFFER, 1, ANGLE_UNSAFE_TODO(discards + 1));
         }
         else if (invalidate == Invalidate::AllAtEnd)
         {
@@ -9450,10 +9450,10 @@ ANGLE_INSTANTIATE_TEST_ES3_AND(FramebufferTestWithFormatFallback,
 ANGLE_INSTANTIATE_TEST_ES3_AND(DefaultFramebufferTest,
                                ES3_VULKAN().disable(Feature::PreferDynamicRendering));
 
-class FramebufferTest_ES3FBOReattachmentWorkaround : public ANGLETest<>
+class FramebufferTest_ES3FBOWorkaround : public ANGLETest<>
 {
   protected:
-    FramebufferTest_ES3FBOReattachmentWorkaround()
+    FramebufferTest_ES3FBOWorkaround()
     {
         setWindowWidth(128);
         setWindowHeight(128);
@@ -9489,200 +9489,246 @@ class FramebufferTest_ES3FBOReattachmentWorkaround : public ANGLETest<>
         drawQuad(mColorProgram, essl1_shaders::PositionAttrib(), 0.5f);
     }
 
-    void runReallocationTest(bool useTexture, bool bindFboDuringReallocation)
+    void drawGreenQuad()
     {
-        GLTexture colorTex;
-        glBindTexture(GL_TEXTURE_2D, colorTex);
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, 16, 16, 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
-
-        GLTexture depthTex;
-        GLRenderbuffer depthRb;
-
-        GLFramebuffer fbo;
-        glBindFramebuffer(GL_FRAMEBUFFER, fbo);
-        glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, colorTex, 0);
-
-        if (useTexture)
-        {
-            glBindTexture(GL_TEXTURE_2D, depthTex);
-            glTexImage2D(GL_TEXTURE_2D, 0, GL_DEPTH_COMPONENT24, 16, 16, 0, GL_DEPTH_COMPONENT,
-                         GL_UNSIGNED_INT, nullptr);
-            glFramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_TEXTURE_2D, depthTex, 0);
-        }
-        else
-        {
-            glBindRenderbuffer(GL_RENDERBUFFER, depthRb);
-            glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT24, 16, 16);
-            glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER,
-                                      depthRb);
-        }
-
-        ASSERT_GL_NO_ERROR();
-        ASSERT_GLENUM_EQ(GL_FRAMEBUFFER_COMPLETE, glCheckFramebufferStatus(GL_FRAMEBUFFER));
-
-        // Clear color to green, depth to 1.0.
-        glClearColor(0.0f, 1.0f, 0.0f, 1.0f);
-        glClearDepthf(1.0f);
-        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-
-        // Draw Red quad at depth 0.5. Should pass (0.5 < 1.0).
-        glEnable(GL_DEPTH_TEST);
-        glDepthFunc(GL_LESS);
-        drawRedQuad();
-
-        // Verify color is Red.
-        EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);
-
-        // Unbind FBO if requested.
-        if (!bindFboDuringReallocation)
-        {
-            glBindFramebuffer(GL_FRAMEBUFFER, 0);
-        }
-
-        // Redefine depth attachment.
-        if (useTexture)
-        {
-            glBindTexture(GL_TEXTURE_2D, depthTex);
-            glTexImage2D(GL_TEXTURE_2D, 0, GL_DEPTH_COMPONENT24, 16, 16, 0, GL_DEPTH_COMPONENT,
-                         GL_UNSIGNED_INT, nullptr);
-        }
-        else
-        {
-            glBindRenderbuffer(GL_RENDERBUFFER, depthRb);
-            glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT24, 16, 16);
-        }
-
-        // Bind FBO back if it was unbound.
-        if (!bindFboDuringReallocation)
-        {
-            glBindFramebuffer(GL_FRAMEBUFFER, fbo);
-        }
-
-        ASSERT_GL_NO_ERROR();
-        ASSERT_GLENUM_EQ(GL_FRAMEBUFFER_COMPLETE, glCheckFramebufferStatus(GL_FRAMEBUFFER));
-
-        // Clear color to green again, depth to 1.0.
-        glClearColor(0.0f, 1.0f, 0.0f, 1.0f);
-        glClearDepthf(1.0f);
-        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-
-        // Draw Red quad again at depth 0.5.
-        drawRedQuad();
-
-        // Verify color is Red.
-        EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);
-
-        glDisable(GL_DEPTH_TEST);
-    }
-
-    void runTexImage2DToTexStorage2DTest(bool bindFboDuringReallocation)
-    {
-        GLTexture colorTex;
-        glBindTexture(GL_TEXTURE_2D, colorTex);
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, 16, 16, 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
-
-        GLTexture depthTex;
-        glBindTexture(GL_TEXTURE_2D, depthTex);
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_DEPTH_COMPONENT24, 16, 16, 0, GL_DEPTH_COMPONENT,
-                     GL_UNSIGNED_INT, nullptr);
-
-        GLFramebuffer fbo;
-        glBindFramebuffer(GL_FRAMEBUFFER, fbo);
-        glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, colorTex, 0);
-        glFramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_TEXTURE_2D, depthTex, 0);
-
-        ASSERT_GL_NO_ERROR();
-        ASSERT_GLENUM_EQ(GL_FRAMEBUFFER_COMPLETE, glCheckFramebufferStatus(GL_FRAMEBUFFER));
-
-        // Clear and draw.
-        glClearColor(0.0f, 1.0f, 0.0f, 1.0f);
-        glClearDepthf(1.0f);
-        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-        glEnable(GL_DEPTH_TEST);
-        glDepthFunc(GL_LESS);
-        drawRedQuad();
-        EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);
-
-        // Unbind FBO if requested.
-        if (!bindFboDuringReallocation)
-        {
-            glBindFramebuffer(GL_FRAMEBUFFER, 0);
-        }
-
-        // Reallocate depth texture using glTexStorage2D.
-        glBindTexture(GL_TEXTURE_2D, depthTex);
-        glTexStorage2D(GL_TEXTURE_2D, 1, GL_DEPTH_COMPONENT24, 16, 16);
-
-        // Bind FBO back if it was unbound.
-        if (!bindFboDuringReallocation)
-        {
-            glBindFramebuffer(GL_FRAMEBUFFER, fbo);
-        }
-
-        GLenum error = glGetError();
-        if (error == GL_INVALID_OPERATION)
-        {
-            return;
-        }
-        ASSERT_GLENUM_EQ(GL_NO_ERROR, error);
-
-        // Clear and draw again.
-        glClearColor(0.0f, 1.0f, 0.0f, 1.0f);
-        glClearDepthf(1.0f);
-        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-        drawRedQuad();
-        EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);
-
-        glDisable(GL_DEPTH_TEST);
+        glUseProgram(mColorProgram);
+        glUniform4f(mColorUniformLocation, 0.0f, 1.0f, 0.0f, 1.0f);
+        drawQuad(mColorProgram, essl1_shaders::PositionAttrib(), 0.5f);
     }
 
     GLuint mColorProgram        = 0;
     GLint mColorUniformLocation = -1;
 };
 
-// Test that redefining a depth texture attached to an FBO works correctly when FBO is bound.
-TEST_P(FramebufferTest_ES3FBOReattachmentWorkaround, TextureReallocationBound)
+// Sub-Test 1: Renderbuffer depth/stencil attachment Case
+TEST_P(FramebufferTest_ES3FBOWorkaround, RenderbufferWorkaround)
 {
-    runReallocationTest(true, true);
+    GLFramebuffer fbo;
+    glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+
+    GLRenderbuffer rbo;
+    glBindRenderbuffer(GL_RENDERBUFFER, rbo);
+    glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, 128, 128);
+    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_RENDERBUFFER, rbo);
+
+    GLTexture texture;
+    glBindTexture(GL_TEXTURE_2D, texture);
+    glTexStorage2D(GL_TEXTURE_2D, 1, GL_RGBA8, 128, 128);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, texture, 0);
+
+    ASSERT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
+    ASSERT_GL_NO_ERROR();
+
+    // Draw a red quad to color buffer
+    drawRedQuad();
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);
+
+    // Trigger flush -> FBO recreation!
+    glFlush();
+    ASSERT_GL_NO_ERROR();
+
+    // Draw a green quad to color buffer
+    drawGreenQuad();
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::green);
+    ASSERT_GL_NO_ERROR();
 }
 
-// Test that redefining a depth texture attached to an FBO works correctly when FBO is NOT bound.
-TEST_P(FramebufferTest_ES3FBOReattachmentWorkaround, TextureReallocationUnbound)
+// Sub-Test 2: Uninitialized Texture Case
+TEST_P(FramebufferTest_ES3FBOWorkaround, UninitializedTextureWorkaround)
 {
-    runReallocationTest(true, false);
+    GLFramebuffer fbo;
+    glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+
+    GLTexture depthTex;
+    glBindTexture(GL_TEXTURE_2D, depthTex);
+    glTexStorage2D(GL_TEXTURE_2D, 1, GL_DEPTH_COMPONENT16, 128, 128);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_TEXTURE_2D, depthTex, 0);
+
+    GLTexture colorTex;
+    glBindTexture(GL_TEXTURE_2D, colorTex);
+    glTexStorage2D(GL_TEXTURE_2D, 1, GL_RGBA8, 128, 128);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, colorTex, 0);
+
+    ASSERT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
+    ASSERT_GL_NO_ERROR();
+
+    // Draw red
+    drawRedQuad();
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);
+
+    // Trigger flush -> FBO recreation!
+    glFlush();
+    ASSERT_GL_NO_ERROR();
+
+    // Draw green
+    drawGreenQuad();
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::green);
+    ASSERT_GL_NO_ERROR();
 }
 
-// Test that redefining a depth renderbuffer attached to an FBO works correctly when FBO is bound.
-TEST_P(FramebufferTest_ES3FBOReattachmentWorkaround, RenderbufferReallocationBound)
+// Sub-Test 3: Initialized Texture Case (Workaround does NOT trigger)
+TEST_P(FramebufferTest_ES3FBOWorkaround, InitializedTextureNoWorkaround)
 {
-    runReallocationTest(false, true);
+    GLFramebuffer fbo;
+    glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+
+    GLTexture depthTex;
+    glBindTexture(GL_TEXTURE_2D, depthTex);
+    glTexStorage2D(GL_TEXTURE_2D, 1, GL_DEPTH_COMPONENT16, 128, 128);
+
+    // Initialize/clear the depth texture level using glTexSubImage2D
+    std::vector<GLushort> depthData(128 * 128, 0);
+    glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, 128, 128, GL_DEPTH_COMPONENT, GL_UNSIGNED_SHORT,
+                    depthData.data());
+    ASSERT_GL_NO_ERROR();
+
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_TEXTURE_2D, depthTex, 0);
+
+    GLTexture colorTex;
+    glBindTexture(GL_TEXTURE_2D, colorTex);
+    glTexStorage2D(GL_TEXTURE_2D, 1, GL_RGBA8, 128, 128);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, colorTex, 0);
+
+    ASSERT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
+    ASSERT_GL_NO_ERROR();
+
+    // Draw red
+    drawRedQuad();
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);
+
+    // Trigger flush -> Workaround should NOT trigger, but we test that everything still works
+    glFlush();
+    ASSERT_GL_NO_ERROR();
+
+    // Draw green
+    drawGreenQuad();
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::green);
+    ASSERT_GL_NO_ERROR();
 }
 
-// Test that redefining a depth renderbuffer attached to an FBO works correctly when FBO is NOT
-// bound.
-TEST_P(FramebufferTest_ES3FBOReattachmentWorkaround, RenderbufferReallocationUnbound)
+// Sub-Test 4: FBO combined with FenceSync
+TEST_P(FramebufferTest_ES3FBOWorkaround, FBOAndFenceSync)
 {
-    runReallocationTest(false, false);
+    constexpr char kBufferCount = 10;
+
+    // Allocate and clear two textures
+    GLTexture textures[2];
+    constexpr uint32_t kTextureSize[2] = {40, 43};
+    for (uint32_t i = 0; i < 2; ++i)
+    {
+        glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(textures[i]));
+        glTexStorage2D(GL_TEXTURE_2D, 1, GL_RGBA8, ANGLE_UNSAFE_TODO(kTextureSize[i]),
+                       ANGLE_UNSAFE_TODO(kTextureSize[i]));
+
+        GLFramebuffer clearFbo;
+        glBindFramebuffer(GL_FRAMEBUFFER, clearFbo);
+        glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D,
+                               ANGLE_UNSAFE_TODO(textures[i]), 0);
+        glClear(GL_COLOR_BUFFER_BIT);
+    }
+
+    // Allocate a depth/stencil renderbuffer, bind it to one FBO together with a texture.
+    GLRenderbuffer depthStencil;
+    glBindRenderbuffer(GL_RENDERBUFFER, depthStencil);
+    glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, kTextureSize[0], kTextureSize[0]);
+
+    GLFramebuffer fbo;
+    glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, textures[0], 0);
+    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_STENCIL_ATTACHMENT, GL_RENDERBUFFER, depthStencil);
+
+    // Attach the renderbuffer to another framebuffer and clear it.
+    std::vector<uint8_t> pixels(0x4000, 0);
+    {
+        GLFramebuffer clearFbo;
+        glBindFramebuffer(GL_FRAMEBUFFER, clearFbo);
+        glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_STENCIL_ATTACHMENT, GL_RENDERBUFFER,
+                                  depthStencil);
+        glClear(GL_STENCIL_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+        // Detach from the framebuffer, and read back the texture's contents for later use.
+        glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, 0);
+        glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_STENCIL_ATTACHMENT, GL_RENDERBUFFER, 0);
+        glBindFramebuffer(GL_READ_FRAMEBUFFER, fbo);
+        glReadPixels(0, 0, 40, 40, GL_RGBA, GL_UNSIGNED_BYTE, pixels.data());
+    }
+
+    glBindFramebuffer(GL_DRAW_FRAMEBUFFER, fbo);
+    glClear(GL_COLOR_BUFFER_BIT | GL_STENCIL_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+    // Clear the second texture again.
+    {
+        GLFramebuffer clearFbo;
+        glBindFramebuffer(GL_FRAMEBUFFER, clearFbo);
+        glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, textures[1], 0);
+        glClear(GL_COLOR_BUFFER_BIT);
+    }
+
+    // Recreate the renderbuffer and clear it again
+    glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, kTextureSize[0], kTextureSize[0]);
+    glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_STENCIL_ATTACHMENT, GL_RENDERBUFFER, depthStencil);
+    glClear(GL_STENCIL_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+    // Upload data to pixel unpack buffer
+    std::vector<uint32_t> evilData(400, 0);
+    evilData[0]  = 0x40082000;
+    evilData[1]  = 0x40282000;
+    evilData[2]  = 0x40282000;
+    evilData[3]  = 0x40282000;
+    evilData[10] = 0x33800000;
+    evilData[68] = 0x40282000;
+    evilData[69] = 0x40282000;
+    evilData[70] = 0x40282000;
+    evilData[71] = 0x40282000;
+
+    glPixelStorei(GL_PACK_ROW_LENGTH, kTextureSize[1]);
+    GLBuffer buffer1, buffer2;
+    glBindBuffer(GL_PIXEL_UNPACK_BUFFER, buffer1);
+    glBufferData(GL_PIXEL_UNPACK_BUFFER, 0x400, evilData.data(), GL_DYNAMIC_DRAW);
+
+    GLTexture textures2[2];
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, textures2[0]);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA16F, 0x25, 1, 0, GL_RGBA, GL_FLOAT, 0);
+    glActiveTexture(GL_TEXTURE1);
+    glBindTexture(GL_TEXTURE_2D, textures2[1]);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA16F, 0x27, 1, 0, GL_RGBA, GL_FLOAT, 0);
+    // Dirty GL_PACK_ROW_LENGTH state.
+    glPixelStorei(GL_PACK_ROW_LENGTH, 0);
+    glPixelStorei(GL_PACK_ROW_LENGTH, kTextureSize[1]);
+
+    GLBuffer buffers[kBufferCount];
+    glBindBuffer(GL_PIXEL_PACK_BUFFER, buffer2);
+    glBufferData(GL_PIXEL_PACK_BUFFER, 0x4000, pixels.data(), GL_STATIC_COPY);
+    glFinish();
+    // Read into buffer2
+    glReadPixels(0, 0, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, 0);
+
+    glClear(GL_COLOR_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
+    char kUninitializedData[16];
+    for (uint32_t i = 0; i < kBufferCount; i++)
+    {
+        glBindBuffer(GL_ARRAY_BUFFER, ANGLE_UNSAFE_TODO(buffers[i]));
+        glBufferData(GL_ARRAY_BUFFER, 16, kUninitializedData, GL_DYNAMIC_DRAW);
+    }
+
+    glBindBuffer(GL_ARRAY_BUFFER, 0);
+    for (uint32_t i = 0; i < kBufferCount; i++)
+    {
+        ANGLE_UNSAFE_TODO(buffers[i]).reset();
+
+        glActiveTexture(GL_TEXTURE0);
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA16F, 0x25, 1, 0, GL_RGBA, GL_FLOAT, 0);
+        glActiveTexture(GL_TEXTURE1);
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA16F, 0x27, 1, 0, GL_RGBA, GL_FLOAT, 0);
+    }
+
+    // Issue a fence sync.  This triggers the recreate-fbo workaround.
+    glFenceSync(GL_SYNC_GPU_COMMANDS_COMPLETE, 0);
+    ASSERT_GL_NO_ERROR();
 }
 
-// Test that redefining a depth texture allocated via glTexImage2D via glTexStorage2D works when FBO
-// is bound.
-TEST_P(FramebufferTest_ES3FBOReattachmentWorkaround, TexImage2DToTexStorage2DBound)
-{
-    runTexImage2DToTexStorage2DTest(true);
-}
-
-// Test that redefining a depth texture allocated via glTexImage2D via glTexStorage2D works when FBO
-// is NOT bound.
-TEST_P(FramebufferTest_ES3FBOReattachmentWorkaround, TexImage2DToTexStorage2DUnbound)
-{
-    runTexImage2DToTexStorage2DTest(false);
-}
-
-GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(FramebufferTest_ES3FBOReattachmentWorkaround);
-ANGLE_INSTANTIATE_TEST_ES3_AND(
-    FramebufferTest_ES3FBOReattachmentWorkaround,
-    ES3_OPENGL().enable(Feature::ReattachFboDepthStencilOnReallocation),
-    ES3_OPENGL().disable(Feature::ReattachFboDepthStencilOnReallocation),
-    ES3_OPENGLES().enable(Feature::ReattachFboDepthStencilOnReallocation),
-    ES3_OPENGLES().disable(Feature::ReattachFboDepthStencilOnReallocation));
+GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(FramebufferTest_ES3FBOWorkaround);
+ANGLE_INSTANTIATE_TEST_ES3_AND(FramebufferTest_ES3FBOWorkaround,
+                               ES3_OPENGL().enable(Feature::RecreateFboUponFlush),
+                               ES3_OPENGLES().enable(Feature::RecreateFboUponFlush));
