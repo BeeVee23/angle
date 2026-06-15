@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9edebf4f_999ce999",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-15T14:44:44Z",
+      "side": 1,
+      "message": "Thanks Jisun, the patch looks much better though I still have to do a more thorough review. In the meantime, please consider adding another test in `ResourceMap_unittest.cpp` (perhaps similar to the existing concurrent test) that exercises growth from small IDs into the new secondary flat array and eventually on to the hashmap. If the existing tests cover that, we wouldn\u0027t need a new test but it\u0027d be good to verify that.",
+      "revId": "3b4fcb3f735b8ba71f387b3f5bc9849ec70b4698",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "538149a7_4b3548f8",
         "filename": "src/libANGLE/ResourceMap.h",
         "patchSetId": 5
