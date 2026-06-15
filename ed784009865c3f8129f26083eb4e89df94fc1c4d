@@ -22,6 +22,30 @@
       },
       "revId": "ed784009865c3f8129f26083eb4e89df94fc1c4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea70f913_42422a17",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-06-15T16:36:00Z",
+      "side": 1,
+      "message": "Going to revert. This seems like a high-risk change to enable in the wild.",
+      "parentUuid": "8cb10ec9_a95a177d",
+      "range": {
+        "startLine": 11,
+        "startChar": 27,
+        "endLine": 12,
+        "endChar": 38
+      },
+      "revId": "ed784009865c3f8129f26083eb4e89df94fc1c4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
