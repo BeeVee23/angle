@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9412eec_b79df47b",
+        "filename": "src/libANGLE/validationES2.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-15T14:09:11Z",
+      "side": 1,
+      "message": "It\u0027d be good to reference the part of the spec that mentions what is accepted and what is not.",
+      "revId": "a78306fcf3e8dd1ed9c53fa75558ed0093f8234d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef4b83e6_411c48eb",
+        "filename": "src/libANGLE/validationES2.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-15T14:09:11Z",
+      "side": 1,
+      "message": "This looks a lot like you could have passed `texture-\u003egetFormat(target, level).info` here and check `format` and `type` against `info.format` and `info.type` perhaps with a few exceptions like `GL_RGB565_OES` (with a comment about why the exception exists).\n\nI\u0027m also surprised that logic like this doesn\u0027t already exist somewhere?",
+      "revId": "a78306fcf3e8dd1ed9c53fa75558ed0093f8234d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
