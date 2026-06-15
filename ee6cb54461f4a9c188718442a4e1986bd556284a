@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4cc9efd8_c287db4e",
+        "filename": "src/libANGLE/renderer/gl/BlitGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-06-15T14:48:48Z",
+      "side": 1,
+      "message": "nit: remove this line. I get bitten all the time by editors doing automatic includes.",
+      "revId": "ee6cb54461f4a9c188718442a4e1986bd556284a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "715213c8_01a8001b",
         "filename": "src/libANGLE/renderer/gl/BlitGL.cpp",
         "patchSetId": 2
@@ -65,6 +82,29 @@
       "writtenOn": "2026-06-11T19:17:41Z",
       "side": 1,
       "message": "nit: this could also be merged with the loop above it.",
+      "revId": "ee6cb54461f4a9c188718442a4e1986bd556284a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b61bc06_3828199b",
+        "filename": "src/libANGLE/renderer/gl/BlitGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1148,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-06-15T14:48:48Z",
+      "side": 1,
+      "message": "Shabi mentioned it above, but we need to check if glClearBuffer* is available here. I suggest:\n\n```\nif (mFunctions-\u003eclearBufferfv) // If clearBufferfv is available, the others are too\n{\n   .. this loop over bindTargets ..\n}\nelse\n{\n   .. The old call to glClear\n}\n```",
+      "range": {
+        "startLine": 1144,
+        "startChar": 0,
+        "endLine": 1148,
+        "endChar": 5
+      },
       "revId": "ee6cb54461f4a9c188718442a4e1986bd556284a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
