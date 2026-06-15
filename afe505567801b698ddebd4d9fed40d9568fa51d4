@@ -33,6 +33,40 @@
       "message": "For readability, we tend to use an `enum class` instead of `bool` parameters.",
       "revId": "afe505567801b698ddebd4d9fed40d9568fa51d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71bac39d_526926b1",
+        "filename": "src/tests/gl_tests/WebGLCompatibilityTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 4776,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-06-15T13:43:04Z",
+      "side": 1,
+      "message": "This test only covers validation but the restriction exists to avoid undefined rendering results. If read-only feedback loops behave well, the tests should assert rendered pixel values.",
+      "revId": "afe505567801b698ddebd4d9fed40d9568fa51d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9804bc22_3c73963e",
+        "filename": "src/tests/gl_tests/WebGLCompatibilityTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 4853,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-06-15T13:43:04Z",
+      "side": 1,
+      "message": "There should also be a test when a shader reads stencil values from a combined depth/stencil texture. This is toggled by the `GL_DEPTH_STENCIL_TEXTURE_MODE` texture parameter (available in ES 3.0 with `GL_ANGLE_stencil_texturing`).",
+      "revId": "afe505567801b698ddebd4d9fed40d9568fa51d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
