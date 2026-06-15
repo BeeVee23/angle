@@ -273,6 +273,9 @@ class FramebufferVk : public FramebufferImpl
     void restageDeferredClearsForReadFramebuffer(ContextVk *contextVk);
     void restageDeferredClearsImpl(ContextVk *contextVk);
     angle::Result flushDeferredClears(ContextVk *contextVk);
+    void skipRedundantClear(ContextVk *contextVk,
+                            const gl::AttachmentsMask attachmentMask,
+                            vk::ClearValuesArray *clears);
     void clearWithCommand(ContextVk *contextVk,
                           const gl::Rectangle &scissoredRenderArea,
                           ClearWithCommand behavior,
