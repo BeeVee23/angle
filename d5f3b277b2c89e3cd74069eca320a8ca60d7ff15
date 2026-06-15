@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "478fc0a2_143b1a32",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-15T14:31:43Z",
+      "side": 1,
+      "message": "The signedness is a little unusual, I imagine it\u0027s because `GetVertexCountForRange` is taking a signed int as the first param? Feel free to make that unsigned and remove some casts here.",
+      "revId": "d5f3b277b2c89e3cd74069eca320a8ca60d7ff15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6736ce94_07893607",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-15T14:31:43Z",
+      "side": 1,
+      "message": "This should be an `ASSERT` instead. `currentDstOffset` is a multiple of `dstStride` (it\u0027s `0 + vertexCountToSkip*dstStride` per the above `if`), and the loop runs at maximum `vertexCountToSkip` times. `currentSrcOffset` is `+ vertexCountToSkip*srcStride` above, so it can\u0027t underflow. Same with `currentSrcLength`",
+      "revId": "d5f3b277b2c89e3cd74069eca320a8ca60d7ff15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd02ce05_22578db9",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-15T14:31:43Z",
+      "side": 1,
+      "message": "Not sure about this one, could this also be ASSERT? In general, we don\u0027t add runtime checks \"just in case\".",
+      "revId": "d5f3b277b2c89e3cd74069eca320a8ca60d7ff15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

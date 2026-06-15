@@ -187,6 +187,24 @@
       "parentUuid": "88523d1a_b2dbe98a",
       "revId": "64ca9130b9d6b0f2e36ccf9e8e507b136d0224d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b76e801_5bac234f",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6277,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-15T14:31:43Z",
+      "side": 1,
+      "message": "Ack, thanks for the explanation. It\u0027s probably fine to keep the test. If we ever increase the limit to \u003e4GB (unlikely), it\u0027s better to have a bitrotten test that fails than no test.",
+      "parentUuid": "1c001e26_db8569f8",
+      "revId": "64ca9130b9d6b0f2e36ccf9e8e507b136d0224d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
