@@ -8,10 +8,7 @@
 //   ANGLE's dirty bits systems don't get confused by certain sequences of state changes.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
+#include "common/unsafe_buffers.h"
 #include "test_utils/ANGLETest.h"
 #include "test_utils/gl_raii.h"
 #include "util/random_utils.h"
@@ -1280,7 +1277,7 @@ void main()
     // Verify the XFB stage caught the 1.0 attribute values.
     void *mapped1     = glMapBufferRange(GL_TRANSFORM_FEEDBACK_BUFFER, 0, size1, GL_MAP_READ_BIT);
     GLfloat *asFloat1 = reinterpret_cast<GLfloat *>(mapped1);
-    std::vector<GLfloat> actualData1(asFloat1, asFloat1 + data1.size());
+    std::vector<GLfloat> actualData1(asFloat1, ANGLE_UNSAFE_TODO(asFloat1 + data1.size()));
     EXPECT_EQ(data1, actualData1);
     glUnmapBuffer(GL_TRANSFORM_FEEDBACK_BUFFER);
 
@@ -1299,7 +1296,7 @@ void main()
     // Verify the XFB stage caught the 2.0 attribute values.
     void *mapped2     = glMapBufferRange(GL_TRANSFORM_FEEDBACK_BUFFER, 0, size2, GL_MAP_READ_BIT);
     GLfloat *asFloat2 = reinterpret_cast<GLfloat *>(mapped2);
-    std::vector<GLfloat> actualData2(asFloat2, asFloat2 + data2.size());
+    std::vector<GLfloat> actualData2(asFloat2, ANGLE_UNSAFE_TODO(asFloat2 + data2.size()));
     EXPECT_EQ(data2, actualData2);
     glUnmapBuffer(GL_TRANSFORM_FEEDBACK_BUFFER);
 }
@@ -2265,11 +2262,11 @@ TEST_P(SimpleStateChangeTest, DrawRepeatUnalignedVboChange)
     const GLfloat colorData[]                   = {0.515f, 0.515f, 0.515f, 1.0f};
     constexpr size_t colorBufferSize            = colorOffset + sizeof(colorData);
     uint8_t colorDataUnaligned[colorBufferSize] = {0};
-    memcpy(reinterpret_cast<void *>(colorDataUnaligned + colorOffset), colorData,
-           sizeof(colorData));
+    ANGLE_UNSAFE_TODO(memcpy(reinterpret_cast<void *>(colorDataUnaligned + colorOffset), colorData,
+                             sizeof(colorData)));
     for (uint32_t i = 0; i < kRepeat; i++)
     {
-        glBindBuffer(GL_ARRAY_BUFFER, colorBuffers[i]);
+        glBindBuffer(GL_ARRAY_BUFFER, ANGLE_UNSAFE_TODO(colorBuffers[i]));
         glBufferData(GL_ARRAY_BUFFER, colorBufferSize, colorDataUnaligned, GL_STATIC_DRAW);
     }
 
@@ -2299,7 +2296,7 @@ TEST_P(SimpleStateChangeTest, DrawRepeatUnalignedVboChange)
         glBindBuffer(GL_ARRAY_BUFFER, positionBuffer);
         glVertexAttribPointer(posAttrLocation, 2, GL_FLOAT, GL_FALSE, 0,
                               reinterpret_cast<const void *>(posOffset));
-        glBindBuffer(GL_ARRAY_BUFFER, colorBuffers[i]);
+        glBindBuffer(GL_ARRAY_BUFFER, ANGLE_UNSAFE_TODO(colorBuffers[i]));
         glVertexAttribPointer(colorAttrLocation, 4, GL_FLOAT, GL_FALSE, 0,
                               reinterpret_cast<const void *>(colorOffset));
 
@@ -2307,7 +2304,7 @@ TEST_P(SimpleStateChangeTest, DrawRepeatUnalignedVboChange)
 
         // read drawing results
         glReadPixels(0, 0, kWindowSize, kWindowSize, GL_RGBA, GL_UNSIGNED_BYTE,
-                     pixelBufs[i].data());
+                     ANGLE_UNSAFE_TODO(pixelBufs[i]).data());
         EXPECT_GL_NO_ERROR();
     }
 
@@ -2318,7 +2315,7 @@ TEST_P(SimpleStateChangeTest, DrawRepeatUnalignedVboChange)
     // verify drawing results are all identical
     for (uint32_t i = 1; i < kRepeat; i++)
     {
-        EXPECT_EQ(pixelBufs[i - 1], pixelBufs[i]);
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(pixelBufs[i - 1], pixelBufs[i]));
     }
 }
 
@@ -4264,14 +4261,14 @@ TEST_P(SimpleStateChangeTestES3, MultipleSamplersWithSingleTextureObject)
     // Set samplers to initially have same state w/ NEAREST filter mode
     for (uint32_t i = 0; i < kNumSamplers + 1; ++i)
     {
-        glSamplerParameteri(samplers[i], GL_TEXTURE_WRAP_R, GL_CLAMP_TO_EDGE);
-        glSamplerParameteri(samplers[i], GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
-        glSamplerParameteri(samplers[i], GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
-        glSamplerParameteri(samplers[i], GL_TEXTURE_MIN_FILTER, GL_NEAREST);
-        glSamplerParameteri(samplers[i], GL_TEXTURE_MAG_FILTER, GL_NEAREST);
-        glSamplerParameterf(samplers[i], GL_TEXTURE_MAX_LOD, 1000);
-        glSamplerParameterf(samplers[i], GL_TEXTURE_MIN_LOD, -1000);
-        glBindSampler(i, samplers[i]);
+        glSamplerParameteri(ANGLE_UNSAFE_TODO(samplers[i]), GL_TEXTURE_WRAP_R, GL_CLAMP_TO_EDGE);
+        glSamplerParameteri(ANGLE_UNSAFE_TODO(samplers[i]), GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+        glSamplerParameteri(ANGLE_UNSAFE_TODO(samplers[i]), GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+        glSamplerParameteri(ANGLE_UNSAFE_TODO(samplers[i]), GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+        glSamplerParameteri(ANGLE_UNSAFE_TODO(samplers[i]), GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+        glSamplerParameterf(ANGLE_UNSAFE_TODO(samplers[i]), GL_TEXTURE_MAX_LOD, 1000);
+        glSamplerParameterf(ANGLE_UNSAFE_TODO(samplers[i]), GL_TEXTURE_MIN_LOD, -1000);
+        glBindSampler(i, ANGLE_UNSAFE_TODO(samplers[i]));
         ASSERT_GL_NO_ERROR();
     }
 
@@ -4735,9 +4732,9 @@ void main()
         glMapBufferRange(GL_SHADER_STORAGE_BUFFER, 0, sizeof(kBufferInitValue), GL_MAP_READ_BIT));
 
     EXPECT_NEAR(ptr[0], 0.7f, 0.001);
-    EXPECT_NEAR(ptr[1], 0.6f, 0.001);
-    EXPECT_NEAR(ptr[2], 0.4f, 0.001);
-    EXPECT_NEAR(ptr[3], 0.3f, 0.001);
+    ANGLE_UNSAFE_TODO(EXPECT_NEAR(ptr[1], 0.6f, 0.001));
+    ANGLE_UNSAFE_TODO(EXPECT_NEAR(ptr[2], 0.4f, 0.001));
+    ANGLE_UNSAFE_TODO(EXPECT_NEAR(ptr[3], 0.3f, 0.001));
 
     glUnmapBuffer(GL_SHADER_STORAGE_BUFFER);
 }
@@ -4826,7 +4823,7 @@ void main()
 
     for (int i = 0; i < 4; ++i)
     {
-        EXPECT_NEAR(ptr[i], kValue1[i], 0.001);
+        ANGLE_UNSAFE_TODO(EXPECT_NEAR(ptr[i], kValue1[i], 0.001));
     }
 
     glUnmapBuffer(GL_SHADER_STORAGE_BUFFER);
@@ -4845,7 +4842,7 @@ void main()
 
     for (int i = 0; i < 4; ++i)
     {
-        EXPECT_NEAR(ptr[i], kValue2[i], 0.001);
+        ANGLE_UNSAFE_TODO(EXPECT_NEAR(ptr[i], kValue2[i], 0.001));
     }
 
     glUnmapBuffer(GL_SHADER_STORAGE_BUFFER);
@@ -4934,7 +4931,7 @@ void main()
 
     for (int i = 0; i < 4; ++i)
     {
-        EXPECT_NEAR(ptr[i], kValue1[i], 0.001);
+        ANGLE_UNSAFE_TODO(EXPECT_NEAR(ptr[i], kValue1[i], 0.001));
     }
 
     glUnmapBuffer(GL_SHADER_STORAGE_BUFFER);
@@ -4953,7 +4950,7 @@ void main()
 
     for (int i = 0; i < 4; ++i)
     {
-        EXPECT_NEAR(ptr[i], kValue2[i], 0.001);
+        ANGLE_UNSAFE_TODO(EXPECT_NEAR(ptr[i], kValue2[i], 0.001));
     }
 
     glUnmapBuffer(GL_SHADER_STORAGE_BUFFER);
@@ -5027,9 +5024,9 @@ void main()
         glMapBufferRange(GL_SHADER_STORAGE_BUFFER, 0, sizeof(kBufferInitValue), GL_MAP_READ_BIT));
 
     EXPECT_EQ(ptr[0], 1.0f);
-    EXPECT_EQ(ptr[1], 0.0f);
-    EXPECT_EQ(ptr[2], 0.0f);
-    EXPECT_EQ(ptr[3], 1.0f);
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(ptr[1], 0.0f));
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(ptr[2], 0.0f));
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(ptr[3], 1.0f));
 
     glUnmapBuffer(GL_SHADER_STORAGE_BUFFER);
 }
@@ -5103,9 +5100,9 @@ void main()
         glMapBufferRange(GL_SHADER_STORAGE_BUFFER, 0, sizeof(kBufferInitValue), GL_MAP_READ_BIT));
 
     EXPECT_EQ(ptr[0], 0.0f);
-    EXPECT_EQ(ptr[1], 1.0f);
-    EXPECT_EQ(ptr[2], 0.0f);
-    EXPECT_EQ(ptr[3], 1.0f);
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(ptr[1], 1.0f));
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(ptr[2], 0.0f));
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(ptr[3], 1.0f));
 
     glUnmapBuffer(GL_SHADER_STORAGE_BUFFER);
 }
@@ -5705,7 +5702,7 @@ TEST_P(ValidationStateChangeTest, RebindBufferShouldPickupBufferChange)
         glMapBufferRange(GL_ARRAY_BUFFER, 0, colorBufferSize, GL_MAP_WRITE_BIT));
     for (size_t i = 0; i < 6; i++)
     {
-        bufferPtr[i] = GLColor::red;
+        ANGLE_UNSAFE_TODO(bufferPtr[i]) = GLColor::red;
     }
     glDrawArrays(GL_TRIANGLES, 0, 6);
     EXPECT_GL_ERROR(GL_INVALID_OPERATION);
@@ -6030,7 +6027,7 @@ TEST_P(ValidationStateChangeTestES31, RebindVertexBufferShouldPickupBufferChange
         glMapBufferRange(GL_ARRAY_BUFFER, 0, colorBufferSize, GL_MAP_WRITE_BIT));
     for (size_t i = 0; i < 6; i++)
     {
-        bufferPtr[i] = GLColor::red;
+        ANGLE_UNSAFE_TODO(bufferPtr[i]) = GLColor::red;
     }
     glDrawArrays(GL_TRIANGLES, 0, 6);
     EXPECT_GL_ERROR(GL_INVALID_OPERATION);
@@ -6373,11 +6370,11 @@ void main()
     GLTexture floatTextures[2];
     for (int i = 0; i < 2; ++i)
     {
-        glBindTexture(GL_TEXTURE_2D, floatTextures[i]);
+        glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(floatTextures[i]));
         glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, kSize, kSize, 0, GL_RGBA, GL_UNSIGNED_BYTE,
                      nullptr);
         glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0 + i, GL_TEXTURE_2D,
-                               floatTextures[i], 0);
+                               ANGLE_UNSAFE_TODO(floatTextures[i]), 0);
         ASSERT_GL_NO_ERROR();
     }
 
@@ -6389,11 +6386,11 @@ void main()
     GLTexture intTextures[2];
     for (int i = 0; i < 2; ++i)
     {
-        glBindTexture(GL_TEXTURE_2D, intTextures[i]);
+        glBindTexture(GL_TEXTURE_2D, ANGLE_UNSAFE_TODO(intTextures[i]));
         glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8UI, kSize, kSize, 0, GL_RGBA_INTEGER,
                      GL_UNSIGNED_BYTE, nullptr);
         glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0 + i, GL_TEXTURE_2D,
-                               intTextures[i], 0);
+                               ANGLE_UNSAFE_TODO(intTextures[i]), 0);
         ASSERT_GL_NO_ERROR();
     }
 
@@ -6635,7 +6632,7 @@ void main()
     ASSERT_GL_NO_ERROR();
     ASSERT_NE(nullptr, mapPointer);
     const Vector4 *typedMapPointer = reinterpret_cast<const Vector4 *>(mapPointer);
-    std::vector<Vector4> actualData(typedMapPointer, typedMapPointer + 6);
+    std::vector<Vector4> actualData(typedMapPointer, ANGLE_UNSAFE_TODO(typedMapPointer + 6));
     EXPECT_EQ(positionData, actualData);
     glUnmapBuffer(GL_TRANSFORM_FEEDBACK_BUFFER);
 
@@ -7247,14 +7244,14 @@ void main()
     GLuint programs[kProgramCount] = {program1, program2};
     for (size_t i = 0; i < kProgramCount; ++i)
     {
-        glUseProgram(programs[i]);
-        GLint uniformLoc = glGetUniformLocation(programs[i], "u_value");
+        glUseProgram(ANGLE_UNSAFE_TODO(programs[i]));
+        GLint uniformLoc = glGetUniformLocation(ANGLE_UNSAFE_TODO(programs[i]), "u_value");
         ASSERT_NE(uniformLoc, -1);
 
         glUniform1f(uniformLoc, static_cast<float>(i + 1) / static_cast<float>(kProgramCount));
 
         // Ensure position is at location 0 in both programs.
-        GLint positionLocation = glGetAttribLocation(programs[i], "a_position");
+        GLint positionLocation = glGetAttribLocation(ANGLE_UNSAFE_TODO(programs[i]), "a_position");
         ASSERT_EQ(positionLocation, 0);
     }
     ASSERT_GL_NO_ERROR();
