@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8c25745a_8a9c945e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-06-15T09:34:11Z",
+      "side": 1,
+      "message": "The Metal transformation (`AddFragDataDeclaration`) that declares/assigns `gl_FragData` elements relies currently on the `gl_SecondaryFragDataEXT` being present in the Compiler\u0027s `mOutputVariables` and uses `MaxDualSourceDrawBuffers` or `MaxDrawBuffers` to size the emitted array. So it fails when `gl_SecondaryFragDataEXT` is eliminated as unreachable.",
+      "revId": "d7117215e494f476f79d20b67bc8894a024fb1bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf316cbf_6516caf3",
+        "filename": "src/compiler/translator/tree_ops/ClampIndirectIndices.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-06-15T09:34:11Z",
+      "side": 1,
+      "message": "To align with `InsertInitCode`, maybe enforce the size?\n```\nASSERT(mCompiler-\u003egetBuiltInResources().MaxDualSourceDrawBuffers \u003d\u003d 1);\narraySize \u003d 1;\n```",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 99
+      },
+      "revId": "d7117215e494f476f79d20b67bc8894a024fb1bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0c4f5a58_a59dc8cf",
         "filename": "src/libANGLE/renderer/d3d/ShaderD3D.cpp",
         "patchSetId": 2
