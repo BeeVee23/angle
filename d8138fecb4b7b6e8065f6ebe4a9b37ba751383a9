@@ -16,6 +16,24 @@
       "message": "Latest failures:\n\nhttps://chromium-review.git.corp.google.com/c/angle/angle/+/7910942?attempt\u003d11\u0026tab\u003dchecks",
       "revId": "d8138fecb4b7b6e8065f6ebe4a9b37ba751383a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "243604fa_e34017c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-06-15T08:57:09Z",
+      "side": 1,
+      "message": "It is _very_ likely that the root cause for most if not all recent Intel/GL/Win failures is `TransformFeedbackTest.RenderOnceChangeXfbBufferRenderAgain/ES3_OpenGL`.\n\nThe new \"flakes\" crash the driver only if run after this specific test.",
+      "parentUuid": "e061ed5a_ba471602",
+      "revId": "d8138fecb4b7b6e8065f6ebe4a9b37ba751383a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
