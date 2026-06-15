@@ -16,6 +16,24 @@
       "message": "We should consider aligning all `ProgramExecutable::get*` commands wrt null `name`. Some treat that as `INVALID_VALUE`, some as no-op, others may crash.",
       "revId": "3d5f9abd5aa2dd824117e43eb1e62f61052276dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35221d58_e1a2df4d",
+        "filename": "src/libANGLE/ProgramExecutable.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2366,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-06-15T15:12:35Z",
+      "side": 1,
+      "message": "Yea, from reading the es3.2 spec it looks like only length needs a null check. Everything else is undefined. I think I\u0027ll leave the null check here for now (can\u0027t hurt) and file a bug about the alignment.",
+      "parentUuid": "845bef97_9e57d0b4",
+      "revId": "3d5f9abd5aa2dd824117e43eb1e62f61052276dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
