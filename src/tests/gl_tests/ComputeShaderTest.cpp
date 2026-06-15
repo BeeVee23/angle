@@ -7,11 +7,8 @@
 //   Compute shader specific tests.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include <vector>
+#include "common/unsafe_buffers.h"
 #include "test_utils/ANGLETest.h"
 #include "test_utils/gl_raii.h"
 
@@ -83,7 +80,7 @@ class ComputeShaderTest : public ANGLETest<>
 
         for (int i = 0; i < kWidth * kHeight; i++)
         {
-            EXPECT_EQ(expectedValues[i], outputValues[i]);
+            ANGLE_UNSAFE_TODO(EXPECT_EQ(expectedValues[i], outputValues[i]));
         }
     }
 };
@@ -427,7 +424,7 @@ void main()
     glMemoryBarrier(GL_BUFFER_UPDATE_BARRIER_BIT);
     void *mappedBuffer =
         glMapBufferRange(GL_ATOMIC_COUNTER_BUFFER, 0, sizeof(GLuint) * 3, GL_MAP_READ_BIT);
-    memcpy(bufferData, mappedBuffer, sizeof(bufferData));
+    ANGLE_UNSAFE_TODO(memcpy(bufferData, mappedBuffer, sizeof(bufferData)));
     glUnmapBuffer(GL_ATOMIC_COUNTER_BUFFER);
 
     EXPECT_EQ(11u, bufferData[0]);
@@ -457,7 +454,7 @@ void main()
     glMemoryBarrier(GL_BUFFER_UPDATE_BARRIER_BIT);
     mappedBuffer =
         glMapBufferRange(GL_ATOMIC_COUNTER_BUFFER, 0, sizeof(GLuint) * 3, GL_MAP_READ_BIT);
-    memcpy(bufferData, mappedBuffer, sizeof(bufferData));
+    ANGLE_UNSAFE_TODO(memcpy(bufferData, mappedBuffer, sizeof(bufferData)));
     glUnmapBuffer(GL_ATOMIC_COUNTER_BUFFER);
 
     EXPECT_EQ(11u, bufferData[0]);
@@ -485,7 +482,7 @@ void main()
 
     unsigned int expectedBufferData[3] = {11u, 4u, 4u};
     unsigned int bufferData[3]         = {0};
-    memcpy(bufferData, expectedBufferData, sizeof(bufferData));
+    ANGLE_UNSAFE_TODO(memcpy(bufferData, expectedBufferData, sizeof(bufferData)));
 
     GLBuffer atomicCounterBuffer;
     glBindBuffer(GL_ATOMIC_COUNTER_BUFFER, atomicCounterBuffer);
@@ -499,7 +496,7 @@ void main()
     glMemoryBarrier(GL_BUFFER_UPDATE_BARRIER_BIT);
     void *mappedBuffer =
         glMapBufferRange(GL_ATOMIC_COUNTER_BUFFER, 0, sizeof(GLuint) * 3, GL_MAP_READ_BIT);
-    memcpy(bufferData, mappedBuffer, sizeof(bufferData));
+    ANGLE_UNSAFE_TODO(memcpy(bufferData, mappedBuffer, sizeof(bufferData)));
     glUnmapBuffer(GL_ATOMIC_COUNTER_BUFFER);
 
     EXPECT_EQ(11u, bufferData[0]);
@@ -530,7 +527,7 @@ void main()
     mappedBuffer =
         glMapBufferRange(GL_ATOMIC_COUNTER_BUFFER, 0, sizeof(GLuint) * 3, GL_MAP_WRITE_BIT);
 
-    memcpy(mappedBuffer, expectedBufferData, sizeof(expectedBufferData));
+    ANGLE_UNSAFE_TODO(memcpy(mappedBuffer, expectedBufferData, sizeof(expectedBufferData)));
     glUnmapBuffer(GL_ATOMIC_COUNTER_BUFFER);
 
     // Force the CS imageStore() writes to the buffer to complete.
@@ -539,7 +536,7 @@ void main()
 
     mappedBuffer =
         glMapBufferRange(GL_ATOMIC_COUNTER_BUFFER, 0, sizeof(GLuint) * 3, GL_MAP_READ_BIT);
-    memcpy(bufferData, mappedBuffer, sizeof(bufferData));
+    ANGLE_UNSAFE_TODO(memcpy(bufferData, mappedBuffer, sizeof(bufferData)));
     glUnmapBuffer(GL_ATOMIC_COUNTER_BUFFER);
 
     EXPECT_EQ(expectedBufferData[0], bufferData[0]);
@@ -612,7 +609,7 @@ void main()
     glMemoryBarrier(GL_BUFFER_UPDATE_BARRIER_BIT);
     void *mappedBuffer =
         glMapBufferRange(GL_ATOMIC_COUNTER_BUFFER, 0, sizeof(GLuint) * 3, GL_MAP_READ_BIT);
-    memcpy(bufferData, mappedBuffer, sizeof(bufferData));
+    ANGLE_UNSAFE_TODO(memcpy(bufferData, mappedBuffer, sizeof(bufferData)));
     glUnmapBuffer(GL_ATOMIC_COUNTER_BUFFER);
 
     EXPECT_EQ(11u, bufferData[0]);
@@ -697,12 +694,13 @@ void main()
     unsigned int bufferDataOut[kBufferSize] = {};
     const GLColor *ptr                      = reinterpret_cast<GLColor *>(
         glMapBufferRange(GL_SHADER_STORAGE_BUFFER, 0, sizeof(kBufferData), GL_MAP_READ_BIT));
-    memcpy(bufferDataOut, ptr, sizeof(kBufferData));
+    ANGLE_UNSAFE_TODO(memcpy(bufferDataOut, ptr, sizeof(kBufferData)));
     glUnmapBuffer(GL_SHADER_STORAGE_BUFFER);
 
     for (unsigned int index = 0; index < kBufferSize; ++index)
     {
-        EXPECT_EQ(bufferDataOut[index], kBufferData[index]) << " index " << index;
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(bufferDataOut[index], kBufferData[index]))
+            << " index " << index;
     }
 }
 
@@ -761,7 +759,7 @@ void main()
     {
         for (int y = 0; y < kHeight; y++)
         {
-            EXPECT_EQ(kExpectedValue, outputValues[x][y]);
+            ANGLE_UNSAFE_TODO(EXPECT_EQ(kExpectedValue, outputValues[x][y]));
         }
     }
 }
@@ -853,7 +851,7 @@ void main()
     {
         for (int y = 0; y < kHeight; y++)
         {
-            EXPECT_EQ(kExpectedValue, outputValues[x][y]);
+            ANGLE_UNSAFE_TODO(EXPECT_EQ(kExpectedValue, outputValues[x][y]));
         }
     }
 }
@@ -920,8 +918,8 @@ void main()
 
     for (int i = 0; i < width * height; i++)
     {
-        EXPECT_EQ(expectedValue, outputValues[0][i]);
-        EXPECT_EQ(expectedValue, outputValues[1][i]);
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(expectedValue, outputValues[0][i]));
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(expectedValue, outputValues[1][i]));
     }
 }
 
@@ -985,8 +983,8 @@ void main()
 
     for (int i = 0; i < width * height; i++)
     {
-        EXPECT_EQ(expectedValue, outputValues[0][i]);
-        EXPECT_EQ(expectedValue, outputValues[1][i]);
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(expectedValue, outputValues[0][i]));
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(expectedValue, outputValues[1][i]));
     }
 }
 
@@ -1038,7 +1036,7 @@ void main()
     GLuint expectedValue = 100;
     for (int i = 0; i < kTextureWidth * kTextureHeight; i++)
     {
-        EXPECT_EQ(expectedValue, outputValues[i]);
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(expectedValue, outputValues[i]));
     }
 }
 
@@ -1107,7 +1105,7 @@ void main()
     GLuint expectedValue = 100;
     for (int i = 0; i < kTextureWidth * kTextureHeight; i++)
     {
-        EXPECT_EQ(expectedValue, outputValues[i]);
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(expectedValue, outputValues[i]));
     }
 }
 // imageLoad functions
@@ -1201,7 +1199,7 @@ void main()
     {
         for (unsigned int x = 0; x < kWidth; ++x)
         {
-            texels[y][x] = x + y * kWidth;
+            ANGLE_UNSAFE_TODO(texels[y][x]) = x + y * kWidth;
         }
     }
     glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
@@ -1237,7 +1235,7 @@ void main()
     EXPECT_GL_NO_ERROR();
     for (unsigned int idx = 0; idx < kWidth * kHeight; idx++)
     {
-        EXPECT_EQ(idx, *(ptr + idx * kArrayStride / 4));
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(idx, *(ptr + idx * kArrayStride / 4)));
     }
 }
 
@@ -1273,7 +1271,7 @@ void main()
     {
         for (unsigned int x = 0; x < kWidth; ++x)
         {
-            texels[y][x] = x + y * kWidth;
+            ANGLE_UNSAFE_TODO(texels[y][x]) = x + y * kWidth;
         }
     }
     glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
@@ -1309,7 +1307,7 @@ void main()
     EXPECT_GL_NO_ERROR();
     for (unsigned int idx = 0; idx < kWidth * kHeight; idx++)
     {
-        EXPECT_EQ(idx, *(ptr + idx * kArrayStride / 4));
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(idx, *(ptr + idx * kArrayStride / 4)));
     }
 }
 
@@ -1378,7 +1376,7 @@ void main()
 
     for (int i = 0; i < kWidth * kHeight; i++)
     {
-        EXPECT_EQ(expectedValue, outputValues[i]);
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(expectedValue, outputValues[i]));
     }
 }
 
@@ -1437,7 +1435,7 @@ void main()
 
     for (int i = 0; i < kWidth * kHeight; i++)
     {
-        EXPECT_EQ(expectedValue, outputValues[i]);
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(expectedValue, outputValues[i]));
     }
 }
 
@@ -1499,7 +1497,7 @@ void main()
 
     for (int i = 0; i < kWidth * kHeight; i++)
     {
-        EXPECT_EQ(expectedValue, outputValues[i]) << "  at index: " << i;
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(expectedValue, outputValues[i])) << "  at index: " << i;
     }
 }
 
@@ -1559,14 +1557,14 @@ void main()
     EXPECT_GL_NO_ERROR();
     for (int i = 0; i < kWidth * kHeight; i++)
     {
-        EXPECT_EQ(expectedValue, outputValues[i]);
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(expectedValue, outputValues[i]));
     }
     glReadBuffer(GL_COLOR_ATTACHMENT1);
     glReadPixels(0, 0, kWidth, kHeight, GL_RED_INTEGER, GL_UNSIGNED_INT, outputValues);
     EXPECT_GL_NO_ERROR();
     for (int i = 0; i < kWidth * kHeight; i++)
     {
-        EXPECT_EQ(expectedValue, outputValues[i]);
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(expectedValue, outputValues[i]));
     }
 }
 
@@ -1629,14 +1627,14 @@ void main()
     EXPECT_GL_NO_ERROR();
     for (int i = 0; i < kWidth * kHeight; i++)
     {
-        EXPECT_EQ(expectedValue, outputValues[i]);
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(expectedValue, outputValues[i]));
     }
     glReadBuffer(GL_COLOR_ATTACHMENT1);
     glReadPixels(0, 0, kWidth, kHeight, GL_RED_INTEGER, GL_UNSIGNED_INT, outputValues);
     EXPECT_GL_NO_ERROR();
     for (int i = 0; i < kWidth * kHeight; i++)
     {
-        EXPECT_EQ(expectedValue, outputValues[i]);
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(expectedValue, outputValues[i]));
     }
 }
 
@@ -1696,14 +1694,14 @@ void main()
     EXPECT_GL_NO_ERROR();
     for (int i = 0; i < kWidth * kHeight; i++)
     {
-        EXPECT_EQ(expectedValue, outputValues[i]);
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(expectedValue, outputValues[i]));
     }
     glReadBuffer(GL_COLOR_ATTACHMENT1);
     glReadPixels(0, 0, kWidth, kHeight, GL_RED_INTEGER, GL_UNSIGNED_INT, outputValues);
     EXPECT_GL_NO_ERROR();
     for (int i = 0; i < kWidth * kHeight; i++)
     {
-        EXPECT_EQ(expectedValue, outputValues[i]);
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(expectedValue, outputValues[i]));
     }
 }
 
@@ -1776,7 +1774,7 @@ void main()
 
         for (int i = 0; i < kWidth * kHeight; i++)
         {
-            EXPECT_EQ(expectedValue, outputValues[i]);
+            ANGLE_UNSAFE_TODO(EXPECT_EQ(expectedValue, outputValues[i]));
         }
     }
 }
@@ -1837,14 +1835,14 @@ void main()
     EXPECT_GL_NO_ERROR();
     for (int i = 0; i < kResultSize; i++)
     {
-        EXPECT_EQ(expectedValue_2, outputValues[i]);
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(expectedValue_2, outputValues[i]));
     }
     glReadBuffer(GL_COLOR_ATTACHMENT1);
     glReadPixels(0, 0, kWidth, kHeight, GL_RED_INTEGER, GL_UNSIGNED_INT, outputValues);
     EXPECT_GL_NO_ERROR();
     for (int i = 0; i < kResultSize; i++)
     {
-        EXPECT_EQ(expectedValue_1, outputValues[i]);
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(expectedValue_1, outputValues[i]));
     }
 }
 
@@ -1908,14 +1906,14 @@ void main()
     EXPECT_GL_NO_ERROR();
     for (int i = 0; i < kResultSize; i++)
     {
-        EXPECT_EQ(expectedValue_1, outputValues[i]);
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(expectedValue_1, outputValues[i]));
     }
     glReadBuffer(GL_COLOR_ATTACHMENT1);
     glReadPixels(0, 0, kWidth, kHeight, GL_RED_INTEGER, GL_UNSIGNED_INT, outputValues);
     EXPECT_GL_NO_ERROR();
     for (int i = 0; i < kResultSize; i++)
     {
-        EXPECT_EQ(expectedValue_2, outputValues[i]);
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(expectedValue_2, outputValues[i]));
     }
 }
 
@@ -1992,14 +1990,14 @@ void main()
         {
             for (int i = 0; i < kResultSize; i++)
             {
-                EXPECT_EQ(expectedValue_1, outputValues[i]);
+                ANGLE_UNSAFE_TODO(EXPECT_EQ(expectedValue_1, outputValues[i]));
             }
         }
         else
         {
             for (int i = 0; i < kResultSize; i++)
             {
-                EXPECT_EQ(expectedValue_2, outputValues[i]);
+                ANGLE_UNSAFE_TODO(EXPECT_EQ(expectedValue_2, outputValues[i]));
             }
         }
     }
@@ -2102,14 +2100,14 @@ TEST_P(ComputeShaderTest, BindImageTextureWithMixTextureTypes)
         {
             for (int i = 0; i < kResultSize; i++)
             {
-                EXPECT_EQ(expectedValue_1, outputValues[i]);
+                ANGLE_UNSAFE_TODO(EXPECT_EQ(expectedValue_1, outputValues[i]));
             }
         }
         else
         {
             for (int i = 0; i < kResultSize; i++)
             {
-                EXPECT_EQ(expectedValue_2, outputValues[i]);
+                ANGLE_UNSAFE_TODO(EXPECT_EQ(expectedValue_2, outputValues[i]));
             }
         }
     }
@@ -2224,7 +2222,7 @@ void main()
 
     for (int i = 0; i < kWidth * kHeight; i++)
     {
-        EXPECT_EQ(kExpectedValue, outputValues[i]);
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(kExpectedValue, outputValues[i]));
     }
 }
 
@@ -2360,7 +2358,7 @@ void main()
     // barrier is used between the dispatch calls.
     for (uint32_t i = 0; i < 4; ++i)
     {
-        glBindBufferBase(GL_SHADER_STORAGE_BUFFER, 0, ssboIn[i]);
+        glBindBufferBase(GL_SHADER_STORAGE_BUFFER, 0, ANGLE_UNSAFE_TODO(ssboIn[i]));
         glDispatchCompute(1, 1, 1);
     }
 
@@ -2373,7 +2371,7 @@ void main()
     GLuint expectedOutput[4] = {0xFF000000, 0x00FF0000, 0x0000FF00, 0x000000FF};
     for (uint32_t i = 0; i < 4; i++)
     {
-        EXPECT_EQ(actualOutput[i], expectedOutput[i]) << "Failed at index " << i;
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(actualOutput[i], expectedOutput[i])) << "Failed at index " << i;
     }
 }
 
@@ -2830,7 +2828,7 @@ void main()
 
     for (int i = 0; i < kWidth * kHeight * 4; i++)
     {
-        EXPECT_EQ(data[i], outputValues[i]);
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(data[i], outputValues[i]));
     }
 }
 
@@ -3395,7 +3393,7 @@ void main()
 
     for (int i = 0; i < kWidth * kHeight; i++)
     {
-        EXPECT_EQ(expectedValue, outputValues[i]) << " index " << i;
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(expectedValue, outputValues[i])) << " index " << i;
     }
 }
 
@@ -3434,7 +3432,7 @@ void main()
     {
         for (unsigned int x = 0; x < kWidth; ++x)
         {
-            texels[y][x] = x + y * kWidth;
+            ANGLE_UNSAFE_TODO(texels[y][x]) = x + y * kWidth;
         }
     }
     glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
@@ -3468,7 +3466,7 @@ void main()
     EXPECT_GL_NO_ERROR();
     for (unsigned int idx = 0; idx < kWidth * kHeight; idx++)
     {
-        EXPECT_EQ(idx + 2, *(ptr1 + idx * kArrayStride / 4));
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(idx + 2, *(ptr1 + idx * kArrayStride / 4)));
     }
     glUnmapBuffer(GL_SHADER_STORAGE_BUFFER);
     glUniform1ui(glGetUniformLocation(program, "factor"), 3);
@@ -3479,7 +3477,7 @@ void main()
     EXPECT_GL_NO_ERROR();
     for (unsigned int idx = 0; idx < kWidth * kHeight; idx++)
     {
-        EXPECT_EQ(idx + 3, *(ptr2 + idx * kArrayStride / 4));
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(idx + 3, *(ptr2 + idx * kArrayStride / 4)));
     }
 }
 
@@ -3539,8 +3537,8 @@ void main()
 
     for (int i = 0; i < kWidth2 * kHeight2; i++)
     {
-        EXPECT_EQ(expectedValue[i], outputValues[i]);
-        EXPECT_EQ(expectedValue[i + 1], outputValues[i + 1]);
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(expectedValue[i], outputValues[i]));
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(expectedValue[i + 1], outputValues[i + 1]));
     }
 }
 
@@ -4084,9 +4082,9 @@ void main()
         GL_SHADER_STORAGE_BUFFER, 0, initialData.size() * sizeof(GLfloat), GL_MAP_READ_BIT));
     angle::Vector4 expected = textureData.toNormalizedVector();
     EXPECT_NEAR(expected[0], ptr[0], 0.001);
-    EXPECT_NEAR(expected[1], ptr[1], 0.001);
-    EXPECT_NEAR(expected[2], ptr[2], 0.001);
-    EXPECT_NEAR(expected[3], ptr[3], 0.001);
+    ANGLE_UNSAFE_TODO(EXPECT_NEAR(expected[1], ptr[1], 0.001));
+    ANGLE_UNSAFE_TODO(EXPECT_NEAR(expected[2], ptr[2], 0.001));
+    ANGLE_UNSAFE_TODO(EXPECT_NEAR(expected[3], ptr[3], 0.001));
     EXPECT_GL_NO_ERROR();
 }
 
@@ -4149,8 +4147,8 @@ void main(void)
     const GLuint *ptr = reinterpret_cast<const GLuint *>(
         glMapBufferRange(GL_SHADER_STORAGE_BUFFER, 0, 3 * kBytesPerComponent, GL_MAP_READ_BIT));
     EXPECT_EQ(2u, ptr[0]);
-    EXPECT_EQ(2u, ptr[1]);
-    EXPECT_EQ(3u, ptr[2]);
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(2u, ptr[1]));
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(3u, ptr[2]));
 
     glUnmapBuffer(GL_SHADER_STORAGE_BUFFER);
 }
@@ -4248,10 +4246,10 @@ void main(void) {
     unsigned char *data = new unsigned char[4 * getWindowWidth() * getWindowHeight()];
     for (int i = 0; i < getWindowWidth() * getWindowHeight(); i++)
     {
-        data[i * 4]     = 0xff;
-        data[i * 4 + 1] = 0;
-        data[i * 4 + 2] = 0;
-        data[i * 4 + 3] = 0xff;
+        ANGLE_UNSAFE_TODO(data[i * 4])     = 0xff;
+        ANGLE_UNSAFE_TODO(data[i * 4 + 1]) = 0;
+        ANGLE_UNSAFE_TODO(data[i * 4 + 2]) = 0;
+        ANGLE_UNSAFE_TODO(data[i * 4 + 3]) = 0xff;
     }
     GLTexture texture;
     glBindTexture(GL_TEXTURE_2D, texture);
@@ -4261,10 +4259,10 @@ void main(void) {
                     GL_UNSIGNED_BYTE, data);
     for (int i = 0; i < getWindowWidth() * getWindowHeight(); i++)
     {
-        data[i * 4]     = 0;
-        data[i * 4 + 1] = 0xff;
-        data[i * 4 + 2] = 0;
-        data[i * 4 + 3] = 0xff;
+        ANGLE_UNSAFE_TODO(data[i * 4])     = 0;
+        ANGLE_UNSAFE_TODO(data[i * 4 + 1]) = 0xff;
+        ANGLE_UNSAFE_TODO(data[i * 4 + 2]) = 0;
+        ANGLE_UNSAFE_TODO(data[i * 4 + 3]) = 0xff;
     }
     // Clear the texture level 1 to Green.
     glTexSubImage2D(GL_TEXTURE_2D, 1, 0, 0, getWindowWidth() / 2, getWindowHeight() / 2, GL_RGBA,
@@ -5051,14 +5049,14 @@ void main()
     };
 
     coherentMapped[0] = kCoherentExpectedData[0] - 1;
-    coherentMapped[1] = kCoherentExpectedData[1] - 1;
-    coherentMapped[2] = kCoherentExpectedData[2] - 1;
-    coherentMapped[3] = kCoherentExpectedData[3] - 1;
+    ANGLE_UNSAFE_TODO(coherentMapped[1]) = kCoherentExpectedData[1] - 1;
+    ANGLE_UNSAFE_TODO(coherentMapped[2]) = kCoherentExpectedData[2] - 1;
+    ANGLE_UNSAFE_TODO(coherentMapped[3]) = kCoherentExpectedData[3] - 1;
 
     nonCoherentMapped[0] = kNonCoherentExpectedData[0] - 1;
-    nonCoherentMapped[1] = kNonCoherentExpectedData[1] - 1;
-    nonCoherentMapped[2] = kNonCoherentExpectedData[2] - 1;
-    nonCoherentMapped[3] = kNonCoherentExpectedData[3] - 1;
+    ANGLE_UNSAFE_TODO(nonCoherentMapped[1]) = kNonCoherentExpectedData[1] - 1;
+    ANGLE_UNSAFE_TODO(nonCoherentMapped[2]) = kNonCoherentExpectedData[2] - 1;
+    ANGLE_UNSAFE_TODO(nonCoherentMapped[3]) = kNonCoherentExpectedData[3] - 1;
 
     // Test coherent write
     glBindBufferBase(GL_SHADER_STORAGE_BUFFER, 0, coherentBuffer);
@@ -5067,9 +5065,9 @@ void main()
 
     glFinish();
     EXPECT_EQ(coherentMapped[0], kCoherentExpectedData[0]);
-    EXPECT_EQ(coherentMapped[1], kCoherentExpectedData[1]);
-    EXPECT_EQ(coherentMapped[2], kCoherentExpectedData[2]);
-    EXPECT_EQ(coherentMapped[3], kCoherentExpectedData[3]);
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(coherentMapped[1], kCoherentExpectedData[1]));
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(coherentMapped[2], kCoherentExpectedData[2]));
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(coherentMapped[3], kCoherentExpectedData[3]));
 
     // Test non-coherent write
     glBindBufferBase(GL_SHADER_STORAGE_BUFFER, 0, nonCoherentBuffer);
@@ -5080,9 +5078,9 @@ void main()
 
     glFinish();
     EXPECT_EQ(nonCoherentMapped[0], kNonCoherentExpectedData[0]);
-    EXPECT_EQ(nonCoherentMapped[1], kNonCoherentExpectedData[1]);
-    EXPECT_EQ(nonCoherentMapped[2], kNonCoherentExpectedData[2]);
-    EXPECT_EQ(nonCoherentMapped[3], kNonCoherentExpectedData[3]);
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(nonCoherentMapped[1], kNonCoherentExpectedData[1]));
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(nonCoherentMapped[2], kNonCoherentExpectedData[2]));
+    ANGLE_UNSAFE_TODO(EXPECT_EQ(nonCoherentMapped[3], kNonCoherentExpectedData[3]));
 
     glBindBuffer(GL_SHADER_STORAGE_BUFFER, coherentBuffer);
     glUnmapBuffer(GL_SHADER_STORAGE_BUFFER);
@@ -5140,7 +5138,7 @@ void main()
     constexpr std::array<float, 4> kMapData = {0.0, 0.0, 1.0, 1.0};
     void *mappedBuffer =
         glMapBufferRange(GL_TEXTURE_BUFFER, 0, sizeof(GLuint) * 3, GL_MAP_WRITE_BIT);
-    memcpy(mappedBuffer, kMapData.data(), sizeof(kMapData));
+    ANGLE_UNSAFE_TODO(memcpy(mappedBuffer, kMapData.data(), sizeof(kMapData)));
     glUnmapBuffer(GL_TEXTURE_BUFFER);
 
     glFinish();
@@ -5148,7 +5146,7 @@ void main()
     // Read back and verify buffer data.
     std::array<float, 4> bufferData = {0};
     mappedBuffer = glMapBufferRange(GL_TEXTURE_BUFFER, 0, sizeof(GLuint) * 3, GL_MAP_READ_BIT);
-    memcpy(bufferData.data(), mappedBuffer, sizeof(bufferData));
+    ANGLE_UNSAFE_TODO(memcpy(bufferData.data(), mappedBuffer, sizeof(bufferData)));
     glUnmapBuffer(GL_TEXTURE_BUFFER);
 
     EXPECT_EQ(bufferData[0], kMapData[0]);
@@ -5267,21 +5265,23 @@ void main()
 
         const GLfloat *ptr0 = reinterpret_cast<const GLfloat *>(mappedBuffer);
         EXPECT_EQ(ptr0[0], kComputeShaderData1[0]);
-        EXPECT_EQ(ptr0[1], kComputeShaderData1[1]);
-        EXPECT_EQ(ptr0[2], kComputeShaderData1[2]);
-        EXPECT_EQ(ptr0[3], kComputeShaderData1[3]);
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(ptr0[1], kComputeShaderData1[1]));
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(ptr0[2], kComputeShaderData1[2]));
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(ptr0[3], kComputeShaderData1[3]));
 
-        const GLuint *ptr1 = reinterpret_cast<const GLuint *>(mappedBuffer + kOffset1);
+        const GLuint *ptr1 =
+            reinterpret_cast<const GLuint *>(ANGLE_UNSAFE_TODO(mappedBuffer + kOffset1));
         for (unsigned int idx = 0; idx < kMiddlePaddingSize / sizeof(unsigned int); idx++)
         {
-            EXPECT_EQ(ptr1[idx], kMiddlePaddingValue);
+            ANGLE_UNSAFE_TODO(EXPECT_EQ(ptr1[idx], kMiddlePaddingValue));
         }
 
-        const GLfloat *ptr2 = reinterpret_cast<const GLfloat *>(mappedBuffer + kOffset2);
+        const GLfloat *ptr2 =
+            reinterpret_cast<const GLfloat *>(ANGLE_UNSAFE_TODO(mappedBuffer + kOffset2));
         EXPECT_EQ(ptr2[0], kComputeShaderData2[0]);
-        EXPECT_EQ(ptr2[1], kComputeShaderData2[1]);
-        EXPECT_EQ(ptr2[2], kComputeShaderData2[2]);
-        EXPECT_EQ(ptr2[3], kComputeShaderData2[3]);
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(ptr2[1], kComputeShaderData2[1]));
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(ptr2[2], kComputeShaderData2[2]));
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(ptr2[3], kComputeShaderData2[3]));
 
         glUnmapBuffer(GL_TEXTURE_BUFFER);
         EXPECT_GL_NO_ERROR();
@@ -5377,7 +5377,7 @@ void main()
     EXPECT_GL_NO_ERROR();
     for (unsigned int idx = 0; idx < 4; idx++)
     {
-        EXPECT_EQ(1.0, *(ptr + idx));
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(1.0, *(ptr + idx)));
     }
 
     // Step3: use the first program sample texture again
@@ -5478,7 +5478,7 @@ void main()
     EXPECT_GL_NO_ERROR();
     for (unsigned int idx = 0; idx < 4; idx++)
     {
-        EXPECT_EQ(1.0, *(ptr + idx));
+        ANGLE_UNSAFE_TODO(EXPECT_EQ(1.0, *(ptr + idx)));
     }
 }
 
@@ -5593,7 +5593,7 @@ TEST_P(ComputeShaderTest, SSBOAliasOverWrite)
     void *mappedResults =
         glMapBufferRange(GL_SHADER_STORAGE_BUFFER, 0, outputBufferSizeInBytes, GL_MAP_READ_BIT);
     std::vector<int32_t> results(outputBufferElementsCount);
-    memcpy(results.data(), mappedResults, outputBufferSizeInBytes);
+    ANGLE_UNSAFE_TODO(memcpy(results.data(), mappedResults, outputBufferSizeInBytes));
     glUnmapBuffer(GL_SHADER_STORAGE_BUFFER);
     ASSERT_GL_NO_ERROR();
 
@@ -5653,7 +5653,7 @@ TEST_P(ComputeShaderTest, AtomicOpPreviousValueAssignedToSSBO)
     void *mappedResults =
         glMapBufferRange(GL_SHADER_STORAGE_BUFFER, 0, outputBufferSizeInBytes, GL_MAP_READ_BIT);
     std::vector<int32_t> results(outputBufferElementsCount);
-    memcpy(results.data(), mappedResults, outputBufferSizeInBytes);
+    ANGLE_UNSAFE_TODO(memcpy(results.data(), mappedResults, outputBufferSizeInBytes));
     glUnmapBuffer(GL_SHADER_STORAGE_BUFFER);
     ASSERT_GL_NO_ERROR();
 
