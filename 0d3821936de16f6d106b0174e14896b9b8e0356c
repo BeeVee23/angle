@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60503be3_b5bd412e",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-15T14:35:46Z",
+      "side": 0,
+      "message": "Some more suppressions from recent flakiness can be found here: https://chromium-review.git.corp.google.com/c/angle/angle/+/7940751",
+      "revId": "0d3821936de16f6d106b0174e14896b9b8e0356c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
