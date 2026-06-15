@@ -52,6 +52,24 @@
       "parentUuid": "243604fa_e34017c0",
       "revId": "d8138fecb4b7b6e8065f6ebe4a9b37ba751383a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18d712c6_63246c0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2026-06-15T17:26:25Z",
+      "side": 1,
+      "message": "Merge conflicts were making it annoying to try and rebase https://crrev.com/c/7910942 on top of https://crrev.com/c/7940751, so I just grabbed them both (and gave them new Change-Ids to avoid ownership changes) here:\n\nhttps://chromium-review.git.corp.google.com/c/angle/angle/+/7944444\n\nIf this passes CQ, I think landing Shabi\u0027s CL is the right way forward, and then I can (hopefully, finally) land mine next.",
+      "parentUuid": "9e18af58_1255e451",
+      "revId": "d8138fecb4b7b6e8065f6ebe4a9b37ba751383a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
