@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a6b346f_0d1720cf",
+        "filename": "src/libANGLE/validationES2.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-06-15T22:31:38Z",
+      "side": 1,
+      "message": "Added the original table reference from ES2 spec + some extensions that add to the accepted combinations.",
+      "parentUuid": "c9412eec_b79df47b",
+      "revId": "a78306fcf3e8dd1ed9c53fa75558ed0093f8234d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef4b83e6_411c48eb",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-06-15T14:09:11Z",
       "side": 1,
       "message": "This looks a lot like you could have passed `texture-\u003egetFormat(target, level).info` here and check `format` and `type` against `info.format` and `info.type` perhaps with a few exceptions like `GL_RGB565_OES` (with a comment about why the exception exists).\n\nI\u0027m also surprised that logic like this doesn\u0027t already exist somewhere?",
+      "revId": "a78306fcf3e8dd1ed9c53fa75558ed0093f8234d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a213f52a_197e2842",
+        "filename": "src/libANGLE/validationES2.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-06-15T22:31:38Z",
+      "side": 1,
+      "message": "Thanks! Updated.\n\nI was unable to find the logic for `glTexSubImage*()` calls for ES2. (ES3 uses `ValidES3FormatCombination()`, which is autogen at the moment.)",
+      "parentUuid": "ef4b83e6_411c48eb",
       "revId": "a78306fcf3e8dd1ed9c53fa75558ed0093f8234d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
