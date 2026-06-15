@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc449172_d6ffeebd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-06-15T23:47:51Z",
+      "side": 1,
+      "message": "Please add the prefix `IR Validation: ` in the commit message header:\n\n```\nIR Validation: add pointer validation for certain instructions\n```",
+      "revId": "b3444f41365785d4bb505193d92f431544118392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27702838_8d4dfd74",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-06-15T23:47:51Z",
+      "side": 1,
+      "message": "Please update the Bug id to the IR implementation Bug:\n\nBug: angleproject:349994211",
+      "revId": "b3444f41365785d4bb505193d92f431544118392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4fb6405c_c4ae5f26",
