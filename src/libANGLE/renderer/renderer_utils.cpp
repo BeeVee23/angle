@@ -7,11 +7,8 @@
 //   Helper methods pertaining to most or all back-ends.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include "libANGLE/renderer/renderer_utils.h"
+#include "common/unsafe_buffers.h"
 
 #include "common/base/anglebase/numerics/checked_math.h"
 #include "common/string_utils.h"
@@ -291,11 +288,12 @@ void ExpandMatrix(T *target, const GLfloat *value, const bool isFloat16)
                 int srcIndex = GetFlattenedIndex<colsSrc, rowsSrc, IsSrcColumnMajor>(c, r);
                 int dstIndex = GetFlattenedIndex<colsDst, rowsDst, IsDstColumnMajor>(c, r);
 
-                staging[dstIndex] = static_cast<T>(value[srcIndex]);
+                ANGLE_UNSAFE_TODO(staging[dstIndex]) =
+                    static_cast<T>(ANGLE_UNSAFE_TODO(value[srcIndex]));
             }
         }
 
-        memcpy(target, staging, kDstFlatSize * sizeof(T));
+        ANGLE_UNSAFE_TODO(memcpy(target, staging, kDstFlatSize * sizeof(T)));
         return;
     }
 
@@ -319,9 +317,10 @@ void ExpandMatrix(T *target, const GLfloat *value, const bool isFloat16)
                 int srcIndex = GetFlattenedIndex<colsSrc, rowsSrc, IsSrcColumnMajor>(c, r);
                 int dstIndex = GetFlattenedIndex<colsDst, rowsDst, IsDstColumnMajor>(0, r);
                 ASSERT(dstIndex < kSrcMatrixColSize);
-                staging[dstIndex] = gl::float32ToFloat16(value[srcIndex]);
+                ANGLE_UNSAFE_TODO(staging[dstIndex]) =
+                    gl::float32ToFloat16(ANGLE_UNSAFE_TODO(value[srcIndex]));
             }
-            memcpy(target, staging, kSrcMatrixColSize * sizeof(GLshort));
+            ANGLE_UNSAFE_TODO(memcpy(target, staging, kSrcMatrixColSize * sizeof(GLshort)));
             // If it is not the last column, set the remaining of the current column to 0, so
             // that shader is not accessing uninitialized memory.
             // If it is the last column, don't touch the remaining of the current column.
@@ -337,10 +336,10 @@ void ExpandMatrix(T *target, const GLfloat *value, const bool isFloat16)
                 size_t remainingColumnSize =
                     kDstMatrixComponentSize * sizeof(GLfloat) - kSrcMatrixColSize * sizeof(GLshort);
                 GLshort *remainingColumnStartPos =
-                    reinterpret_cast<GLshort *>(target) + kSrcMatrixColSize;
-                memset(remainingColumnStartPos, 0, remainingColumnSize);
+                    ANGLE_UNSAFE_TODO(reinterpret_cast<GLshort *>(target) + kSrcMatrixColSize);
+                ANGLE_UNSAFE_TODO(memset(remainingColumnStartPos, 0, remainingColumnSize));
             }
-            target += kDstMatrixComponentSize;
+            ANGLE_UNSAFE_TODO(target += kDstMatrixComponentSize);
         }
     }
     else
@@ -356,9 +355,10 @@ void ExpandMatrix(T *target, const GLfloat *value, const bool isFloat16)
                 int srcIndex = GetFlattenedIndex<colsSrc, rowsSrc, IsSrcColumnMajor>(c, r);
                 int dstIndex = GetFlattenedIndex<colsDst, rowsDst, IsDstColumnMajor>(0, r);
                 ASSERT(dstIndex < kSrcMatrixRowSize);
-                staging[dstIndex] = gl::float32ToFloat16(value[srcIndex]);
+                ANGLE_UNSAFE_TODO(staging[dstIndex]) =
+                    gl::float32ToFloat16(ANGLE_UNSAFE_TODO(value[srcIndex]));
             }
-            memcpy(target, staging, kSrcMatrixRowSize * sizeof(GLshort));
+            ANGLE_UNSAFE_TODO(memcpy(target, staging, kSrcMatrixRowSize * sizeof(GLshort)));
             // If it is not the last row, set the remaining of the current row to 0, so
             // that shader is not accessing uninitialized memory.
             // If it is the last row, don't touch the remaining of the current row. Because
@@ -374,10 +374,10 @@ void ExpandMatrix(T *target, const GLfloat *value, const bool isFloat16)
                 size_t remainingRowSize =
                     kDstMatrixComponentSize * sizeof(GLfloat) - kSrcMatrixRowSize * sizeof(GLshort);
                 GLshort *remainingRowStartPos =
-                    reinterpret_cast<GLshort *>(target) + kSrcMatrixRowSize;
-                memset(remainingRowStartPos, 0, remainingRowSize);
+                    ANGLE_UNSAFE_TODO(reinterpret_cast<GLshort *>(target) + kSrcMatrixRowSize);
+                ANGLE_UNSAFE_TODO(memset(remainingRowStartPos, 0, remainingRowSize));
             }
-            target += kDstMatrixComponentSize;
+            ANGLE_UNSAFE_TODO(target += kDstMatrixComponentSize);
         }
     }
 }
@@ -400,15 +400,15 @@ void SetFloatUniformMatrix(unsigned int arrayElementOffset,
 
     const unsigned int targetMatrixStride = colsDst * rowsDst;
     GLfloat *target                       = reinterpret_cast<GLfloat *>(
-        targetData + arrayElementOffset * sizeof(GLfloat) * targetMatrixStride);
+        ANGLE_UNSAFE_TODO(targetData + arrayElementOffset * sizeof(GLfloat)) * targetMatrixStride);
 
     for (unsigned int i = 0; i < count; i++)
     {
         ExpandMatrix<GLfloat, IsSrcColumMajor, colsSrc, rowsSrc, IsDstColumnMajor, colsDst,
                      rowsDst>(target, value, isFloat16);
 
-        target += targetMatrixStride;
-        value += colsSrc * rowsSrc;
+        ANGLE_UNSAFE_TODO(target += targetMatrixStride);
+        ANGLE_UNSAFE_TODO(value += colsSrc * rowsSrc);
     }
 }
 
@@ -423,9 +423,9 @@ void SetFloatUniformMatrixFast(unsigned int arrayElementOffset,
         std::min(elementCount - arrayElementOffset, static_cast<unsigned int>(countIn));
 
     const uint8_t *valueData = reinterpret_cast<const uint8_t *>(value);
-    targetData               = targetData + arrayElementOffset * matrixSize;
+    targetData               = ANGLE_UNSAFE_TODO(targetData + arrayElementOffset * matrixSize);
 
-    memcpy(targetData, valueData, matrixSize * count);
+    ANGLE_UNSAFE_TODO(memcpy(targetData, valueData, matrixSize * count));
 }
 }  // anonymous namespace
 
@@ -517,7 +517,7 @@ void PackPixels(const PackPixelsParams &params,
                 const uint8_t *sourceIn,
                 uint8_t *destWithoutOffset)
 {
-    uint8_t *destWithOffset = destWithoutOffset + params.offset;
+    uint8_t *destWithOffset = ANGLE_UNSAFE_TODO(destWithoutOffset + params.offset);
 
     const uint8_t *source = sourceIn;
     int inputPitch        = inputPitchIn;
@@ -538,7 +538,7 @@ void PackPixels(const PackPixelsParams &params,
             {
                 // The source image is y-flipped, which means we start at the last row, and each
                 // source row is BEFORE the previous row.
-                source += inputPitchIn * (params.area.height - 1);
+                ANGLE_UNSAFE_TODO(source += inputPitchIn * (params.area.height - 1));
                 inputPitch = -inputPitch;
                 yAxisPitch = -inputPitchIn;
             }
@@ -566,7 +566,7 @@ void PackPixels(const PackPixelsParams &params,
             // x-axis) is sourceFormat.pixelBytes BEFORE the previous pixel.
             xAxisPitch = -static_cast<int>(sourceFormat.pixelBytes);
             yAxisPitch = inputPitchIn;
-            source += sourceFormat.pixelBytes * (params.area.width - 1);
+            ANGLE_UNSAFE_TODO(source += sourceFormat.pixelBytes * (params.area.width - 1));
             break;
         case SurfaceRotation::Rotated270Degrees:
             // The source image is rotated 270 degrees counter-clockwise (or 90 degrees clockwise).
@@ -579,8 +579,8 @@ void PackPixels(const PackPixelsParams &params,
             yAxisPitch = -static_cast<int>(sourceFormat.pixelBytes);
             destWidth  = params.area.height;
             destHeight = params.area.width;
-            source += inputPitch * (params.area.height - 1) +
-                      sourceFormat.pixelBytes * (params.area.width - 1);
+            ANGLE_UNSAFE_TODO(source += inputPitch * (params.area.height - 1)) +
+                sourceFormat.pixelBytes *(params.area.width - 1);
             break;
         default:
             UNREACHABLE();
@@ -592,8 +592,9 @@ void PackPixels(const PackPixelsParams &params,
         // Direct copy possible
         for (int y = 0; y < params.area.height; ++y)
         {
-            memcpy(destWithOffset + y * params.outputPitch, source + y * inputPitch,
-                   params.area.width * sourceFormat.pixelBytes);
+            ANGLE_UNSAFE_TODO(memcpy(destWithOffset + y * params.outputPitch,
+                                     source + y * inputPitch,
+                                     params.area.width * sourceFormat.pixelBytes));
         }
         return;
     }
@@ -625,9 +626,9 @@ void PackPixels(const PackPixelsParams &params,
     {
         for (int x = 0; x < destWidth; ++x)
         {
-            uint8_t *dest =
-                destWithOffset + y * params.outputPitch + x * params.destFormat->pixelBytes;
-            const uint8_t *src = source + y * yAxisPitch + x * xAxisPitch;
+            uint8_t *dest      = ANGLE_UNSAFE_TODO(destWithOffset + y * params.outputPitch +
+                                                   x * params.destFormat->pixelBytes);
+            const uint8_t *src = ANGLE_UNSAFE_TODO(source + y * yAxisPitch + x * xAxisPitch);
 
             // readFunc and writeFunc will be using the same type of color, CopyTexImage
             // will not allow the copy otherwise.
@@ -675,14 +676,14 @@ const FastCopyFunctionMap::Entry *getEntry(const FastCopyFunctionMap::Entry *ent
                                            size_t numEntries,
                                            angle::FormatID formatID)
 {
-    const FastCopyFunctionMap::Entry *end = entry + numEntries;
+    const FastCopyFunctionMap::Entry *end = ANGLE_UNSAFE_TODO(entry + numEntries);
     while (entry != end)
     {
         if (entry->formatID == formatID)
         {
             return entry;
         }
-        ++entry;
+        ANGLE_UNSAFE_TODO(++entry);
     }
 
     return nullptr;
@@ -770,8 +771,8 @@ void CopyImageCHROMIUM(const uint8_t *sourceData,
         {
             for (size_t x = 0; x < width; x++)
             {
-                const uint8_t *sourcePixelData =
-                    sourceData + y * sourceRowPitch + x * sourcePixelBytes + z * sourceDepthPitch;
+                const uint8_t *sourcePixelData = ANGLE_UNSAFE_TODO(
+                    sourceData + y * sourceRowPitch + x * sourcePixelBytes + z * sourceDepthPitch);
 
                 gl::ColorF sourceColor;
                 pixelReadFunction(sourcePixelData, reinterpret_cast<uint8_t *>(&sourceColor));
@@ -790,8 +791,8 @@ void CopyImageCHROMIUM(const uint8_t *sourceData,
                     destY += y;
                 }
 
-                uint8_t *destPixelData =
-                    destData + destY * destRowPitch + x * destPixelBytes + z * destDepthPitch;
+                uint8_t *destPixelData = ANGLE_UNSAFE_TODO(destData + destY * destRowPitch +
+                                                           x * destPixelBytes + z * destDepthPitch);
                 writeFunction(sourceColor, pixelWriteFunction, destPixelData);
             }
         }
@@ -899,10 +900,14 @@ angle::Result IncompleteTextureSet::getIncompleteTexture(
         GLubyte incompleteCubeArrayPixels[kCubeMapArraySize][4];
         for (int i = 0; i < kCubeMapArraySize; ++i)
         {
-            incompleteCubeArrayPixels[i][0] = incompleteTextureParam.clearColor[0];
-            incompleteCubeArrayPixels[i][1] = incompleteTextureParam.clearColor[1];
-            incompleteCubeArrayPixels[i][2] = incompleteTextureParam.clearColor[2];
-            incompleteCubeArrayPixels[i][3] = incompleteTextureParam.clearColor[3];
+            ANGLE_UNSAFE_TODO(incompleteCubeArrayPixels[i])
+            [0] = incompleteTextureParam.clearColor[0];
+            ANGLE_UNSAFE_TODO(incompleteCubeArrayPixels[i])
+            [1] = incompleteTextureParam.clearColor[1];
+            ANGLE_UNSAFE_TODO(incompleteCubeArrayPixels[i])
+            [2] = incompleteTextureParam.clearColor[2];
+            ANGLE_UNSAFE_TODO(incompleteCubeArrayPixels[i])
+            [3] = incompleteTextureParam.clearColor[3];
         }
 
         ANGLE_TRY(t->setSubImage(mutableContext, unpack, nullptr,
@@ -1169,19 +1174,19 @@ void GetMatrixUniform(GLenum type,
                     transpose ? (sourceRow * kInputStride + col) : (col * kInputStride + sourceRow);
                 // Copy the two packed 16-bit float values from the source.
                 GLshort packedValues[2];
-                memcpy(packedValues, &source[sourceIndex], sizeof(packedValues));
+                ANGLE_UNSAFE_TODO(memcpy(packedValues, &source[sourceIndex], sizeof(packedValues)));
 
                 // Unpack and write the first value
                 // The destination is always treated as column-major.
                 size_t destIndex   = col * rows + outputRow;
-                dataOut[destIndex] = gl::float16ToFloat32(packedValues[0]);
+                ANGLE_UNSAFE_TODO(dataOut[destIndex]) = gl::float16ToFloat32(packedValues[0]);
                 outputRow++;
 
                 // Unpack and write the second value (if it fits in the destination)
                 if (outputRow < rows)
                 {
                     destIndex          = col * rows + outputRow;
-                    dataOut[destIndex] = gl::float16ToFloat32(packedValues[1]);
+                    ANGLE_UNSAFE_TODO(dataOut[destIndex]) = gl::float16ToFloat32(packedValues[1]);
                     outputRow++;
                 }
             }
@@ -1193,9 +1198,9 @@ void GetMatrixUniform(GLenum type,
         {
             for (GLint row = 0; row < rows; ++row)
             {
-                GLfloat *outptr = dataOut + ((col * rows) + row);
-                const GLfloat *inptr =
-                    transpose ? source + ((row * 4) + col) : source + ((col * 4) + row);
+                GLfloat *outptr      = ANGLE_UNSAFE_TODO(dataOut + ((col * rows) + row));
+                const GLfloat *inptr = transpose ? ANGLE_UNSAFE_TODO(source + ((row * 4) + col))
+                                                 : ANGLE_UNSAFE_TODO(source + ((col * 4) + row));
                 *outptr = *inptr;
             }
         }
@@ -1225,16 +1230,17 @@ ANGLE_NOINLINE void UpdateBufferWithLayoutStrided(GLsizei count,
                                                   angle::MemoryBuffer *uniformData)
 {
     const int elementSize = sizeof(T) * componentCount;
-    uint8_t *dst          = uniformData->data() + layoutInfo.offset;
+    uint8_t *dst          = ANGLE_UNSAFE_TODO(uniformData->data() + layoutInfo.offset);
     int maxIndex          = arrayIndex + count;
     for (int writeIndex = arrayIndex, readIndex = 0; writeIndex < maxIndex;
          writeIndex++, readIndex++)
     {
         const int arrayOffset = writeIndex * layoutInfo.arrayStride;
-        uint8_t *writePtr     = dst + arrayOffset;
-        const T *readPtr      = v + (readIndex * componentCount);
-        ASSERT(writePtr + elementSize <= uniformData->data() + uniformData->size());
-        memcpy(writePtr, readPtr, elementSize);
+        uint8_t *writePtr     = ANGLE_UNSAFE_TODO(dst + arrayOffset);
+        const T *readPtr      = ANGLE_UNSAFE_TODO(v + (readIndex * componentCount));
+        ANGLE_UNSAFE_TODO(
+            ASSERT(writePtr + elementSize <= uniformData->data() + uniformData->size()));
+        ANGLE_UNSAFE_TODO(memcpy(writePtr, readPtr, elementSize));
     }
 }
 
@@ -1247,14 +1253,15 @@ ANGLE_INLINE void UpdateBufferWithLayout(GLsizei count,
                                          angle::MemoryBuffer *uniformData)
 {
     const int elementSize = sizeof(T) * componentCount;
-    uint8_t *dst = uniformData->data() + layoutInfo.offset;
+    uint8_t *dst          = ANGLE_UNSAFE_TODO(uniformData->data() + layoutInfo.offset);
     if (ANGLE_LIKELY(layoutInfo.arrayStride == 0) ||
         ANGLE_LIKELY(layoutInfo.arrayStride == elementSize))
     {
         uint32_t arrayOffset = arrayIndex * layoutInfo.arrayStride;
-        uint8_t *writePtr    = dst + arrayOffset;
-        ASSERT(writePtr + (elementSize * count) <= uniformData->data() + uniformData->size());
-        memcpy(writePtr, v, elementSize * count);
+        uint8_t *writePtr    = ANGLE_UNSAFE_TODO(dst + arrayOffset);
+        ANGLE_UNSAFE_TODO(
+            ASSERT(writePtr + (elementSize * count) <= uniformData->data() + uniformData->size()));
+        ANGLE_UNSAFE_TODO(memcpy(writePtr, v, elementSize * count));
     }
     else
     {
@@ -1275,8 +1282,8 @@ void ReadFromBufferWithLayout(int componentCount,
     ASSERT(layoutInfo.offset != -1);
 
     const int elementSize = sizeof(T) * componentCount;
-    const uint8_t *source  = uniformData->data() + layoutInfo.offset;
-    const uint8_t *readPtr = source + arrayIndex * layoutInfo.arrayStride;
+    const uint8_t *source  = ANGLE_UNSAFE_TODO(uniformData->data() + layoutInfo.offset);
+    const uint8_t *readPtr = ANGLE_UNSAFE_TODO(source + arrayIndex * layoutInfo.arrayStride);
     // Special case when the expected data read back is GLfloat, it is possible we need to
     // transform the data in memory from GLshort to GLfloat.
     if constexpr (std::is_same<T, GLfloat>::value)
@@ -1290,14 +1297,15 @@ void ReadFromBufferWithLayout(int componentCount,
             const GLshort *transformedValues = reinterpret_cast<const GLshort *>(readPtr);
             for (size_t index = 0; index < static_cast<size_t>(componentCount); ++index)
             {
-                dst[index] = gl::float16ToFloat32(transformedValues[index]);
+                ANGLE_UNSAFE_TODO(dst[index]) =
+                    gl::float16ToFloat32(ANGLE_UNSAFE_TODO(transformedValues[index]));
             }
             // skip the generic case below
             return;
         }
     }
     // Generic case where no data transform is needed
-    memcpy(dst, readPtr, elementSize);
+    ANGLE_UNSAFE_TODO(memcpy(dst, readPtr, elementSize));
 }
 
 template <typename T>
@@ -1332,12 +1340,14 @@ ANGLE_NOINLINE void SetUniformAsBool(const gl::ProgramExecutable *executable,
         for (GLint i = 0; i < count; i++)
         {
             GLint elementOffset = i * layoutInfo.arrayStride + initialArrayOffset;
-            GLint *dst = reinterpret_cast<GLint *>(uniformBlock.uniformData.data() + elementOffset);
-            const T *source = v + i * componentCount;
+            GLint *dst          = reinterpret_cast<GLint *>(
+                ANGLE_UNSAFE_TODO(uniformBlock.uniformData.data() + elementOffset));
+            const T *source = ANGLE_UNSAFE_TODO(v + i * componentCount);
 
             for (int c = 0; c < componentCount; c++)
             {
-                dst[c] = (source[c] == static_cast<T>(0)) ? GL_FALSE : GL_TRUE;
+                ANGLE_UNSAFE_TODO(dst[c]) =
+                    (ANGLE_UNSAFE_TODO(source[c]) == static_cast<T>(0)) ? GL_FALSE : GL_TRUE;
             }
         }
 
@@ -1380,28 +1390,31 @@ void SetUniform(const gl::ProgramExecutable *executable,
                     }
 
                     const int elementSize = sizeof(GLshort) * componentCount;
-                    uint8_t *dst          = uniformBlock.uniformData.data() + layoutInfo.offset;
+                    uint8_t *dst =
+                        ANGLE_UNSAFE_TODO(uniformBlock.uniformData.data() + layoutInfo.offset);
                     int maxIndex          = locationInfo.arrayIndex + count;
                     for (int writeIndex = locationInfo.arrayIndex, readIndex = 0;
                          writeIndex < maxIndex; writeIndex++, readIndex++)
                     {
                         const int arrayOffset = writeIndex * layoutInfo.arrayStride;
-                        uint8_t *writePtr     = dst + arrayOffset;
+                        uint8_t *writePtr     = ANGLE_UNSAFE_TODO(dst + arrayOffset);
                         // check that writePtr is aligned to 2 bytes (size of GLshort)
                         ASSERT(reinterpret_cast<uintptr_t>(writePtr) % 2 == 0);
-                        const GLfloat *readPtr = v + (readIndex * componentCount);
+                        const GLfloat *readPtr =
+                            ANGLE_UNSAFE_TODO(v + (readIndex * componentCount));
                         // check that readPtr is aligned to 4 bytes (size of GLfloat)
                         ASSERT(reinterpret_cast<uintptr_t>(readPtr) % 4 == 0);
                         // Ensure the uniformBlock.uniformData has enough space
-                        ASSERT(writePtr + elementSize <=
-                               uniformBlock.uniformData.data() + uniformBlock.uniformData.size());
+                        ANGLE_UNSAFE_TODO(
+                            ASSERT(writePtr + elementSize <= uniformBlock.uniformData.data() +
+                                                                 uniformBlock.uniformData.size()));
                         // Transform each original GLfloat data to GLshort
                         GLshort *dstGLShortPtr = reinterpret_cast<GLshort *>(writePtr);
                         for (int componentIndex = 0; componentIndex < componentCount;
                              ++componentIndex)
                         {
-                            dstGLShortPtr[componentIndex] =
-                                gl::float32ToFloat16(readPtr[componentIndex]);
+                            ANGLE_UNSAFE_TODO(dstGLShortPtr[componentIndex]) =
+                                gl::float32ToFloat16(ANGLE_UNSAFE_TODO(readPtr[componentIndex]));
                         }
                         // Add paddings of 0 if the next item written to the destination memory is
                         // not tightly packed to the current item
@@ -1411,7 +1424,7 @@ void SetUniform(const gl::ProgramExecutable *executable,
                                                     arrayOffset - elementSize;
                             if (paddingSize > 0)
                             {
-                                memset(writePtr + elementSize, 0, paddingSize);
+                                ANGLE_UNSAFE_TODO(memset(writePtr + elementSize, 0, paddingSize));
                             }
                         }
                     }
@@ -1491,7 +1504,8 @@ void SetUniformMatrixfv(const gl::ProgramExecutable *executable,
 
         SetFloatUniformMatrixGLSL<cols, rows>::Run(
             locationInfo.arrayIndex, linkedUniform.getBasicTypeElementCount(), count, transpose,
-            value, uniformBlock.uniformData.data() + layoutInfo.offset, linkedUniform.isFloat16());
+            value, ANGLE_UNSAFE_TODO(uniformBlock.uniformData.data() + layoutInfo.offset),
+            linkedUniform.isFloat16());
 
         defaultUniformBlocksDirty->set(shaderType);
     }
@@ -1536,8 +1550,9 @@ void GetUniform(const gl::ProgramExecutable *executable,
 
     if (gl::IsMatrixType(linkedUniform.getType()))
     {
-        const uint8_t *ptrToElement = uniformBlock.uniformData.data() + layoutInfo.offset +
-                                      (locationInfo.arrayIndex * layoutInfo.arrayStride);
+        const uint8_t *ptrToElement =
+            ANGLE_UNSAFE_TODO(uniformBlock.uniformData.data() + layoutInfo.offset +
+                              (locationInfo.arrayIndex * layoutInfo.arrayStride));
         GetMatrixUniform(linkedUniform.getType(), v, reinterpret_cast<const T *>(ptrToElement),
                          false, linkedUniform.isFloat16());
     }
@@ -1727,7 +1742,7 @@ void GetSamplePosition(GLsizei sampleCount, size_t index, GLfloat *xy)
         // Vulkan (and D3D11) doesn't have standard sample positions for 32 and 64 samples (and no
         // drivers are known to support that many samples)
         xy[0] = 0.5f;
-        xy[1] = 0.5f;
+        ANGLE_UNSAFE_TODO(xy[1]) = 0.5f;
     }
     else
     {
@@ -1736,7 +1751,7 @@ void GetSamplePosition(GLsizei sampleCount, size_t index, GLfloat *xy)
                (2 * index + 1) < kSamplePositions[indexKey].size());
 
         xy[0] = kSamplePositions[indexKey][2 * index];
-        xy[1] = kSamplePositions[indexKey][2 * index + 1];
+        ANGLE_UNSAFE_TODO(xy[1]) = kSamplePositions[indexKey][2 * index + 1];
     }
 }
 
@@ -1797,11 +1812,11 @@ angle::Result MultiDrawArraysGeneral(ContextImpl *contextImpl,
     const bool hasDrawID              = executable->hasDrawIDUniform();
     if (hasDrawID)
     {
-        MULTI_DRAW_BLOCK(ARRAYS, _, _, 1, 0, 0);
+        ANGLE_UNSAFE_TODO(MULTI_DRAW_BLOCK(ARRAYS, _, _, 1, 0, 0));
     }
     else
     {
-        MULTI_DRAW_BLOCK(ARRAYS, _, _, 0, 0, 0);
+        ANGLE_UNSAFE_TODO(MULTI_DRAW_BLOCK(ARRAYS, _, _, 0, 0, 0));
     }
 
     return angle::Result::Continue;
@@ -1822,11 +1837,11 @@ angle::Result MultiDrawArraysIndirectGeneral(ContextImpl *contextImpl,
             context, mode, reinterpret_cast<const gl::DrawArraysIndirectCommand *>(indirectPtr)));
         if (stride == 0)
         {
-            indirectPtr += sizeof(gl::DrawArraysIndirectCommand);
+            ANGLE_UNSAFE_TODO(indirectPtr += sizeof(gl::DrawArraysIndirectCommand));
         }
         else
         {
-            indirectPtr += stride;
+            ANGLE_UNSAFE_TODO(indirectPtr += stride);
         }
     }
 
@@ -1845,11 +1860,11 @@ angle::Result MultiDrawArraysInstancedGeneral(ContextImpl *contextImpl,
     const bool hasDrawID              = executable->hasDrawIDUniform();
     if (hasDrawID)
     {
-        MULTI_DRAW_BLOCK(ARRAYS, _INSTANCED, _, 1, 0, 0);
+        ANGLE_UNSAFE_TODO(MULTI_DRAW_BLOCK(ARRAYS, _INSTANCED, _, 1, 0, 0));
     }
     else
     {
-        MULTI_DRAW_BLOCK(ARRAYS, _INSTANCED, _, 0, 0, 0);
+        ANGLE_UNSAFE_TODO(MULTI_DRAW_BLOCK(ARRAYS, _INSTANCED, _, 0, 0, 0));
     }
 
     return angle::Result::Continue;
@@ -1867,11 +1882,11 @@ angle::Result MultiDrawElementsGeneral(ContextImpl *contextImpl,
     const bool hasDrawID              = executable->hasDrawIDUniform();
     if (hasDrawID)
     {
-        MULTI_DRAW_BLOCK(ELEMENTS, _, _, 1, 0, 0);
+        ANGLE_UNSAFE_TODO(MULTI_DRAW_BLOCK(ELEMENTS, _, _, 1, 0, 0));
     }
     else
     {
-        MULTI_DRAW_BLOCK(ELEMENTS, _, _, 0, 0, 0);
+        ANGLE_UNSAFE_TODO(MULTI_DRAW_BLOCK(ELEMENTS, _, _, 0, 0, 0));
     }
 
     return angle::Result::Continue;
@@ -1894,11 +1909,11 @@ angle::Result MultiDrawElementsIndirectGeneral(ContextImpl *contextImpl,
             reinterpret_cast<const gl::DrawElementsIndirectCommand *>(indirectPtr)));
         if (stride == 0)
         {
-            indirectPtr += sizeof(gl::DrawElementsIndirectCommand);
+            ANGLE_UNSAFE_TODO(indirectPtr += sizeof(gl::DrawElementsIndirectCommand));
         }
         else
         {
-            indirectPtr += stride;
+            ANGLE_UNSAFE_TODO(indirectPtr += stride);
         }
     }
 
@@ -1918,11 +1933,11 @@ angle::Result MultiDrawElementsInstancedGeneral(ContextImpl *contextImpl,
     const bool hasDrawID              = executable->hasDrawIDUniform();
     if (hasDrawID)
     {
-        MULTI_DRAW_BLOCK(ELEMENTS, _INSTANCED, _, 1, 0, 0);
+        ANGLE_UNSAFE_TODO(MULTI_DRAW_BLOCK(ELEMENTS, _INSTANCED, _, 1, 0, 0));
     }
     else
     {
-        MULTI_DRAW_BLOCK(ELEMENTS, _INSTANCED, _, 0, 0, 0);
+        ANGLE_UNSAFE_TODO(MULTI_DRAW_BLOCK(ELEMENTS, _INSTANCED, _, 0, 0, 0));
     }
 
     return angle::Result::Continue;
@@ -1944,19 +1959,19 @@ angle::Result MultiDrawArraysInstancedBaseInstanceGeneral(ContextImpl *contextIm
 
     if (hasDrawID && hasBaseInstance)
     {
-        MULTI_DRAW_BLOCK(ARRAYS, _INSTANCED, _BASE_INSTANCE, 1, 0, 1);
+        ANGLE_UNSAFE_TODO(MULTI_DRAW_BLOCK(ARRAYS, _INSTANCED, _BASE_INSTANCE, 1, 0, 1));
     }
     else if (hasDrawID)
     {
-        MULTI_DRAW_BLOCK(ARRAYS, _INSTANCED, _BASE_INSTANCE, 1, 0, 0);
+        ANGLE_UNSAFE_TODO(MULTI_DRAW_BLOCK(ARRAYS, _INSTANCED, _BASE_INSTANCE, 1, 0, 0));
     }
     else if (hasBaseInstance)
     {
-        MULTI_DRAW_BLOCK(ARRAYS, _INSTANCED, _BASE_INSTANCE, 0, 0, 1);
+        ANGLE_UNSAFE_TODO(MULTI_DRAW_BLOCK(ARRAYS, _INSTANCED, _BASE_INSTANCE, 0, 0, 1));
     }
     else
     {
-        MULTI_DRAW_BLOCK(ARRAYS, _INSTANCED, _BASE_INSTANCE, 0, 0, 0);
+        ANGLE_UNSAFE_TODO(MULTI_DRAW_BLOCK(ARRAYS, _INSTANCED, _BASE_INSTANCE, 0, 0, 0));
     }
 
     return angle::Result::Continue;
@@ -1985,22 +2000,26 @@ angle::Result MultiDrawElementsInstancedBaseVertexBaseInstanceGeneral(ContextImp
         {
             if (hasBaseInstance)
             {
-                MULTI_DRAW_BLOCK(ELEMENTS, _INSTANCED, _BASE_VERTEX_BASE_INSTANCE, 1, 1, 1);
+                ANGLE_UNSAFE_TODO(
+                    MULTI_DRAW_BLOCK(ELEMENTS, _INSTANCED, _BASE_VERTEX_BASE_INSTANCE, 1, 1, 1));
             }
             else
             {
-                MULTI_DRAW_BLOCK(ELEMENTS, _INSTANCED, _BASE_VERTEX_BASE_INSTANCE, 1, 1, 0);
+                ANGLE_UNSAFE_TODO(
+                    MULTI_DRAW_BLOCK(ELEMENTS, _INSTANCED, _BASE_VERTEX_BASE_INSTANCE, 1, 1, 0));
             }
         }
         else
         {
             if (hasBaseInstance)
             {
-                MULTI_DRAW_BLOCK(ELEMENTS, _INSTANCED, _BASE_VERTEX_BASE_INSTANCE, 1, 0, 1);
+                ANGLE_UNSAFE_TODO(
+                    MULTI_DRAW_BLOCK(ELEMENTS, _INSTANCED, _BASE_VERTEX_BASE_INSTANCE, 1, 0, 1));
             }
             else
             {
-                MULTI_DRAW_BLOCK(ELEMENTS, _INSTANCED, _BASE_VERTEX_BASE_INSTANCE, 1, 0, 0);
+                ANGLE_UNSAFE_TODO(
+                    MULTI_DRAW_BLOCK(ELEMENTS, _INSTANCED, _BASE_VERTEX_BASE_INSTANCE, 1, 0, 0));
             }
         }
     }
@@ -2010,22 +2029,26 @@ angle::Result MultiDrawElementsInstancedBaseVertexBaseInstanceGeneral(ContextImp
         {
             if (hasBaseInstance)
             {
-                MULTI_DRAW_BLOCK(ELEMENTS, _INSTANCED, _BASE_VERTEX_BASE_INSTANCE, 0, 1, 1);
+                ANGLE_UNSAFE_TODO(
+                    MULTI_DRAW_BLOCK(ELEMENTS, _INSTANCED, _BASE_VERTEX_BASE_INSTANCE, 0, 1, 1));
             }
             else
             {
-                MULTI_DRAW_BLOCK(ELEMENTS, _INSTANCED, _BASE_VERTEX_BASE_INSTANCE, 0, 1, 0);
+                ANGLE_UNSAFE_TODO(
+                    MULTI_DRAW_BLOCK(ELEMENTS, _INSTANCED, _BASE_VERTEX_BASE_INSTANCE, 0, 1, 0));
             }
         }
         else
         {
             if (hasBaseInstance)
             {
-                MULTI_DRAW_BLOCK(ELEMENTS, _INSTANCED, _BASE_VERTEX_BASE_INSTANCE, 0, 0, 1);
+                ANGLE_UNSAFE_TODO(
+                    MULTI_DRAW_BLOCK(ELEMENTS, _INSTANCED, _BASE_VERTEX_BASE_INSTANCE, 0, 0, 1));
             }
             else
             {
-                MULTI_DRAW_BLOCK(ELEMENTS, _INSTANCED, _BASE_VERTEX_BASE_INSTANCE, 0, 0, 0);
+                ANGLE_UNSAFE_TODO(
+                    MULTI_DRAW_BLOCK(ELEMENTS, _INSTANCED, _BASE_VERTEX_BASE_INSTANCE, 0, 0, 0));
             }
         }
     }
