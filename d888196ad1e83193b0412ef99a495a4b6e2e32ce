@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36978b63_cefd465d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-15T21:03:13Z",
+      "side": 1,
+      "message": "LGTM, thanks for persisting through the infinite nits 😊",
+      "revId": "d888196ad1e83193b0412ef99a495a4b6e2e32ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
