@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6296d76_f53c3e13",
+        "filename": "src/libANGLE/Framebuffer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2417,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-15T13:29:55Z",
+      "side": 1,
+      "message": "FYI, stencil can still be read-only based on the ops, generally if they are all `KEEP`. You might want to take that into account if you care about that use case (or not, since this is only about hardened contexts).",
+      "revId": "afe505567801b698ddebd4d9fed40d9568fa51d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "943fc91e_f73cfc48",
+        "filename": "src/libANGLE/Framebuffer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-15T13:29:55Z",
+      "side": 1,
+      "message": "For readability, we tend to use an `enum class` instead of `bool` parameters.",
+      "revId": "afe505567801b698ddebd4d9fed40d9568fa51d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
