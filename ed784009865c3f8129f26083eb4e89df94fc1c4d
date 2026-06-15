@@ -46,6 +46,30 @@
       },
       "revId": "ed784009865c3f8129f26083eb4e89df94fc1c4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58efb3c1_5448ccee",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-06-15T17:03:30Z",
+      "side": 1,
+      "message": "FWIW, I\u0027ve suppressed the new failures in crrev.com/c/7931058",
+      "parentUuid": "ea70f913_42422a17",
+      "range": {
+        "startLine": 11,
+        "startChar": 27,
+        "endLine": 12,
+        "endChar": 38
+      },
+      "revId": "ed784009865c3f8129f26083eb4e89df94fc1c4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
