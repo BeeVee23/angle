@@ -34,6 +34,24 @@
       "parentUuid": "e061ed5a_ba471602",
       "revId": "d8138fecb4b7b6e8065f6ebe4a9b37ba751383a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e18af58_1255e451",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-15T13:46:29Z",
+      "side": 1,
+      "message": "Suppressing in https://chromium-review.git.corp.google.com/c/angle/angle/+/7940751",
+      "parentUuid": "243604fa_e34017c0",
+      "revId": "d8138fecb4b7b6e8065f6ebe4a9b37ba751383a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
