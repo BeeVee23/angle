@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "827829eb_68514edf",
+        "filename": "src/libANGLE/Framebuffer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-15T21:09:09Z",
+      "side": 1,
+      "message": "It\u0027s fine. It could have also been `AllowedFeedbackLoop` with `::None` and `::DepthStencil` for example, but no big deal.",
+      "parentUuid": "9639711c_50338293",
+      "revId": "afe505567801b698ddebd4d9fed40d9568fa51d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71bac39d_526926b1",
@@ -154,6 +172,24 @@
       "side": 1,
       "message": "This is a good point. In fact, WebGPU requires this to work: if you\u0027re writing depth and sampling stencil (or vice versa), a loop is allowed.\n\nI tried allowing it here in the validation, and it works on GLES. However, it triggered the following assert in ANGLE\u0027s Vulkan backend:\n\n        // We should not in the actual feedback mode\n        ASSERT((mDepthStencilAttachmentFlags \u0026 vk::kDepthStencilFeedbackModeBits).none());\n\nRemoving that assert makes it pass, and doesn\u0027t seem to have any other adverse effects. I leave it up to the team to decide if this is kosher.",
       "parentUuid": "9804bc22_3c73963e",
+      "revId": "afe505567801b698ddebd4d9fed40d9568fa51d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84a909ed_f67c4641",
+        "filename": "src/tests/gl_tests/WebGLCompatibilityTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 4853,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-06-15T21:09:09Z",
+      "side": 1,
+      "message": "Let\u0027s leave the ASSERT be, and you can skip the test on Vulkan instead. (ICYMI, our skips go in `angle_end2end_tests_expectations.txt` these days)\n\n@cclao@google.com might be interested in taking a look.",
+      "parentUuid": "d51edb31_404d03b6",
       "revId": "afe505567801b698ddebd4d9fed40d9568fa51d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
