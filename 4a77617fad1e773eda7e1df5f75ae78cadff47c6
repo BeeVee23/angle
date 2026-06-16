@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e36b963e_60c27171",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-06-16T01:13:57Z",
+      "side": 1,
+      "message": "PTAL\n\nOnly change according to the verification script is the intentional rename of a couple of `angle_end2end_tests` invocations to include information about the tests being run (`angle_end2end_no_vulkan_tests`, `angle_end2end_vulkan_only_tests`)",
+      "revId": "4a77617fad1e773eda7e1df5f75ae78cadff47c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
