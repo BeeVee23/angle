@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa147544_40982316",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-06-16T07:20:59Z",
+      "side": 1,
+      "message": "Note that the NV workaround is currently enabled only for Windows.",
+      "revId": "7defe65d18dbe806afb25e4f18c1e6421b32ab69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
